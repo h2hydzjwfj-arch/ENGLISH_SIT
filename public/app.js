@@ -484,7 +484,11 @@
     state.progress = results[0].progress || [];
     state.assessmentResult = results[1].latest ? results[1].latest.result : null;
     var current = await api('/api/assessment/current').catch(function () { return { current:null }; });
-    state.resumeAssessment = current.current || null;
+    var pending = current.current || null;
+    var completedAt = results[1].latest && results[1].latest.completed_at
+      ? new Date(results[1].latest.completed_at).getTime() : 0;
+    var pendingAt = pending && pending.startedAt ? new Date(pending.startedAt).getTime() : 0;
+    state.resumeAssessment = pending && (!completedAt || pendingAt > completedAt) ? pending : null;
   }
   async function init() {
     applyTheme(getTheme());
