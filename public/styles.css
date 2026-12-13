@@ -1007,3 +1007,19 @@ hr { margin:22px 0;border:0;border-top:1px solid rgba(100,115,130,.15); }
 :root[data-theme=dark] .ioma-free-bubble {background:rgba(25,32,43,.85);color:#f4f7fb;}
 .ioma-target {outline:2px solid #3888c7!important;outline-offset:4px;}
 @media(prefers-reduced-motion:reduce){#ioma-free{transition:none;}}
+
+/* Non-overlapping tutor layout */
+body.ioma-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);align-items:start;gap:16px;padding:12px;box-sizing:border-box}
+body.ioma-layout #app{min-width:0;width:100%}
+body.ioma-layout.ioma-left{grid-template-columns:minmax(240px,300px) minmax(0,1fr)}
+body.ioma-layout.ioma-left #app{grid-column:2;grid-row:1}
+body.ioma-layout.ioma-left #ioma-free{grid-column:1;grid-row:1}
+#ioma-free,#ioma-free.active{position:sticky;top:12px;left:auto;width:100%;min-width:0;transform:none!important;display:flex;flex-direction:column;gap:12px;padding:16px;box-sizing:border-box;border:1px solid rgba(140,150,165,.35);border-radius:24px;background:rgba(150,160,175,.10);backdrop-filter:blur(20px);pointer-events:auto;z-index:2}
+#ioma-free[hidden]{display:none!important}
+.ioma-free-bubble{position:static;width:auto;max-height:32vh;order:-1;overflow-wrap:anywhere}
+.ioma-free-stage{height:180px}.active .ioma-free-stage{height:240px}
+.ioma-text{display:flex;gap:6px;min-width:0}.ioma-text input{min-width:0;flex:1;width:100%;padding:10px;border-radius:12px;border:1px solid #8993a066;background:transparent;color:inherit}.ioma-text button{flex:none}.ioma-lang{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.page,.panel,.lesson-panel,.unit-row,.topbar,.home-side-grid>*{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.panel,.lesson-panel,.result-panel{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.topbar,.nav,.topbar-right{flex-wrap:wrap}.nav{min-width:0}
+@media(max-width:1050px){body.ioma-layout,body.ioma-layout.ioma-left{display:flex;flex-direction:column;padding:8px;gap:12px}#ioma-free,#ioma-free.active{position:relative;top:auto;width:100%;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.ioma-free-bubble,.ioma-text,.ioma-lang{grid-column:1/-1}.ioma-free-stage,.active .ioma-free-stage{height:150px}.folded .ioma-free-stage{height:78px}}
