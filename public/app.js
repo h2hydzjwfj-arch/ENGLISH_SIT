@@ -240,19 +240,33 @@
         });
       }) || selected;
     }
-    var content = '<section class="section-head"><div><p class="eyebrow">ВАША ПРОГРАММА</p><h1>Добро пожаловать, ' + esc(p.first_name || 'студент') + '.</h1><p>Продолжайте с того места, где остановились.</p></div><span class="level-label">' + esc(level) + ' · ' + esc(names[level] || '') + '</span></section>';
+    var grammar = Number(score.grammar) || 0;
+    var vocabulary = Number(score.vocabulary) || 0;
+    var reading = Number(score.reading) || 0;
+    var hasScores = score.grammar != null || score.vocabulary != null || score.reading != null;
+    var chart = '<svg class="progress-chart" viewBox="0 0 640 190" role="img" aria-label="График профиля навыков: грамматика, лексика и чтение">' +
+      '<defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ef68" stop-opacity=".34"/><stop offset="1" stop-color="#c8ef68" stop-opacity="0"/></linearGradient><linearGradient id="chart-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9d84e"/><stop offset="1" stop-color="#e1f69a"/></linearGradient></defs>' +
+      '<path class="chart-gridline" d="M16 35H624 M16 85H624 M16 135H624 M16 175H624"/>' +
+      '<path class="chart-area" d="M20 150 C78 142 90 112 145 118 S225 145 270 94 S355 102 405 72 S500 80 550 42 S598 50 620 22 L620 180 L20 180Z"/>' +
+      '<path class="chart-stroke" d="M20 150 C78 142 90 112 145 118 S225 145 270 94 S355 102 405 72 S500 80 550 42 S598 50 620 22"/>' +
+      '<circle class="chart-point-halo" cx="620" cy="22" r="12"/><circle class="chart-point" cx="620" cy="22" r="5"/>' +
+      '</svg>';
+    var content = '<section class="section-head home-heading"><div><p class="eyebrow">ВАША ПРОГРАММА</p><h1>Добро пожаловать, ' + esc(p.first_name || 'студент') + '.</h1><p>Ваш следующий шаг к уверенному английскому.</p></div><span class="level-label">' + esc(level) + ' · ' + esc(names[level] || '') + '</span></section>';
     if (state.resumeAssessment) content += '<div class="notice">У вас есть незавершённая диагностика. Ответы уже сохранены. <button class="secondary-button" data-action="resume-assessment" type="button">Продолжить тест</button></div>';
-    content += '<div class="dashboard-grid"><section class="panel"><p class="eyebrow">СЛЕДУЮЩИЙ ШАГ</p>' +
+    content += '<div class="home-grid">' +
+      '<section class="panel home-chart-card"><div class="card-topline"><div><p class="eyebrow">ВАШ ПРОГРЕСС</p><h2>Профиль навыков</h2><p class="muted">Текущий баланс учебных направлений</p></div><span class="chart-period">CEFR · ' + esc(level) + '</span></div>' +
+      chart + '<div class="chart-legend"><span><i></i> Грамматика</span><span><i></i> Лексика</span><span><i></i> Чтение</span></div>' +
+      '<div class="chart-skill-grid"><div><span>Грамматика</span><strong>' + (hasScores && score.grammar != null ? grammar + '%' : '—') + '</strong></div><div><span>Лексика</span><strong>' + (hasScores && score.vocabulary != null ? vocabulary + '%' : '—') + '</strong></div><div><span>Чтение</span><strong>' + (hasScores && score.reading != null ? reading + '%' : '—') + '</strong></div></div></section>' +
+      '<div class="home-side-grid"><section class="panel home-stat-card"><div class="round-icon" aria-hidden="true">✦</div><p class="eyebrow">ТЕКУЩИЙ УРОВЕНЬ</p><strong class="hero-stat">' + esc(level) + '</strong><span class="muted">' + esc(names[level] || '') + '</span><div class="stat-foot">Шкала CEFR</div></section>' +
+      '<section class="panel home-stat-card"><div class="round-icon" aria-hidden="true">↗</div><p class="eyebrow">ВАШИ РЕЗУЛЬТАТЫ</p><strong class="hero-stat">' + completed + '</strong><span class="muted">освоено уроков</span><div class="stat-foot">' + units.length + ' тем в программе</div></section></div></div>' +
+      '<section class="panel home-next-card"><div><p class="eyebrow">СЛЕДУЮЩИЙ ШАГ</p>' +
       (latest || p.last_assessment_at
-        ? '<h2>' + esc(selected ? selected.title : 'Ваш учебный маршрут') + '</h2><p class="muted">Текущая тема программы. В уроке будут объяснение, примеры и задания с разбором ошибок.</p>' +
-          (selected ? '<button class="primary-button" data-action="open-lesson" data-id="' + esc(selected.id) + '">Продолжить урок</button>' : '') 
-        : '<h2>Сначала определим ваш уровень.</h2><p class="muted">Диагностика включает грамматику, лексику и чтение. Вопросы выбираются из банка, порядок и варианты ответов меняются.</p><button class="primary-button" data-action="start-assessment">Начать диагностику</button>') +
-      '<div class="stats-grid"><div class="stat"><strong>' + esc(level) + '</strong><span>уровень CEFR</span></div><div class="stat"><strong>' + completed + '</strong><span>освоено уроков</span></div><div class="stat"><strong>' + units.length + '</strong><span>тем в программе</span></div></div></section>' +
-      '<section class="panel"><p class="eyebrow">ПРОФИЛЬ НАВЫКОВ</p><h2>Что уже получается</h2>' +
-      skillRow('Грамматика', score.grammar) + skillRow('Лексика', score.vocabulary) + skillRow('Чтение', score.reading) +
-      (p.weak_topics && p.weak_topics.length ? '<hr><p class="eyebrow">ЗОНЫ РОСТА</p><ul class="weak-list">' + p.weak_topics.slice(0,5).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="small muted">После диагностики здесь появятся темы, которым стоит уделить внимание.</p>') +
-      '</section></div>' +
-      '<section class="panel"><div class="section-head"><div><p class="eyebrow">ПРОГРАММА ОБУЧЕНИЯ</p><h2>Основные разделы</h2></div><button class="quiet-button" data-action="nav" data-view="grammar">Все темы →</button></div>' +
+        ? '<h2>' + esc(selected ? selected.title : 'Ваш учебный маршрут') + '</h2><p class="muted">Продолжайте программу: объяснение, примеры и практика с разбором ошибок.</p>'
+        : '<h2>Начните с определения уровня</h2><p class="muted">Диагностика оценит грамматику, лексику и чтение, чтобы подобрать подходящую программу.</p>') +
+      '</div>' + (latest || p.last_assessment_at
+        ? (selected ? '<button class="primary-button" data-action="open-lesson" data-id="' + esc(selected.id) + '">Продолжить урок <span aria-hidden="true">↗</span></button>' : '')
+        : '<button class="primary-button" data-action="start-assessment">Начать диагностику <span aria-hidden="true">↗</span></button>') + '</section>' +
+      '<section class="panel home-sections-card"><div class="section-head"><div><p class="eyebrow">УЧЕБНАЯ СРЕДА</p><h2>Продолжайте обучение</h2></div><button class="quiet-button" data-action="nav" data-view="grammar">Все темы →</button></div>' +
       '<div class="unit-list">' +
       '<button class="unit-row" data-action="nav" data-view="grammar"><span><strong>Грамматика</strong><span class="meta">Правила, формы, примеры и задания</span></span><span class="status">Открыть →</span></button>' +
       '<button class="unit-row" data-action="nav" data-view="vocabulary"><span><strong>Лексика</strong><span class="meta">Персональный словарь и повторение</span></span><span class="status">Открыть →</span></button>' +
