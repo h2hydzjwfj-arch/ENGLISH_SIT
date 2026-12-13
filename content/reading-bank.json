@@ -1,0 +1,390 @@
+{
+  "passages": [
+    {
+      "id": "read-a1-routine",
+      "level": "A1",
+      "title": "A weekday routine",
+      "text": "Mia works in a small bookshop. She opens the shop at nine and usually has lunch at one. She likes her job because she meets different people every day. After work, she walks home and cooks dinner.",
+      "vocabulary": [
+        {
+          "word": "bookshop",
+          "translation": "книжный магазин"
+        },
+        {
+          "word": "usually",
+          "translation": "обычно"
+        },
+        {
+          "word": "different",
+          "translation": "разный"
+        }
+      ],
+      "questions": [
+        {
+          "id": "r-a1-01",
+          "topic": "Reading: main idea",
+          "prompt": "Where does Mia work?",
+          "options": [
+            "In a café",
+            "In a bookshop",
+            "In a school",
+            "In a hotel"
+          ],
+          "correctIndex": 1,
+          "explanation": "В первом предложении прямо сказано, что Mia works in a small bookshop."
+        },
+        {
+          "id": "r-a1-02",
+          "topic": "Reading: details",
+          "prompt": "What time does she open the shop?",
+          "options": [
+            "At eight",
+            "At nine",
+            "At one",
+            "At five"
+          ],
+          "correctIndex": 1,
+          "explanation": "В тексте: She opens the shop at nine."
+        },
+        {
+          "id": "r-a1-03",
+          "topic": "Reading: details",
+          "prompt": "Why does Mia like her job?",
+          "options": [
+            "She works at home",
+            "She earns a lot",
+            "She meets different people",
+            "She finishes at noon"
+          ],
+          "correctIndex": 2,
+          "explanation": "Причина названа прямо: she meets different people every day."
+        },
+        {
+          "id": "r-a1-04",
+          "topic": "Reading: sequence",
+          "prompt": "What does Mia do after work?",
+          "options": [
+            "She walks home",
+            "She opens another shop",
+            "She has lunch",
+            "She goes to school"
+          ],
+          "correctIndex": 0,
+          "explanation": "После работы она идёт домой пешком и готовит ужин."
+        }
+      ]
+    },
+    {
+      "id": "read-a2-travel",
+      "level": "A2",
+      "title": "A change of plans",
+      "text": "Daniel planned to spend the weekend by the sea, but the weather forecast changed his mind. He booked a room in a mountain town instead. On Saturday, he visited a local market and tried a traditional dish. Although it rained in the afternoon, he enjoyed the trip.",
+      "vocabulary": [
+        {
+          "word": "forecast",
+          "translation": "прогноз"
+        },
+        {
+          "word": "instead",
+          "translation": "вместо этого"
+        },
+        {
+          "word": "traditional",
+          "translation": "традиционный"
+        }
+      ],
+      "questions": [
+        {
+          "id": "r-a2-01",
+          "topic": "Reading: main idea",
+          "prompt": "Why did Daniel change his plans?",
+          "options": [
+            "He felt ill",
+            "The weather forecast changed",
+            "The hotel was closed",
+            "His friend cancelled"
+          ],
+          "correctIndex": 1,
+          "explanation": "Он изменил планы из-за прогноза погоды."
+        },
+        {
+          "id": "r-a2-02",
+          "topic": "Reading: details",
+          "prompt": "Where did he decide to go?",
+          "options": [
+            "To a mountain town",
+            "To another country",
+            "To the capital",
+            "To a village by the sea"
+          ],
+          "correctIndex": 0,
+          "explanation": "Он забронировал комнату в горном городе."
+        },
+        {
+          "id": "r-a2-03",
+          "topic": "Reading: vocabulary",
+          "prompt": "In this text, “instead” is closest to ___.",
+          "options": [
+            "позже",
+            "вместо этого",
+            "потому что",
+            "снова"
+          ],
+          "correctIndex": 1,
+          "explanation": "Instead показывает замену первоначального плана другим."
+        },
+        {
+          "id": "r-a2-04",
+          "topic": "Reading: inference",
+          "prompt": "Did the rain ruin the trip?",
+          "options": [
+            "Yes, he went home early",
+            "The text does not say",
+            "No, he still enjoyed it",
+            "Yes, the market was closed"
+          ],
+          "correctIndex": 2,
+          "explanation": "Последнее предложение сообщает, что он всё равно получил удовольствие от поездки."
+        }
+      ]
+    },
+    {
+      "id": "read-b1-work",
+      "level": "B1",
+      "title": "Learning a new skill at work",
+      "text": "When Elena joined a logistics company, she knew very little about international shipping. Instead of trying to learn everything at once, she kept a notebook of unfamiliar terms and reviewed it every evening. She also asked colleagues to explain the documents she found confusing. Six months later, she could handle routine customer requests independently, although complex customs cases still required support.",
+      "vocabulary": [
+        {
+          "word": "unfamiliar",
+          "translation": "незнакомый"
+        },
+        {
+          "word": "confusing",
+          "translation": "запутанный"
+        },
+        {
+          "word": "independently",
+          "translation": "самостоятельно"
+        },
+        {
+          "word": "require",
+          "translation": "требовать"
+        }
+      ],
+      "questions": [
+        {
+          "id": "r-b1-01",
+          "topic": "Reading: main idea",
+          "prompt": "What is the main point of the text?",
+          "options": [
+            "Elena changed companies",
+            "A structured learning routine helped Elena develop at work",
+            "International shipping is easy",
+            "Colleagues refused to help Elena"
+          ],
+          "correctIndex": 1,
+          "explanation": "Текст показывает, как систематическое обучение помогло освоить новую работу."
+        },
+        {
+          "id": "r-b1-02",
+          "topic": "Reading: details",
+          "prompt": "What did Elena do with unfamiliar terms?",
+          "options": [
+            "Ignored them",
+            "Translated them once",
+            "Wrote them down and reviewed them",
+            "Sent them to customers"
+          ],
+          "correctIndex": 2,
+          "explanation": "Она записывала новые термины и повторяла их каждый вечер."
+        },
+        {
+          "id": "r-b1-03",
+          "topic": "Reading: inference",
+          "prompt": "What can be inferred about Elena after six months?",
+          "options": [
+            "She became an expert in every customs matter",
+            "She could manage common tasks but still needed help with complex cases",
+            "She stopped learning",
+            "She became a manager"
+          ],
+          "correctIndex": 1,
+          "explanation": "Она справлялась с обычными запросами, но сложные таможенные случаи всё ещё требовали поддержки."
+        },
+        {
+          "id": "r-b1-04",
+          "topic": "Reading: vocabulary",
+          "prompt": "“Handle a request” in this context means ___.",
+          "options": [
+            "отложить запрос",
+            "обработать запрос",
+            "отклонить запрос",
+            "создать запрос"
+          ],
+          "correctIndex": 1,
+          "explanation": "Handle означает заниматься задачей или запросом, обрабатывать его."
+        }
+      ]
+    },
+    {
+      "id": "read-b2-change",
+      "level": "B2",
+      "title": "The case for deliberate learning",
+      "text": "Many professionals confuse being busy with making progress. They collect articles, subscribe to courses and keep several projects open, yet rarely return to the material they have already encountered. Deliberate learning works differently: it sets a narrow objective, requires active recall and uses feedback to expose gaps. The method may appear slower because it leaves less room for passive consumption, but it often produces more durable results.",
+      "vocabulary": [
+        {
+          "word": "deliberate",
+          "translation": "осознанный, целенаправленный"
+        },
+        {
+          "word": "active recall",
+          "translation": "активное воспроизведение из памяти"
+        },
+        {
+          "word": "expose",
+          "translation": "выявлять"
+        },
+        {
+          "word": "durable",
+          "translation": "долговременный, устойчивый"
+        }
+      ],
+      "questions": [
+        {
+          "id": "r-b2-01",
+          "topic": "Reading: argument",
+          "prompt": "What distinction does the writer make?",
+          "options": [
+            "Between online and classroom courses",
+            "Between activity and meaningful progress",
+            "Between reading and writing",
+            "Between experts and beginners"
+          ],
+          "correctIndex": 1,
+          "explanation": "Автор противопоставляет ощущение занятости реальному обучающему прогрессу."
+        },
+        {
+          "id": "r-b2-02",
+          "topic": "Reading: detail",
+          "prompt": "Which element is part of deliberate learning?",
+          "options": [
+            "Keeping many tabs open",
+            "Passive repetition",
+            "Active recall",
+            "Changing objectives every day"
+          ],
+          "correctIndex": 2,
+          "explanation": "В тексте прямо названы active recall и обратная связь."
+        },
+        {
+          "id": "r-b2-03",
+          "topic": "Reading: inference",
+          "prompt": "Why may the method appear slower?",
+          "options": [
+            "It avoids all feedback",
+            "It allows less passive consumption",
+            "It requires no clear objective",
+            "It focuses only on theory"
+          ],
+          "correctIndex": 1,
+          "explanation": "Метод кажется медленнее, потому что уменьшает пассивное потребление материала."
+        },
+        {
+          "id": "r-b2-04",
+          "topic": "Reading: vocabulary",
+          "prompt": "“Durable results” are results that are ___.",
+          "options": [
+            "expensive",
+            "short-lived",
+            "long-lasting",
+            "unexpected"
+          ],
+          "correctIndex": 2,
+          "explanation": "Durable означает долговечный или устойчивый; long-lasting — близкое значение."
+        }
+      ]
+    },
+    {
+      "id": "read-c1-analysis",
+      "level": "C1",
+      "title": "Why expertise is difficult to measure",
+      "text": "Expertise is frequently inferred from visible performance, yet outward fluency can conceal fragile understanding. A person may reproduce a familiar procedure while struggling to adapt it to an unfamiliar context. More convincing evidence of expertise emerges when an individual can explain the assumptions behind a decision, identify the limits of a method and revise an approach in response to contradictory information. In this sense, genuine mastery is less about the accumulation of answers than the disciplined recognition of uncertainty.",
+      "vocabulary": [
+        {
+          "word": "infer",
+          "translation": "делать вывод"
+        },
+        {
+          "word": "conceal",
+          "translation": "скрывать"
+        },
+        {
+          "word": "assumption",
+          "translation": "предположение, допущение"
+        },
+        {
+          "word": "contradictory",
+          "translation": "противоречивый"
+        },
+        {
+          "word": "mastery",
+          "translation": "глубокое владение"
+        }
+      ],
+      "questions": [
+        {
+          "id": "r-c1-01",
+          "topic": "Reading: central claim",
+          "prompt": "What is the central claim?",
+          "options": [
+            "Fluency always proves expertise",
+            "Expertise is better shown by flexible reasoning and awareness of limitations",
+            "Procedures should never be repeated",
+            "Uncertainty prevents mastery"
+          ],
+          "correctIndex": 1,
+          "explanation": "Автор утверждает, что экспертиза проявляется в адаптации, объяснении предпосылок и признании ограничений."
+        },
+        {
+          "id": "r-c1-02",
+          "topic": "Reading: contrast",
+          "prompt": "What may outward fluency conceal?",
+          "options": [
+            "Lack of interest",
+            "Fragile understanding",
+            "Strong memory",
+            "A broad vocabulary"
+          ],
+          "correctIndex": 1,
+          "explanation": "В первом абзаце сказано, что внешняя беглость может скрывать непрочное понимание."
+        },
+        {
+          "id": "r-c1-03",
+          "topic": "Reading: detail",
+          "prompt": "What should an expert do when information contradicts an existing approach?",
+          "options": [
+            "Ignore it",
+            "Repeat the same procedure",
+            "Revise the approach",
+            "Stop explaining decisions"
+          ],
+          "correctIndex": 2,
+          "explanation": "Текст указывает на способность пересматривать подход при противоречивой информации."
+        },
+        {
+          "id": "r-c1-04",
+          "topic": "Reading: vocabulary",
+          "prompt": "“Assumptions” are ___.",
+          "options": [
+            "предположения, на которых строится рассуждение",
+            "окончательные доказательства",
+            "практические упражнения",
+            "случайные ошибки"
+          ],
+          "correctIndex": 0,
+          "explanation": "Assumptions — исходные предположения или допущения."
+        }
+      ]
+    }
+  ]
+}

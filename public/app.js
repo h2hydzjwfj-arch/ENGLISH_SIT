@@ -1,0 +1,512 @@
+(function () {
+  'use strict';
+  var root = document.getElementById('app');
+  var state = {
+    config: null, profile: null, view: 'home',
+    units: [], progress: [], lesson: null, lessonIndex: 0,
+    lessonSelected: null, lessonFeedback: null, lessonCorrect: 0,
+    assessment: null, assessmentResult: null,
+    reading: [], activeReading: null,
+    vocabulary: []
+  };
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char];
+    });
+  }
+  function api(url, options) {
+    var opts = options || {};
+    opts.credentials = 'same-origin';
+    opts.headers = Object.assign({ 'Content-Type':'application/json' }, opts.headers || {});
+    return fetch(url, opts).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        if (!response.ok || data.ok === false) {
+          var error = new Error(data.error || 'request_failed');
+          error.status = response.status;
+          throw error;
+        }
+        return data;
+      });
+    });
+  }
+  function post(url, body) {
+    return api(url, { method:'POST', body:JSON.stringify(body || {}) });
+  }
+  function message(text, type) {
+    return '<div class="notice ' + (type || '') + '">' + esc(text) + '</div>';
+  }
+  function navButton(view, label) {
+    return '<button type="button" data-action="nav" data-view="' + view + '" ' +
+      (state.view === view ? 'aria-current="page"' : '') + '>' + label + '</button>';
+  }
+  function shell(content) {
+    var name = state.profile ? (state.profile.first_name || state.profile.telegram_name || 'Профиль') : '';
+    return '<header class="topbar">' +
+      '<a class="brand" href="/">ENGLISH <span>STUDY</span></a>' +
+      '<nav class="nav" aria-label="Основная навигация">' +
+        navButton('home','Обзор') + navButton('grammar','Грамматика') +
+        navButton('vocabulary','Лексика') + navButton('reading','Чтение') +
+        navButton('assessment','Диагностика') +
+      '</nav>' +
+      '<div class="topbar-right"><span class="user-label">' + esc(name) + '</span>' +
+      '<button class="quiet-button" data-action="logout" type="button">Выйти</button></div>' +
+    '</header><main class="page">' + content + '</main>';
+  }
+  function renderLogin() {
+    var cfg = state.config || {};
+    var ready = cfg.databaseReady && cfg.telegramReady;
+    root.innerHTML = '<main class="auth-page page"><section class="auth-panel">' +
+      '<p class="eyebrow">ENGLISH STUDY</p>' +
+      '<h1>Английский язык — системно и последовательно.</h1>' +
+      '<p class="lede">Персональная программа на основе вашего уровня. Грамматика, лексика, чтение и практика — без лишнего визуального шума.</p>' +
+      (ready
+        ? '<a class="primary-button" href="/auth/telegram/start">Войти через Telegram</a>'
+        : message('Сайт подготовлен. Для включения входа и сохранения прогресса нужно подключить отдельную базу Supabase и параметры Telegram Login.', '')) +
+      '<hr><p class="small muted">После входа вы заполните профиль, пройдёте диагностику и получите программу занятий с учётом сильных и слабых тем.</p>' +
+      '</section></main>';
+  }
+  function renderProfileForm() {
+    var p = state.profile || {};
+    root.innerHTML = '<main class="auth-page page"><section class="auth-panel">' +
+      '<p class="eyebrow">ЛИЧНЫЙ ПРОФИЛЬ</p><h1>Давайте познакомимся.</h1>' +
+      '<p class="muted">Эти данные будут сохранены в вашем учебном профиле.</p>' +
+      '<form id="profile-form">' +
+        '<div class="field-grid">' +
+          '<div class="field"><label for="firstName">Имя</label><input id="firstName" name="firstName" autocomplete="given-name" required value="' + esc(p.first_name || '') + '"></div>' +
+          '<div class="field"><label for="lastName">Фамилия</label><input id="lastName" name="lastName" autocomplete="family-name" required value="' + esc(p.last_name || '') + '"></div>' +
+        '</div>' +
+        '<div class="field"><label for="birthDate">Дата рождения</label><input id="birthDate" name="birthDate" type="date" required value="' + esc(p.date_of_birth || '') + '"></div>' +
+        '<div id="form-error"></div><button class="primary-button" type="submit">Сохранить профиль</button>' +
+      '</form></section></main>';
+  }
+  function renderHome() {
+    var p = state.profile || {};
+    var score = p.skill_scores || {};
+    var level = p.level || 'A1';
+    var names = { A1:'Начальный', A2:'Элементарный', B1:'Средний', B2:'Выше среднего', C1:'Продвинутый', C2:'Свободное владение' };
+    var latest = state.assessmentResult;
+    var units = state.units || [];
+    var completed = state.progress.filter(function (x) { return x.status === 'mastered'; }).length;
+    var selected = units.filter(function (x) { return x.level === level; })[0] || units[0];
+    if (p.weak_topics && p.weak_topics.length) {
+      var weak = p.weak_topics.map(function (x) { return String(x).toLowerCase(); });
+      selected = units.find(function (unit) {
+        return weak.some(function (topic) {
+          return unit.title.toLowerCase().indexOf(topic.toLowerCase()) >= 0 ||
+                 String(unit.grammar || '').toLowerCase().indexOf(topic) >= 0;
+        });
+      }) || selected;
+    }
+    var content = '<section class="section-head"><div><p class="eyebrow">ВАША ПРОГРАММА</p><h1>Добро пожаловать, ' + esc(p.first_name || 'студент') + '.</h1><p>Продолжайте с того места, где остановились.</p></div><span class="level-label">' + esc(level) + ' · ' + esc(names[level] || '') + '</span></section>';
+    content += '<div class="dashboard-grid"><section class="panel"><p class="eyebrow">СЛЕДУЮЩИЙ ШАГ</p>' +
+      (latest || p.last_assessment_at
+        ? '<h2>' + esc(selected ? selected.title : 'Ваш учебный маршрут') + '</h2><p class="muted">Текущая тема программы. В уроке будут объяснение, примеры и задания с разбором ошибок.</p>' +
+          (selected ? '<button class="primary-button" data-action="open-lesson" data-id="' + esc(selected.id) + '">Продолжить урок</button>' : '') 
+        : '<h2>Сначала определим ваш уровень.</h2><p class="muted">Диагностика включает грамматику, лексику и чтение. Вопросы выбираются из банка, порядок и варианты ответов меняются.</p><button class="primary-button" data-action="start-assessment">Начать диагностику</button>') +
+      '<div class="stats-grid"><div class="stat"><strong>' + esc(level) + '</strong><span>уровень CEFR</span></div><div class="stat"><strong>' + completed + '</strong><span>освоено уроков</span></div><div class="stat"><strong>' + units.length + '</strong><span>тем в программе</span></div></div></section>' +
+      '<section class="panel"><p class="eyebrow">ПРОФИЛЬ НАВЫКОВ</p><h2>Что уже получается</h2>' +
+      skillRow('Грамматика', score.grammar) + skillRow('Лексика', score.vocabulary) + skillRow('Чтение', score.reading) +
+      (p.weak_topics && p.weak_topics.length ? '<hr><p class="eyebrow">ЗОНЫ РОСТА</p><ul class="weak-list">' + p.weak_topics.slice(0,5).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="small muted">После диагностики здесь появятся темы, которым стоит уделить внимание.</p>') +
+      '</section></div>' +
+      '<section class="panel"><div class="section-head"><div><p class="eyebrow">ПРОГРАММА ОБУЧЕНИЯ</p><h2>Основные разделы</h2></div><button class="quiet-button" data-action="nav" data-view="grammar">Все темы →</button></div>' +
+      '<div class="unit-list">' +
+      '<button class="unit-row" data-action="nav" data-view="grammar"><span><strong>Грамматика</strong><span class="meta">Правила, формы, примеры и задания</span></span><span class="status">Открыть →</span></button>' +
+      '<button class="unit-row" data-action="nav" data-view="vocabulary"><span><strong>Лексика</strong><span class="meta">Персональный словарь и повторение</span></span><span class="status">Открыть →</span></button>' +
+      '<button class="unit-row" data-action="nav" data-view="reading"><span><strong>Чтение</strong><span class="meta">Тексты по уровням CEFR и проверка понимания</span></span><span class="status">Открыть →</span></button>' +
+      '</div></section>';
+    root.innerHTML = shell(content);
+  }
+  function skillRow(label, value) {
+    var val = Number(value) || 0;
+    return '<div class="skill-row"><span>' + label + '</span><div class="bar"><span style="width:' + val + '%"></span></div><strong>' + (value == null ? '—' : val + '%') + '</strong></div>';
+  }
+  function renderGrammar() {
+    var groups = {};
+    state.units.forEach(function (unit) { if (!groups[unit.level]) groups[unit.level] = []; groups[unit.level].push(unit); });
+    var progressMap = {};
+    state.progress.forEach(function (p) { progressMap[p.lesson_id] = p; });
+    var content = '<div class="section-head"><div><p class="eyebrow">УЧЕБНЫЙ ПЛАН</p><h1>Грамматика</h1><p>От базового предложения до сложных грамматических конструкций.</p></div></div>';
+    ['A1','A2','B1','B2','C1','C2'].forEach(function (level) {
+      if (!groups[level] || !groups[level].length) return;
+      content += '<section class="level-block"><h3>' + level + ' · ' + groups[level].length + ' тем</h3><div class="unit-list">';
+      groups[level].forEach(function (unit) {
+        var progress = progressMap[unit.id];
+        var status = progress && progress.status === 'mastered' ? 'Освоено' : progress ? 'В процессе' : 'Не начато';
+        content += '<button class="unit-row" data-action="open-lesson" data-id="' + esc(unit.id) + '">' +
+          '<span><strong>' + esc(unit.title) + '</strong><span class="meta">' + esc((unit.grammar || '').slice(0,135)) + '</span></span>' +
+          '<span class="status ' + (progress && progress.status === 'mastered' ? 'mastered' : '') + '">' + status + ' →</span></button>';
+      });
+      content += '</div></section>';
+    });
+    root.innerHTML = shell(content);
+  }
+  function renderLesson() {
+    var lesson = state.lesson;
+    if (!lesson) return;
+    var unit = lesson.unit || {};
+    var detail = lesson.detail || {};
+    var content = '<div class="lesson-header"><button class="quiet-button" data-action="nav" data-view="grammar">← Все темы</button><span class="level-label">' + esc(lesson.level) + '</span></div>';
+    content += '<h1>' + esc(detail.title || unit.title) + '</h1>';
+    if (detail.goal) content += '<p class="lede">' + esc(detail.goal) + '</p>';
+    content += '<section class="lesson-panel"><p class="eyebrow">ОБЪЯСНЕНИЕ</p>';
+    if (detail.explanation && detail.explanation.length) {
+      detail.explanation.forEach(function (paragraph) { content += '<p>' + esc(paragraph) + '</p>'; });
+    } else {
+      content += '<p>' + esc(unit.grammar || 'В этом разделе собраны правила и примеры по выбранной теме.') + '</p>';
+      content += '<p class="muted small">Это краткая версия темы. Подробное авторское объяснение и расширенная практика будут добавляться последовательно.</p>';
+    }
+    content += '</section>';
+    if (detail.forms) {
+      content += '<section class="lesson-panel"><p class="eyebrow">ФОРМЫ И СТРУКТУРЫ</p>';
+      detail.forms.forEach(function (form) {
+        content += '<div class="rule-block"><h3>' + esc(form.name) + '</h3><div class="rule-pattern">' + esc(form.pattern) + '</div>';
+        (form.examples || []).forEach(function (example) { content += '<p>' + esc(example) + '</p>'; });
+        content += '</div>';
+      });
+      content += '</section>';
+    }
+    if (detail.examples) {
+      content += '<section class="lesson-panel"><p class="eyebrow">ПРИМЕРЫ</p>';
+      detail.examples.forEach(function (ex) {
+        content += '<div class="example"><div class="en">' + esc(ex.en) + '</div><div class="ru">' + esc(ex.ru) + '</div>' +
+          (ex.note ? '<div class="note">' + esc(ex.note) + '</div>' : '') + '</div>';
+      });
+      content += '</section>';
+    }
+    if (detail.mistakes) {
+      content += '<section class="lesson-panel"><p class="eyebrow">ЧАСТЫЕ ОШИБКИ</p><div class="mistake-list">';
+      detail.mistakes.forEach(function (m) {
+        content += '<div class="mistake"><del>' + esc(m.wrong) + '</del><strong>' + esc(m.right) + '</strong><span class="small">' + esc(m.why) + '</span></div>';
+      });
+      content += '</div></section>';
+    }
+    if (detail.vocabulary && detail.vocabulary.length) {
+      content += '<section class="lesson-panel"><p class="eyebrow">ЛЕКСИКА К УРОКУ</p><table class="vocab-table"><thead><tr><th>Слово</th><th>Перевод</th><th>Пример</th></tr></thead><tbody>';
+      detail.vocabulary.forEach(function (v) { content += '<tr><td><strong>' + esc(v.word) + '</strong></td><td>' + esc(v.translation) + '</td><td>' + esc(v.example) + '</td></tr>'; });
+      content += '</tbody></table></section>';
+    }
+    var practice = detail.practice || unit.exercises || [];
+    content += '<section class="question-panel"><p class="eyebrow">ПРАКТИКА</p><h2>Проверьте, как вы поняли тему</h2>';
+    if (!practice.length) {
+      content += '<p class="muted">Практические задания для этого урока будут добавлены в следующем наборе материалов.</p>';
+    } else {
+      var q = practice[state.lessonIndex];
+      content += '<div class="question-count"><span>Задание ' + (state.lessonIndex + 1) + ' из ' + practice.length + '</span><span>' + Math.round((state.lessonIndex / practice.length) * 100) + '%</span></div>';
+      content += '<div class="progress-line"><span style="width:' + Math.round((state.lessonIndex / practice.length) * 100) + '%"></span></div>';
+      content += '<div class="question-text">' + esc(q.q || q.prompt || '') + '</div><div class="options">';
+      (q.options || []).forEach(function (option, index) {
+        content += '<button type="button" class="option-button ' + (state.lessonSelected === index ? 'selected' : '') + '" data-action="lesson-option" data-index="' + index + '">' + esc(option) + '</button>';
+      });
+      content += '</div>';
+      if (state.lessonFeedback) {
+        content += '<div class="feedback ' + (state.lessonFeedback.correct ? 'correct' : 'incorrect') + '">' +
+          (state.lessonFeedback.correct ? 'Верно. ' : 'Пока неверно. Правильный ответ: ' + esc(state.lessonFeedback.answer) + '. ') +
+          esc(state.lessonFeedback.explanation) + '</div>';
+        content += state.lessonFeedback.correct
+          ? '<button class="primary-button" data-action="lesson-next">' + (state.lessonIndex + 1 >= practice.length ? 'Завершить урок' : 'Следующее задание') + '</button>'
+          : '<button class="secondary-button" data-action="lesson-retry">Я понял, проверить ещё раз</button>';
+      } else {
+        content += '<div class="button-row"><button class="primary-button" data-action="lesson-check" ' + (state.lessonSelected == null ? 'disabled' : '') + '>Проверить ответ</button></div>';
+      }
+    }
+    content += '</section>';
+    root.innerHTML = shell(content);
+  }
+  function renderAssessment() {
+    var a = state.assessment;
+    if (!a) return;
+    var q = a.questions[a.index];
+    var percent = Math.round((a.index / a.questions.length) * 100);
+    var category = { grammar:'Грамматика', vocabulary:'Лексика', reading:'Чтение' }[q.category] || 'Проверка';
+    var content = '<div class="lesson-header"><div><p class="eyebrow">ВХОДНАЯ ДИАГНОСТИКА</p><h1>Определение уровня</h1></div><span class="level-label">' + esc(category) + '</span></div>';
+    content += '<div class="question-panel"><div class="question-count"><span>Вопрос ' + (a.index + 1) + ' из ' + a.questions.length + '</span><span>' + percent + '%</span></div>';
+    content += '<div class="progress-line"><span style="width:' + percent + '%"></span></div>';
+    if (q.passage) content += '<div class="passage"><strong>' + esc(q.passageTitle || 'Текст для чтения') + '</strong><br><br>' + esc(q.passage) + '</div><hr>';
+    content += '<div class="question-text">' + esc(q.prompt || '') + '</div><div class="options">';
+    (q.options || []).forEach(function (option, index) {
+      content += '<button type="button" class="option-button ' + (a.selected === index ? 'selected' : '') + '" data-action="assessment-option" data-index="' + index + '">' + esc(option) + '</button>';
+    });
+    content += '</div><div class="button-row"><button class="secondary-button" data-action="assessment-prev" ' + (a.index === 0 ? 'disabled' : '') + '>Назад</button>' +
+      '<button class="primary-button" data-action="assessment-next" ' + (a.selected == null ? 'disabled' : '') + '>' +
+      (a.index === a.questions.length - 1 ? 'Завершить диагностику' : 'Следующий вопрос') + '</button></div>' +
+      '<p class="small muted">Ответы будут оценены после завершения. Во время теста правильные варианты не показываются.</p></div>';
+    root.innerHTML = shell(content);
+  }
+  function renderResults(result) {
+    var names = { A1:'Начальный', A2:'Элементарный', B1:'Средний', B2:'Выше среднего', C1:'Продвинутый' };
+    var content = '<section class="result-panel"><p class="eyebrow">РЕЗУЛЬТАТ ДИАГНОСТИКИ</p><div class="result-level">ВАШ ПРЕДВАРИТЕЛЬНЫЙ УРОВЕНЬ</div>' +
+      '<div class="result-score">' + esc(result.level) + '</div><h2>' + esc(names[result.level] || '') + '</h2>' +
+      '<p class="muted">Общий результат: ' + esc(result.overall) + '%. Это стартовая оценка учебного уровня, а не официальный экзаменационный сертификат.</p>' +
+      '<div class="stats-grid"><div class="stat"><strong>' + esc(result.correctAnswers) + '/' + esc(result.totalQuestions) + '</strong><span>верных ответов</span></div>' +
+      '<div class="stat"><strong>' + esc(result.skillScores.grammar) + '%</strong><span>грамматика</span></div>' +
+      '<div class="stat"><strong>' + esc(result.skillScores.vocabulary) + '%</strong><span>лексика</span></div></div>' +
+      '<p class="eyebrow">ПРОФИЛЬ НАВЫКОВ</p>' +
+      skillRow('Грамматика', result.skillScores.grammar) + skillRow('Лексика', result.skillScores.vocabulary) + skillRow('Чтение', result.skillScores.reading) +
+      '<hr><p class="eyebrow">ТЕМЫ ДЛЯ ПРОРАБОТКИ</p>' +
+      (result.weakTopics && result.weakTopics.length
+        ? '<ul class="weak-list">' + result.weakTopics.map(function (topic) { return '<li>' + esc(topic) + '</li>'; }).join('') + '</ul>'
+        : '<p class="muted">Вы уверенно справились с выбранными темами. Следующий шаг — расширять программу.</p>') +
+      '<div class="button-row"><button class="primary-button" data-action="go-home">Открыть мою программу</button></div></section>';
+    root.innerHTML = shell(content);
+  }
+  function renderVocabulary() {
+    var items = state.vocabulary || [];
+    var today = new Date();
+    var due = items.filter(function (x) { return !x.due_at || new Date(x.due_at) <= today; });
+    var content = '<div class="section-head"><div><p class="eyebrow">ЛИЧНЫЙ СЛОВАРЬ</p><h1>Лексика</h1><p>Добавляйте полезные слова и возвращайтесь к ним по графику повторения.</p></div><span class="level-label">' + due.length + ' к повторению</span></div>';
+    content += '<section class="panel"><h2>Добавить слово</h2><form id="vocab-form" class="inline-form">' +
+      '<input name="word" placeholder="English word" required maxlength="100">' +
+      '<input name="translation" placeholder="Перевод" required maxlength="200">' +
+      '<input name="example" placeholder="Пример (необязательно)" maxlength="500">' +
+      '<button class="primary-button" type="submit">Добавить</button></form><div id="vocab-error"></div></section>';
+    content += '<section class="panel"><div class="section-head"><div><p class="eyebrow">ПОВТОРЕНИЕ</p><h2>Ваши слова</h2></div><span class="small muted">' + items.length + ' всего</span></div>';
+    if (!items.length) content += '<p class="empty">Пока словарь пуст. Добавьте первые слова из уроков.</p>';
+    else items.forEach(function (item) {
+      var isDue = !item.due_at || new Date(item.due_at) <= today;
+      content += '<div class="word-row"><span><strong>' + esc(item.word) + '</strong> — ' + esc(item.translation) +
+        (item.example ? '<span class="meta small muted"><br>' + esc(item.example) + '</span>' : '') +
+        '<span class="meta small muted"><br>' + (isDue ? 'Пора повторить' : 'Следующее повторение: ' + new Date(item.due_at).toLocaleDateString('ru-RU')) + '</span></span>' +
+        '<span class="actions">' + (isDue ? '<button data-action="review-word" data-id="' + esc(item.id) + '" data-quality="2">Сложно</button><button data-action="review-word" data-id="' + esc(item.id) + '" data-quality="4">Знаю</button>' : '') + '</span></div>';
+    });
+    content += '</section>';
+    root.innerHTML = shell(content);
+  }
+  function renderReading() {
+    var items = state.reading || [];
+    var content = '<div class="section-head"><div><p class="eyebrow">READING PRACTICE</p><h1>Чтение</h1><p>Читайте небольшие тексты по уровню и расширяйте словарный запас в контексте.</p></div></div>';
+    if (state.activeReading) {
+      var p = state.activeReading;
+      content += '<button class="quiet-button" data-action="reading-back">← Все тексты</button><section class="lesson-panel">' +
+        '<span class="level-label">' + esc(p.level) + '</span><h2 style="margin-top:12px">' + esc(p.title) + '</h2>' +
+        '<div class="passage">' + esc(p.text) + '</div><hr><p class="eyebrow">НОВАЯ ЛЕКСИКА</p><div class="vocab-pills">';
+      (p.vocabulary || []).forEach(function (v) { content += '<span class="vocab-pill"><strong>' + esc(v.word) + '</strong> — ' + esc(v.translation) + '</span>'; });
+      content += '</div></section>';
+    } else {
+      content += '<div class="unit-list">';
+      items.forEach(function (p) {
+        content += '<button class="reading-row" data-action="open-reading" data-id="' + esc(p.id) + '">' +
+          '<span><strong>' + esc(p.title) + '</strong><span class="meta">' + esc(p.level) + ' · ' + esc(p.text.slice(0,120)) + '…</span></span><span class="status">Читать →</span></button>';
+      });
+      content += '</div>';
+    }
+    root.innerHTML = shell(content);
+  }
+  function render() {
+    if (!state.profile) return renderLogin();
+    if (!state.profile.profile_completed) return renderProfileForm();
+    if (state.view === 'assessment' && state.assessment) return renderAssessment();
+    if (state.view === 'results' && state.assessmentResult) return renderResults(state.assessmentResult);
+    if (state.view === 'grammar') return renderGrammar();
+    if (state.view === 'lesson') return renderLesson();
+    if (state.view === 'vocabulary') return renderVocabulary();
+    if (state.view === 'reading') return renderReading();
+    return renderHome();
+  }
+
+  async function loadData() {
+    var level = (state.profile && state.profile.level) || 'A1';
+    var results = await Promise.all([
+      api('/api/curriculum?level=' + encodeURIComponent(level)),
+      api('/api/assessment/latest').catch(function () { return { latest:null }; })
+    ]);
+    state.units = results[0].units || [];
+    state.progress = results[0].progress || [];
+    state.assessmentResult = results[1].latest ? results[1].latest.result : null;
+  }
+  async function init() {
+    try {
+      state.config = await api('/api/config');
+    } catch (_) { state.config = {}; }
+    try {
+      var me = await api('/api/me');
+      state.profile = me.profile;
+      if (state.profile && state.profile.profile_completed) {
+        try { await loadData(); } catch (_) {}
+      }
+    } catch (_) { state.profile = null; }
+    render();
+  }
+  async function startAssessment() {
+    try {
+      var result = await post('/api/assessment/start', {});
+      state.assessment = { attemptId:result.attemptId, questions:result.questions || [], answers:{}, index:0, selected:null };
+      state.assessmentResult = null;
+      state.view = 'assessment';
+      render();
+    } catch (error) {
+      alert(error.message === 'profile_incomplete' ? 'Сначала заполните личный профиль.' : 'Не удалось начать диагностику. Проверьте подключение базы данных.');
+    }
+  }
+  async function submitAssessment() {
+    var a = state.assessment;
+    if (!a) return;
+    try {
+      var result = await post('/api/assessment/' + encodeURIComponent(a.attemptId) + '/submit', { answers:a.answers });
+      state.assessment = null;
+      state.assessmentResult = result.result;
+      state.profile.level = result.result.level;
+      state.profile.skill_scores = result.result.skillScores;
+      state.profile.weak_topics = result.result.weakTopics;
+      state.view = 'results';
+      await loadData().catch(function(){});
+      render();
+    } catch (error) {
+      alert('Не удалось сохранить результат. Попробуйте ещё раз.');
+    }
+  }
+  async function openLesson(id) {
+    try {
+      state.lesson = await api('/api/lesson/' + encodeURIComponent(id));
+      state.lessonIndex = 0;
+      state.lessonSelected = null;
+      state.lessonFeedback = null;
+      state.lessonCorrect = 0;
+      state.view = 'lesson';
+      render();
+      window.scrollTo(0,0);
+    } catch (_) { alert('Не удалось открыть урок.'); }
+  }
+  async function finishLesson() {
+    var lesson = state.lesson;
+    if (!lesson) return;
+    var practice = lesson.detail && lesson.detail.practice ? lesson.detail.practice : (lesson.unit.exercises || []);
+    var total = practice.length || 1;
+    try {
+      await post('/api/lesson/' + encodeURIComponent(lesson.unit.id) + '/complete', { correct:state.lessonCorrect, total:total });
+      await loadData();
+    } catch (_) {}
+    var score = Math.round(state.lessonCorrect / total * 100);
+    root.innerHTML = shell('<section class="result-panel"><p class="eyebrow">УРОК ЗАВЕРШЁН</p><h1>' +
+      (score >= 80 ? 'Тема освоена.' : 'Нужно немного практики.') + '</h1><div class="result-score">' + score + '%</div>' +
+      '<p class="muted">Верных ответов: ' + state.lessonCorrect + ' из ' + total + '. ' +
+      (score >= 80 ? 'Результат сохранён в вашем профиле.' : 'Вернитесь к объяснению и закрепите тему ещё раз.') + '</p>' +
+      '<div class="button-row"><button class="primary-button" data-action="go-home">Вернуться к программе</button><button class="secondary-button" data-action="lesson-again" data-id="' + esc(lesson.unit.id) + '">Повторить урок</button></div></section>');
+  }
+
+  document.addEventListener('click', async function (event) {
+    var button = event.target.closest('[data-action]');
+    if (!button) return;
+    var action = button.getAttribute('data-action');
+    if (action === 'nav') {
+      var view = button.getAttribute('data-view');
+      state.view = view;
+      if (view === 'vocabulary') {
+        try { state.vocabulary = (await api('/api/vocabulary')).items || []; } catch (_) { state.vocabulary = []; }
+      }
+      if (view === 'reading') {
+        try { state.reading = (await api('/api/reading')).passages || []; } catch (_) { state.reading = []; }
+      }
+      render();
+    } else if (action === 'logout') {
+      await post('/api/auth/logout', {}).catch(function(){});
+      state.profile = null; state.assessment = null; render();
+    } else if (action === 'start-assessment') {
+      await startAssessment();
+    } else if (action === 'open-lesson') {
+      await openLesson(button.getAttribute('data-id'));
+    } else if (action === 'lesson-option') {
+      state.lessonSelected = Number(button.getAttribute('data-index'));
+      state.lessonFeedback = null;
+      renderLesson();
+    } else if (action === 'lesson-check') {
+      var lesson = state.lesson;
+      var practice = lesson.detail && lesson.detail.practice ? lesson.detail.practice : (lesson.unit.exercises || []);
+      var question = practice[state.lessonIndex];
+      if (!question || state.lessonSelected == null) return;
+      var correct = Number(question.correctIndex != null ? question.correctIndex : question.correct);
+      var ok = state.lessonSelected === correct;
+      if (ok) state.lessonCorrect++;
+      var explanation = question.explanation || (lesson.unit.grammar || 'Сравните выбранную форму с правилом урока.');
+      state.lessonFeedback = {
+        correct:ok,
+        answer:(question.options || [])[correct],
+        explanation:explanation
+      };
+      renderLesson();
+    } else if (action === 'lesson-retry') {
+      state.lessonSelected = null; state.lessonFeedback = null; renderLesson();
+    } else if (action === 'lesson-next') {
+      var l = state.lesson;
+      var practice2 = l.detail && l.detail.practice ? l.detail.practice : (l.unit.exercises || []);
+      if (state.lessonIndex + 1 >= practice2.length) await finishLesson();
+      else { state.lessonIndex++; state.lessonSelected = null; state.lessonFeedback = null; renderLesson(); }
+    } else if (action === 'assessment-option') {
+      state.assessment.selected = Number(button.getAttribute('data-index'));
+      renderAssessment();
+    } else if (action === 'assessment-prev') {
+      if (state.assessment.index > 0) {
+        state.assessment.answers[state.assessment.questions[state.assessment.index].id] = state.assessment.selected;
+        state.assessment.index--;
+        var previous = state.assessment.questions[state.assessment.index];
+        state.assessment.selected = state.assessment.answers[previous.id] == null ? null : state.assessment.answers[previous.id];
+        renderAssessment();
+      }
+    } else if (action === 'assessment-next') {
+      var a = state.assessment;
+      if (a.selected == null) return;
+      a.answers[a.questions[a.index].id] = a.selected;
+      if (a.index + 1 >= a.questions.length) await submitAssessment();
+      else {
+        a.index++;
+        var next = a.questions[a.index];
+        a.selected = a.answers[next.id] == null ? null : a.answers[next.id];
+        renderAssessment();
+      }
+    } else if (action === 'go-home') {
+      state.assessment = null; state.view = 'home';
+      await loadData().catch(function(){});
+      render();
+    } else if (action === 'lesson-again') {
+      await openLesson(button.getAttribute('data-id'));
+    } else if (action === 'open-reading') {
+      var id = button.getAttribute('data-id');
+      state.activeReading = state.reading.find(function (item) { return item.id === id; }) || null;
+      renderReading();
+    } else if (action === 'reading-back') {
+      state.activeReading = null; renderReading();
+    } else if (action === 'review-word') {
+      var wordId = button.getAttribute('data-id');
+      var quality = Number(button.getAttribute('data-quality'));
+      await post('/api/vocabulary/' + encodeURIComponent(wordId) + '/review', { quality:quality });
+      state.vocabulary = (await api('/api/vocabulary')).items || [];
+      renderVocabulary();
+    }
+  });
+
+  document.addEventListener('submit', async function (event) {
+    if (event.target.id === 'profile-form') {
+      event.preventDefault();
+      var form = event.target;
+      var data = {
+        firstName:form.firstName.value.trim(),
+        lastName:form.lastName.value.trim(),
+        birthDate:form.birthDate.value
+      };
+      var errorBox = document.getElementById('form-error');
+      try {
+        var saved = await post('/api/profile', data);
+        state.profile = saved.profile;
+        await loadData().catch(function(){});
+        state.view = 'home'; render();
+      } catch (error) {
+        if (errorBox) errorBox.innerHTML = message(error.message || 'Не удалось сохранить профиль.', 'bad');
+      }
+    } else if (event.target.id === 'vocab-form') {
+      event.preventDefault();
+      var f = event.target;
+      var box = document.getElementById('vocab-error');
+      try {
+        await post('/api/vocabulary', {
+          word:f.word.value.trim(), translation:f.translation.value.trim(), example:f.example.value.trim()
+        });
+        state.vocabulary = (await api('/api/vocabulary')).items || [];
+        renderVocabulary();
+      } catch (error) {
+        if (box) box.innerHTML = message(error.message || 'Не удалось добавить слово.', 'bad');
+      }
+    }
+  });
+
+  init();
+})();

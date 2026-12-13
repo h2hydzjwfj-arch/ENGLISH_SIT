@@ -1,0 +1,667 @@
+{
+  "a1-01": {
+    "title": "To be: am / is / are",
+    "goal": "Научиться говорить, кто вы, какой вы и где находитесь — без пропуска обязательного английского глагола.",
+    "explanation": [
+      "В английском предложении обычно нужен глагол. Русский язык часто позволяет сказать «Я дома» без слова «есть», но английский так не строит: I am at home.",
+      "To be переводится как «быть», «являться» или «находиться». В настоящем времени у него три основные формы: am, is и are. Выбор зависит от того, кто является подлежащим.",
+      "To be используется, когда после подлежащего идёт существительное, прилагательное или указание места: I am a student; She is tired; They are at work. Не ставьте do/does перед to be."
+    ],
+    "forms": [
+      {
+        "name": "Утверждение",
+        "pattern": "I am · he/she/it is · we/you/they are",
+        "examples": [
+          "I am ready. — Я готов.",
+          "She is a manager. — Она менеджер.",
+          "They are at home. — Они дома."
+        ]
+      },
+      {
+        "name": "Отрицание",
+        "pattern": "am/is/are + not",
+        "examples": [
+          "I am not busy. — Я не занят.",
+          "He is not tired. — Он не устал.",
+          "We are not late. — Мы не опаздываем."
+        ]
+      },
+      {
+        "name": "Вопрос",
+        "pattern": "Am/Is/Are + подлежащее + остальная часть?",
+        "examples": [
+          "Are you ready? — Ты готов?",
+          "Is she at work? — Она на работе?",
+          "Are they from Moscow? — Они из Москвы?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I am 22 years old.",
+        "ru": "Мне 22 года.",
+        "note": "Возраст в английском выражается через to be, а не have."
+      },
+      {
+        "en": "He is interested in languages.",
+        "ru": "Он интересуется языками.",
+        "note": "После is стоит прилагательное interested."
+      },
+      {
+        "en": "Are you sure?",
+        "ru": "Ты уверен?",
+        "note": "В вопросе are ставится перед подлежащим you."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I am agree.",
+        "right": "I agree.",
+        "why": "Agree — самостоятельный глагол. To be перед ним не нужен."
+      },
+      {
+        "wrong": "Do you are busy?",
+        "right": "Are you busy?",
+        "why": "С to be вопрос образуется перестановкой am/is/are. Вспомогательный do не используется."
+      },
+      {
+        "wrong": "She are at home.",
+        "right": "She is at home.",
+        "why": "С he/she/it используется is."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "ready",
+        "translation": "готовый",
+        "example": "I am ready."
+      },
+      {
+        "word": "busy",
+        "translation": "занятый",
+        "example": "She is busy."
+      },
+      {
+        "word": "tired",
+        "translation": "уставший",
+        "example": "They are tired."
+      },
+      {
+        "word": "available",
+        "translation": "свободный, доступный",
+        "example": "Are you available today?"
+      }
+    ],
+    "practice": [
+      {
+        "q": "I ___ from Russia.",
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
+        "correct": 0,
+        "explanation": "С I используется am."
+      },
+      {
+        "q": "My parents ___ at work.",
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
+        "correct": 2,
+        "explanation": "My parents = they, поэтому are."
+      },
+      {
+        "q": "___ your brother tired?",
+        "options": [
+          "Am",
+          "Is",
+          "Are"
+        ],
+        "correct": 1,
+        "explanation": "Your brother = he, поэтому в вопросе используем Is."
+      },
+      {
+        "q": "Choose the correct sentence.",
+        "options": [
+          "Do she happy?",
+          "She is happy.",
+          "She are happy."
+        ],
+        "correct": 1,
+        "explanation": "После she нужна форма is; прилагательное happy описывает состояние."
+      },
+      {
+        "q": "Translate: «Мы не заняты».",
+        "options": [
+          "We not busy.",
+          "We don't busy.",
+          "We aren't busy."
+        ],
+        "correct": 2,
+        "explanation": "Отрицание to be: we are not = we aren't."
+      }
+    ]
+  },
+  "a1-02": {
+    "title": "To be: вопросы и отрицания",
+    "goal": "Задавать вопросы и отрицать факты с am, is и are.",
+    "explanation": [
+      "В отрицании частица not ставится сразу после формы to be. В вопросе am/is/are переносится перед подлежащим.",
+      "Сокращения естественны в обычной переписке: isn't = is not; aren't = are not. С I используется am not; отдельной стандартной формы amn't в современном английском нет.",
+      "Краткий ответ повторяет форму to be: Are you ready? — Yes, I am. Не отвечайте Yes, I do, если вопрос был с are."
+    ],
+    "forms": [
+      {
+        "name": "Отрицание",
+        "pattern": "Subject + am/is/are + not",
+        "examples": [
+          "She isn't here. — Её здесь нет.",
+          "I am not sure. — Я не уверен."
+        ]
+      },
+      {
+        "name": "Вопрос",
+        "pattern": "Am/Is/Are + subject ...?",
+        "examples": [
+          "Is he your colleague? — Он твой коллега?",
+          "Are we late? — Мы опаздываем?"
+        ]
+      },
+      {
+        "name": "Краткий ответ",
+        "pattern": "Yes, + subject + am/is/are · No, + subject + am/is/are + not",
+        "examples": [
+          "Yes, she is. — Да.",
+          "No, they aren't. — Нет."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Is your office near here?",
+        "ru": "Твой офис находится рядом?"
+      },
+      {
+        "en": "No, it isn't. It's in the city centre.",
+        "ru": "Нет. Он в центре города."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Do you are ready?",
+        "right": "Are you ready?",
+        "why": "To be самостоятельно образует вопрос."
+      },
+      {
+        "wrong": "Yes, I do. (в ответ на Are you busy?)",
+        "right": "Yes, I am.",
+        "why": "В кратком ответе повторяется вспомогательная форма из вопроса."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "near",
+        "translation": "рядом",
+        "example": "The station is near."
+      },
+      {
+        "word": "sure",
+        "translation": "уверенный",
+        "example": "Are you sure?"
+      },
+      {
+        "word": "colleague",
+        "translation": "коллега",
+        "example": "He is my colleague."
+      }
+    ],
+    "practice": [
+      {
+        "q": "___ they at home?",
+        "options": [
+          "Do",
+          "Are",
+          "Is"
+        ],
+        "correct": 1,
+        "explanation": "They сочетается с are."
+      },
+      {
+        "q": "He ___ not available.",
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
+        "correct": 1,
+        "explanation": "С he используется is."
+      },
+      {
+        "q": "Are you tired? — No, ___.",
+        "options": [
+          "I don't",
+          "I'm not",
+          "I isn't"
+        ],
+        "correct": 1,
+        "explanation": "Краткий отрицательный ответ: No, I'm not."
+      }
+    ]
+  },
+  "ling-02": {
+    "title": "Present Simple — простое настоящее время",
+    "goal": "Говорить о привычках, регулярных действиях, фактах и расписаниях; правильно строить утверждения, вопросы и отрицания.",
+    "explanation": [
+      "Present Simple описывает то, что происходит регулярно, является привычкой, фактом или постоянной характеристикой. Это не обязательно происходит прямо в момент разговора.",
+      "В утвердительном предложении с I, you, we, they используется обычная форма глагола: I work. С he, she, it к глаголу добавляется -s или -es: She works; He watches.",
+      "В вопросах и отрицаниях с обычными смысловыми глаголами нужны do/does. После does глагол возвращается к начальной форме: Does she work? — не Does she works. В отрицании: She doesn't work.",
+      "Глагол to be — отдельный случай. С ним не нужны do/does: Are you busy? Но с обычным глаголом нужен do: Do you work here?"
+    ],
+    "forms": [
+      {
+        "name": "Утверждение",
+        "pattern": "I/you/we/they + V1 · he/she/it + V-s/es",
+        "examples": [
+          "I work every day. — Я работаю каждый день.",
+          "He works every day. — Он работает каждый день.",
+          "She watches TV in the evening. — Она смотрит телевизор вечером."
+        ]
+      },
+      {
+        "name": "Отрицание",
+        "pattern": "I/you/we/they + do not + V1 · he/she/it + does not + V1",
+        "examples": [
+          "I don't drink coffee. — Я не пью кофе.",
+          "He doesn't drive. — Он не водит машину.",
+          "They don't live here. — Они здесь не живут."
+        ]
+      },
+      {
+        "name": "Вопрос",
+        "pattern": "Do/Does + subject + V1 ...?",
+        "examples": [
+          "Do you speak English? — Ты говоришь по-английски?",
+          "Does she work here? — Она здесь работает?",
+          "Where do they live? — Где они живут?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I usually start work at nine.",
+        "ru": "Обычно я начинаю работать в девять.",
+        "note": "Usually показывает привычное действие."
+      },
+      {
+        "en": "He doesn't like cold weather.",
+        "ru": "Он не любит холодную погоду.",
+        "note": "После doesn't используется like, без окончания -s."
+      },
+      {
+        "en": "Does your friend study English?",
+        "ru": "Твой друг изучает английский?",
+        "note": "Does стоит перед подлежащим; study остаётся в начальной форме."
+      },
+      {
+        "en": "Water boils at 100°C at sea level.",
+        "ru": "Вода кипит при 100 °C на уровне моря.",
+        "note": "Present Simple используется для общеизвестных фактов."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She work in an office.",
+        "right": "She works in an office.",
+        "why": "С he/she/it в утвердительной форме глагол получает окончание -s/-es."
+      },
+      {
+        "wrong": "Does he works here?",
+        "right": "Does he work here?",
+        "why": "Окончание -s уже выражено в does. Второй раз его не добавляют."
+      },
+      {
+        "wrong": "I am work every day.",
+        "right": "I work every day.",
+        "why": "Work — смысловой глагол. В Present Simple перед ним не ставится am."
+      },
+      {
+        "wrong": "Do you are tired?",
+        "right": "Are you tired?",
+        "why": "Tired — прилагательное, поэтому используем to be."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "usually",
+        "translation": "обычно",
+        "example": "I usually get up early."
+      },
+      {
+        "word": "often",
+        "translation": "часто",
+        "example": "She often travels for work."
+      },
+      {
+        "word": "sometimes",
+        "translation": "иногда",
+        "example": "We sometimes eat out."
+      },
+      {
+        "word": "rarely",
+        "translation": "редко",
+        "example": "He rarely watches TV."
+      },
+      {
+        "word": "never",
+        "translation": "никогда",
+        "example": "They never arrive late."
+      },
+      {
+        "word": "every day",
+        "translation": "каждый день",
+        "example": "I study English every day."
+      }
+    ],
+    "practice": [
+      {
+        "q": "My colleague ___ to the office by train.",
+        "options": [
+          "go",
+          "goes",
+          "is go"
+        ],
+        "correct": 1,
+        "explanation": "My colleague = he/she; в утверждении Present Simple добавляем -s: goes."
+      },
+      {
+        "q": "We ___ work on Sundays.",
+        "options": [
+          "doesn't",
+          "don't",
+          "aren't"
+        ],
+        "correct": 1,
+        "explanation": "С we отрицание строится через don't + начальная форма глагола."
+      },
+      {
+        "q": "___ your manager speak English?",
+        "options": [
+          "Do",
+          "Does",
+          "Is"
+        ],
+        "correct": 1,
+        "explanation": "Your manager = he/she, поэтому вопрос начинается с Does."
+      },
+      {
+        "q": "She doesn't ___ coffee.",
+        "options": [
+          "drinks",
+          "drink",
+          "drinking"
+        ],
+        "correct": 1,
+        "explanation": "После doesn't всегда идёт начальная форма глагола: drink."
+      },
+      {
+        "q": "Which sentence is correct?",
+        "options": [
+          "He is work here.",
+          "He works here.",
+          "He does works here."
+        ],
+        "correct": 1,
+        "explanation": "В утвердительном Present Simple используется He + works."
+      },
+      {
+        "q": "«Ты работаешь здесь?»",
+        "options": [
+          "Are you work here?",
+          "Do you work here?",
+          "Does you work here?"
+        ],
+        "correct": 1,
+        "explanation": "Work — смысловой глагол; с you нужен вспомогательный do."
+      },
+      {
+        "q": "Choose the correct sentence.",
+        "options": [
+          "She is usually busy.",
+          "She usually is busy.",
+          "She busy usually."
+        ],
+        "correct": 0,
+        "explanation": "Когда busy — прилагательное, нужен to be. Наречие usually обычно стоит после am/is/are."
+      }
+    ]
+  },
+  "ling-01": {
+    "title": "Present Continuous — настоящее длительное время",
+    "goal": "Описывать действие, происходящее сейчас, или временную ситуацию вокруг настоящего момента.",
+    "explanation": [
+      "Present Continuous показывает процесс, который происходит прямо сейчас или в текущий период. Например, I am reading now — я сейчас читаю.",
+      "Формула: am/is/are + глагол с окончанием -ing. В отличие от Present Simple, здесь всегда нужна форма to be.",
+      "Отрицание: am/is/are + not + V-ing. Вопрос: Am/Is/Are + подлежащее + V-ing?",
+      "Не все глаголы обычно употребляются в Continuous. Глаголы состояния, такие как know, want, need, understand, обычно остаются в Simple: I know the answer, а не I am knowing the answer."
+    ],
+    "forms": [
+      {
+        "name": "Утверждение",
+        "pattern": "Subject + am/is/are + V-ing",
+        "examples": [
+          "I am working now. — Я сейчас работаю.",
+          "She is reading. — Она читает сейчас.",
+          "They are waiting. — Они ждут."
+        ]
+      },
+      {
+        "name": "Отрицание",
+        "pattern": "Subject + am/is/are + not + V-ing",
+        "examples": [
+          "I'm not sleeping. — Я не сплю.",
+          "He isn't driving. — Он не за рулём."
+        ]
+      },
+      {
+        "name": "Вопрос",
+        "pattern": "Am/Is/Are + subject + V-ing?",
+        "examples": [
+          "Are you listening? — Ты слушаешь?",
+          "Is she coming? — Она идёт?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I am writing an email at the moment.",
+        "ru": "Сейчас я пишу электронное письмо."
+      },
+      {
+        "en": "We are staying with friends this week.",
+        "ru": "На этой неделе мы временно живём у друзей."
+      },
+      {
+        "en": "Are you waiting for someone?",
+        "ru": "Ты кого-то ждёшь?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I working now.",
+        "right": "I am working now.",
+        "why": "Перед формой -ing обязательно нужна подходящая форма to be."
+      },
+      {
+        "wrong": "Does she working?",
+        "right": "Is she working?",
+        "why": "Present Continuous строится через am/is/are, не через do/does."
+      },
+      {
+        "wrong": "I am knowing him.",
+        "right": "I know him.",
+        "why": "Know — глагол состояния, обычно не используется в Continuous."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "at the moment",
+        "translation": "в данный момент",
+        "example": "She is busy at the moment."
+      },
+      {
+        "word": "currently",
+        "translation": "сейчас, в настоящее время",
+        "example": "We are currently working on a new project."
+      },
+      {
+        "word": "temporarily",
+        "translation": "временно",
+        "example": "He is temporarily living abroad."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Look! It ___ outside.",
+        "options": [
+          "rains",
+          "is raining",
+          "rain"
+        ],
+        "correct": 1,
+        "explanation": "Look! указывает на действие прямо сейчас: is raining."
+      },
+      {
+        "q": "They ___ not working today.",
+        "options": [
+          "do",
+          "are",
+          "is"
+        ],
+        "correct": 1,
+        "explanation": "С they используется are; отрицание are not working."
+      },
+      {
+        "q": "___ he talking to the client?",
+        "options": [
+          "Does",
+          "Is",
+          "Do"
+        ],
+        "correct": 1,
+        "explanation": "Для вопроса в Present Continuous ставим Is перед he."
+      },
+      {
+        "q": "Choose the correct sentence.",
+        "options": [
+          "I am understanding you.",
+          "I understand you.",
+          "I understanding you."
+        ],
+        "correct": 1,
+        "explanation": "Understand обычно является глаголом состояния и используется в Present Simple."
+      }
+    ]
+  },
+  "ling-03": {
+    "title": "Present Simple или Present Continuous?",
+    "goal": "Понимать, описывается привычка или факт, либо действие и ситуация в процессе.",
+    "explanation": [
+      "Present Simple отвечает на вопрос «как обычно / вообще?». Present Continuous отвечает на вопрос «что происходит сейчас / в текущий период?».",
+      "Present Simple: I work in Moscow — это постоянная характеристика. Present Continuous: I am working from home this week — временная ситуация.",
+      "Маркеры помогают, но не заменяют смысл. Usually, often, every day часто встречаются с Simple; now, right now, at the moment — с Continuous.",
+      "Сначала определите смысл, затем выбирайте форму. Не выбирайте время только по одному слову-маркеру: today может описывать и привычку, и временную ситуацию."
+    ],
+    "forms": [
+      {
+        "name": "Present Simple",
+        "pattern": "V1 / V-s(es)",
+        "examples": [
+          "I usually take the bus. — Обычно я езжу на автобусе.",
+          "She works at a bank. — Она работает в банке."
+        ]
+      },
+      {
+        "name": "Present Continuous",
+        "pattern": "am/is/are + V-ing",
+        "examples": [
+          "I am taking a taxi today. — Сегодня я еду на такси.",
+          "She is working from home this week. — На этой неделе она работает из дома."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "He lives in London, but he is staying in Paris this month.",
+        "ru": "Он живёт в Лондоне, но в этом месяце временно находится в Париже."
+      },
+      {
+        "en": "I don't usually eat breakfast, but I'm having breakfast today.",
+        "ru": "Обычно я не завтракаю, но сегодня завтракаю."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I am going to work every day.",
+        "right": "I go to work every day.",
+        "why": "Каждый день описывает повторяющуюся привычку."
+      },
+      {
+        "wrong": "Listen! Someone sings.",
+        "right": "Listen! Someone is singing.",
+        "why": "Listen! обращает внимание на действие, происходящее сейчас."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "usually",
+        "translation": "обычно",
+        "example": "I usually walk to work."
+      },
+      {
+        "word": "right now",
+        "translation": "прямо сейчас",
+        "example": "I'm working right now."
+      },
+      {
+        "word": "this week",
+        "translation": "на этой неделе",
+        "example": "We're staying here this week."
+      }
+    ],
+    "practice": [
+      {
+        "q": "She usually ___ at 7, but today she ___ late.",
+        "options": [
+          "gets up / is sleeping",
+          "is getting up / sleeps",
+          "get up / sleep"
+        ],
+        "correct": 0,
+        "explanation": "Usually — привычка (gets up); today в контексте временной ситуации — is sleeping."
+      },
+      {
+        "q": "I ___ this word. Can you explain it?",
+        "options": [
+          "am not understanding",
+          "don't understand",
+          "not understanding"
+        ],
+        "correct": 1,
+        "explanation": "Understand обычно не используется в Continuous."
+      },
+      {
+        "q": "Why ___ you ___ now?",
+        "options": [
+          "do / leave",
+          "are / leaving",
+          "does / leave"
+        ],
+        "correct": 1,
+        "explanation": "Now показывает действие в процессе: are + leaving."
+      }
+    ]
+  }
+}

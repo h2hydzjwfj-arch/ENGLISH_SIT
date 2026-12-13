@@ -1,0 +1,651 @@
+{
+  "grammar": [
+    {
+      "id": "g-a1-01",
+      "level": "A1",
+      "category": "grammar",
+      "topic": "To be: am / is / are",
+      "prompt": "My sister ___ at home.",
+      "options": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ],
+      "correctIndex": 1,
+      "explanation": "My sister = she, поэтому нужна форма is."
+    },
+    {
+      "id": "g-a1-02",
+      "level": "A1",
+      "category": "grammar",
+      "topic": "To be: am / is / are",
+      "prompt": "Choose the correct sentence.",
+      "options": [
+        "They is ready.",
+        "They are ready.",
+        "They am ready.",
+        "They be ready."
+      ],
+      "correctIndex": 1,
+      "explanation": "С местоимением they используется are."
+    },
+    {
+      "id": "g-a1-03",
+      "level": "A1",
+      "category": "grammar",
+      "topic": "Present Simple: базовая форма",
+      "prompt": "I ___ coffee every morning.",
+      "options": [
+        "drinks",
+        "drink",
+        "am drink",
+        "drinking"
+      ],
+      "correctIndex": 1,
+      "explanation": "С I в Present Simple используется начальная форма глагола."
+    },
+    {
+      "id": "g-a1-04",
+      "level": "A1",
+      "category": "grammar",
+      "topic": "Артикли a / an",
+      "prompt": "She has ___ orange.",
+      "options": [
+        "a",
+        "an",
+        "the",
+        "—"
+      ],
+      "correctIndex": 1,
+      "explanation": "Перед существительным orange в единственном числе нужен an: слово начинается с гласного звука."
+    },
+    {
+      "id": "g-a1-05",
+      "level": "A1",
+      "category": "grammar",
+      "topic": "Личные местоимения",
+      "prompt": "Tom and I are friends. ___ study together.",
+      "options": [
+        "They",
+        "We",
+        "You",
+        "He"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tom and I = we, то есть «мы»."
+    },
+    {
+      "id": "g-a1-06",
+      "level": "A1",
+      "category": "grammar",
+      "topic": "Множественное число",
+      "prompt": "One child, two ___.",
+      "options": [
+        "childs",
+        "children",
+        "childes",
+        "child"
+      ],
+      "correctIndex": 1,
+      "explanation": "Child имеет неправильную форму множественного числа: children."
+    },
+    {
+      "id": "g-a2-01",
+      "level": "A2",
+      "category": "grammar",
+      "topic": "Present Simple: do / does",
+      "prompt": "___ your brother work here?",
+      "options": [
+        "Do",
+        "Does",
+        "Is",
+        "Are"
+      ],
+      "correctIndex": 1,
+      "explanation": "Вопрос о he / she / it строится с does; смысловой глагол остаётся в начальной форме."
+    },
+    {
+      "id": "g-a2-02",
+      "level": "A2",
+      "category": "grammar",
+      "topic": "Present Continuous",
+      "prompt": "Please be quiet. The baby ___.",
+      "options": [
+        "sleeps",
+        "sleep",
+        "is sleeping",
+        "does sleep"
+      ],
+      "correctIndex": 2,
+      "explanation": "Действие происходит сейчас; нужна форма am/is/are + глагол-ing."
+    },
+    {
+      "id": "g-a2-03",
+      "level": "A2",
+      "category": "grammar",
+      "topic": "Present Simple vs Present Continuous",
+      "prompt": "I usually ___ by train, but today I ___ by car.",
+      "options": [
+        "travel / am travelling",
+        "am travelling / travel",
+        "travels / travel",
+        "travel / travel"
+      ],
+      "correctIndex": 0,
+      "explanation": "Usually обозначает привычку (Present Simple), today в данном контексте — временную ситуацию (Present Continuous)."
+    },
+    {
+      "id": "g-a2-04",
+      "level": "A2",
+      "category": "grammar",
+      "topic": "Past Simple",
+      "prompt": "We ___ the museum last Saturday.",
+      "options": [
+        "visit",
+        "visited",
+        "have visited",
+        "are visiting"
+      ],
+      "correctIndex": 1,
+      "explanation": "Last Saturday — завершённое время в прошлом, поэтому Past Simple: visited."
+    },
+    {
+      "id": "g-a2-05",
+      "level": "A2",
+      "category": "grammar",
+      "topic": "Исчисляемые и неисчисляемые существительные",
+      "prompt": "How ___ information do we need?",
+      "options": [
+        "many",
+        "much",
+        "few",
+        "several"
+      ],
+      "correctIndex": 1,
+      "explanation": "Information — неисчисляемое существительное; с ним употребляется much."
+    },
+    {
+      "id": "g-a2-06",
+      "level": "A2",
+      "category": "grammar",
+      "topic": "Some / any",
+      "prompt": "There isn't ___ milk in the fridge.",
+      "options": [
+        "some",
+        "any",
+        "many",
+        "a"
+      ],
+      "correctIndex": 1,
+      "explanation": "В обычных отрицательных предложениях перед неисчисляемым существительным употребляется any."
+    },
+    {
+      "id": "g-b1-01",
+      "level": "B1",
+      "category": "grammar",
+      "topic": "Present Perfect",
+      "prompt": "I ___ never ___ sushi before.",
+      "options": [
+        "did / try",
+        "have / tried",
+        "am / trying",
+        "was / try"
+      ],
+      "correctIndex": 1,
+      "explanation": "Опыт до настоящего момента выражается Present Perfect: have + третья форма глагола."
+    },
+    {
+      "id": "g-b1-02",
+      "level": "B1",
+      "category": "grammar",
+      "topic": "Present Perfect vs Past Simple",
+      "prompt": "She ___ in Rome in 2022.",
+      "options": [
+        "has lived",
+        "lives",
+        "lived",
+        "has been living"
+      ],
+      "correctIndex": 2,
+      "explanation": "2022 — завершённый период в прошлом, поэтому нужен Past Simple."
+    },
+    {
+      "id": "g-b1-03",
+      "level": "B1",
+      "category": "grammar",
+      "topic": "First Conditional",
+      "prompt": "If it ___ tomorrow, we'll stay at home.",
+      "options": [
+        "will rain",
+        "rains",
+        "would rain",
+        "rained"
+      ],
+      "correctIndex": 1,
+      "explanation": "В придаточной части реального условия первого типа используется Present Simple, а не will."
+    },
+    {
+      "id": "g-b1-04",
+      "level": "B1",
+      "category": "grammar",
+      "topic": "Модальные глаголы",
+      "prompt": "You ___ wear a seat belt. It's the law.",
+      "options": [
+        "might",
+        "have to",
+        "could",
+        "would"
+      ],
+      "correctIndex": 1,
+      "explanation": "Have to выражает необходимость, заданную внешним правилом или законом."
+    },
+    {
+      "id": "g-b1-05",
+      "level": "B1",
+      "category": "grammar",
+      "topic": "Passive Voice",
+      "prompt": "The new bridge ___ in 2020.",
+      "options": [
+        "built",
+        "was built",
+        "has build",
+        "is building"
+      ],
+      "correctIndex": 1,
+      "explanation": "Мост был построен в прошлом: was + третья форма глагола."
+    },
+    {
+      "id": "g-b1-06",
+      "level": "B1",
+      "category": "grammar",
+      "topic": "Gerund / Infinitive",
+      "prompt": "They decided ___ a taxi.",
+      "options": [
+        "taking",
+        "take",
+        "to take",
+        "taken"
+      ],
+      "correctIndex": 2,
+      "explanation": "После decide обычно используется инфинитив с to: decide to do something."
+    },
+    {
+      "id": "g-b2-01",
+      "level": "B2",
+      "category": "grammar",
+      "topic": "Reported Speech",
+      "prompt": "He said that he ___ tired.",
+      "options": [
+        "is",
+        "was",
+        "has been",
+        "will be"
+      ],
+      "correctIndex": 1,
+      "explanation": "При передаче слов в прошлом Present Simple обычно сдвигается в Past Simple: is → was."
+    },
+    {
+      "id": "g-b2-02",
+      "level": "B2",
+      "category": "grammar",
+      "topic": "Third Conditional",
+      "prompt": "If I had known about the meeting, I ___ earlier.",
+      "options": [
+        "would come",
+        "will come",
+        "would have come",
+        "came"
+      ],
+      "correctIndex": 2,
+      "explanation": "Нереальное условие в прошлом: If + Past Perfect, would have + третья форма."
+    },
+    {
+      "id": "g-b2-03",
+      "level": "B2",
+      "category": "grammar",
+      "topic": "Relative Clauses",
+      "prompt": "The colleague ___ helped me has moved abroad.",
+      "options": [
+        "which",
+        "whose",
+        "who",
+        "where"
+      ],
+      "correctIndex": 2,
+      "explanation": "Who относится к человеку и выполняет роль подлежащего в придаточном определительном."
+    },
+    {
+      "id": "g-b2-04",
+      "level": "B2",
+      "category": "grammar",
+      "topic": "Wish",
+      "prompt": "I wish I ___ more free time.",
+      "options": [
+        "have",
+        "will have",
+        "had",
+        "would have"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wish + Past Simple описывает желаемую, но нереальную ситуацию в настоящем."
+    },
+    {
+      "id": "g-b2-05",
+      "level": "B2",
+      "category": "grammar",
+      "topic": "Gerund after prepositions",
+      "prompt": "She's interested in ___ abroad.",
+      "options": [
+        "work",
+        "to work",
+        "working",
+        "worked"
+      ],
+      "correctIndex": 2,
+      "explanation": "После предлога in используется форма -ing: interested in working."
+    },
+    {
+      "id": "g-b2-06",
+      "level": "B2",
+      "category": "grammar",
+      "topic": "Inversion",
+      "prompt": "Rarely ___ such a difficult decision.",
+      "options": [
+        "I have made",
+        "have I made",
+        "I made",
+        "did I have made"
+      ],
+      "correctIndex": 1,
+      "explanation": "Отрицательное наречие в начале предложения вызывает инверсию: вспомогательный глагол перед подлежащим."
+    },
+    {
+      "id": "g-c1-01",
+      "level": "C1",
+      "category": "grammar",
+      "topic": "Mixed Conditionals",
+      "prompt": "If she had taken that job, she ___ in London now.",
+      "options": [
+        "would live",
+        "will live",
+        "would have lived",
+        "lived"
+      ],
+      "correctIndex": 0,
+      "explanation": "Условие относится к прошлому, а результат — к настоящему: mixed conditional с would + infinitive."
+    },
+    {
+      "id": "g-c1-02",
+      "level": "C1",
+      "category": "grammar",
+      "topic": "Advanced inversion",
+      "prompt": "Not until the data was checked ___ the error.",
+      "options": [
+        "they noticed",
+        "did they notice",
+        "they had noticed",
+        "noticed they"
+      ],
+      "correctIndex": 1,
+      "explanation": "После Not until в начале предложения главная часть использует инверсию: did + subject + base verb."
+    },
+    {
+      "id": "g-c1-03",
+      "level": "C1",
+      "category": "grammar",
+      "topic": "Participle clauses",
+      "prompt": "___ the instructions carefully, she avoided several mistakes.",
+      "options": [
+        "Read",
+        "Having read",
+        "To read",
+        "Reads"
+      ],
+      "correctIndex": 1,
+      "explanation": "Having read показывает, что первое действие завершилось до следующего."
+    },
+    {
+      "id": "g-c1-04",
+      "level": "C1",
+      "category": "grammar",
+      "topic": "Subjunctive",
+      "prompt": "The committee recommended that the proposal ___ revised.",
+      "options": [
+        "is",
+        "was",
+        "be",
+        "being"
+      ],
+      "correctIndex": 2,
+      "explanation": "В формальном английском после recommend that возможна базовая форма сослагательного наклонения: be revised."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v-a1-01",
+      "level": "A1",
+      "category": "vocabulary",
+      "topic": "Everyday vocabulary",
+      "prompt": "Choose the best meaning of “neighbour”.",
+      "options": [
+        "коллега",
+        "сосед",
+        "покупатель",
+        "учитель"
+      ],
+      "correctIndex": 1,
+      "explanation": "Neighbour — человек, который живёт рядом с вами."
+    },
+    {
+      "id": "v-a1-02",
+      "level": "A1",
+      "category": "vocabulary",
+      "topic": "Everyday vocabulary",
+      "prompt": "You usually keep food in a ___.",
+      "options": [
+        "fridge",
+        "mirror",
+        "wallet",
+        "pillow"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fridge — холодильник; в нём хранят продукты."
+    },
+    {
+      "id": "v-a1-03",
+      "level": "A1",
+      "category": "vocabulary",
+      "topic": "Everyday vocabulary",
+      "prompt": "Choose the opposite of “cheap”.",
+      "options": [
+        "small",
+        "expensive",
+        "easy",
+        "empty"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cheap — дешёвый; opposite — expensive, дорогой."
+    },
+    {
+      "id": "v-a2-01",
+      "level": "A2",
+      "category": "vocabulary",
+      "topic": "Phrasal verbs: daily life",
+      "prompt": "What does “give up” mean in “He gave up smoking”?",
+      "options": [
+        "начал",
+        "бросил",
+        "продолжил",
+        "обсудил"
+      ],
+      "correctIndex": 1,
+      "explanation": "Give up + -ing означает отказаться от привычки или прекратить действие."
+    },
+    {
+      "id": "v-a2-02",
+      "level": "A2",
+      "category": "vocabulary",
+      "topic": "Travel vocabulary",
+      "prompt": "The train was delayed. What happened?",
+      "options": [
+        "Он прибыл раньше",
+        "Его отменили навсегда",
+        "Он опоздал",
+        "Он изменил маршрут"
+      ],
+      "correctIndex": 2,
+      "explanation": "Delayed означает задержанный, прибывающий позже расписания."
+    },
+    {
+      "id": "v-a2-03",
+      "level": "A2",
+      "category": "vocabulary",
+      "topic": "Word meaning in context",
+      "prompt": "“I'm looking for my keys.” What does “look for” mean?",
+      "options": [
+        "искать",
+        "смотреть на",
+        "заботиться о",
+        "проверять"
+      ],
+      "correctIndex": 0,
+      "explanation": "Look for — искать; look at — смотреть на."
+    },
+    {
+      "id": "v-b1-01",
+      "level": "B1",
+      "category": "vocabulary",
+      "topic": "Collocations",
+      "prompt": "Choose the natural collocation: “___ a decision”.",
+      "options": [
+        "do",
+        "make",
+        "take",
+        "put"
+      ],
+      "correctIndex": 1,
+      "explanation": "Устойчивая сочетаемость: make a decision — принять решение."
+    },
+    {
+      "id": "v-b1-02",
+      "level": "B1",
+      "category": "vocabulary",
+      "topic": "Work vocabulary",
+      "prompt": "A “deadline” is ___.",
+      "options": [
+        "начало отпуска",
+        "крайний срок",
+        "собеседование",
+        "рабочий стол"
+      ],
+      "correctIndex": 1,
+      "explanation": "Deadline — конечный срок, к которому задача должна быть выполнена."
+    },
+    {
+      "id": "v-b1-03",
+      "level": "B1",
+      "category": "vocabulary",
+      "topic": "Word meaning in context",
+      "prompt": "“The instructions were clear, so the task was straightforward.” Straightforward means ___.",
+      "options": [
+        "опасный",
+        "запутанный",
+        "несложный и понятный",
+        "необязательный"
+      ],
+      "correctIndex": 2,
+      "explanation": "Straightforward описывает что-то ясное, понятное и несложное."
+    },
+    {
+      "id": "v-b2-01",
+      "level": "B2",
+      "category": "vocabulary",
+      "topic": "Dependent prepositions",
+      "prompt": "She is highly capable ___ managing a team.",
+      "options": [
+        "to",
+        "of",
+        "for",
+        "with"
+      ],
+      "correctIndex": 1,
+      "explanation": "Правильное управление: capable of doing something."
+    },
+    {
+      "id": "v-b2-02",
+      "level": "B2",
+      "category": "vocabulary",
+      "topic": "Phrasal verbs",
+      "prompt": "The meeting was “put off” until Friday. It was ___.",
+      "options": [
+        "перенесено",
+        "отменено окончательно",
+        "ускорено",
+        "записано"
+      ],
+      "correctIndex": 0,
+      "explanation": "Put off означает отложить на более позднее время."
+    },
+    {
+      "id": "v-b2-03",
+      "level": "B2",
+      "category": "vocabulary",
+      "topic": "Nuance and register",
+      "prompt": "Which word is closest to “reluctant”?",
+      "options": [
+        "eager",
+        "unwilling",
+        "certain",
+        "grateful"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reluctant — неохотный, не испытывающий желания делать что-либо."
+    },
+    {
+      "id": "v-c1-01",
+      "level": "C1",
+      "category": "vocabulary",
+      "topic": "Academic vocabulary",
+      "prompt": "A “substantial” improvement is ___.",
+      "options": [
+        "незаметное",
+        "значительное",
+        "временное",
+        "случайное"
+      ],
+      "correctIndex": 1,
+      "explanation": "Substantial означает существенный, значительный по масштабу."
+    },
+    {
+      "id": "v-c1-02",
+      "level": "C1",
+      "category": "vocabulary",
+      "topic": "Precision of meaning",
+      "prompt": "“The evidence is compelling.” This means the evidence is ___.",
+      "options": [
+        "неубедительным",
+        "убедительным и весомым",
+        "неполным",
+        "не относящимся к делу"
+      ],
+      "correctIndex": 1,
+      "explanation": "Compelling evidence — доказательства, которые трудно игнорировать или опровергнуть."
+    },
+    {
+      "id": "v-c1-03",
+      "level": "C1",
+      "category": "vocabulary",
+      "topic": "Academic collocations",
+      "prompt": "Choose the best verb: “___ a distinction between two concepts”.",
+      "options": [
+        "draw",
+        "make up",
+        "take off",
+        "put away"
+      ],
+      "correctIndex": 0,
+      "explanation": "Draw a distinction — проводить различие между понятиями."
+    }
+  ]
+}

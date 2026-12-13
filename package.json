@@ -1,9 +1,9 @@
 {
-  "name": "iomaenglish",
-  "version": "1.0.0",
+  "name": "english-study",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
-    "start": "node server.js"
+    "start": "node server-text.js"
   },
   "dependencies": {
     "@travisvn/edge-tts": "^1.0.2",
