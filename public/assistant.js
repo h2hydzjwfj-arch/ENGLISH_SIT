@@ -9,6 +9,7 @@
   var hideReturnTimer = null;
   var widget, toggle, panel, messages, input, sendButton, avatarStage, avatarCaption, avatarImage;
   var lastView = null;
+  var avatar3DPromise = null;
 
   var TARGETS = {
     home: 'btn-home',
@@ -49,6 +50,7 @@
   function setAvatarState(name) {
     if (!avatarStage) return;
     avatarStage.setAttribute('data-state', name || 'idle');
+    if (window.Ioma3D) window.Ioma3D.setState(name || 'idle');
     avatarStage.setAttribute('aria-label', {
       idle: 'ioma отдыхает',
       thinking: 'ioma думает',
@@ -63,11 +65,26 @@
     panel.hidden = false;
     widget.classList.add('is-open');
     toggle.setAttribute('aria-expanded', 'true');
+    if (window.Ioma3D) {
+      window.Ioma3D.setVisible(true);
+      if (!avatar3DPromise) {
+        avatar3DPromise = window.Ioma3D.mount(widget.querySelector('.ioma-avatar-canvas'));
+        avatar3DPromise.then(function () {
+          avatarStage.classList.add('is-3d-ready');
+          window.Ioma3D.setState(avatarStage.getAttribute('data-state') || 'idle');
+          window.Ioma3D.setVisible(widget.classList.contains('is-open'));
+          if (widget.classList.contains('is-open')) window.Ioma3D.gesture('Wave');
+        }).catch(function (error) {
+          console.warn('[ioma] 3D rendering unavailable, using accessible 2D character.', error);
+        });
+      }
+    }
     setTimeout(function () { if (input) input.focus(); }, 220);
   }
 
   function closePanel() {
     returnAvatarToIdle();
+    if (window.Ioma3D) window.Ioma3D.setVisible(false);
     widget.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
     window.clearTimeout(hideReturnTimer);
@@ -291,6 +308,7 @@
         '<div class="ioma-assistant-body">' +
           '<div class="ioma-avatar-slot">' +
             '<div class="ioma-avatar-stage" data-state="idle">' +
+              '<div class="ioma-avatar-canvas" aria-hidden="true"></div>' +
               '<img class="ioma-avatar-image" src="/ioma-avatar.svg" alt="Персонаж ioma" draggable="false">' +
               '<div class="ioma-avatar-caption" aria-live="polite">Я рядом, когда понадобится помощь.</div>' +
             '</div>' +
@@ -301,7 +319,7 @@
               '<input class="ioma-assistant-input" type="text" maxlength="500" autocomplete="off" placeholder="Спроси ioma…" aria-label="Сообщение помощнику">' +
               '<button class="ioma-assistant-send" type="submit" aria-label="Отправить сообщение">↑</button>' +
             '</form>' +
-            '<p class="ioma-assistant-hint">Голосовой диалог и полноценная анимация появятся следующим этапом.</p>' +
+            '<p class="ioma-assistant-hint">Голосовой диалог станет доступен после подключения озвучки.</p>' +
           '</div>' +
         '</div>' +
       '</section>';
