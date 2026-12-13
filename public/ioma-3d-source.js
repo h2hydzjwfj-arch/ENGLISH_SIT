@@ -22,6 +22,16 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   var frame = 0;
   var lastFrame = 0;
   var observer = null;
+  var hemiLight=null,keyLight=null,fillLight=null;
+  function setTheme(theme){
+    if(!renderer||!hemiLight||!keyLight||!fillLight)return;
+    var dark=theme==='dark';
+    hemiLight.color.setHex(dark?0xdbe8ff:0xf5f9ff);hemiLight.groundColor.setHex(dark?0x626873:0xc9d5e1);hemiLight.intensity=dark?1.45:1.85;
+    keyLight.color.setHex(dark?0xe2edff:0xfffaf4);keyLight.intensity=dark?2.0:2.25;
+    fillLight.color.setHex(0xbfdcff);fillLight.intensity=dark?1.25:0.85;
+    renderer.toneMappingExposure=dark?1.02:1.12;
+    if(fullBounds&&isVisible)resize();
+  }
   var modelRoot = null, fullBounds = null, folded = false, firstFrame = null, lastWidth=0, lastHeight=0;
   var checkedPoses=Object.create(null);
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -140,13 +150,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         renderer.domElement.addEventListener('webglcontextlost',function(event){event.preventDefault();isVisible=false;syncLoop();host.parentElement.classList.remove('ready');host.parentElement.classList.add('fallback');});
         renderer.domElement.addEventListener('webglcontextrestored',function(){isVisible=!!host.getClientRects().length;if(resize()){host.parentElement.classList.remove('fallback');host.parentElement.classList.add('ready');}syncLoop();});
         host.appendChild(renderer.domElement);
-        scene.add(new THREE.HemisphereLight(0xffffff, 0xb5c0b7, 2.1));
-        var light = new THREE.DirectionalLight(0xffffff, 2.4);
-        light.position.set(-2, 4, 6);
-        scene.add(light);
-        var fill = new THREE.DirectionalLight(0xffffff, 1);
-        fill.position.set(3, 2, -3);
-        scene.add(fill);
+        hemiLight=new THREE.HemisphereLight(0xf5f9ff,0xc9d5e1,1.85);scene.add(hemiLight);
+        keyLight=new THREE.DirectionalLight(0xfffaf4,2.25);keyLight.position.set(-2,4,6);scene.add(keyLight);
+        fillLight=new THREE.DirectionalLight(0xbfdcff,.85);fillLight.position.set(3,2,-3);scene.add(fillLight);
+        setTheme(document.documentElement.getAttribute('data-theme'));
 
         var loader = new GLTFLoader();
         loader.load('/ioma_v2.glb', function (gltf) {
@@ -208,6 +215,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     mount: mount,
     setState: setState,
     setVisible: setVisible,
+    setTheme:setTheme,
     setFolded: function(value){folded=!!value;resize();},
     gesture: gesture
   };
