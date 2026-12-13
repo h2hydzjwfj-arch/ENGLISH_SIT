@@ -647,5 +647,135 @@
       "correctIndex": 0,
       "explanation": "Draw a distinction — проводить различие между понятиями."
     }
+  ],
+  "listening": [
+    {
+      "id": "l-a2-01",
+      "level": "A2",
+      "category": "listening",
+      "topic": "Everyday arrangements",
+      "audioText": "The meeting starts at half past ten. Please arrive ten minutes early.",
+      "prompt": "What time should the listener arrive?",
+      "options": [
+        "10:20",
+        "10:30",
+        "10:40",
+        "11:00"
+      ],
+      "correctIndex": 0,
+      "explanation": "The meeting starts at 10:30, and the listener should arrive ten minutes early."
+    },
+    {
+      "id": "l-a2-02",
+      "level": "A2",
+      "category": "listening",
+      "topic": "Travel information",
+      "audioText": "The train to Oxford is delayed by fifteen minutes. It will now leave from platform six.",
+      "prompt": "What has changed?",
+      "options": [
+        "The destination",
+        "The platform and departure time",
+        "The ticket price",
+        "The train company"
+      ],
+      "correctIndex": 1,
+      "explanation": "The train is delayed and now leaves from platform six."
+    },
+    {
+      "id": "l-b1-01",
+      "level": "B1",
+      "category": "listening",
+      "topic": "Work schedule",
+      "audioText": "I am afraid I cannot join the call on Thursday morning. Could we move it to Friday afternoon instead?",
+      "prompt": "Why does the speaker suggest a new time?",
+      "options": [
+        "The call has been cancelled",
+        "They are unavailable on Thursday morning",
+        "The client requested a delay",
+        "They need more preparation time"
+      ],
+      "correctIndex": 1,
+      "explanation": "The speaker cannot join on Thursday morning."
+    },
+    {
+      "id": "l-b1-02",
+      "level": "B1",
+      "category": "listening",
+      "topic": "Customer service",
+      "audioText": "Your order has left our warehouse, but the courier expects delivery to take one or two extra business days.",
+      "prompt": "What should the customer expect?",
+      "options": [
+        "The order is cancelled",
+        "The order will arrive earlier",
+        "Delivery may be slightly delayed",
+        "A new order is required"
+      ],
+      "correctIndex": 2,
+      "explanation": "The courier expects delivery to take one or two additional business days."
+    },
+    {
+      "id": "l-b2-01",
+      "level": "B2",
+      "category": "listening",
+      "topic": "Project update",
+      "audioText": "We are broadly on track, although the launch may need to be pushed back if the supplier cannot confirm the revised schedule by Wednesday.",
+      "prompt": "What could cause the launch to be postponed?",
+      "options": [
+        "A lack of customer interest",
+        "The supplier not confirming the schedule",
+        "A budget increase",
+        "A technical issue after launch"
+      ],
+      "correctIndex": 1,
+      "explanation": "The launch depends on the supplier confirming the revised schedule."
+    },
+    {
+      "id": "l-b2-02",
+      "level": "B2",
+      "category": "listening",
+      "topic": "Negotiations",
+      "audioText": "We appreciate the revised quotation. However, the proposed lead time is longer than we can accommodate, so we would need a firm commitment on delivery before proceeding.",
+      "prompt": "What is the speaker's main concern?",
+      "options": [
+        "The payment method",
+        "The product quality",
+        "The delivery lead time",
+        "The quotation format"
+      ],
+      "correctIndex": 2,
+      "explanation": "The speaker needs a firm delivery commitment."
+    },
+    {
+      "id": "l-c1-01",
+      "level": "C1",
+      "category": "listening",
+      "topic": "Strategic planning",
+      "audioText": "While the figures appear encouraging at first glance, they do not account for the seasonal fluctuation in demand, which could materially affect the projected margin.",
+      "prompt": "What qualification does the speaker make?",
+      "options": [
+        "The figures are entirely inaccurate",
+        "Seasonal demand may affect the projected margin",
+        "The project has been cancelled",
+        "The margin is guaranteed"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seasonality may materially change the projected margin."
+    },
+    {
+      "id": "l-c1-02",
+      "level": "C1",
+      "category": "listening",
+      "topic": "Executive briefing",
+      "audioText": "Rather than treating the delay as an isolated operational issue, we should consider whether it points to a wider weakness in supplier oversight and contingency planning.",
+      "prompt": "What broader interpretation is suggested?",
+      "options": [
+        "The delay may reveal systemic management weaknesses",
+        "The supplier should be replaced immediately",
+        "The issue has no strategic impact",
+        "The project needs a larger budget"
+      ],
+      "correctIndex": 0,
+      "explanation": "The delay may be a symptom of wider oversight and planning problems."
+    }
   ]
 }
