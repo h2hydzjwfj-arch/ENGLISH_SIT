@@ -1112,14 +1112,14 @@ h1 {font-weight:650;line-height:1.1}
    These tokens are the final shared palette for both themes. */
 :root {
   color-scheme:light;
-  --page:#F4F7F9;--ink:#111827;--muted:#6B7280;
-  --paper:rgba(255,255,255,.65);--glass-bg:var(--paper);--glass-border:rgba(255,255,255,.8);
+  --page:#eef2f6;--ink:#111827;--muted:#6B7280;
+  --paper:rgba(255,255,255,.55);--glass-bg:var(--paper);--glass-border:rgba(255,255,255,.8);
   --line:rgba(17,24,39,.12);--soft:rgba(17,24,39,.045);
   --accent:#2563EB;--accent-strong:#1D4ED8;--accent-soft:rgba(37,99,235,.09);--accent-text:#1D4ED8;
   --good:#166534;--good-bg:rgba(22,101,52,.08);--bad:#991B1B;--bad-bg:rgba(153,27,27,.07);
-  --glass-shadow:0 8px 32px rgba(0,0,0,.04);
+  --glass-shadow:0 10px 40px -10px rgba(0,0,0,.08);
   --radius:16px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;
-  --chart-grammar:#008A63;--chart-vocabulary:#2563EB;--chart-reading:#C45110;--chart-listening:#58677C;
+  --chart-grammar:#059669;--chart-vocabulary:#2563eb;--chart-reading:#d97706;--chart-listening:#58677C;
   --ambient-glow:rgba(110,174,233,.36);--avatar-ground:rgba(40,66,91,.24);
 }
 :root[data-theme=dark] {
@@ -1130,11 +1130,21 @@ h1 {font-weight:650;line-height:1.1}
   --accent:#2563EB;--accent-strong:#1D4ED8;--accent-soft:rgba(59,130,246,.15);--accent-text:#93C5FD;
   --good:#86EFAC;--good-bg:rgba(34,197,94,.09);--bad:#FCA5A5;--bad-bg:rgba(239,68,68,.11);
   --glass-shadow:0 8px 32px rgba(0,0,0,.04);
-  --chart-grammar:#34D399;--chart-vocabulary:#60A5FA;--chart-reading:#FB923C;--chart-listening:#A5B4C6;
+  --chart-grammar:#059669;--chart-vocabulary:#2563eb;--chart-reading:#d97706;--chart-listening:#A5B4C6;
   --ambient-glow:rgba(49,93,158,.27);--avatar-ground:rgba(0,0,0,.55);
 }
 html,:root[data-theme=dark] {background:var(--page)!important;color:var(--ink)}
-body,:root[data-theme=dark] body {background-color:var(--page)!important;background-image:radial-gradient(ellipse at 88% 5%,var(--ambient-glow) 0%,transparent 70%)!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-size:100% 100%!important;color:var(--ink)}
+:root:not([data-theme=dark]) body {
+  background-color: #eef2f6 !important;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(200, 220, 255, 0.5) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(220, 200, 255, 0.5) 0px, transparent 50%) !important;
+  background-attachment: fixed !important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%!important;
+  color:var(--ink);
+}
+:root[data-theme=dark] body {background-color:var(--page)!important;background-image:radial-gradient(ellipse at 88% 5%,var(--ambient-glow) 0%,transparent 70%)!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-size:100% 100%!important;color:var(--ink)}
 body::before,body::after,:root[data-theme=dark] body::before,:root[data-theme=dark] body::after {content:none!important;display:none!important}
 body {font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;font-size:14px;line-height:1.6;letter-spacing:-.01em}
 #app {background:transparent}
@@ -1347,3 +1357,60 @@ body.ioma-docked {--dock-width:224px}
 #ioma-free .ioma-identity {margin-top:-4px}
 #ioma-free .ioma-free-bubble {backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
 @media(max-width:800px){#ioma-free .ioma-free-stage::after{filter:blur(4px);bottom:5%;width:52%}:root[data-theme] #ioma-free .ioma-free-controls button,#ioma-free .ioma-free-controls button{width:34px;height:34px}#ioma-free .ioma-identity{margin-top:0}}
+
+/* Owner-provided CSS. Map the requested selectors to the existing UI classes. */
+:root:not([data-theme=dark]) :is(.card,.panel,.home-chart-card,.lesson-panel,.question-panel,.result-panel,.auth-panel,.assessment-modal,.stat,.business-course-card) {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08) !important;
+  border-radius: 24px !important;
+}
+:root:not([data-theme=dark]) .business-course-card:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+}
+:root[data-theme=dark] :is(.card,.panel,.home-chart-card,.lesson-panel,.question-panel,.result-panel,.auth-panel,.assessment-modal,.stat,.business-course-card) {
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border-radius: 24px !important;
+}
+:root .overview-v2 .overview-meter,
+:root[data-theme] .bar,
+:root[data-theme] .progress-line,
+:root .bar,
+:root .progress-line {height: 8px;}
+:root[data-theme] .primary-button[data-action=open-lesson],
+:root[data-theme] .primary-button[data-action=open-business-lesson],
+:root .primary-button[data-action=open-lesson],
+:root .primary-button[data-action=open-business-lesson] {
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+:root[data-theme] #ioma-free,
+:root #ioma-free,
+:root[data-theme] #ioma-free.active,
+:root #ioma-free.active {
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#ioma-free .ioma-free-canvas canvas {
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+}
+:root:not([data-theme=dark]) #ioma-free .ioma-free-controls,
+:root:not([data-theme=dark]) .avatar-toolbar {
+  background: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50px;
+}
+:root[data-theme=dark] #ioma-free .ioma-free-controls,
+:root[data-theme=dark] .avatar-toolbar {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 50px;
+}
