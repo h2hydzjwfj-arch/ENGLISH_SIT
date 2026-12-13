@@ -380,11 +380,11 @@
         content += '<button type="button" class="option-button ' + (state.lessonSelected === index ? 'selected' : '') + '" data-action="lesson-option" data-index="' + index + '" '+(state.lessonFeedback?'disabled':'')+'>' + esc(option) + '</button>';
       });
       content += '</div>'; }
-      if(state.lessonFeedback&&state.lessonHint){content+='<div class="feedback incorrect"><strong>Попробуй исправить самостоятельно.</strong><p>'+esc(q.kind==='listening'?'Прослушай фразу ещё раз и обрати внимание на ключевые слова.':q.kind==='cloze'?'Определи подлежащее, тип конструкции и нужную форму. Прочитай предложение целиком.':'Сравни варианты по смыслу и грамматической структуре. Почему другие варианты не подходят?')+'</p><label for="tutor-retry">Твоя вторая попытка (не меняет исходный балл)</label><input id="tutor-retry" autocomplete="off" maxlength="120"><button class="secondary-button" data-action="tutor-reveal">Сравнить с правильным ответом</button></div>';}
+      if(state.lessonFeedback&&state.lessonHint){content+='<div class="feedback incorrect"><strong>Попробуй исправить самостоятельно.</strong><p>'+esc(q.kind==='listening'?'Прослушай фразу ещё раз и обрати внимание на ключевые слова.':q.kind==='cloze'?'Определи подлежащее, тип конструкции и нужную форму. Прочитай предложение целиком.':'Сравни варианты по смыслу и грамматической структуре. Почему другие варианты не подходят?')+'</p><label for="tutor-retry">Твоя вторая попытка (не меняет исходный балл)</label><input id="tutor-retry" autocomplete="off" maxlength="120"><button class="secondary-button" data-action="tutor-reveal">Проверить вторую попытку</button><button class="quiet-button" data-action="tutor-show-answer">Показать решение</button></div>';}
       else if (state.lessonFeedback) {
         content += '<div class="feedback ' + (state.lessonFeedback.correct ? 'correct' : 'incorrect') + '">' +
           (state.lessonFeedback.correct ? 'Верно. ' : 'Пока неверно. Правильный ответ: ' + esc(state.lessonFeedback.answer) + '. ') +
-          esc(state.lessonFeedback.explanation) + '</div>';
+          esc(state.lessonFeedback.explanation) + (state.lessonFeedback.retry===true?'<p>Во второй попытке ты исправил ошибку.</p>':state.lessonFeedback.retry===false?'<p>Сравни свою вторую попытку с правильной формой.</p>':'')+'</div>';
         content += true
           ? '<button class="primary-button" data-action="lesson-next">' + (state.lessonIndex + 1 >= practice.length ? (state.lessonReview?'Завершить повторение':'Перейти к речи и письму') : 'Следующее задание') + '</button>'
           : '<button class="secondary-button" data-action="lesson-retry">Я понял, проверить ещё раз</button>';
@@ -636,8 +636,8 @@
     try{if(lesson.adaptive){var saved=await post('/api/tutor/answer',{attemptId:lesson.adaptive.attemptId,index:lesson.adaptive.indices[index],answer:value});value=saved.answer;correct=saved.correct;}}
     catch(e){if(state.lesson===lesson)alert('Ответ не сохранён. Повторите попытку.');return;}
     finally{state.lessonSavingAnswer=false;}
-    if(state.lesson!==lesson||state.view!=='lesson'||state.lessonIndex!==index)return;
-    state.lessonSelected=value;state.lessonAnswers[index]=value;state.lessonCorrect=practice.filter((item,i)=>lessonAnswerCorrect(item,state.lessonAnswers[i])).length;
+    if(state.lesson!==lesson||state.view!=='lesson')return;
+    state.lessonAnswers[index]=value;if(state.lessonIndex!==index)return;state.lessonSelected=value;state.lessonCorrect=practice.filter((item,i)=>lessonAnswerCorrect(item,state.lessonAnswers[i])).length;
     state.lessonFeedback={correct,answer:q.options[Number(q.correctIndex??q.correct)],explanation:q.explanation||lesson.unit.grammar||'Сравните ответ с правилом.'};
     state.lessonHint=!correct;renderLesson();
   }
@@ -678,12 +678,12 @@
     } else if(action==='close-account'){closeAccount();return;
     } else if(action==='study-focus'){try{localStorage.setItem('english-study-focus',button.dataset.focus==='current'?'current':'foundation');}catch(e){}renderHome();return;
     } else if(action==='course-level'){state.courseLevel=button.dataset.level;state.view='grammar';render();root.scrollTo(0,0);return;
-    } else if(action==='tutor-reveal'){state.lessonHint=false;renderLesson();return;
+    } else if(action==='tutor-reveal'||action==='tutor-show-answer'){var q=state.lesson.detail.practice[state.lessonIndex],raw=document.getElementById('tutor-retry')?.value.trim()||'';if(action==='tutor-reveal'&&!raw)return;state.lessonHint=false;state.lessonFeedback.retry=action==='tutor-reveal'?(q.kind==='cloze'?lessonAnswerCorrect(q,raw):normalAnswer(raw)===normalAnswer(q.options[q.correctIndex??q.correct])):null;renderLesson();return;
     } else if(action==='tutor-yes'){var plan=tutorPlan(state.units);if(plan.unit)await openLesson(plan.unit.id,false,plan.draft?plan.draft.mode==='review':true);return;
-    } else if(action==='tutor-no'){var plan=tutorPlan(state.units);if(plan.unit){await openLesson(plan.unit.id,false,false);window.IomaTutor?.explain?.('Объясни тему «'+plan.unit.title+'» другими словами, с новым примером и одним вопросом.');}return;
+    } else if(action==='tutor-no'){var plan=tutorPlan(state.units);if(plan.unit){await openLesson(plan.unit.id,false,false);if(state.lesson?.unit?.id===plan.unit.id)window.IomaTutor?.explain?.('Объясни тему «'+plan.unit.title+'» другими словами, с новым примером и одним вопросом.');}return;
     } else if(action==='review-lesson'){await openLesson(button.dataset.id,false,true);return;
     } else if(action==='lesson-finish'){await finishLesson();return;
-    } else if(action==='lesson-phase'){var target=Number(button.dataset.phase);if(target===3&&!(state.lesson.detail?.practice||state.lesson.unit.exercises||[]).every((q,i)=>state.lessonAnswers[i]!=null))return;state.lessonPhase=target;state.lessonMaxPhase=Math.max(state.lessonMaxPhase||0,state.lessonPhase);renderLesson();root.scrollTo(0,0);return;
+    } else if(action==='lesson-phase'){var target=Number(button.dataset.phase);if(state.lessonSavingAnswer)return;if(target===3&&!(state.lesson.detail?.practice||state.lesson.unit.exercises||[]).every((q,i)=>state.lessonAnswers[i]!=null))return;state.lessonPhase=target;state.lessonMaxPhase=Math.max(state.lessonMaxPhase||0,state.lessonPhase);renderLesson();root.scrollTo(0,0);return;
     } else if (action === 'nav') {
       var view = button.getAttribute('data-view');
       if (view === 'assessment') { if(state.profile&&state.profile.level){if(state.profile.level==='C1'){alert('Вы достигли верхнего уровня диагностики C1.');}else{state.view='home';state.assessmentPrompt=true;render();}}else await startAssessment(); return; }
@@ -717,7 +717,7 @@
     } else if (action === 'lesson-retry') {
       state.lessonSelected = null; state.lessonFeedback = null; renderLesson();
     } else if (action === 'lesson-prev') {
-      if (state.lessonIndex > 0) { state.lessonIndex--; restoreLessonFeedback(); renderLesson(); }
+      if (!state.lessonSavingAnswer&&state.lessonIndex > 0) { state.lessonIndex--; restoreLessonFeedback(); renderLesson(); }
     } else if (action === 'lesson-next') {
       var l = state.lesson;
       var practice2 = l.detail && l.detail.practice ? l.detail.practice : (l.unit.exercises || []);
