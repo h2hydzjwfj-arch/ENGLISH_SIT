@@ -69,7 +69,7 @@ app.use(function securityHeaders(req, res, next) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
   next();
 });
 
@@ -1017,7 +1017,43 @@ const IOMA_ALLOWED_BUTTONS = {
   'btn-settings': 'Настройки'
 };
 
-app.post('/api/assistant/speech', requireSession, async function(req,res) {
+const aiLimit=rateLimit({windowMs:60000,limit:12,keyGenerator:req=>req.userId,standardHeaders:'draft-8',legacyHeaders:false});
+function sameOrigin(req,res,next){
+  const origin=req.get('origin');
+  if(origin && origin!==getBaseUrl(req))return res.status(403).json({error:'origin_denied'});
+  res.set('Cache-Control','no-store');next();
+}
+function azureConfig(){
+  const key=process.env.AZURE_SPEECH_KEY,region=process.env.AZURE_SPEECH_REGION||'';
+  return process.env.ENABLE_AZURE_SPEECH==='true' && key && /^[a-z0-9]+$/.test(region)?{key,region}:null;
+}
+function xmlEscape(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));}
+app.post('/api/voice/tts',requireSession,aiLimit,sameOrigin,async(req,res)=>{
+  const text=String(req.body?.text||'').trim();
+  if(!text||text.length>1200)return res.status(400).json({error:'invalid_text'});
+  const cfg=azureConfig();
+  if(!cfg)return res.status(503).json({error:'azure_disabled'});
+  const lang=req.body.lang==='en-US'?'en-US':'ru-RU';
+  const voice=lang==='en-US'?'en-US-GuyNeural':'ru-RU-DmitryNeural';
+  try{
+    const upstream=await fetch('https://'+cfg.region+'.tts.speech.microsoft.com/cognitiveservices/v1',{method:'POST',headers:{'Ocp-Apim-Subscription-Key':cfg.key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3'},body:'<speak version="1.0" xml:lang="'+lang+'"><voice name="'+voice+'">'+xmlEscape(text)+'</voice></speak>',signal:AbortSignal.timeout(15000)});
+    if(!upstream.ok){console.warn('[azure-tts]',upstream.status);return res.status(502).json({error:'tts_unavailable'});}
+    res.type('audio/mpeg').send(Buffer.from(await upstream.arrayBuffer()));
+  }catch{res.status(502).json({error:'tts_unavailable'});}
+});
+app.post('/api/voice/stt',requireSession,aiLimit,sameOrigin,express.raw({type:'audio/wav',limit:'2mb'}),async(req,res)=>{
+  const cfg=azureConfig();if(!cfg)return res.status(503).json({error:'azure_disabled'});
+  const audio=req.body;
+  if(!Buffer.isBuffer(audio)||audio.length<44||audio.toString('ascii',0,4)!=='RIFF'||audio.toString('ascii',8,12)!=='WAVE')return res.status(400).json({error:'invalid_audio'});
+  const lang=req.query.lang==='en-US'?'en-US':'ru-RU';
+  try{
+    const upstream=await fetch('https://'+cfg.region+'.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language='+lang,{method:'POST',headers:{'Ocp-Apim-Subscription-Key':cfg.key,'Content-Type':'audio/wav; codecs=audio/pcm; samplerate=16000'},body:audio,signal:AbortSignal.timeout(20000)});
+    if(!upstream.ok){console.warn('[azure-stt]',upstream.status);return res.status(502).json({error:'stt_unavailable'});}
+    const data=await upstream.json();res.json({ok:true,text:data.RecognitionStatus==='Success'?String(data.DisplayText||'').slice(0,1000):''});
+  }catch{res.status(502).json({error:'stt_unavailable'});}
+});
+app.get('/api/voice/config',requireSession,(req,res)=>{res.set('Cache-Control','no-store').json({azure:!!azureConfig()});});
+app.post('/api/assistant/speech', requireSession, aiLimit, sameOrigin, async function(req,res) {
   const text=String(req.body.text||'').trim();
   if(!text || text.length>500 || /[А-Яа-яЁё]/.test(text)) return res.status(400).json({error:'unsupported_text'});
   try {
@@ -1026,7 +1062,7 @@ app.post('/api/assistant/speech', requireSession, async function(req,res) {
     res.set('Content-Type','audio/wav');res.set('Cache-Control','no-store');res.send(Buffer.from(await upstream.arrayBuffer()));
   } catch(e){res.status(503).json({error:'speech_unavailable'});}
 });
-app.post('/api/assistant/chat', requireSession, async function (req, res) {
+app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigin, async function (req, res) {
   try {
 
 
@@ -1106,6 +1142,7 @@ app.post('/api/assistant/chat', requireSession, async function (req, res) {
     });
 
     const providers = [
+      ['OpenAI', process.env.ENABLE_OPENAI === 'true' ? process.env.OPENAI_API_KEY : '', 'https://api.openai.com/v1/chat/completions', process.env.OPENAI_MODEL || 'gpt-4o-mini'],
       ['Groq', process.env.GROQ_API_KEY, 'https://api.groq.com/openai/v1/chat/completions', process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'],
       ['Gemini', process.env.GEMINI_API_KEY, 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite']
     ];
