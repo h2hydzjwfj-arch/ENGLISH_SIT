@@ -233,6 +233,7 @@ app.get('/auth/telegram/callback', async function (req, res) {
       });
       return res.redirect('/?telegram=linked');
     }
+    return res.status(400).send('Telegram используется только для привязки к существующему аккаунту.');
     const profileRows = await dbRequest('profiles?on_conflict=telegram_id', {
       method: 'POST',
       body: {
