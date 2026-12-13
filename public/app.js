@@ -182,6 +182,31 @@
       (cfg.authReady ? form : message('Авторизация временно недоступна. Попробуйте позже.', '')) +
       '</section></main>';
   }
+  function localToday(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function birthdayField(id,value){return '<div class="birthday-field"><input id="'+id+'" name="birthDate" class="birthday-input" type="date" min="1900-01-01" max="'+localToday()+'" required value="'+esc(value||'')+'"><button type="button" class="birthday-open" data-birthday="'+id+'" aria-label="Открыть календарь даты рождения" title="Выбрать дату"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></button></div><p class="small muted birthday-hint">Можно выбрать дату в календаре или ввести её с клавиатуры.</p>';}
+  var openBirthday=null;
+  function closeBirthday(){if(openBirthday){openBirthday.dialog.remove();openBirthday.button?.setAttribute('aria-expanded','false');openBirthday=null;}}
+  function showBirthday(input,button){
+    closeBirthday();var today=localToday(),current=input.value?input.value.split('-'):today.split('-');
+    var year=Number(current[0]),month=Number(current[1])-1;
+    var months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    var dialog=document.createElement('div');dialog.className='birthday-calendar';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-label','Выбор даты рождения');
+    input.closest('.birthday-field').append(dialog);openBirthday={dialog,button};button?.setAttribute('aria-expanded','true');
+    function draw(){
+      var first=(new Date(year,month,1).getDay()+6)%7,days=new Date(year,month+1,0).getDate();
+      dialog.innerHTML='<div class="birthday-calendar-head"><button type="button" data-step="-1" aria-label="Предыдущий месяц">‹</button><select aria-label="Месяц">'+months.map((m,k)=>'<option value="'+k+'" '+(k===month?'selected':'')+'>'+m+'</option>').join('')+'</select><input type="number" aria-label="Год рождения" min="1900" max="'+today.slice(0,4)+'" value="'+year+'"><button type="button" data-step="1" aria-label="Следующий месяц">›</button></div><div class="birthday-days">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<span class="weekday">'+x+'</span>').join('')+Array.from({length:first},()=>'<span></span>').join('')+Array.from({length:days},(_,k)=>{var day=k+1,v=year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');return '<button type="button" data-date="'+v+'" '+(v>today?'disabled':'')+' aria-pressed="'+(v===input.value)+'">'+day+'</button>';}).join('')+'</div><div class="birthday-calendar-foot"><span>Введите нужный год сразу</span><button type="button" data-close>Закрыть</button></div>';
+      var y=dialog.querySelector('input'),m=dialog.querySelector('select');
+      y.onchange=()=>{var val=Number(y.value);if(!Number.isInteger(val))val=year;year=Math.max(1900,Math.min(Number(today.slice(0,4)),val));draw();};
+      y.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();y.blur();}};
+      m.onchange=()=>{month=Number(m.value);draw();};
+      dialog.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{var d=new Date(year,month+Number(b.dataset.step),1);if(d.getFullYear()<1900||d.getFullYear()>Number(today.slice(0,4)))return;year=d.getFullYear();month=d.getMonth();draw();});
+      dialog.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{input.value=b.dataset.date;input.dispatchEvent(new Event('change',{bubbles:true}));closeBirthday();button?.focus();});
+      dialog.querySelector('[data-close]').onclick=()=>{closeBirthday();button?.focus();};
+    }
+    draw();dialog.querySelector('input').focus();dialog.querySelector('input').select();
+  }
+  document.addEventListener('click',function(e){var button=e.target.closest('[data-birthday]'),input=e.target.closest('.birthday-input');if(button||input){e.preventDefault();var field=input||document.getElementById(button.dataset.birthday),trigger=button||field.parentElement.querySelector('[data-birthday]');if(openBirthday&&openBirthday.dialog.parentElement===field.parentElement){closeBirthday();return;}showBirthday(field,trigger);return;}if(openBirthday&&!openBirthday.dialog.contains(e.target))closeBirthday();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openBirthday){var button=openBirthday.button;closeBirthday();button?.focus();}});
   function renderProfileForm() {
     var p = state.profile || {};
     root.innerHTML = '<main class="auth-page page"><section class="auth-panel">' +
@@ -192,7 +217,7 @@
           '<div class="field"><label for="firstName">Имя</label><input id="firstName" name="firstName" autocomplete="given-name" required value="' + esc(p.first_name || '') + '"></div>' +
           '<div class="field"><label for="lastName">Фамилия</label><input id="lastName" name="lastName" autocomplete="family-name" required value="' + esc(p.last_name || '') + '"></div>' +
         '</div>' +
-        '<div class="field"><label for="birthDate">Дата рождения</label><input id="birthDate" name="birthDate" type="date" required value="' + esc(p.date_of_birth || '') + '"></div>' +
+        '<div class="field"><label for="birthDate">Дата рождения</label>'+birthdayField('birthDate',p.date_of_birth)+'</div>' +
         '<div class="field"><label for="learningGoal">Ваша цель обучения</label><select id="learningGoal" name="learningGoal" required><option value="general">Общий английский</option><option value="interview">Подготовка к собеседованию</option><option value="relocation">Релокация и повседневная жизнь</option><option value="workplace">Переписка и общение с коллегами</option><option value="exam">Сдача экзамена</option></select></div>' +
         '<div id="form-error"></div><button class="primary-button" type="submit">Сохранить профиль</button>' +
       '</form></section></main>';
@@ -216,7 +241,7 @@
           '<div class="field"><label for="settingsFirstName">Имя</label><input id="settingsFirstName" name="firstName" autocomplete="given-name" required value="' + esc(p.first_name || '') + '"></div>' +
           '<div class="field"><label for="settingsLastName">Фамилия</label><input id="settingsLastName" name="lastName" autocomplete="family-name" required value="' + esc(p.last_name || '') + '"></div>' +
         '</div>' +
-        '<div class="field"><label for="settingsBirthDate">Дата рождения</label><input id="settingsBirthDate" name="birthDate" type="date" required value="' + esc(p.date_of_birth || '') + '"></div>' +
+        '<div class="field"><label for="settingsBirthDate">Дата рождения</label>'+birthdayField('settingsBirthDate',p.date_of_birth)+'</div>' +
         '<div class="field"><label for="learningGoal">Ваша цель обучения</label><select id="learningGoal" name="learningGoal">'+goalOptions+'</select><p class="small muted">Цель влияет на рекомендации и подбор практики.</p></div>' +
         '<div id="settings-goal-error"></div><button class="primary-button" type="submit">Сохранить изменения</button>' +
       '</form></section>' +
@@ -600,7 +625,7 @@
 
   function restoreLessonFeedback(){var q=state.lesson?.detail?.practice?.[state.lessonIndex]||state.lesson?.unit?.exercises?.[state.lessonIndex],v=state.lessonAnswers[state.lessonIndex];state.lessonSelected=v??null;state.lessonFeedback=q&&v!=null?{correct:lessonAnswerCorrect(q,v),answer:(q.options||[])[Number(q.correctIndex??q.correct)],explanation:q.explanation||state.lesson.unit.grammar||'Сравните ответ с правилом.'}:null;}
   function checkLessonAnswer(value){var lesson=state.lesson,practice=lesson.detail?.practice||lesson.unit.exercises||[],q=practice[state.lessonIndex];if(!q||state.lessonFeedback||value==null||state.lessonAnswers[state.lessonIndex]!=null)return;state.lessonSelected=value;state.lessonAnswers[state.lessonIndex]=value;state.lessonCorrect=practice.filter(function(item,i){return lessonAnswerCorrect(item,state.lessonAnswers[i]);}).length;state.lessonFeedback={correct:lessonAnswerCorrect(q,value),answer:q.options[Number(q.correctIndex??q.correct)],explanation:q.explanation||lesson.unit.grammar||'Сравните ответ с правилом.'};renderLesson();}
-  function playLessonText(t,button){if(!t)return;var status=button.parentElement.querySelector('.audio-status');if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){if(status)status.textContent='Озвучивание недоступно в этом браузере.';else alert('Озвучивание недоступно в этом браузере.');return;}window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;u.onstart=function(){if(status)status.textContent='Воспроизведение…';};u.onend=function(){if(status)status.textContent='Можно прослушать повторно.';};u.onerror=function(e){if(e.error==='interrupted'||e.error==='canceled')return;console.warn('[lesson audio]',e.error);if(status)status.textContent='Не удалось озвучить: '+e.error;};window.speechSynthesis.speak(u);}
+  function playLessonText(t,button){if(!t)return;var status=button.parentElement.querySelector('.audio-status');if(!status){status=document.createElement('span');status.className='small muted audio-status';status.setAttribute('role','status');button.parentElement.append(status);}if(!window.EnglishStudySpeech){status.textContent='Модуль озвучивания не загрузился. Обновите страницу.';return;}window.EnglishStudySpeech.speakText(t,'en-US',{alive:()=>button.isConnected,onStatus:(phase,provider)=>{status.textContent=phase==='loading'?'Готовлю аудио…':phase==='playing'?'Воспроизведение · '+provider:phase==='fallback'?'Нейроголос недоступен — голос браузера':phase==='error'?'Не удалось озвучить':'Можно прослушать повторно.';}});}
   document.addEventListener('input',function(e){if(e.target.id==='business-draft'&&state.lesson){state.businessDrafts=state.businessDrafts||{};state.businessDrafts[state.lesson.unit.id]=e.target.value;}});
   document.addEventListener('submit',function(e){if(e.target.id==='cloze-form'){e.preventDefault();var v=e.target.elements.answer.value.trim();if(v)checkLessonAnswer(v);}},true);
   document.addEventListener('click', async function (event) {
@@ -610,7 +635,7 @@
     if(action==='lesson-audio'){var q=state.lesson?.detail?.practice?.[state.lessonIndex];playLessonText(q?.audioText,button);return;} if(action==='pronounce'){playLessonText(button.dataset.text,button);return;}
     if (action === 'play-audio') {
       var audioQuestion=state.assessment&&state.assessment.questions[state.assessment.index];
-      if(audioQuestion&&audioQuestion.audioText&&window.speechSynthesis){window.speechSynthesis.cancel();var utterance=new SpeechSynthesisUtterance(audioQuestion.audioText);utterance.lang='en-US';utterance.rate=.88;window.speechSynthesis.speak(utterance);}
+      if(audioQuestion&&audioQuestion.audioText)playLessonText(audioQuestion.audioText,button);
       return;
     }
     if (action === 'toggle-theme') {
