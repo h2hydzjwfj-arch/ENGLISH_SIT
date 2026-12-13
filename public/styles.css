@@ -1249,3 +1249,60 @@ h3 {font-size:16px;font-weight:650;line-height:1.4;letter-spacing:-.02em}
 .chart-legend span:nth-child(4) i{height:0;background:none!important;border-top:3px dashed var(--chart-listening);border-radius:0}
 :root[data-theme] .nav button:focus-visible,.nav button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:800px){.auth-page.page{margin:8vh auto 32px}}
+
+/* Overview: prioritise the next learning action; reserve only the workspace rail. */
+body.ioma-docked #app {width:100%;height:100dvh;scrollbar-gutter:auto;isolation:auto}
+body.ioma-docked .workspace {width:calc(100% - var(--dock-width));min-width:0;display:flow-root}
+body.ioma-docked #app .page {width:min(1120px,calc(100% - 48px));margin:24px auto 48px}
+body.ioma-docked .topbar {width:100%;grid-template-columns:auto minmax(0,1fr) auto}
+body.ioma-docked .topbar .nav {grid-row:auto;grid-column:auto;justify-content:center}
+body.ioma-docked .topbar-right {justify-content:flex-end}
+body.ioma-docked {--dock-width:224px}
+.overview-v2 {display:grid;gap:16px}
+.overview-v2>* {margin:0!important;min-width:0}
+.overview-v2 .home-heading {margin:0!important;align-items:start}
+.overview-v2 .home-heading h1 {font-size:clamp(26px,3vw,36px);letter-spacing:-.04em}
+.overview-v2 .home-heading .eyebrow {font-size:11px;margin-bottom:8px}
+.overview-v2 h2 {font-size:20px;margin:0 0 8px}
+.overview-next {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.overview-next .primary-button {flex:none}
+.overview-next p {margin:0}
+.overview-next .eyebrow {margin-bottom:8px}
+.overview-metrics {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.overview-metrics>* {min-width:0;margin:0}
+.overview-stats {display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.overview-stats .panel {margin:0}
+:root[data-theme] .overview-stat,:root .overview-stat {padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.overview-stat p {margin:0}
+.overview-stat .text-link {text-align:right;flex:none;font-size:13px}
+.overview-value {font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums;margin:4px 0}
+.overview-value.accent-value {color:var(--accent-text)}
+.overview-skills .card-topline {align-items:flex-start}
+.overview-skills .card-topline p {margin:0}
+.overview-skill-grid {display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+.overview-skill {display:grid;gap:8px}
+.overview-skill>div:first-child {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.overview-skill strong {font-size:13px;font-variant-numeric:tabular-nums}
+.overview-skill .overview-meter {height:6px;border-radius:4px;background:var(--soft);overflow:hidden}
+.overview-meter span {display:block;height:100%;background:var(--accent);border-radius:4px}
+.overview-meter.unmeasured {background:transparent;border:1px dashed var(--line)}
+.overview-history {margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.overview-history summary {cursor:pointer;color:var(--muted);font-size:13px}
+.overview-lower {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.overview-lower>.panel {margin:0;min-width:0}
+.overview-modules .unit-row {padding:12px 8px!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;backdrop-filter:none;box-shadow:none}
+.overview-modules .unit-row:last-child {border-bottom:0!important}
+.overview-modules .unit-list {gap:0}
+.overview-v2 .recommendation-row {padding:12px 0;gap:8px}
+.overview-v2 .recommendation-row p {font-size:12px;line-height:1.5}
+#ioma-free,#ioma-free.active {width:200px}
+#ioma-free .ioma-free-stage {height:clamp(224px,36vh,320px)}
+#ioma-free.folded .ioma-free-stage {height:112px}
+.ioma-identity {display:flex;flex-direction:column;align-items:center;gap:0;color:var(--ink);text-align:center;line-height:1.5;pointer-events:none}
+.ioma-identity strong {font-size:15px;font-weight:700;letter-spacing:-.02em}
+.ioma-identity span {font-size:12px;color:var(--muted)}
+#ioma-free.dialog-open {visibility:hidden;pointer-events:none}
+@media(max-width:1200px){body.ioma-docked .topbar {grid-template-columns:minmax(0,1fr) auto}body.ioma-docked .topbar .nav {grid-column:1/-1;grid-row:2;justify-content:flex-start}.overview-metrics,.overview-lower{grid-template-columns:minmax(0,1fr)}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-stat{flex-wrap:wrap}.overview-stat .text-link{text-align:left}}
+@media(max-width:800px){body.ioma-docked #app{height:calc(100dvh - var(--dock-bottom));width:100%}body.ioma-docked .workspace{width:100%}body.ioma-docked #app .page{width:calc(100% - 32px);margin:24px auto 32px}#ioma-free,#ioma-free.active{width:100%;grid-template-columns:96px minmax(0,1fr)}#ioma-free .ioma-free-stage{height:104px;grid-row:1/5}#ioma-free.folded .ioma-free-stage{height:64px}.ioma-identity{grid-column:2;align-items:flex-start;text-align:left}.ioma-identity span{display:none}.overview-next{align-items:flex-start;flex-direction:column}.overview-next .primary-button{width:100%}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}:root[data-theme] .overview-stat,:root .overview-stat{padding:16px;align-items:flex-start;gap:8px}.overview-stat .text-link{white-space:normal;text-align:left}.overview-value{font-size:28px}}
+@media(max-width:380px){.overview-stats{grid-template-columns:1fr}}
+@media(max-height:560px) and (min-width:801px){#ioma-free .ioma-free-stage{height:144px}#ioma-free.folded .ioma-free-stage{height:80px}}
