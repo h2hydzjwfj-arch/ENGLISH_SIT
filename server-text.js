@@ -290,8 +290,8 @@ function selectByLevel(pool, counts) {
 }
 function makeAssessment() {
   const questions = [];
-  questions.push.apply(questions, selectByLevel(ASSESSMENT.grammar, { A1: 3, A2: 3, B1: 3, B2: 3, C1: 2 }));
-  questions.push.apply(questions, selectByLevel(ASSESSMENT.vocabulary, { A1: 2, A2: 2, B1: 2, B2: 2, C1: 2 }));
+  questions.push.apply(questions, selectByLevel(ASSESSMENT.grammar, { A1: 4, A2: 4, B1: 4, B2: 4, C1: 4 }));
+  questions.push.apply(questions, selectByLevel(ASSESSMENT.vocabulary, { A1: 3, A2: 3, B1: 3, B2: 3, C1: 3 }));
   const lower = pick(READING.passages.filter(function (p) { return p.level === 'A1' || p.level === 'A2'; }), 1);
   const upper = pick(READING.passages.filter(function (p) { return p.level === 'B1' || p.level === 'B2' || p.level === 'C1'; }), 1);
   lower.concat(upper).forEach(function (passage) {
@@ -363,6 +363,9 @@ app.post('/api/assessment/start', requireSession, async function (req, res) {
     if (!requireDatabase(res)) return;
     const profile = await getProfile(req.userId);
     if (!profile || !profile.profile_completed) return res.status(409).json({ ok: false, error: 'profile_incomplete' });
+    await dbRequest('assessment_attempts?user_id=eq.' + encodeURIComponent(req.userId) + '&status=eq.in_progress', {
+      method: 'PATCH', body: { status: 'abandoned' }, prefer: 'return=minimal'
+    });
     const questions = makeAssessment();
     if (questions.length < 20) return res.status(503).json({ ok: false, error: 'assessment_bank_incomplete' });
     const attemptId = crypto.randomUUID();
@@ -403,6 +406,54 @@ app.post('/api/assessment/:id/submit', requireSession, async function (req, res)
     res.status(503).json({ ok: false, error: 'Не удалось сохранить результаты диагностики.' });
   }
 });
+
+app.get('/api/assessment/current', requireSession, async function (req, res) {
+  try {
+    if (!requireDatabase(res)) return;
+    const rows = await dbRequest('assessment_attempts?user_id=eq.' + encodeURIComponent(req.userId) +
+      '&status=eq.in_progress&select=id,question_set,answers,started_at&order=started_at.desc&limit=1');
+    const attempt = Array.isArray(rows) ? rows[0] : null;
+    if (!attempt) return res.json({ ok: true, current: null });
+    res.json({
+      ok: true,
+      current: {
+        attemptId: attempt.id,
+        questions: (attempt.question_set || []).map(publicQuestion),
+        answers: attempt.answers || {},
+        startedAt: attempt.started_at
+      }
+    });
+  } catch (error) {
+    console.error('[assessment-current]', error.message);
+    res.status(503).json({ ok: false, error: 'Не удалось восстановить диагностику.' });
+  }
+});
+
+app.post('/api/assessment/:id/save', requireSession, async function (req, res) {
+  try {
+    if (!requireDatabase(res)) return;
+    const rows = await dbRequest('assessment_attempts?id=eq.' + encodeURIComponent(req.params.id) +
+      '&user_id=eq.' + encodeURIComponent(req.userId) + '&select=id,status,question_set');
+    const attempt = Array.isArray(rows) ? rows[0] : null;
+    if (!attempt || attempt.status !== 'in_progress') return res.status(404).json({ ok: false, error: 'attempt_not_found' });
+    const incoming = req.body && req.body.answers && typeof req.body.answers === 'object' ? req.body.answers : {};
+    const allowed = {};
+    (attempt.question_set || []).forEach(function (question) {
+      const value = incoming[question.id];
+      if (Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) < question.options.length) {
+        allowed[question.id] = Number(value);
+      }
+    });
+    await dbRequest('assessment_attempts?id=eq.' + encodeURIComponent(attempt.id), {
+      method: 'PATCH', body: { answers: allowed }, prefer: 'return=minimal'
+    });
+    res.json({ ok: true, saved: Object.keys(allowed).length });
+  } catch (error) {
+    console.error('[assessment-save]', error.message);
+    res.status(503).json({ ok: false, error: 'Не удалось сохранить ответы.' });
+  }
+});
+
 app.get('/api/assessment/latest', requireSession, async function (req, res) {
   try {
     if (!requireDatabase(res)) return;
@@ -477,6 +528,69 @@ app.post('/api/lesson/:id/complete', requireSession, async function (req, res) {
   } catch (error) {
     console.error('[lesson-complete]', error.message);
     res.status(503).json({ ok: false, error: 'Не удалось сохранить прогресс.' });
+  }
+});
+
+
+app.get('/api/reading/:id', requireSession, function (req, res) {
+  const passage = READING.passages.find(function (item) { return item.id === req.params.id; });
+  if (!passage) return res.status(404).json({ ok: false, error: 'reading_not_found' });
+  res.json({
+    ok: true,
+    passage: {
+      id: passage.id,
+      level: passage.level,
+      title: passage.title,
+      text: passage.text,
+      vocabulary: passage.vocabulary || [],
+      questions: (passage.questions || []).map(function (question) {
+        return { id: question.id, topic: question.topic, prompt: question.prompt, options: question.options };
+      })
+    }
+  });
+});
+
+app.post('/api/reading/:id/submit', requireSession, async function (req, res) {
+  try {
+    if (!requireDatabase(res)) return;
+    const passage = READING.passages.find(function (item) { return item.id === req.params.id; });
+    if (!passage) return res.status(404).json({ ok: false, error: 'reading_not_found' });
+    const answers = req.body && req.body.answers && typeof req.body.answers === 'object' ? req.body.answers : {};
+    let correct = 0;
+    const details = (passage.questions || []).map(function (question) {
+      const isCorrect = Number(answers[question.id]) === question.correctIndex;
+      if (isCorrect) correct++;
+      return {
+        id: question.id,
+        correct: isCorrect,
+        answer: question.options[question.correctIndex],
+        explanation: question.explanation
+      };
+    });
+    const total = (passage.questions || []).length || 1;
+    const score = Math.round(correct / total * 100);
+    const existing = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(req.userId) +
+      '&lesson_id=eq.' + encodeURIComponent('reading:' + passage.id) + '&select=attempts,best_score');
+    const previous = Array.isArray(existing) && existing[0] ? existing[0] : { attempts: 0, best_score: 0 };
+    await dbRequest('lesson_progress?on_conflict=user_id,lesson_id', {
+      method: 'POST',
+      body: {
+        user_id: req.userId,
+        lesson_id: 'reading:' + passage.id,
+        level: passage.level,
+        status: score >= 80 ? 'mastered' : 'practicing',
+        last_score: score,
+        best_score: Math.max(Number(previous.best_score) || 0, score),
+        attempts: (Number(previous.attempts) || 0) + 1,
+        last_attempt_at: new Date().toISOString(),
+        completed_at: score >= 80 ? new Date().toISOString() : null
+      },
+      prefer: 'resolution=merge-duplicates,return=minimal'
+    });
+    res.json({ ok: true, score: score, correct: correct, total: total, items: details });
+  } catch (error) {
+    console.error('[reading-submit]', error.message);
+    res.status(503).json({ ok: false, error: 'Не удалось сохранить результат чтения.' });
   }
 });
 

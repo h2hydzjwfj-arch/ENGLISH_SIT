@@ -6,7 +6,8 @@
     units: [], progress: [], lesson: null, lessonIndex: 0,
     lessonSelected: null, lessonFeedback: null, lessonCorrect: 0,
     assessment: null, assessmentResult: null,
-    reading: [], activeReading: null,
+    reading: [], activeReading: null, readingAnswers: {}, readingFeedback: null,
+    resumeAssessment: null,
     vocabulary: []
   };
 
@@ -99,6 +100,7 @@
       }) || selected;
     }
     var content = '<section class="section-head"><div><p class="eyebrow">ВАША ПРОГРАММА</p><h1>Добро пожаловать, ' + esc(p.first_name || 'студент') + '.</h1><p>Продолжайте с того места, где остановились.</p></div><span class="level-label">' + esc(level) + ' · ' + esc(names[level] || '') + '</span></section>';
+    if (state.resumeAssessment) content += '<div class="notice">У вас есть незавершённая диагностика. Ответы уже сохранены. <button class="secondary-button" data-action="resume-assessment" type="button">Продолжить тест</button></div>';
     content += '<div class="dashboard-grid"><section class="panel"><p class="eyebrow">СЛЕДУЮЩИЙ ШАГ</p>' +
       (latest || p.last_assessment_at
         ? '<h2>' + esc(selected ? selected.title : 'Ваш учебный маршрут') + '</h2><p class="muted">Текущая тема программы. В уроке будут объяснение, примеры и задания с разбором ошибок.</p>' +
@@ -274,14 +276,43 @@
   }
   function renderReading() {
     var items = state.reading || [];
-    var content = '<div class="section-head"><div><p class="eyebrow">READING PRACTICE</p><h1>Чтение</h1><p>Читайте небольшие тексты по уровню и расширяйте словарный запас в контексте.</p></div></div>';
+    var content = '<div class="section-head"><div><p class="eyebrow">READING PRACTICE</p><h1>Чтение</h1><p>Читайте небольшие тексты по уровню, затем проверяйте понимание и новые слова.</p></div></div>';
     if (state.activeReading) {
       var p = state.activeReading;
       content += '<button class="quiet-button" data-action="reading-back">← Все тексты</button><section class="lesson-panel">' +
         '<span class="level-label">' + esc(p.level) + '</span><h2 style="margin-top:12px">' + esc(p.title) + '</h2>' +
         '<div class="passage">' + esc(p.text) + '</div><hr><p class="eyebrow">НОВАЯ ЛЕКСИКА</p><div class="vocab-pills">';
-      (p.vocabulary || []).forEach(function (v) { content += '<span class="vocab-pill"><strong>' + esc(v.word) + '</strong> — ' + esc(v.translation) + '</span>'; });
-      content += '</div></section>';
+      (p.vocabulary || []).forEach(function (v) {
+        content += '<span class="vocab-pill"><strong>' + esc(v.word) + '</strong> — ' + esc(v.translation) + '</span>';
+      });
+      content += '</div></section><section class="question-panel"><p class="eyebrow">ПРОВЕРКА ПОНИМАНИЯ</p><h2>Ответьте на вопросы по тексту</h2>';
+      (p.questions || []).forEach(function (q, qIndex) {
+        content += '<div class="rule-block"><div class="question-count"><span>Вопрос ' + (qIndex + 1) + '</span><span>' + esc(q.topic || 'Reading') + '</span></div>' +
+          '<div class="question-text">' + esc(q.prompt) + '</div><div class="options">';
+        (q.options || []).forEach(function (option, index) {
+          var selected = state.readingAnswers[q.id] === index;
+          content += '<button class="option-button ' + (selected ? 'selected' : '') + '" data-action="reading-option" data-qid="' + esc(q.id) + '" data-index="' + index + '">' + esc(option) + '</button>';
+        });
+        content += '</div>';
+        if (state.readingFeedback) {
+          var itemFeedback = state.readingFeedback.items.find(function (item) { return item.id === q.id; });
+          if (itemFeedback) {
+            content += '<div class="feedback ' + (itemFeedback.correct ? 'correct' : 'incorrect') + '">' +
+              (itemFeedback.correct ? 'Верно. ' : 'Правильный ответ: ' + esc(itemFeedback.answer) + '. ') +
+              esc(itemFeedback.explanation || '') + '</div>';
+          }
+        }
+        content += '</div>';
+      });
+      if (state.readingFeedback) {
+        content += '<div class="notice ' + (state.readingFeedback.score >= 80 ? 'good' : '') + '">Результат: ' +
+          state.readingFeedback.correct + ' из ' + state.readingFeedback.total + ' (' + state.readingFeedback.score + '%). Результат сохранён.</div>' +
+          '<button class="secondary-button" data-action="reading-reset">Пройти ещё раз</button>';
+      } else {
+        var allAnswered = (p.questions || []).every(function (q) { return state.readingAnswers[q.id] != null; });
+        content += '<div class="button-row"><button class="primary-button" data-action="reading-submit" ' + (allAnswered ? '' : 'disabled') + '>Проверить ответы</button></div>';
+      }
+      content += '</section>';
     } else {
       content += '<div class="unit-list">';
       items.forEach(function (p) {
@@ -313,6 +344,8 @@
     state.units = results[0].units || [];
     state.progress = results[0].progress || [];
     state.assessmentResult = results[1].latest ? results[1].latest.result : null;
+    var current = await api('/api/assessment/current').catch(function () { return { current:null }; });
+    state.resumeAssessment = current.current || null;
   }
   async function init() {
     try {
@@ -331,6 +364,7 @@
     try {
       var result = await post('/api/assessment/start', {});
       state.assessment = { attemptId:result.attemptId, questions:result.questions || [], answers:{}, index:0, selected:null };
+      state.resumeAssessment = null;
       state.assessmentResult = null;
       state.view = 'assessment';
       render();
@@ -344,6 +378,7 @@
     try {
       var result = await post('/api/assessment/' + encodeURIComponent(a.attemptId) + '/submit', { answers:a.answers });
       state.assessment = null;
+      state.resumeAssessment = null;
       state.assessmentResult = result.result;
       state.profile.level = result.result.level;
       state.profile.skill_scores = result.result.skillScores;
@@ -432,8 +467,19 @@
       var practice2 = l.detail && l.detail.practice ? l.detail.practice : (l.unit.exercises || []);
       if (state.lessonIndex + 1 >= practice2.length) await finishLesson();
       else { state.lessonIndex++; state.lessonSelected = null; state.lessonFeedback = null; renderLesson(); }
+    } else if (action === 'resume-assessment') {
+      var saved = state.resumeAssessment;
+      if (!saved) return;
+      var resumeIndex = saved.questions.findIndex(function (q) { return saved.answers[q.id] == null; });
+      if (resumeIndex < 0) resumeIndex = Math.max(0, saved.questions.length - 1);
+      state.assessment = { attemptId:saved.attemptId, questions:saved.questions, answers:saved.answers || {}, index:resumeIndex, selected:saved.answers[saved.questions[resumeIndex].id] == null ? null : Number(saved.answers[saved.questions[resumeIndex].id]) };
+      state.view = 'assessment'; renderAssessment();
     } else if (action === 'assessment-option') {
-      state.assessment.selected = Number(button.getAttribute('data-index'));
+      var assessmentState = state.assessment;
+      assessmentState.selected = Number(button.getAttribute('data-index'));
+      var currentQuestion = assessmentState.questions[assessmentState.index];
+      assessmentState.answers[currentQuestion.id] = assessmentState.selected;
+      post('/api/assessment/' + encodeURIComponent(assessmentState.attemptId) + '/save', { answers:assessmentState.answers }).catch(function(){});
       renderAssessment();
     } else if (action === 'assessment-prev') {
       if (state.assessment.index > 0) {
@@ -462,8 +508,27 @@
       await openLesson(button.getAttribute('data-id'));
     } else if (action === 'open-reading') {
       var id = button.getAttribute('data-id');
-      state.activeReading = state.reading.find(function (item) { return item.id === id; }) || null;
+      try {
+        var readingResult = await api('/api/reading/' + encodeURIComponent(id));
+        state.activeReading = readingResult.passage;
+        state.readingAnswers = {}; state.readingFeedback = null;
+      } catch (_) { state.activeReading = null; }
       renderReading();
+    } else if (action === 'reading-option') {
+      if (!state.readingFeedback) {
+        state.readingAnswers[button.getAttribute('data-qid')] = Number(button.getAttribute('data-index'));
+        renderReading();
+      }
+    } else if (action === 'reading-submit') {
+      if (!state.activeReading) return;
+      try {
+        state.readingFeedback = await post('/api/reading/' + encodeURIComponent(state.activeReading.id) + '/submit', {
+          answers:state.readingAnswers
+        });
+        renderReading();
+      } catch (_) { alert('Не удалось проверить и сохранить ответы.'); }
+    } else if (action === 'reading-reset') {
+      state.readingAnswers = {}; state.readingFeedback = null; renderReading();
     } else if (action === 'reading-back') {
       state.activeReading = null; renderReading();
     } else if (action === 'review-word') {
