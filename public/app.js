@@ -595,11 +595,13 @@
     } catch (e) { alert('Не удалось сохранить результат. Повторите попытку.'); return; } finally {state.lessonSaving=false;}
     if(state.lesson!==lesson||state.view!=='lesson')return;
     var score = Number.isFinite(saved?.score)?saved.score:Math.round(state.lessonCorrect / total * 100);
+    var nextLesson=null;
+    if(score>=80){var route=lesson.module==='business'?state.businessLessons:state.units;var at=route.findIndex(u=>u.id===lesson.unit.id);nextLesson=route.slice(at+1).find(u=>!u.locked&&(lesson.module==='business'?u.progress?.status!=='mastered':!(state.progress||[]).some(v=>v.lesson_id===u.id&&v.status==='mastered')))||null;}
     root.innerHTML = shell('<section class="result-panel"><p class="eyebrow">УРОК ЗАВЕРШЁН</p><h1>' +
       (score >= 80 ? 'Тема освоена.' : 'Нужно немного практики.') + '</h1><div class="result-score">' + score + '%</div>' +
       '<p class="muted">Верных ответов: ' + state.lessonCorrect + ' из ' + total + '. ' +
       (score >= 80 ? 'Результат сохранён в вашем профиле.' : 'Вернитесь к объяснению и закрепите тему ещё раз.') + '</p>' +
-      '<div class="mistake-list">' + practice.map(function(q,i){var k=Number(q.correctIndex != null?q.correctIndex:q.correct);return lessonAnswerCorrect(q,state.lessonAnswers[i])?'':'<p><strong>Задание '+(i+1)+'</strong>: '+esc(answerLabel(q,state.lessonAnswers[i]))+' → '+esc((q.options||[])[k])+'<br>'+esc(q.explanation||lesson.unit.grammar||'Повторите правило.')+'</p>';}).join('')+'</div>'+ '<div class="button-row"><button class="primary-button" data-action="go-home">Вернуться к программе</button><button class="secondary-button" data-action="lesson-again" data-id="' + esc(lesson.unit.id) + '">Повторить урок</button></div></section>');
+      '<div class="mistake-list">' + practice.map(function(q,i){var k=Number(q.correctIndex != null?q.correctIndex:q.correct);return lessonAnswerCorrect(q,state.lessonAnswers[i])?'':'<p><strong>Задание '+(i+1)+'</strong>: '+esc(answerLabel(q,state.lessonAnswers[i]))+' → '+esc((q.options||[])[k])+'<br>'+esc(q.explanation||lesson.unit.grammar||'Повторите правило.')+'</p>';}).join('')+'</div>'+ '<div class="button-row">'+(nextLesson?'<button class="primary-button" data-action="'+(lesson.module==='business'?'open-business-lesson':'open-lesson')+'" data-id="'+esc(nextLesson.id)+'">Следующий урок →</button>':'<button class="primary-button" data-action="go-home">Вернуться к программе</button>')+'<button class="secondary-button" data-action="lesson-again" data-id="' + esc(lesson.unit.id) + '">Повторить урок</button></div></section>');
   }
 
   function restoreLessonFeedback(){var q=state.lesson?.detail?.practice?.[state.lessonIndex]||state.lesson?.unit?.exercises?.[state.lessonIndex],v=state.lessonAnswers[state.lessonIndex];state.lessonSelected=v??null;state.lessonFeedback=q&&v!=null?{correct:lessonAnswerCorrect(q,v),answer:(q.options||[])[Number(q.correctIndex??q.correct)],explanation:q.explanation||state.lesson.unit.grammar||'Сравните ответ с правилом.'}:null;}
@@ -887,7 +889,7 @@
   });
 
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAccount();}});
-  document.addEventListener('click',e=>{if(!e.target.closest('.account-menu'))document.querySelector('.account-menu')?.removeAttribute('open');});
+  document.addEventListener('click',e=>{if(!e.target.closest('.account-menu'))document.querySelector('.account-menu')?.removeAttribute('open');if(e.target.classList?.contains('account-backdrop'))closeAccount();});
   // Публичный контекст для виртуального помощника ioma.
   // Передаём только текущий раздел, CEFR-уровень и видимые действия интерфейса.
   window.EnglishStudyAssistant = {
