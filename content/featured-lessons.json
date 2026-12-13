@@ -13173,5 +13173,2225 @@
     ],
     "writingTask": "Опишите фильм, комнату, вкус блюда и своё впечатление, используя четыре пары прилагательных.",
     "modelAnswer": "The film was exciting and I was excited. The room is small but comfortable. The soup tastes good. The explanation was confusing, so I felt confused."
+  },
+  "deep-article-names": {
+    "level": "B1",
+    "title": "Артикли в названиях стран, городов, рек и учреждений",
+    "source": "English Grammar in Use (5th ed.) · 77–78; Essential Grammar in Use · 74",
+    "goal": "Применять артикли к географическим и собственным именам.",
+    "explanation": [
+      "Города, большинство стран, континенты и отдельные горы обычно употребляются без the: Moscow, France, Asia, Mount Everest. The обычно появляется в названиях рек, морей, океанов, горных цепей и групп островов.",
+      "The употребляется в названиях стран с множественным числом или описательным названием: the Netherlands, the United States. Имена учреждений различаются: Oxford University, the University of Oxford. Учите официальные названия целиком.",
+      "Улицы и площади обычно без the, но названия гостиниц, театров и музеев часто включают the. Существуют исключения и местные традиции."
+    ],
+    "forms": [
+      {
+        "name": "Без артикля",
+        "pattern": "France / London / Asia",
+        "examples": []
+      },
+      {
+        "name": "С артиклем",
+        "pattern": "the Thames / the Alps / the United States",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We shipped the goods to the Netherlands.",
+        "ru": "Мы отправили груз в Нидерланды."
+      },
+      {
+        "en": "She studied at Oxford University.",
+        "ru": "Она училась в Оксфордском университете."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I live in the Moscow.",
+        "right": "I live in Moscow.",
+        "why": "Город обычно без артикля."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "mountain range",
+        "translation": "горная цепь",
+        "example": "The Alps are a mountain range."
+      },
+      {
+        "word": "river",
+        "translation": "река",
+        "example": "The Thames is a river."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Вставьте артикль: ___ Netherlands.",
+        "options": [
+          "the"
+        ],
+        "correctIndex": 0,
+        "explanation": "Название во множественном числе."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ Pacific Ocean.",
+        "options": [
+          "the"
+        ],
+        "correctIndex": 0,
+        "explanation": "Океаны с the."
+      },
+      {
+        "q": "В каком варианте не нужен the?",
+        "options": [
+          "London",
+          "Alps",
+          "Thames"
+        ],
+        "correctIndex": 0,
+        "explanation": "Города обычно без the."
+      },
+      {
+        "q": "She lives in ___.",
+        "options": [
+          "the France",
+          "a France",
+          "France"
+        ],
+        "correctIndex": 2,
+        "explanation": "France без артикля."
+      },
+      {
+        "kind": "cloze",
+        "q": "The ___ is a river in London. (Thames)",
+        "options": [
+          "thames"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Thames."
+      },
+      {
+        "q": "Выберите университет.",
+        "options": [
+          "the University of Oxford",
+          "University of the Oxford",
+          "the Oxford University всегда"
+        ],
+        "correctIndex": 0,
+        "explanation": "Официальная модель University of…"
+      },
+      {
+        "kind": "listening",
+        "q": "Куда едет человек?",
+        "options": [
+          "В Нидерланды",
+          "Во Францию",
+          "В США"
+        ],
+        "correctIndex": 2,
+        "explanation": "The United States.",
+        "audioText": "I'm travelling to the United States next month."
+      }
+    ],
+    "writingTask": "Опишите маршрут через пять географических объектов, соблюдая артикли.",
+    "modelAnswer": "We flew from London to the United States. We saw the Atlantic Ocean and visited New York. Next year we plan to visit France and the Alps."
+  },
+  "deep-countability-detail": {
+    "level": "B1",
+    "title": "Countability: information, advice, news, experience и меры количества",
+    "source": "English Grammar in Use (5th ed.) · 69–71, 79; Advanced Grammar in Use (3rd ed.) · 44–47",
+    "goal": "Избегать ошибок с неисчисляемыми и изменением значения.",
+    "explanation": [
+      "Information, advice, furniture, equipment, luggage обычно неисчисляемы: some advice, a piece of advice, not an advice. News имеет окончание s, но обычно singular verb: The news is good.",
+      "Некоторые слова меняют значение с исчисляемостью: experience — опыт, an experience — отдельное переживание; paper — материал, a paper — статья; coffee — напиток, a coffee — порция.",
+      "Единицы измерения позволяют считать неисчисляемое: two pieces of equipment, a bottle of water, three items of luggage. Определяйте число по главному слову."
+    ],
+    "forms": [
+      {
+        "name": "Неисчисляемое",
+        "pattern": "some + uncountable noun",
+        "examples": []
+      },
+      {
+        "name": "Единица",
+        "pattern": "a piece/item of + noun",
+        "examples": []
+      },
+      {
+        "name": "Отдельный случай",
+        "pattern": "a/an + countable meaning",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Could you give me some advice?",
+        "ru": "Не могли бы вы дать мне совет?"
+      },
+      {
+        "en": "It was an unusual experience.",
+        "ru": "Это был необычный опыт (конкретное событие)."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I need an information.",
+        "right": "I need some information.",
+        "why": "Information неисчисляемое."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "luggage",
+        "translation": "багаж",
+        "example": "Two items of luggage."
+      },
+      {
+        "word": "advice",
+        "translation": "совет",
+        "example": "A piece of advice."
+      },
+      {
+        "word": "equipment",
+        "translation": "оборудование",
+        "example": "Some equipment."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "A piece ___ advice.",
+        "options": [
+          "of"
+        ],
+        "correctIndex": 0,
+        "explanation": "Piece of."
+      },
+      {
+        "kind": "cloze",
+        "q": "The news ___ good. (be)",
+        "options": [
+          "is"
+        ],
+        "correctIndex": 0,
+        "explanation": "News грамматически singular."
+      },
+      {
+        "kind": "cloze",
+        "q": "Two ___ of luggage. (item)",
+        "options": [
+          "items"
+        ],
+        "correctIndex": 0,
+        "explanation": "Считаем items."
+      },
+      {
+        "q": "Правильно:",
+        "options": [
+          "an information",
+          "informations",
+          "some information"
+        ],
+        "correctIndex": 2,
+        "explanation": "Неисчисляемое."
+      },
+      {
+        "q": "An experience означает:",
+        "options": [
+          "предмет мебели",
+          "отдельное переживание",
+          "весь накопленный опыт всегда"
+        ],
+        "correctIndex": 1,
+        "explanation": "Исчисляемое значение."
+      },
+      {
+        "q": "We bought ___ equipment.",
+        "options": [
+          "some",
+          "an",
+          "many"
+        ],
+        "correctIndex": 0,
+        "explanation": "Equipment неисчисляемое."
+      },
+      {
+        "kind": "listening",
+        "q": "Что просит человек?",
+        "options": [
+          "Предмет мебели",
+          "Два чемодана",
+          "Совет"
+        ],
+        "correctIndex": 2,
+        "explanation": "Some advice.",
+        "audioText": "Could you give me some advice about the trip?"
+      }
+    ],
+    "writingTask": "Опишите подготовку к поездке, используя 6 неисчисляемых слов и 3 единицы измерения.",
+    "modelAnswer": "I need some information, advice and equipment. I have two items of luggage, a bottle of water and three pieces of paper. The news is good, and I have enough money."
+  },
+  "deep-determiner-detail": {
+    "level": "B2",
+    "title": "Количество и распределение: most of, none of, whole, plenty, less/fewer",
+    "source": "English Grammar in Use (5th ed.) · 86–91; Advanced Grammar in Use (3rd ed.) · 48–52",
+    "goal": "Точно описывать доли, отсутствие и сравнительное количество.",
+    "explanation": [
+      "Most people — люди вообще; most of the people — известная группа. None of the files означает отсутствие в определённой группе. После none of с plural noun возможны singular и plural в зависимости от стиля и смысла.",
+      "Fewer относится к исчисляемому множественному, less — к неисчисляемому количеству. В живой речи less встречается с числовыми измерениями и некоторыми plural nouns, но в формальном редактировании сохраняйте традиционное различие.",
+      "Plenty of означает более чем достаточно, whole описывает объект целиком: the whole day. All day — весь день как длительность. Every day — каждый день как повторяемость."
+    ],
+    "forms": [
+      {
+        "name": "Доля",
+        "pattern": "most/some/none + of + definite group",
+        "examples": []
+      },
+      {
+        "name": "Сравнение",
+        "pattern": "fewer + plural / less + uncountable",
+        "examples": []
+      },
+      {
+        "name": "Целое",
+        "pattern": "the whole + singular noun",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Most of the invoices are correct.",
+        "ru": "Большинство этих счетов верны."
+      },
+      {
+        "en": "We need fewer meetings and less paperwork.",
+        "ru": "Нам нужно меньше встреч и бумажной работы."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Less mistakes (формальный текст).",
+        "right": "Fewer mistakes.",
+        "why": "Mistakes — исчисляемое множественное."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "paperwork",
+        "translation": "бумажная работа",
+        "example": "Less paperwork."
+      },
+      {
+        "word": "plenty",
+        "translation": "более чем достаточно",
+        "example": "Plenty of time."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Most ___ the clients replied.",
+        "options": [
+          "of"
+        ],
+        "correctIndex": 0,
+        "explanation": "Of перед определённой группой."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ mistakes than last time. (fewer/less)",
+        "options": [
+          "fewer"
+        ],
+        "correctIndex": 0,
+        "explanation": "Countable plural."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ water. (fewer/less)",
+        "options": [
+          "less"
+        ],
+        "correctIndex": 0,
+        "explanation": "Uncountable."
+      },
+      {
+        "kind": "cloze",
+        "q": "We have ___ of time. (более чем достаточно)",
+        "options": [
+          "plenty"
+        ],
+        "correctIndex": 0,
+        "explanation": "Plenty of."
+      },
+      {
+        "q": "Повторяемость:",
+        "options": [
+          "every day",
+          "the whole day",
+          "all day"
+        ],
+        "correctIndex": 0,
+        "explanation": "Every day."
+      },
+      {
+        "q": "Вся конкретная группа:",
+        "options": [
+          "every files",
+          "all of files без контекста",
+          "all of the files"
+        ],
+        "correctIndex": 2,
+        "explanation": "All of + definite group."
+      },
+      {
+        "kind": "listening",
+        "q": "Чего хотят сократить?",
+        "options": [
+          "Количество книг",
+          "Встречи и бумажную работу",
+          "Время сна"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fewer meetings and less paperwork.",
+        "audioText": "We need fewer meetings and less paperwork."
+      }
+    ],
+    "writingTask": "Составьте краткий отчёт о долях, количестве и ресурсах.",
+    "modelAnswer": "Most of the orders are complete. None of the urgent files are missing. We have plenty of time, but we need fewer interruptions and less paperwork."
+  },
+  "deep-two-objects": {
+    "level": "B1",
+    "title": "Два дополнения: give me the book / give it to me",
+    "source": "Essential Grammar in Use · 97; Advanced Grammar in Use (3rd ed.) · 28–29",
+    "goal": "Различать прямое дополнение и получателя.",
+    "explanation": [
+      "Некоторые глаголы допускают два дополнения: give/send/show/tell someone something. Альтернативная модель: give/send/show something to someone. Для buy/make/get часто for: buy someone a gift / buy a gift for someone.",
+      "Если объект — короткое местоимение it/them, естественна конструкция give it to me. Не все глаголы разрешают двойной объект: explain something to someone, describe something to someone.",
+      "Ask someone a question, ask someone for help, tell someone something и say something to someone имеют разные модели. Учите управление каждого глагола."
+    ],
+    "forms": [
+      {
+        "name": "Два объекта",
+        "pattern": "give + recipient + thing",
+        "examples": []
+      },
+      {
+        "name": "Предлог",
+        "pattern": "give + thing + to + recipient",
+        "examples": []
+      },
+      {
+        "name": "Для получателя",
+        "pattern": "buy + thing + for + recipient",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Send me the file.",
+        "ru": "Отправь мне файл."
+      },
+      {
+        "en": "Could you explain the rule to me?",
+        "ru": "Не могли бы вы объяснить мне правило?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Explain me the rule.",
+        "right": "Explain the rule to me.",
+        "why": "Explain не употребляется в обычной модели двух дополнений."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "recipient",
+        "translation": "получатель",
+        "example": "Check the recipient."
+      },
+      {
+        "word": "explain",
+        "translation": "объяснять",
+        "example": "Explain it to me."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Give it ___ me.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Местоимение it + to recipient."
+      },
+      {
+        "kind": "cloze",
+        "q": "Buy a gift ___ her.",
+        "options": [
+          "for"
+        ],
+        "correctIndex": 0,
+        "explanation": "Buy for."
+      },
+      {
+        "kind": "cloze",
+        "q": "Explain the rule ___ us.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Explain to."
+      },
+      {
+        "kind": "cloze",
+        "q": "Please ___ me the news. (tell/say)",
+        "options": [
+          "tell"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tell + person."
+      },
+      {
+        "q": "Правильно:",
+        "options": [
+          "She sent me the file.",
+          "She sent to me the file it.",
+          "She said me the file."
+        ],
+        "correctIndex": 0,
+        "explanation": "Send допускает два объекта."
+      },
+      {
+        "q": "Say используется как:",
+        "options": [
+          "say someone something",
+          "say to something someone",
+          "say something to someone"
+        ],
+        "correctIndex": 2,
+        "explanation": "Say + message + to."
+      },
+      {
+        "kind": "listening",
+        "q": "Что нужно отправить?",
+        "options": [
+          "Телефон",
+          "Файл",
+          "Подарок"
+        ],
+        "correctIndex": 1,
+        "explanation": "Send me the file.",
+        "audioText": "Could you send me the file before lunch?"
+      }
+    ],
+    "writingTask": "Напишите шесть просьб с give, send, buy, explain, tell и say.",
+    "modelAnswer": "Give me the keys. Send the file to me. Buy a gift for her. Explain the problem to me. Tell me the truth. Say hello to him."
+  },
+  "deep-infinitive-purpose": {
+    "level": "B1",
+    "title": "Цель и результат: to, for, so that, in order to",
+    "source": "English Grammar in Use (5th ed.) · 64–66; Advanced Grammar in Use (3rd ed.) · 81",
+    "goal": "Объяснять, зачем совершается действие.",
+    "explanation": [
+      "To + V1 часто обозначает цель: I called to confirm the date. For + noun или -ing может обозначать назначение предмета: a tool for cutting. Не ставьте for перед обычным инфинитивом цели.",
+      "So that + полноценное придаточное позволяет назвать другого исполнителя или модальность: I sent it early so that you could review it. In order to / so as to — более явные формальные выражения цели.",
+      "Чтобы выразить отрицательную цель, используйте in order not to / so as not to. Result clauses с so…that описывают фактическое следствие, а не намерение."
+    ],
+    "forms": [
+      {
+        "name": "Цель",
+        "pattern": "to/in order to + V1",
+        "examples": []
+      },
+      {
+        "name": "Цель с другим субъектом",
+        "pattern": "so that + subject + verb",
+        "examples": []
+      },
+      {
+        "name": "Назначение",
+        "pattern": "for + noun / V-ing",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I called to check the price.",
+        "ru": "Я позвонил, чтобы проверить цену."
+      },
+      {
+        "en": "I sent it early so that you could review it.",
+        "ru": "Я отправил это заранее, чтобы ты мог проверить."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I called for to confirm.",
+        "right": "I called to confirm.",
+        "why": "Цель выражается to-infinitive."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "purpose",
+        "translation": "цель",
+        "example": "For this purpose."
+      },
+      {
+        "word": "avoid",
+        "translation": "избегать",
+        "example": "To avoid delays."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I called ___ confirm the date.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Инфинитив цели."
+      },
+      {
+        "kind": "cloze",
+        "q": "A tool for ___. (cut)",
+        "options": [
+          "cutting"
+        ],
+        "correctIndex": 0,
+        "explanation": "For + -ing."
+      },
+      {
+        "kind": "cloze",
+        "q": "I sent it early so ___ you could check it.",
+        "options": [
+          "that"
+        ],
+        "correctIndex": 0,
+        "explanation": "So that + clause."
+      },
+      {
+        "kind": "cloze",
+        "q": "In order ___ to lose time. (чтобы не)",
+        "options": [
+          "not"
+        ],
+        "correctIndex": 0,
+        "explanation": "In order not to."
+      },
+      {
+        "q": "Назначение инструмента:",
+        "options": [
+          "a tool for to cut",
+          "a tool to cutting",
+          "a tool for cutting"
+        ],
+        "correctIndex": 2,
+        "explanation": "For + -ing."
+      },
+      {
+        "q": "Как выразить цель с другим исполнителем?",
+        "options": [
+          "to you read it",
+          "so that you can read it",
+          "for you can read it"
+        ],
+        "correctIndex": 1,
+        "explanation": "So that + subject."
+      },
+      {
+        "kind": "listening",
+        "q": "Зачем человек позвонил?",
+        "options": [
+          "Подтвердить дату",
+          "Отменить встречу",
+          "Спросить имя"
+        ],
+        "correctIndex": 0,
+        "explanation": "To confirm the date.",
+        "audioText": "I called to confirm the delivery date."
+      }
+    ],
+    "writingTask": "Объясните цели пяти повседневных действий.",
+    "modelAnswer": "I study to improve my English. I set reminders so that I don't forget tasks. I save copies in order not to lose data. I use a notebook for taking notes. I call clients to confirm details."
+  },
+  "deep-prepositions-position": {
+    "level": "B1",
+    "title": "Предлоги места и образа действия: above, below, between, among, by, with",
+    "source": "Essential Grammar in Use · 109–112; English Grammar in Use (5th ed.) · 123–128; Advanced Grammar in Use (3rd ed.) · 88–91",
+    "goal": "Различать расположение, инструмент, способ и исключение.",
+    "explanation": [
+      "Above/below обозначают более высокий/низкий уровень; over/under могут передавать вертикальное положение, покрытие или проход. Between — отношения отдельных элементов, among — внутри группы; between возможно и более чем с двумя чётко различимыми объектами.",
+      "By часто выражает способ: by train, by email, by hand; with — инструмент: cut with a knife. On foot — устойчивое исключение. By может также означать исполнителя в пассиве.",
+      "Except (for) исключает элемент; apart from может означать исключение или добавление в зависимости от контекста. Изучайте предлоги с конкретным смыслом, а не единственным переводом."
+    ],
+    "forms": [
+      {
+        "name": "Способ",
+        "pattern": "by + means",
+        "examples": []
+      },
+      {
+        "name": "Инструмент",
+        "pattern": "with + instrument",
+        "examples": []
+      },
+      {
+        "name": "Группа",
+        "pattern": "among + group / between + distinct items",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I sent it by email.",
+        "ru": "Я отправил это по электронной почте."
+      },
+      {
+        "en": "The keys are between the books.",
+        "ru": "Ключи между книгами."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I go to work by foot.",
+        "right": "I go to work on foot.",
+        "why": "Устойчивое on foot."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "among",
+        "translation": "среди",
+        "example": "Among friends."
+      },
+      {
+        "word": "except",
+        "translation": "кроме",
+        "example": "Everyone except Mia."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I travel ___ train.",
+        "options": [
+          "by"
+        ],
+        "correctIndex": 0,
+        "explanation": "By + transport."
+      },
+      {
+        "kind": "cloze",
+        "q": "Cut it ___ a knife.",
+        "options": [
+          "with"
+        ],
+        "correctIndex": 0,
+        "explanation": "With + tool."
+      },
+      {
+        "kind": "cloze",
+        "q": "I go there ___ foot.",
+        "options": [
+          "on"
+        ],
+        "correctIndex": 0,
+        "explanation": "On foot."
+      },
+      {
+        "kind": "cloze",
+        "q": "The key is ___ the two boxes. (между)",
+        "options": [
+          "between"
+        ],
+        "correctIndex": 0,
+        "explanation": "Between distinct objects."
+      },
+      {
+        "kind": "cloze",
+        "q": "She felt at home ___ friends. (среди)",
+        "options": [
+          "among"
+        ],
+        "correctIndex": 0,
+        "explanation": "Among a group."
+      },
+      {
+        "kind": "cloze",
+        "q": "Everyone ___ Leo was present. (кроме)",
+        "options": [
+          "except"
+        ],
+        "correctIndex": 0,
+        "explanation": "Except исключает."
+      },
+      {
+        "kind": "listening",
+        "q": "Каким способом отправили файл?",
+        "options": [
+          "Электронной почтой",
+          "Поездом",
+          "Почтой на бумаге"
+        ],
+        "correctIndex": 0,
+        "explanation": "By email.",
+        "audioText": "I sent the file by email yesterday."
+      }
+    ],
+    "writingTask": "Опишите расположение предметов дома и способ пяти действий.",
+    "modelAnswer": "The lamp is above the desk. The bag is under it. My keys are between two books. I travel by train. I write with a pen. I send files by email."
+  },
+  "deep-phrasal-in-out": {
+    "level": "B1",
+    "title": "Фразовые глаголы: in / out — участие, выход, поиск",
+    "source": "English Grammar in Use (5th ed.) · 138–139",
+    "goal": "Использовать распространённые сочетания in/out в диалогах.",
+    "explanation": [
+      "In часто связано с входом, включением или участием: come in, check in, fill in, join in. Out — выход, выявление или исчерпание: go out, find out, work out, run out of.",
+      "Значение частицы помогает запомнить, но не всегда выводится буквально. Work out может означать решить задачу, тренироваться или успешно сложиться. Find out — узнать новый факт.",
+      "Проверяйте разделяемость: fill the form in / fill it in; run out of time не разделяется. В американском варианте fill out a form также естественно."
+    ],
+    "forms": [
+      {
+        "name": "Заполнить",
+        "pattern": "fill in/out + form; fill it in/out",
+        "examples": []
+      },
+      {
+        "name": "Узнать",
+        "pattern": "find out + information / clause",
+        "examples": []
+      },
+      {
+        "name": "Исчерпать",
+        "pattern": "run out of + noun",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We've run out of time.",
+        "ru": "У нас закончилось время."
+      },
+      {
+        "en": "I'll find out what happened.",
+        "ru": "Я выясню, что произошло."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "We ran out time of.",
+        "right": "We ran out of time.",
+        "why": "Run out of — единое сочетание."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "check in",
+        "translation": "зарегистрироваться",
+        "example": "Check in at the hotel."
+      },
+      {
+        "word": "work out",
+        "translation": "решить / тренироваться",
+        "example": "We'll work it out."
+      },
+      {
+        "word": "run out of",
+        "translation": "исчерпать",
+        "example": "Run out of fuel."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "We ran out ___ time.",
+        "options": [
+          "of"
+        ],
+        "correctIndex": 0,
+        "explanation": "Run out of."
+      },
+      {
+        "kind": "cloze",
+        "q": "Please fill it ___. (форму; in)",
+        "options": [
+          "in"
+        ],
+        "correctIndex": 0,
+        "explanation": "Местоимение между глаголом и частицей."
+      },
+      {
+        "kind": "cloze",
+        "q": "Find ___ what happened.",
+        "options": [
+          "out"
+        ],
+        "correctIndex": 0,
+        "explanation": "Find out."
+      },
+      {
+        "q": "Зарегистрироваться в отеле:",
+        "options": [
+          "look in it",
+          "check in",
+          "check out of town"
+        ],
+        "correctIndex": 1,
+        "explanation": "Check in."
+      },
+      {
+        "q": "Work it out означает в контексте проблемы:",
+        "options": [
+          "решить её",
+          "выйти из дома",
+          "сдать багаж"
+        ],
+        "correctIndex": 0,
+        "explanation": "Work out."
+      },
+      {
+        "kind": "cloze",
+        "q": "We need to ___ in at the airport.",
+        "options": [
+          "check"
+        ],
+        "correctIndex": 0,
+        "explanation": "Check in."
+      },
+      {
+        "kind": "listening",
+        "q": "Что закончилось?",
+        "options": [
+          "Деньги",
+          "Время",
+          "Топливо"
+        ],
+        "correctIndex": 1,
+        "explanation": "Run out of time.",
+        "audioText": "We've run out of time, so let's continue tomorrow."
+      }
+    ],
+    "writingTask": "Составьте диалог о регистрации, форме и возникшей проблеме.",
+    "modelAnswer": "Let's check in. Please fill in this form. We've run out of time. I'll find out what's wrong, and we'll work it out."
+  },
+  "deep-phrasal-on-off": {
+    "level": "B1",
+    "title": "Фразовые глаголы: on / off — продолжение и прекращение",
+    "source": "English Grammar in Use (5th ed.) · 140–141",
+    "goal": "Управлять распространёнными глагольными сочетаниями в быту и на работе.",
+    "explanation": [
+      "On часто связано с продолжением или включением: carry on, go on, switch on, put on. Off — прекращение, удаление, отправление или отсрочка: switch off, take off, call off, put off.",
+      "Put off означает отложить, call off — отменить. Take off может означать снять одежду или взлететь; во втором смысле не требует объекта.",
+      "Switch it on/off, put it on, take it off — местоимение внутри разделяемой конструкции. Carry on with + noun или carry on + -ing."
+    ],
+    "forms": [
+      {
+        "name": "Продолжение",
+        "pattern": "carry on + V-ing / with + noun",
+        "examples": []
+      },
+      {
+        "name": "Отложить",
+        "pattern": "put + object + off",
+        "examples": []
+      },
+      {
+        "name": "Отменить",
+        "pattern": "call + object + off",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "They called off the meeting.",
+        "ru": "Они отменили встречу."
+      },
+      {
+        "en": "Please carry on working.",
+        "ru": "Пожалуйста, продолжайте работать."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Switch off it.",
+        "right": "Switch it off.",
+        "why": "Местоимение внутри."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "call off",
+        "translation": "отменить",
+        "example": "Call off the meeting."
+      },
+      {
+        "word": "put off",
+        "translation": "отложить",
+        "example": "Put off the decision."
+      },
+      {
+        "word": "carry on",
+        "translation": "продолжать",
+        "example": "Carry on working."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Switch it ___. (выключить)",
+        "options": [
+          "off"
+        ],
+        "correctIndex": 0,
+        "explanation": "Switch it off."
+      },
+      {
+        "kind": "cloze",
+        "q": "Carry on ___. (work)",
+        "options": [
+          "working"
+        ],
+        "correctIndex": 0,
+        "explanation": "Carry on + -ing."
+      },
+      {
+        "kind": "cloze",
+        "q": "Put the meeting ___. (отложить)",
+        "options": [
+          "off"
+        ],
+        "correctIndex": 0,
+        "explanation": "Put off."
+      },
+      {
+        "q": "Самолёт взлетел:",
+        "options": [
+          "The plane went on it.",
+          "The plane took off.",
+          "The plane put on."
+        ],
+        "correctIndex": 1,
+        "explanation": "Take off — взлететь."
+      },
+      {
+        "q": "Call off означает:",
+        "options": [
+          "отменить",
+          "отложить без отмены",
+          "включить"
+        ],
+        "correctIndex": 0,
+        "explanation": "Call off."
+      },
+      {
+        "kind": "cloze",
+        "q": "Please put ___ your coat. (наденьте)",
+        "options": [
+          "on"
+        ],
+        "correctIndex": 0,
+        "explanation": "Put on."
+      },
+      {
+        "kind": "listening",
+        "q": "Что произошло со встречей?",
+        "options": [
+          "Её перенесли на пять",
+          "Её отменили",
+          "Её продолжили"
+        ],
+        "correctIndex": 1,
+        "explanation": "Called off.",
+        "audioText": "They called off the meeting this morning."
+      }
+    ],
+    "writingTask": "Напишите пять рабочих и бытовых ситуаций с on/off.",
+    "modelAnswer": "Switch on the computer. Carry on working. Put off the decision until Friday. Call off the meeting if necessary. Switch it off before you leave."
+  },
+  "deep-phrasal-up-down": {
+    "level": "B2",
+    "title": "Фразовые глаголы: up / down — изменение, завершение, отказ",
+    "source": "English Grammar in Use (5th ed.) · 142–144",
+    "goal": "Применять устойчивые сочетания для описания процессов.",
+    "explanation": [
+      "Up может передавать рост, завершение или подготовку: speed up, set up, use up, bring up. Down — снижение, запись, отказ: slow down, write down, turn down, break down.",
+      "Give up значит отказаться от занятия или попытки; follow up — продолжить работу по ранее начатому вопросу; bring up — поднять тему, воспитать ребёнка. Значение не равно простому переводу частицы.",
+      "Turn down an offer — отклонить предложение, turn down the volume — уменьшить громкость. Set up a meeting — организовать встречу. Местоимение ставится внутри разделяемой конструкции."
+    ],
+    "forms": [
+      {
+        "name": "Организовать",
+        "pattern": "set up + meeting / set it up",
+        "examples": []
+      },
+      {
+        "name": "Снизить",
+        "pattern": "slow down / turn down",
+        "examples": []
+      },
+      {
+        "name": "Поднять тему",
+        "pattern": "bring up + issue",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "She turned down the offer.",
+        "ru": "Она отклонила предложение."
+      },
+      {
+        "en": "Let's set up a meeting.",
+        "ru": "Давай организуем встречу."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Write down it.",
+        "right": "Write it down.",
+        "why": "Местоимение внутри."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "follow up",
+        "translation": "уточнить дальнейший статус",
+        "example": "I'll follow up tomorrow."
+      },
+      {
+        "word": "set up",
+        "translation": "организовать",
+        "example": "Set up a call."
+      },
+      {
+        "word": "bring up",
+        "translation": "поднять тему",
+        "example": "Bring up the issue."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Write it ___. (записать)",
+        "options": [
+          "down"
+        ],
+        "correctIndex": 0,
+        "explanation": "Write down."
+      },
+      {
+        "kind": "cloze",
+        "q": "Set ___ a meeting.",
+        "options": [
+          "up"
+        ],
+        "correctIndex": 0,
+        "explanation": "Set up."
+      },
+      {
+        "kind": "cloze",
+        "q": "Don't give ___. (не сдавайся)",
+        "options": [
+          "up"
+        ],
+        "correctIndex": 0,
+        "explanation": "Give up."
+      },
+      {
+        "q": "Turn down an offer означает:",
+        "options": [
+          "отклонить",
+          "увеличить цену",
+          "подтвердить"
+        ],
+        "correctIndex": 0,
+        "explanation": "Turn down."
+      },
+      {
+        "q": "Bring up an issue означает:",
+        "options": [
+          "решить его автоматически",
+          "снизить цену",
+          "поднять вопрос"
+        ],
+        "correctIndex": 2,
+        "explanation": "Bring up."
+      },
+      {
+        "kind": "cloze",
+        "q": "Slow ___, please.",
+        "options": [
+          "down"
+        ],
+        "correctIndex": 0,
+        "explanation": "Slow down."
+      },
+      {
+        "kind": "listening",
+        "q": "Что отклонили?",
+        "options": [
+          "Предложение",
+          "Встречу",
+          "Билет"
+        ],
+        "correctIndex": 0,
+        "explanation": "Turned down the offer.",
+        "audioText": "She turned down the offer, but we can follow up next week."
+      }
+    ],
+    "writingTask": "Составьте рабочий диалог с set up, bring up, turn down, follow up, write down.",
+    "modelAnswer": "Let's set up a meeting. I'll bring up the issue and write down the key points. If they turn down the offer, I'll follow up next week."
+  },
+  "deep-phrasal-back-away": {
+    "level": "B2",
+    "title": "Фразовые глаголы: away / back и трёхсловные конструкции",
+    "source": "English Grammar in Use (5th ed.) · 145; Advanced Grammar in Use (3rd ed.) · 94",
+    "goal": "Использовать сочетания возвращения, удаления и устойчивые трёхсловные глаголы.",
+    "explanation": [
+      "Back часто обозначает возврат: come back, get back, call back, send back. Away — удаление или продолжение вдали: go away, throw away, put away.",
+      "Трёхсловные конструкции часто неразделяемы: put up with (терпеть), catch up with (догнать), look forward to (ждать с нетерпением), get away with (избежать последствий). После to в look forward to употребляется noun/-ing.",
+      "Get back to someone — связаться позже; get back from somewhere — вернуться. Не путайте return a file и return back (часто избыточно)."
+    ],
+    "forms": [
+      {
+        "name": "Ответить позже",
+        "pattern": "get back to + person",
+        "examples": []
+      },
+      {
+        "name": "Терпеть",
+        "pattern": "put up with + noun",
+        "examples": []
+      },
+      {
+        "name": "Ждать",
+        "pattern": "look forward to + V-ing",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I'll get back to you tomorrow.",
+        "ru": "Я свяжусь с вами завтра."
+      },
+      {
+        "en": "We need to catch up with the schedule.",
+        "ru": "Нам нужно наверстать график."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I look forward to meet you.",
+        "right": "I look forward to meeting you.",
+        "why": "To — предлог."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "call back",
+        "translation": "перезвонить",
+        "example": "I'll call back."
+      },
+      {
+        "word": "put up with",
+        "translation": "терпеть",
+        "example": "I can't put up with the noise."
+      },
+      {
+        "word": "catch up with",
+        "translation": "догнать",
+        "example": "Catch up with the schedule."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I'll get back ___ you.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Get back to."
+      },
+      {
+        "kind": "cloze",
+        "q": "Look forward to ___. (meet)",
+        "options": [
+          "meeting"
+        ],
+        "correctIndex": 0,
+        "explanation": "После предлога -ing."
+      },
+      {
+        "kind": "cloze",
+        "q": "Put up ___ the noise.",
+        "options": [
+          "with"
+        ],
+        "correctIndex": 0,
+        "explanation": "Put up with."
+      },
+      {
+        "kind": "cloze",
+        "q": "Send it ___. (обратно)",
+        "options": [
+          "back"
+        ],
+        "correctIndex": 0,
+        "explanation": "Send back."
+      },
+      {
+        "q": "Throw it away значит:",
+        "options": [
+          "выбросить",
+          "вернуть",
+          "подписать"
+        ],
+        "correctIndex": 0,
+        "explanation": "Throw away."
+      },
+      {
+        "q": "Catch up with the schedule значит:",
+        "options": [
+          "отменить его",
+          "начать раньше всегда",
+          "наверстать график"
+        ],
+        "correctIndex": 2,
+        "explanation": "Catch up with."
+      },
+      {
+        "kind": "listening",
+        "q": "Когда свяжутся с человеком?",
+        "options": [
+          "Через месяц",
+          "Завтра",
+          "Сегодня утром"
+        ],
+        "correctIndex": 1,
+        "explanation": "Get back to you tomorrow.",
+        "audioText": "I'll check the details and get back to you tomorrow."
+      }
+    ],
+    "writingTask": "Напишите пять реплик с трёхсловными и разделяемыми глаголами.",
+    "modelAnswer": "I'll get back to you. Please send it back. We need to catch up with the schedule. I can't put up with the noise. I look forward to hearing from you."
+  },
+  "deep-conjunctions": {
+    "level": "B1",
+    "title": "And, but, or, so, because, as, since: связь идей",
+    "source": "Essential Grammar in Use · 98; Advanced Grammar in Use (3rd ed.) · 79–82, 87",
+    "goal": "Соединять предложения с ясной логикой.",
+    "explanation": [
+      "And добавляет информацию, but противопоставляет, or предлагает альтернативу, so выражает следствие. Because вводит причину; не требуется одновременно because и so для одной связи.",
+      "As и since могут выражать причину, но имеют и временные значения. Because особенно ясно вводит новую причину. Since/as часто дают фоновое объяснение.",
+      "Перед союзом и после придаточного соблюдайте пунктуацию. Because + clause, because of + noun. However и therefore — связующие наречия, а не обычные союзы: разделяйте самостоятельные предложения точкой или точкой с запятой."
+    ],
+    "forms": [
+      {
+        "name": "Причина",
+        "pattern": "because + clause / because of + noun",
+        "examples": []
+      },
+      {
+        "name": "Следствие",
+        "pattern": "clause, so + clause",
+        "examples": []
+      },
+      {
+        "name": "Контраст",
+        "pattern": "clause, but + clause",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We stayed home because it was raining.",
+        "ru": "Мы остались дома, потому что шёл дождь."
+      },
+      {
+        "en": "The file was incomplete, so I called the client.",
+        "ru": "Файл был неполным, поэтому я позвонил клиенту."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Because it was late, so we left.",
+        "right": "Because it was late, we left.",
+        "why": "Не дублируйте одну причинно-следственную связь."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "therefore",
+        "translation": "следовательно",
+        "example": "Therefore, we waited."
+      },
+      {
+        "word": "however",
+        "translation": "однако",
+        "example": "However, it was expensive."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "We stayed home ___ it was raining.",
+        "options": [
+          "because"
+        ],
+        "correctIndex": 0,
+        "explanation": "Because + cause."
+      },
+      {
+        "kind": "cloze",
+        "q": "The file was missing, ___ I called.",
+        "options": [
+          "so"
+        ],
+        "correctIndex": 0,
+        "explanation": "Следствие."
+      },
+      {
+        "kind": "cloze",
+        "q": "Because ___ the rain, we stayed home.",
+        "options": [
+          "of"
+        ],
+        "correctIndex": 0,
+        "explanation": "Because of + noun."
+      },
+      {
+        "kind": "cloze",
+        "q": "I like tea, ___ I don't like coffee.",
+        "options": [
+          "but"
+        ],
+        "correctIndex": 0,
+        "explanation": "Контраст."
+      },
+      {
+        "q": "Выберите корректный вариант.",
+        "options": [
+          "It was late therefore we left без знака.",
+          "Because late so left.",
+          "It was late. Therefore, we left."
+        ],
+        "correctIndex": 2,
+        "explanation": "Therefore связывает самостоятельные мысли."
+      },
+      {
+        "q": "As в As it was late, we left означает:",
+        "options": [
+          "как прилагательное",
+          "поскольку",
+          "в то время как обязательно"
+        ],
+        "correctIndex": 1,
+        "explanation": "В контексте причина."
+      },
+      {
+        "kind": "listening",
+        "q": "Почему позвонили клиенту?",
+        "options": [
+          "Файл был неполным",
+          "Была хорошая погода",
+          "Клиент приехал"
+        ],
+        "correctIndex": 0,
+        "explanation": "Because the file was incomplete.",
+        "audioText": "The file was incomplete, so I called the client."
+      }
+    ],
+    "writingTask": "Объясните три причины и три следствия, используя разные союзы.",
+    "modelAnswer": "I study because I want to improve. The weather was bad, so we stayed home. Since the file was missing, I asked for a copy. The route is cheap, but it is slow."
+  },
+  "deep-like-as": {
+    "level": "B2",
+    "title": "Like, as, as if, as though: сравнение и роль",
+    "source": "English Grammar in Use (5th ed.) · 116–118",
+    "goal": "Различать сходство, функцию и впечатление.",
+    "explanation": [
+      "Like + noun обычно означает подобие: He speaks like a teacher. As + noun может обозначать реальную функцию: He works as a teacher.",
+      "As + clause может означать так, как: Do as I explained. В разговоре like тоже иногда присоединяет придаточное, но формальный текст предпочитает as.",
+      "As if/as though описывают впечатление: It looks as if it's going to rain. Прошедшая форма может подчёркивать нереальность: He talks as if he knew everything."
+    ],
+    "forms": [
+      {
+        "name": "Подобие",
+        "pattern": "like + noun",
+        "examples": []
+      },
+      {
+        "name": "Роль",
+        "pattern": "as + noun",
+        "examples": []
+      },
+      {
+        "name": "Впечатление",
+        "pattern": "as if/as though + clause",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "She works as a translator.",
+        "ru": "Она работает переводчиком."
+      },
+      {
+        "en": "He speaks as if he knew everything.",
+        "ru": "Он говорит так, будто знает всё."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I work like a manager. (должность)",
+        "right": "I work as a manager.",
+        "why": "As указывает реальную роль."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "role",
+        "translation": "роль",
+        "example": "In this role."
+      },
+      {
+        "word": "resemble",
+        "translation": "напоминать",
+        "example": "It resembles the old model."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "She works ___ a teacher. (должность)",
+        "options": [
+          "as"
+        ],
+        "correctIndex": 0,
+        "explanation": "As = в качестве."
+      },
+      {
+        "kind": "cloze",
+        "q": "It looks ___ a ship. (похоже на)",
+        "options": [
+          "like"
+        ],
+        "correctIndex": 0,
+        "explanation": "Like + noun."
+      },
+      {
+        "kind": "cloze",
+        "q": "Do ___ I explained.",
+        "options": [
+          "as"
+        ],
+        "correctIndex": 0,
+        "explanation": "As + clause."
+      },
+      {
+        "kind": "cloze",
+        "q": "He talks as ___ he knew everything.",
+        "options": [
+          "if"
+        ],
+        "correctIndex": 0,
+        "explanation": "As if."
+      },
+      {
+        "q": "Реальная должность:",
+        "options": [
+          "work as if a driver",
+          "work as a driver",
+          "work like a driver"
+        ],
+        "correctIndex": 1,
+        "explanation": "As + role."
+      },
+      {
+        "q": "Like a teacher обозначает:",
+        "options": [
+          "сходство с учителем",
+          "обязательно профессию",
+          "отрицание"
+        ],
+        "correctIndex": 0,
+        "explanation": "Like выражает подобие."
+      },
+      {
+        "kind": "listening",
+        "q": "Кем работает человек?",
+        "options": [
+          "Учителем",
+          "Инженером",
+          "Переводчиком"
+        ],
+        "correctIndex": 2,
+        "explanation": "As a translator.",
+        "audioText": "She works as a translator for an international company."
+      }
+    ],
+    "writingTask": "Опишите две должности, два сравнения и два впечатления.",
+    "modelAnswer": "I work as a logistics coordinator. She works as a teacher. He looks like his brother. It sounds like a good idea. It looks as if it's going to rain."
+  },
+  "deep-advanced-condition": {
+    "level": "C1",
+    "title": "Условные конструкции без if: should, were, had; otherwise, supposing",
+    "source": "Advanced Grammar in Use (3rd ed.) · 83–86",
+    "goal": "Использовать формальные и подразумеваемые условия.",
+    "explanation": [
+      "В формальном английском некоторые условия допускают инверсию без if: Should you need help = If you should need help; Had we known = If we had known; Were it not for… = If it were not for….",
+      "Otherwise обозначает последствия невыполненного условия: Confirm by noon; otherwise, the booking may be lost. But for + noun выражает исключённое обстоятельство: But for your help, we would have failed.",
+      "Suppose/supposing и imagine вводят гипотезу. Не смешивайте реальную вероятность, нереальное настоящее и контрфактическое прошлое."
+    ],
+    "forms": [
+      {
+        "name": "Будущее условие",
+        "pattern": "Should + subject + V1",
+        "examples": []
+      },
+      {
+        "name": "Прошлое условие",
+        "pattern": "Had + subject + V3",
+        "examples": []
+      },
+      {
+        "name": "Нереальное условие",
+        "pattern": "Were + subject + to-infinitive / complement",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Should you need assistance, contact us.",
+        "ru": "Если вам потребуется помощь, свяжитесь с нами."
+      },
+      {
+        "en": "Had we known, we would have acted sooner.",
+        "ru": "Если бы мы знали, мы действовали бы раньше."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Had we knew, we would have acted.",
+        "right": "Had we known, we would have acted.",
+        "why": "Had + V3."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "otherwise",
+        "translation": "иначе",
+        "example": "Reply now; otherwise, we may miss the deadline."
+      },
+      {
+        "word": "supposing",
+        "translation": "предположим",
+        "example": "Supposing it rains?"
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Should you ___ help, call us. (need)",
+        "options": [
+          "need"
+        ],
+        "correctIndex": 0,
+        "explanation": "Should + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "Had we ___ earlier… (know)",
+        "options": [
+          "known"
+        ],
+        "correctIndex": 0,
+        "explanation": "Had + V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ it not for your help… (Were/Was)",
+        "options": [
+          "were"
+        ],
+        "correctIndex": 0,
+        "explanation": "Формальная условная инверсия."
+      },
+      {
+        "kind": "cloze",
+        "q": "Confirm today; ___, we may lose the booking.",
+        "options": [
+          "otherwise"
+        ],
+        "correctIndex": 0,
+        "explanation": "Иначе."
+      },
+      {
+        "q": "Эквивалент If I had known:",
+        "options": [
+          "Did I had known",
+          "Have I knew",
+          "Had I known"
+        ],
+        "correctIndex": 2,
+        "explanation": "Инверсия had."
+      },
+      {
+        "q": "But for your help означает:",
+        "options": [
+          "помощь после срока",
+          "если бы не твоя помощь",
+          "из-за твоей помощи всегда"
+        ],
+        "correctIndex": 1,
+        "explanation": "But for задаёт контрфактическое условие."
+      },
+      {
+        "kind": "listening",
+        "q": "При каком условии нужно обратиться?",
+        "options": [
+          "Если понадобится помощь",
+          "Если помощь не нужна",
+          "Если уже отправили файл"
+        ],
+        "correctIndex": 0,
+        "explanation": "Should you need assistance.",
+        "audioText": "Should you need assistance, please contact us."
+      }
+    ],
+    "writingTask": "Перепишите три условия без if и одну фразу с otherwise.",
+    "modelAnswer": "Should you need more information, let me know. Had we checked earlier, we would have avoided the problem. Were it not for the delay, we would be ready. Confirm today; otherwise, we may miss the deadline."
+  },
+  "deep-advanced-adjectives": {
+    "level": "C1",
+    "title": "Gradable / non-gradable: very, absolutely, completely, quite",
+    "source": "Advanced Grammar in Use (3rd ed.) · 67–73",
+    "goal": "Выбирать усилители и точные характеристики.",
+    "explanation": [
+      "Gradable adjectives описывают шкалу: cold, expensive, difficult — very cold, slightly expensive. Некоторые extreme или абсолютные прилагательные предпочитают absolutely/completely: absolutely freezing, completely full.",
+      "Это не жёсткое правило без исключений: quite может означать умеренную степень или полное совпадение в зависимости от прилагательного и варианта английского. Absolutely excellent — естественно; very excellent менее обычно.",
+      "Adjective complements различаются: eager to learn, aware of the issue, certain that it works, unsure whether it works. Учите значение вместе с последующей конструкцией."
+    ],
+    "forms": [
+      {
+        "name": "Шкала",
+        "pattern": "very/slightly + gradable adjective",
+        "examples": []
+      },
+      {
+        "name": "Крайняя степень",
+        "pattern": "absolutely/completely + adjective",
+        "examples": []
+      },
+      {
+        "name": "Дополнение",
+        "pattern": "adjective + to / preposition / that-clause",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The room was absolutely freezing.",
+        "ru": "В комнате было ужасно холодно."
+      },
+      {
+        "en": "I'm aware of the issue.",
+        "ru": "Я знаю об этой проблеме."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I'm aware to the issue.",
+        "right": "I'm aware of the issue.",
+        "why": "Aware of."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "eager",
+        "translation": "стремящийся",
+        "example": "Eager to learn."
+      },
+      {
+        "word": "exhausted",
+        "translation": "измотанный",
+        "example": "Absolutely exhausted."
+      },
+      {
+        "word": "aware",
+        "translation": "осведомлённый",
+        "example": "Aware of the risk."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I'm aware ___ the problem.",
+        "options": [
+          "of"
+        ],
+        "correctIndex": 0,
+        "explanation": "Aware of."
+      },
+      {
+        "kind": "cloze",
+        "q": "She's eager ___ learn.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Eager to."
+      },
+      {
+        "kind": "cloze",
+        "q": "The tank is completely ___. (полный)",
+        "options": [
+          "full"
+        ],
+        "correctIndex": 0,
+        "explanation": "Completely full."
+      },
+      {
+        "q": "Естественное усиление:",
+        "options": [
+          "slightly freezing в нейтральном смысле",
+          "much freezing",
+          "absolutely freezing"
+        ],
+        "correctIndex": 2,
+        "explanation": "Extreme adjective."
+      },
+      {
+        "q": "Unsure whether вводит:",
+        "options": [
+          "точное время",
+          "неуверенность в альтернативе",
+          "приказ"
+        ],
+        "correctIndex": 1,
+        "explanation": "Whether + clause."
+      },
+      {
+        "q": "Slightly more expensive означает:",
+        "options": [
+          "немного дороже",
+          "крайне дёшево",
+          "точно бесплатно"
+        ],
+        "correctIndex": 0,
+        "explanation": "Slightly ослабляет сравнительную степень."
+      },
+      {
+        "kind": "listening",
+        "q": "Насколько устал человек?",
+        "options": [
+          "Немного",
+          "Совсем не устал",
+          "Очень сильно"
+        ],
+        "correctIndex": 2,
+        "explanation": "Absolutely exhausted.",
+        "audioText": "I'm absolutely exhausted after that journey."
+      }
+    ],
+    "writingTask": "Опишите пять ситуаций с разными степенями и дополнениями прилагательных.",
+    "modelAnswer": "The task is quite difficult. I'm extremely tired. The room is completely full. I'm aware of the risk. I'm eager to improve and unsure whether the new method will work."
+  },
+  "deep-advanced-it-there": {
+    "level": "C1",
+    "title": "There и it: введение новой информации и предварительное подлежащее",
+    "source": "Advanced Grammar in Use (3rd ed.) · 95–97; English Grammar in Use (5th ed.) · 84",
+    "goal": "Строить длинные предложения естественно.",
+    "explanation": [
+      "Existential there вводит новую информацию: There appears to be a problem. Согласование в формальном тексте следует за существительным: There are several issues. There have been delays.",
+      "Anticipatory it позволяет вынести длинное подлежащее вправо: It is difficult to explain the issue; It seems that we missed a detail. It не обозначает предмет в этих конструкциях.",
+      "Object it может предварять дополнение: I find it difficult to concentrate. We consider it essential that the figures be verified. Не удаляйте it механически."
+    ],
+    "forms": [
+      {
+        "name": "Наличие",
+        "pattern": "there + be/seem/appear + noun",
+        "examples": []
+      },
+      {
+        "name": "Предварительное подлежащее",
+        "pattern": "it + be + adjective + to/that-clause",
+        "examples": []
+      },
+      {
+        "name": "Предварительное дополнение",
+        "pattern": "find/consider + it + adjective + clause",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "There seems to be a mistake.",
+        "ru": "Похоже, есть ошибка."
+      },
+      {
+        "en": "I find it hard to concentrate.",
+        "ru": "Мне трудно сосредоточиться."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I find difficult to concentrate.",
+        "right": "I find it difficult to concentrate.",
+        "why": "Предварительное дополнение it."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "appear",
+        "translation": "казаться",
+        "example": "There appears to be an issue."
+      },
+      {
+        "word": "concentrate",
+        "translation": "сосредоточиться",
+        "example": "I need to concentrate."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "There ___ several delays. (present be)",
+        "options": [
+          "are"
+        ],
+        "correctIndex": 0,
+        "explanation": "Plural noun."
+      },
+      {
+        "kind": "cloze",
+        "q": "There appears ___ be a mistake.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Appear to be."
+      },
+      {
+        "kind": "cloze",
+        "q": "I find ___ difficult to concentrate.",
+        "options": [
+          "it"
+        ],
+        "correctIndex": 0,
+        "explanation": "Предварительное дополнение."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ is important to check the details.",
+        "options": [
+          "it"
+        ],
+        "correctIndex": 0,
+        "explanation": "Anticipatory it."
+      },
+      {
+        "q": "Выберите естественный вариант.",
+        "options": [
+          "It seems that we missed a detail.",
+          "There seems that we missed a detail.",
+          "Seems it missed."
+        ],
+        "correctIndex": 0,
+        "explanation": "It seems that."
+      },
+      {
+        "q": "There have been delays означает:",
+        "options": [
+          "задержек не было",
+          "там есть один конкретный предмет",
+          "были задержки"
+        ],
+        "correctIndex": 2,
+        "explanation": "There + Perfect."
+      },
+      {
+        "kind": "listening",
+        "q": "В чём проблема?",
+        "options": [
+          "Нет ни одной проблемы",
+          "Похоже, есть ошибка",
+          "Всё подтверждено"
+        ],
+        "correctIndex": 1,
+        "explanation": "There seems to be a mistake.",
+        "audioText": "There seems to be a mistake in the final invoice."
+      }
+    ],
+    "writingTask": "Напишите формальное сообщение, используя there appears, it seems, find it и consider it.",
+    "modelAnswer": "There appears to be a discrepancy. It seems that the figures differ. I find it difficult to confirm the reason. We consider it essential to review the original documents."
+  },
+  "deep-discourse": {
+    "level": "C2",
+    "title": "Организация информации: тема, рема, связность, контраст",
+    "source": "Advanced Grammar in Use (3rd ed.) · 87, 95–100",
+    "goal": "Строить связное высказывание, в котором каждая фраза развивает предыдущую.",
+    "explanation": [
+      "Тема предложения — то, о чём говорится; новая информация обычно следует дальше. Пассив, there и cleft-конструкции помогают перестроить порядок, чтобы связать предложение с предыдущим контекстом.",
+      "Союзы и связующие наречия выражают отношения: nevertheless — уступка, consequently — следствие, in contrast — противопоставление, for instance — пример. Не вставляйте их только ради формальности.",
+      "В длинном тексте повторяйте ключевое слово там, где замена местоимением создаёт неоднозначность. Сначала утверждение, затем основание, ограничение и вывод; порядок может меняться в зависимости от жанра."
+    ],
+    "forms": [
+      {
+        "name": "Причина и вывод",
+        "pattern": "claim → evidence → qualification → conclusion",
+        "examples": []
+      },
+      {
+        "name": "Связь",
+        "pattern": "known information → new information",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The first option is cheaper. Its main drawback is the longer transit time.",
+        "ru": "Первый вариант дешевле. Его главный недостаток — более долгий срок доставки."
+      },
+      {
+        "en": "The estimate is preliminary. Nevertheless, it provides a useful starting point.",
+        "ru": "Расчёт предварительный. Тем не менее он даёт полезную отправную точку."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The supplier contacted the driver after he changed the date. (неясно кто)",
+        "right": "After the supplier changed the date, the supplier contacted the driver.",
+        "why": "Уточняйте референт, когда местоимение двусмысленно."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "nevertheless",
+        "translation": "тем не менее",
+        "example": "Nevertheless, we proceeded."
+      },
+      {
+        "word": "consequently",
+        "translation": "следовательно",
+        "example": "Consequently, the cost increased."
+      },
+      {
+        "word": "qualification",
+        "translation": "оговорка",
+        "example": "A necessary qualification."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "The road was closed; ___, the trip took longer. (consequently/nevertheless)",
+        "options": [
+          "consequently"
+        ],
+        "correctIndex": 0,
+        "explanation": "Следствие."
+      },
+      {
+        "kind": "cloze",
+        "q": "It is expensive. ___, it may be worth it. (nevertheless/consequently)",
+        "options": [
+          "nevertheless"
+        ],
+        "correctIndex": 0,
+        "explanation": "Уступка."
+      },
+      {
+        "kind": "cloze",
+        "q": "For ___, consider road freight. (например)",
+        "options": [
+          "instance"
+        ],
+        "correctIndex": 0,
+        "explanation": "For instance."
+      },
+      {
+        "q": "Что делает пассив в связанном тексте?",
+        "options": [
+          "может сохранить тему предыдущего предложения",
+          "всегда запрещает исполнителя",
+          "всегда означает прошлое"
+        ],
+        "correctIndex": 0,
+        "explanation": "Пассив меняет фокус."
+      },
+      {
+        "q": "Что лучше при двусмысленности he?",
+        "options": [
+          "добавить ещё одно he",
+          "удалить подлежащее",
+          "повторить имя или уточнить исполнителя"
+        ],
+        "correctIndex": 2,
+        "explanation": "Ясный референт."
+      },
+      {
+        "q": "Nevertheless выражает:",
+        "options": [
+          "добавление всегда",
+          "уступку",
+          "точный срок"
+        ],
+        "correctIndex": 1,
+        "explanation": "Контраст с ожидаемым."
+      },
+      {
+        "kind": "listening",
+        "q": "Какова позиция говорящего?",
+        "options": [
+          "Расчёт предварительный, но полезен",
+          "Расчёт окончательный",
+          "Расчёт бесполезен"
+        ],
+        "correctIndex": 0,
+        "explanation": "Nevertheless.",
+        "audioText": "The estimate is preliminary. Nevertheless, it provides a useful starting point."
+      }
+    ],
+    "writingTask": "Напишите 120 слов с аргументом, доказательством, оговоркой и выводом. Самостоятельно проверьте референты и переходы.",
+    "modelAnswer": "The faster route appears attractive because it reduces transit time. Nevertheless, its price is higher and the estimate is preliminary. The cheaper route may be appropriate if the deadline is flexible. Consequently, the decision should depend on confirmed costs and the actual delivery deadline. I recommend requesting written confirmation before making a commitment."
+  },
+  "deep-advanced-reporting": {
+    "level": "C1",
+    "title": "Reporting: выбор времени, that/wh-clause, модальные глаголы",
+    "source": "Advanced Grammar in Use (3rd ed.) · 32–38; English Grammar in Use (5th ed.) · 47–48",
+    "goal": "Точно передавать чужую речь, сохраняя время и степень уверенности.",
+    "explanation": [
+      "Backshift часто переносит present в past и past в past perfect после reporting verb в прошлом. Но если факт всё ещё актуален, настоящее может сохраняться: She said she lives in Paris (если это актуально).",
+      "Wh-clause внутри сообщения имеет порядок утверждения: He asked where the office was. Yes/no вопросы вводятся if/whether. Команды передаются ask/tell + object + to-infinitive.",
+      "Модальные формы меняются по контексту: will → would, can → could; must необходимости иногда → had to, но must может сохраняться при выводе или актуальном требовании. В пересказе точно отмечайте источник и не превращайте мнение в факт."
+    ],
+    "forms": [
+      {
+        "name": "Пересказ",
+        "pattern": "reporting verb + that + clause",
+        "examples": []
+      },
+      {
+        "name": "Вопрос",
+        "pattern": "ask + wh-word/if + subject + verb",
+        "examples": []
+      },
+      {
+        "name": "Команда",
+        "pattern": "tell/ask + object + to + V1",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "She said she would call later.",
+        "ru": "Она сказала, что позвонит позже."
+      },
+      {
+        "en": "He asked whether we had checked the invoice.",
+        "ru": "Он спросил, проверили ли мы счёт."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "He asked where was the office.",
+        "right": "He asked where the office was.",
+        "why": "Вложенный вопрос без инверсии."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "claim",
+        "translation": "утверждать",
+        "example": "He claims that it is true."
+      },
+      {
+        "word": "acknowledge",
+        "translation": "признавать",
+        "example": "She acknowledged the error."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "She said she ___ call later. (future in past)",
+        "options": [
+          "would"
+        ],
+        "correctIndex": 0,
+        "explanation": "Will → would."
+      },
+      {
+        "kind": "cloze",
+        "q": "He asked where the office ___. (past be)",
+        "options": [
+          "was"
+        ],
+        "correctIndex": 0,
+        "explanation": "Порядок утверждения."
+      },
+      {
+        "kind": "cloze",
+        "q": "They told us ___ wait.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tell + object + to."
+      },
+      {
+        "kind": "cloze",
+        "q": "She asked ___ we were ready. (ли; whether)",
+        "options": [
+          "whether"
+        ],
+        "correctIndex": 0,
+        "explanation": "Вложенный yes/no question."
+      },
+      {
+        "q": "Backshift всегда обязателен?",
+        "options": [
+          "да, без исключений",
+          "только после существительного",
+          "нет, зависит от актуальности и контекста"
+        ],
+        "correctIndex": 2,
+        "explanation": "Сохраняйте смысл."
+      },
+      {
+        "q": "Как передать запрет?",
+        "options": [
+          "He asked we not entered.",
+          "He told us not to enter.",
+          "He told us don't enter."
+        ],
+        "correctIndex": 1,
+        "explanation": "Not to + V1."
+      },
+      {
+        "kind": "listening",
+        "q": "Что спросил собеседник?",
+        "options": [
+          "Проверили ли счёт",
+          "Где телефон",
+          "Когда поезд уходит"
+        ],
+        "correctIndex": 0,
+        "explanation": "Whether we had checked.",
+        "audioText": "He asked whether we had checked the invoice."
+      }
+    ],
+    "writingTask": "Перескажите пять реплик из деловой встречи и отделите утверждения от подтверждённых фактов.",
+    "modelAnswer": "She said the price was preliminary. He asked whether we had checked the invoice. They told us not to sign yet. The supplier claimed that the goods were ready, but we still need confirmation."
   }
 }
