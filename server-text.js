@@ -17,6 +17,7 @@ const SUPABASE_URL = String(process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const TELEGRAM_CLIENT_ID = process.env.TELEGRAM_CLIENT_ID || '';
 const TELEGRAM_CLIENT_SECRET = process.env.TELEGRAM_CLIENT_SECRET || '';
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const DB_READY = Boolean(SUPABASE_URL && SUPABASE_SECRET_KEY);
 const TELEGRAM_READY = Boolean(TELEGRAM_CLIENT_ID && TELEGRAM_CLIENT_SECRET && SESSION_SECRET);
 
@@ -253,8 +254,87 @@ app.post('/api/auth/login', authLimiter, async function (req, res) {
   }
 });
 
+app.post('/api/auth/password-reset/request', authLimiter, async function (req, res) {
+  try {
+    if (!requireDatabase(res)) return;
+    if (!TELEGRAM_BOT_TOKEN) return res.status(503).json({ ok:false, error:'Восстановление через Telegram пока не настроено.' });
+    const username = normalizeUsername(req.body.username);
+    if (!/^[a-z0-9._-]{3,24}$/.test(username)) {
+      return res.status(400).json({ ok:false, error:'Проверьте логин.' });
+    }
+    const credentials = await dbRequest('auth_credentials?username=eq.' + encodeURIComponent(username) + '&select=user_id');
+    const credential = Array.isArray(credentials) ? credentials[0] : null;
+    const genericMessage = 'Если аккаунт существует и Telegram привязан, инструкция отправлена.';
+    if (!credential) return res.json({ ok:true, message:genericMessage });
+    const profile = await getProfile(credential.user_id);
+    if (!profile || !profile.telegram_id) return res.json({ ok:true, message:genericMessage });
+    const now = new Date();
+    await dbRequest('password_reset_tokens?user_id=eq.' + encodeURIComponent(credential.user_id) + '&used_at=is.null', {
+      method:'PATCH', body:{ used_at:now.toISOString() }, prefer:'return=minimal'
+    });
+    const token = randomString(32);
+    const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+    await dbRequest('password_reset_tokens', {
+      method:'POST',
+      body:{
+        user_id:credential.user_id,
+        token_hash:tokenHash,
+        expires_at:new Date(now.getTime() + 15 * 60 * 1000).toISOString()
+      },
+      prefer:'return=minimal'
+    });
+    const resetUrl = getBaseUrl(req) + '/?reset=' + encodeURIComponent(token);
+    const telegramResponse = await fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json' },
+      body:JSON.stringify({
+        chat_id:profile.telegram_id,
+        text:'Ссылка для смены пароля English Study. Она действует 15 минут и может быть использована один раз.',
+        reply_markup:{ inline_keyboard:[[{ text:'Изменить пароль', url:resetUrl }]] }
+      }),
+      signal:AbortSignal.timeout(15000)
+    });
+    const telegramResult = await telegramResponse.json().catch(function(){ return {}; });
+    if (!telegramResponse.ok || !telegramResult.ok) throw new Error('Telegram could not deliver password reset message');
+    res.json({ ok:true, message:genericMessage });
+  } catch (error) {
+    console.error('[password-reset-request]', error.message);
+    res.status(503).json({ ok:false, error:'Не удалось отправить ссылку. Проверьте привязку Telegram и попробуйте позже.' });
+  }
+});
+app.post('/api/auth/password-reset/complete', authLimiter, async function (req, res) {
+  try {
+    if (!requireDatabase(res)) return;
+    const token = String(req.body.token || '');
+    const newPassword = String(req.body.newPassword || '');
+    if (newPassword.length < 10 || newPassword.length > 128) {
+      return res.status(400).json({ ok:false, error:'Пароль должен содержать от 10 до 128 символов.' });
+    }
+    if (token.length < 20 || token.length > 200) {
+      return res.status(400).json({ ok:false, error:'Ссылка недействительна или срок её действия истёк.' });
+    }
+    const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+    const rows = await dbRequest('password_reset_tokens?token_hash=eq.' + encodeURIComponent(tokenHash) +
+      '&used_at=is.null&expires_at=gt.' + encodeURIComponent(new Date().toISOString()) + '&select=id,user_id');
+    const reset = Array.isArray(rows) ? rows[0] : null;
+    if (!reset) return res.status(400).json({ ok:false, error:'Ссылка недействительна или срок её действия истёк.' });
+    await dbRequest('auth_credentials?user_id=eq.' + encodeURIComponent(reset.user_id), {
+      method:'PATCH',
+      body:{ password_hash:makePasswordHash(newPassword), updated_at:new Date().toISOString() },
+      prefer:'return=minimal'
+    });
+    await dbRequest('password_reset_tokens?id=eq.' + encodeURIComponent(reset.id), {
+      method:'PATCH', body:{ used_at:new Date().toISOString() }, prefer:'return=minimal'
+    });
+    res.json({ ok:true });
+  } catch (error) {
+    console.error('[password-reset-complete]', error.message);
+    res.status(503).json({ ok:false, error:'Не удалось изменить пароль. Попробуйте запросить новую ссылку.' });
+  }
+});
+
 app.get('/api/config', function (req, res) {
-  res.json({ ok: true, databaseReady: DB_READY, authReady: DB_READY && Boolean(SESSION_SECRET), telegramReady: TELEGRAM_READY, appName: 'English Study' });
+  res.json({ ok: true, databaseReady: DB_READY, authReady: DB_READY && Boolean(SESSION_SECRET), telegramReady: TELEGRAM_READY, telegramBotReady: Boolean(TELEGRAM_BOT_TOKEN), appName: 'English Study' });
 });
 app.get(['/auth/telegram/start', '/auth/telegram/link'], requireSession, function (req, res) {
   if (!TELEGRAM_READY) return res.status(503).send('Привязка Telegram временно недоступна.');
