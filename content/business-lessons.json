@@ -1,0 +1,239 @@
+{
+  "business-email-client": {
+    "id": "business-email-client",
+    "level": "B1",
+    "title": "Writing an email to a client",
+    "goal": "Write a concise, professional email: clarify the request, communicate the next step and close politely.",
+    "theory": [
+      "Деловое письмо строится вокруг одной цели. В теме письма укажите предмет обращения, а в первом предложении — контекст.",
+      "Используйте нейтрально-вежливые формулировки: I’m writing to…; Could you please…; Please find attached…; I’ll get back to you by…",
+      "В конце зафиксируйте следующий шаг и срок. Избегайте разговорных сокращений и слишком прямых требований."
+    ],
+    "examples": [
+      {
+        "en": "I’m writing to follow up on our quotation.",
+        "ru": "Пишу, чтобы уточнить статус нашего коммерческого предложения."
+      },
+      {
+        "en": "Could you please confirm the delivery address?",
+        "ru": "Не могли бы вы подтвердить адрес доставки?"
+      },
+      {
+        "en": "I’ll get back to you by the end of the day.",
+        "ru": "Я вернусь к вам с ответом до конца дня."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "quotation",
+        "translation": "коммерческое предложение / расчёт цены",
+        "example": "Please find our quotation attached."
+      },
+      {
+        "word": "follow up",
+        "translation": "вернуться к вопросу; уточнить",
+        "example": "I’m following up on your request."
+      },
+      {
+        "word": "lead time",
+        "translation": "срок выполнения / поставки",
+        "example": "The lead time is approximately 18 days."
+      },
+      {
+        "word": "availability",
+        "translation": "наличие; доступность",
+        "example": "Please confirm product availability."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Choose the most professional opening.",
+        "options": [
+          "Hey, what’s up?",
+          "I’m writing regarding your recent enquiry.",
+          "I want this information now."
+        ],
+        "correctIndex": 1,
+        "explanation": "I’m writing regarding… — нейтральное профессиональное начало."
+      },
+      {
+        "q": "How do you politely request confirmation?",
+        "options": [
+          "Confirm it.",
+          "You must confirm.",
+          "Could you please confirm the details?"
+        ],
+        "correctIndex": 2,
+        "explanation": "Could you please… смягчает просьбу и звучит профессионально."
+      },
+      {
+        "q": "Choose the best closing sentence.",
+        "options": [
+          "Answer me soon.",
+          "I look forward to hearing from you.",
+          "That’s it."
+        ],
+        "correctIndex": 1,
+        "explanation": "I look forward to hearing from you — стандартное вежливое завершение."
+      }
+    ]
+  },
+  "business-negotiations": {
+    "id": "business-negotiations",
+    "level": "B2",
+    "title": "Negotiations vocabulary and phrases",
+    "goal": "State your position, make a counteroffer and agree on clear terms.",
+    "theory": [
+      "Переговоры — это не только цена. Обсуждайте условия, сроки, объём, ответственность и компромисс.",
+      "Для позиции используйте From our perspective…; For us, the key issue is… Для встречного предложения — Would you be open to…?; Could we meet halfway?",
+      "Подводите итог конкретно: So, we’ve agreed that…; I’ll send a revised proposal by…"
+    ],
+    "examples": [
+      {
+        "en": "Would you be open to a 5% reduction for a larger order?",
+        "ru": "Вы готовы рассмотреть скидку 5% при большем объёме заказа?"
+      },
+      {
+        "en": "The proposed lead time is difficult for us to accommodate.",
+        "ru": "Нам сложно уложиться в предложенный срок поставки."
+      },
+      {
+        "en": "Could we meet halfway on the payment terms?",
+        "ru": "Можем ли мы найти компромисс по условиям оплаты?"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "counteroffer",
+        "translation": "встречное предложение",
+        "example": "We would like to make a counteroffer."
+      },
+      {
+        "word": "concession",
+        "translation": "уступка",
+        "example": "Any concession would depend on the order volume."
+      },
+      {
+        "word": "terms and conditions",
+        "translation": "условия договора",
+        "example": "Let’s clarify the terms and conditions."
+      },
+      {
+        "word": "mutually beneficial",
+        "translation": "взаимовыгодный",
+        "example": "We are looking for a mutually beneficial agreement."
+      }
+    ],
+    "practice": [
+      {
+        "q": "You disagree diplomatically. Choose the best phrase.",
+        "options": [
+          "That’s nonsense.",
+          "I see your point; however, we have a different view.",
+          "You are wrong."
+        ],
+        "correctIndex": 1,
+        "explanation": "I see your point; however… признаёт позицию партнёра и корректно вводит возражение."
+      },
+      {
+        "q": "What is a counteroffer?",
+        "options": [
+          "A revised proposal in response to an offer",
+          "A final invoice",
+          "A meeting summary"
+        ],
+        "correctIndex": 0,
+        "explanation": "Counteroffer — встречное предложение с изменёнными условиями."
+      },
+      {
+        "q": "Complete: We could offer a discount, ___ the order volume.",
+        "options": [
+          "provided that",
+          "despite",
+          "unless of"
+        ],
+        "correctIndex": 0,
+        "explanation": "Provided that означает «при условии, что»."
+      }
+    ]
+  },
+  "business-presentation": {
+    "id": "business-presentation",
+    "level": "B2",
+    "title": "Delivering a business presentation",
+    "goal": "Structure a short presentation, signpost key points and handle questions.",
+    "theory": [
+      "Начните с цели и структуры: Today I’d like to…; I’ll focus on three key points.",
+      "Используйте связки, чтобы аудитория следовала за мыслью: Let’s move on to…; This brings me to…; To sum up…",
+      "На вопросы отвечайте спокойно: That’s a good question. Let me clarify…; I’ll come back to that point."
+    ],
+    "examples": [
+      {
+        "en": "Today I’d like to walk you through our proposal.",
+        "ru": "Сегодня я хотел бы подробно представить наше предложение."
+      },
+      {
+        "en": "Let’s move on to the delivery schedule.",
+        "ru": "Перейдём к графику поставки."
+      },
+      {
+        "en": "To sum up, we recommend the second option.",
+        "ru": "Подводя итог, мы рекомендуем второй вариант."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "key takeaway",
+        "translation": "главный вывод",
+        "example": "The key takeaway is that costs are decreasing."
+      },
+      {
+        "word": "outline",
+        "translation": "кратко изложить; план",
+        "example": "I’ll outline the next steps."
+      },
+      {
+        "word": "evidence",
+        "translation": "доказательства; данные",
+        "example": "The data provides evidence for this approach."
+      },
+      {
+        "word": "agenda",
+        "translation": "повестка",
+        "example": "Here is today’s agenda."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Choose a clear signpost to introduce the next topic.",
+        "options": [
+          "Anyway, whatever.",
+          "Let’s move on to the next point.",
+          "I’m done with this."
+        ],
+        "correctIndex": 1,
+        "explanation": "Let’s move on to… помогает аудитории понять переход."
+      },
+      {
+        "q": "How do you invite questions?",
+        "options": [
+          "Any questions?",
+          "You can ask, maybe.",
+          "Questions are not needed."
+        ],
+        "correctIndex": 0,
+        "explanation": "Any questions? — короткая нейтральная фраза для приглашения к вопросам."
+      },
+      {
+        "q": "Complete: ___, our proposal reduces delivery risks.",
+        "options": [
+          "To sum up",
+          "By the way",
+          "At first"
+        ],
+        "correctIndex": 0,
+        "explanation": "To sum up вводит заключение."
+      }
+    ]
+  }
+}
