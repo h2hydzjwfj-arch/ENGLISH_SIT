@@ -23,6 +23,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   var lastFrame = 0;
   var observer = null;
   var modelRoot = null, fullBounds = null, folded = false, firstFrame = null, lastWidth=0, lastHeight=0;
+  var checkedPoses=Object.create(null);
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STATES = {
     idle: 'Idle',
@@ -105,7 +106,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
   function setState(state) {
     currentState = STATES[state] ? state : 'idle';
-    play(STATES[currentState], false);
+    var name=STATES[currentState];
+    if(play(name,false)&&modelRoot&&fullBounds&&!checkedPoses[name]){
+      checkedPoses[name]=true;
+      mixer.update(0);modelRoot.updateMatrixWorld(true);
+      var posed=new THREE.Box3().setFromObject(modelRoot,true);
+      if(!posed.isEmpty()&&Number.isFinite(posed.min.x)&&Number.isFinite(posed.max.y)){fullBounds.union(posed);resize();}
+    }
   }
 
   function gesture(name) {
