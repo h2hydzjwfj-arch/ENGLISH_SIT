@@ -765,7 +765,7 @@ app.get('/api/assessment/latest', requireSession, async function (req, res) {
   }
 });
 
-const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
 function findUnit(unitId) {
   for (const level of LEVEL_ORDER) {
     const book = CURRICULUM[level];
