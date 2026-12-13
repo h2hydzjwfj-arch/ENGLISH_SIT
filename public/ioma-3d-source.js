@@ -34,6 +34,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   }
   var modelRoot = null, fullBounds = null, folded = false, firstFrame = null, lastWidth=0, lastHeight=0;
   var checkedPoses=Object.create(null);
+  var zoomDistance=2,conversation=false,frameTarget=null,frameCurrent=null;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STATES = {
     idle: 'Idle',
@@ -49,19 +50,29 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   // Fit the actual geometry to BOTH viewport axes, including front-to-back depth.
   // Never compute a camera from the 1x1 hidden login container.
   function fitCamera(bounds, aspect, upperBody) {
-    var center=bounds.getCenter(new THREE.Vector3()), size=bounds.getSize(new THREE.Vector3());
-    if(upperBody){center.y=bounds.max.y-size.y*.27;size.y*=.58;}
-    var halfV=THREE.MathUtils.degToRad(camera.fov/2), tanV=Math.tan(halfV);
-    var tanH=tanV*Math.max(.01,aspect);
-    var padding=1.20;
-    var distance=Math.max(size.y*.5*padding/tanV,size.x*.5*padding/tanH)+size.z*.5;
-    distance=Math.max(distance,.1);
-    camera.position.set(center.x,center.y,center.z+distance);
-    camera.lookAt(center);
-    camera.near=Math.max(.001,(distance-size.z*.5)*.05);
-    camera.far=Math.max(camera.near+1,distance+size.z*2+size.y*2+1);
+    var center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
+    var zoom=Math.max(1,Math.min(4,zoomDistance/(conversation?1.2:1)));
+    // Zoom toward the head, not toward the model origin. At 2 the full figure is visible.
+    var crop=upperBody?.58:Math.min(1,zoom/2);
+    center.y=bounds.max.y-size.y*crop*.5;
+    size.y*=crop;
+    var tanV=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),tanH=tanV*Math.max(.01,aspect);
+    var distance=Math.max(size.y*.5*1.14/tanV,size.x*.5*1.14/tanH)+size.z*.5;
+    if(zoom>2)distance*=zoom/2;
+    var verticalOffset=Math.min(size.y*.11,distance*.12);
+    frameTarget={x:center.x,y:center.y,z:center.z,distance:Math.max(.1,distance),offset:verticalOffset,depth:size.z,height:bounds.max.y-bounds.min.y};
+    camera.near=Math.max(.001,(frameTarget.distance-size.z*.5)*.035);
+    camera.far=Math.max(camera.near+1,distance+size.z*2+frameTarget.height*2+1);
+    if(!frameCurrent||reduceMotion){frameCurrent={...frameTarget};applyCamera(1);}
     camera.updateProjectionMatrix();
   }
+  function applyCamera(alpha){
+    if(!frameTarget||!frameCurrent)return;
+    for(var k of ['x','y','z','distance','offset'])frameCurrent[k]+=(frameTarget[k]-frameCurrent[k])*alpha;
+    camera.position.set(frameCurrent.x,frameCurrent.y+frameCurrent.offset,frameCurrent.z+frameCurrent.distance);
+    camera.lookAt(frameCurrent.x,frameCurrent.y,frameCurrent.z);
+  }
+
   function resize() {
     if (!renderer || !camera || !host) return false;
     var w=host.clientWidth,h=host.clientHeight;
@@ -80,6 +91,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     var dt = Math.min((now - (lastFrame || now)) / 1000, 0.05);
     lastFrame = now;
     if (mixer && !reduceMotion) mixer.update(dt);
+    applyCamera(reduceMotion?1:1-Math.exp(-dt*10));
     if (renderer && scene && camera) renderer.render(scene, camera);
   }
 
@@ -216,6 +228,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     setState: setState,
     setVisible: setVisible,
     setTheme:setTheme,
+    setZoom:function(value){zoomDistance=Math.max(1,Math.min(4,Number(value)||2));resize();},
+    setConversation:function(value){conversation=!!value;resize();},
     setFolded: function(value){folded=!!value;resize();},
     gesture: gesture
   };
