@@ -86,6 +86,7 @@ function courseAccess(units,mastered,placement,lessonId){
   const unit=units.find(u=>u.id===lessonId);if(!unit)return false;
   if(mastered.has(unit.id))return true;
   const levels=Object.keys(STUDY_ROUTE),placed=Math.max(0,levels.indexOf(placement||'A1')),stage=levels.indexOf(unit.level);
+  if(stage<placed)return true;
   if(stage>placed){
     for(let k=placed;k<stage;k++){if(!units.filter(u=>u.level===levels[k]).every(u=>mastered.has(u.id)))return false;}
   }
