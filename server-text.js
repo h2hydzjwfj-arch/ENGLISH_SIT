@@ -1,7 +1,6 @@
 'use strict';
 require('dotenv').config();
 const express = require('express');
-const cookieParser = require('cookie-parser');
 const rateLimit = require('express-rate-limit');
 const crypto = require('crypto');
 const path = require('path');
@@ -24,7 +23,20 @@ const TELEGRAM_READY = Boolean(TELEGRAM_CLIENT_ID && TELEGRAM_CLIENT_SECRET && S
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(express.json({ limit: '1mb' }));
-app.use(cookieParser());
+app.use(function parseCookies(req, res, next) {
+  req.cookies = Object.create(null);
+  const rawCookies = req.headers.cookie || '';
+  rawCookies.split(';').forEach(function (part) {
+    const separator = part.indexOf('=');
+    if (separator < 0) return;
+    try {
+      const key = decodeURIComponent(part.slice(0, separator).trim());
+      const value = decodeURIComponent(part.slice(separator + 1).trim());
+      if (key) req.cookies[key] = value;
+    } catch (_) {}
+  });
+  next();
+});
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 240, standardHeaders: 'draft-8', legacyHeaders: false }));
 app.use(function securityHeaders(req, res, next) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -79,7 +91,6 @@ async function dbRequest(resource, options) {
   const opts = options || {};
   const headers = {
     apikey: SUPABASE_SECRET_KEY,
-    Authorization: 'Bearer ' + SUPABASE_SECRET_KEY,
     'Content-Type': 'application/json'
   };
   if (opts.prefer) headers.Prefer = opts.prefer;
@@ -665,7 +676,7 @@ app.get('/health', function (req, res) {
   res.json({ ok: true, databaseReady: DB_READY, telegramReady: TELEGRAM_READY });
 });
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0 }));
-app.get('*', function (req, res) { res.sendFile(path.join(__dirname, 'public', 'index.html')); });
+app.use(function (req, res) { res.sendFile(path.join(__dirname, 'public', 'index.html')); });
 app.use(function errorHandler(error, req, res, next) {
   console.error('[server]', error.message);
   if (res.headersSent) return next(error);
