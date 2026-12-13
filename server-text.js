@@ -4,7 +4,6 @@ const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const crypto = require('crypto');
 const path = require('path');
-const { CURRICULUM } = require('./lib/curriculum');
 const ASSESSMENT = require('./content/assessment-bank.json');
 const READING = require('./content/reading-bank.json');
 const FEATURED = require('./content/featured-lessons.json');
@@ -696,7 +695,7 @@ app.post('/api/assessment/start', requireSession, async function (req, res) {
     if (!profile || !profile.profile_completed) return res.status(409).json({ ok: false, error: 'profile_incomplete' });
     const targetLevel = profile.level ? nextCefrLevel(profile.level) : null;
     if (profile.level && !targetLevel) return res.status(409).json({ ok:false, error:'highest_level_reached' });
-    if(targetLevel){const units=(await curriculumUnits()).filter(u=>LEVEL_ORDER.indexOf(u.level)<=LEVEL_ORDER.indexOf(profile.level));const rows=await dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(req.userId)+'&select=lesson_id,status');const mastered=new Set((rows||[]).filter(r=>r.status==='mastered').map(r=>r.lesson_id));if(!units.length||!units.every(u=>mastered.has(u.id)))return res.status(423).json({ok:false,error:'Сначала освойте все уроки текущей программы.'});}
+    if(targetLevel){const units=(await curriculumUnits()).filter(u=>u.level===profile.level);const rows=await dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(req.userId)+'&select=lesson_id,status');const mastered=new Set((rows||[]).filter(r=>r.status==='mastered').map(r=>r.lesson_id));if(!units.length||!units.every(u=>mastered.has(u.id)))return res.status(423).json({ok:false,error:'Сначала освойте все уроки текущей программы.'});}
     const completedRows = targetLevel ? await dbRequest('assessment_attempts?user_id=eq.' + encodeURIComponent(req.userId) + '&status=eq.completed&target_level=eq.' + encodeURIComponent(targetLevel) + '&select=result') : [];
     const alreadyPassed = Array.isArray(completedRows) && completedRows.some(function(row){return row.result && row.result.level === targetLevel && Number(row.result.overall) >= 80;});
     if (alreadyPassed) return res.status(409).json({ ok:false, error:'level_already_confirmed', targetLevel:targetLevel });
