@@ -632,3 +632,342 @@ hr { margin:22px 0;border:0;border-top:1px solid rgba(100,115,130,.15); }
   .audio-task { align-items:flex-start;flex-direction:column; }
   .assessment-modal { padding:23px;border-radius:24px; }
 }
+
+
+/* -------------------------------------------------------
+   IOMA · Персональный помощник English Study
+   ------------------------------------------------------- */
+.ioma-assistant-widget {
+  position:fixed;
+  right:22px;
+  bottom:20px;
+  z-index:500;
+  font-family:inherit;
+}
+.ioma-assistant-toggle {
+  position:relative;
+  width:66px;
+  height:66px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  overflow:hidden;
+  border:1px solid rgba(55,83,69,.2);
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 12px 34px rgba(19,33,26,.18);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.ioma-assistant-toggle:hover {
+  transform:translateY(-4px) scale(1.035);
+  box-shadow:0 18px 40px rgba(19,33,26,.23);
+}
+.ioma-assistant-toggle img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:50% 4%;
+}
+.ioma-assistant-online {
+  position:absolute;
+  right:4px;
+  bottom:4px;
+  width:12px;
+  height:12px;
+  border:2px solid #fff;
+  border-radius:50%;
+  background:#4c9a6b;
+}
+.ioma-assistant-panel {
+  position:absolute;
+  right:0;
+  bottom:82px;
+  width:min(720px, calc(100vw - 36px));
+  height:min(510px, calc(100vh - 125px));
+  min-height:360px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.66);
+  border-radius:24px;
+  background:rgba(250,252,251,.94);
+  color:#202824;
+  box-shadow:0 28px 90px rgba(12,25,18,.23);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  animation:iomaPanelIn .28s cubic-bezier(.16,1,.3,1);
+}
+.ioma-assistant-panel[hidden] { display:none; }
+@keyframes iomaPanelIn {
+  from { opacity:0; transform:translateY(12px) scale(.985); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+.ioma-assistant-header {
+  min-height:76px;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  border-bottom:1px solid rgba(54,77,64,.1);
+}
+.ioma-assistant-eyebrow {
+  margin:0 0 1px;
+  color:#718078;
+  font-size:9px;
+  font-weight:750;
+  letter-spacing:.16em;
+}
+.ioma-assistant-header h2 {
+  margin:0;
+  font-size:22px;
+  line-height:1.1;
+  letter-spacing:-.04em;
+}
+.ioma-assistant-header span {
+  color:#748078;
+  font-size:11px;
+}
+.ioma-assistant-close {
+  flex:none;
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:50%;
+  background:rgba(40,60,49,.07);
+  color:#35453b;
+  font-size:24px;
+  line-height:1;
+}
+.ioma-assistant-body {
+  height:calc(100% - 76px);
+  min-height:0;
+  padding:14px 16px 16px;
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:15px;
+}
+.ioma-avatar-slot {
+  position:relative;
+  width:150px;
+  min-height:0;
+}
+.ioma-avatar-stage {
+  position:relative;
+  width:100%;
+  height:100%;
+  max-height:390px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  transform-origin:bottom center;
+  transition:transform .6s cubic-bezier(.2,.8,.2,1), left .85s ease, top .85s ease;
+  z-index:510;
+}
+.ioma-avatar-image {
+  display:block;
+  width:100%;
+  height:calc(100% - 44px);
+  min-height:0;
+  object-fit:contain;
+  object-position:center bottom;
+  user-select:none;
+  pointer-events:none;
+  filter:drop-shadow(0 8px 7px rgba(20,30,24,.10));
+  animation:iomaIdleSway 4.5s ease-in-out infinite;
+}
+@keyframes iomaIdleSway {
+  0%,100% { transform:translateY(0) rotate(0); }
+  50% { transform:translateY(-3px) rotate(.5deg); }
+}
+.ioma-avatar-caption {
+  width:100%;
+  min-height:38px;
+  padding:7px 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:rgba(225,235,228,.82);
+  color:#405448;
+  text-align:center;
+  font-size:10px;
+  line-height:1.35;
+}
+.ioma-avatar-stage[data-state="thinking"] .ioma-avatar-image {
+  animation:iomaThinking .8s ease-in-out infinite;
+}
+.ioma-avatar-stage[data-state="happy"] .ioma-avatar-image {
+  animation:iomaHappy .65s ease-out;
+}
+.ioma-avatar-stage.is-pointing {
+  transform:rotate(-4deg) translateY(-3px);
+}
+.ioma-avatar-stage.is-pointing::after {
+  content:"↗";
+  position:absolute;
+  top:31%;
+  right:-5px;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(49,91,71,.16);
+  border-radius:50%;
+  background:#fff;
+  color:#315b47;
+  font-size:22px;
+  font-weight:700;
+  box-shadow:0 5px 18px rgba(20,30,24,.12);
+}
+.ioma-avatar-stage.is-floating {
+  position:fixed;
+  width:132px;
+  height:360px;
+  max-height:none;
+  z-index:9999;
+  pointer-events:none;
+}
+.ioma-avatar-stage.is-floating .ioma-avatar-image {
+  height:calc(100% - 42px);
+}
+.ioma-avatar-stage.is-returning {
+  transition:left .85s ease, top .85s ease, transform .6s ease;
+}
+@keyframes iomaThinking {
+  0%,100% { transform:translateY(0) rotate(0); }
+  50% { transform:translateY(-5px) rotate(1deg); }
+}
+@keyframes iomaHappy {
+  0%,100% { transform:translateY(0) rotate(0); }
+  35% { transform:translateY(-8px) rotate(-2deg); }
+  70% { transform:translateY(0) rotate(1deg); }
+}
+.ioma-chat-column {
+  min-width:0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+.ioma-assistant-messages {
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  padding:1px 4px 12px 1px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  scrollbar-width:thin;
+}
+.ioma-message {
+  max-width:94%;
+  padding:10px 13px;
+  border-radius:15px;
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.ioma-message-assistant {
+  align-self:flex-start;
+  border:1px solid rgba(53,82,65,.10);
+  border-top-left-radius:5px;
+  background:#fff;
+  color:#26332b;
+}
+.ioma-message-user {
+  align-self:flex-end;
+  border-top-right-radius:5px;
+  background:#315b47;
+  color:#fff;
+}
+.ioma-assistant-form {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 8px 7px 13px;
+  border:1px solid rgba(54,77,64,.16);
+  border-radius:15px;
+  background:rgba(255,255,255,.88);
+}
+.ioma-assistant-input {
+  width:100%;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#202824;
+  font:inherit;
+  font-size:13px;
+}
+.ioma-assistant-send {
+  flex:none;
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:11px;
+  background:#315b47;
+  color:#fff;
+  font-size:19px;
+  line-height:1;
+}
+.ioma-assistant-send:disabled {
+  opacity:.45;
+  cursor:wait;
+}
+.ioma-assistant-hint {
+  margin:7px 2px 0;
+  color:#7e8881;
+  font-size:9px;
+  line-height:1.35;
+}
+.ioma-assistant-widget.is-open .ioma-assistant-toggle {
+  opacity:0;
+  pointer-events:none;
+  transform:scale(.7);
+}
+:root[data-theme="dark"] .ioma-assistant-panel {
+  background:rgba(30,36,33,.95);
+  color:#f0f4f1;
+  border-color:rgba(255,255,255,.13);
+}
+:root[data-theme="dark"] .ioma-assistant-header,
+:root[data-theme="dark"] .ioma-assistant-form {
+  border-color:rgba(255,255,255,.12);
+}
+:root[data-theme="dark"] .ioma-assistant-header span,
+:root[data-theme="dark"] .ioma-assistant-eyebrow,
+:root[data-theme="dark"] .ioma-assistant-hint { color:#aab6ae; }
+:root[data-theme="dark"] .ioma-message-assistant {
+  background:#252d28;
+  color:#f0f4f1;
+  border-color:rgba(255,255,255,.1);
+}
+:root[data-theme="dark"] .ioma-assistant-input { color:#f0f4f1; }
+:root[data-theme="dark"] .ioma-assistant-close { background:rgba(255,255,255,.09);color:#eaf0ec; }
+@media(max-width:620px) {
+  .ioma-assistant-widget { right:12px;bottom:12px; }
+  .ioma-assistant-panel {
+    right:-4px;
+    bottom:72px;
+    width:calc(100vw - 24px);
+    height:min(620px,calc(100dvh - 100px));
+    min-height:370px;
+    border-radius:20px;
+  }
+  .ioma-assistant-body {
+    grid-template-columns:92px minmax(0,1fr);
+    gap:9px;
+    padding:10px;
+  }
+  .ioma-avatar-slot { width:92px; }
+  .ioma-avatar-stage.is-floating { width:100px;height:280px; }
+  .ioma-avatar-caption { font-size:9px;padding:5px; }
+  .ioma-assistant-header { padding:12px 15px;min-height:68px; }
+  .ioma-assistant-body { height:calc(100% - 68px); }
+  .ioma-assistant-toggle { width:58px;height:58px; }
+  .ioma-avatar-stage.is-pointing::after { right:-3px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ioma-avatar-image,.ioma-avatar-stage,.ioma-assistant-panel { animation:none!important;transition:none!important; }
+}
