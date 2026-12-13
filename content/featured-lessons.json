@@ -52,6 +52,46 @@
         "en": "Are you sure?",
         "ru": "Ты уверен?",
         "note": "В вопросе are ставится перед подлежащим you."
+      },
+      {
+        "en": "I am Roman.",
+        "ru": "Я Роман."
+      },
+      {
+        "en": "I am a student.",
+        "ru": "Я студент."
+      },
+      {
+        "en": "You are right.",
+        "ru": "Ты прав."
+      },
+      {
+        "en": "She is at work.",
+        "ru": "Она на работе."
+      },
+      {
+        "en": "He is tired.",
+        "ru": "Он устал."
+      },
+      {
+        "en": "It is cold.",
+        "ru": "Холодно."
+      },
+      {
+        "en": "We are ready.",
+        "ru": "Мы готовы."
+      },
+      {
+        "en": "They are friends.",
+        "ru": "Они друзья."
+      },
+      {
+        "en": "The room is quiet.",
+        "ru": "Комната тихая."
+      },
+      {
+        "en": "My keys are here.",
+        "ru": "Мои ключи здесь."
       }
     ],
     "mistakes": [
@@ -165,8 +205,85 @@
         "correctIndex": 1,
         "explanation": "At the office — в офисе.",
         "audioText": "I'm at the office now."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ ready.",
+        "options": [
+          "am"
+        ],
+        "correctIndex": 0,
+        "explanation": "I + am."
+      },
+      {
+        "kind": "cloze",
+        "q": "My keys ___ here.",
+        "options": [
+          "are"
+        ],
+        "correctIndex": 0,
+        "explanation": "Keys — множественное число."
+      },
+      {
+        "kind": "cloze",
+        "q": "Переведите «Она дома».",
+        "options": [
+          "She is at home"
+        ],
+        "correctIndex": 0,
+        "explanation": "She + is.",
+        "acceptedAnswers": [
+          "She's at home"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: I am work here.",
+        "options": [
+          "I work here"
+        ],
+        "correctIndex": 0,
+        "explanation": "Work — смысловой глагол."
       }
-    ]
+    ],
+    "pedagogy": {
+      "idea": "To be — связка между тем, о ком говорим, и его состоянием, местом или характеристикой. Она не переводится отдельным словом в большинстве русских фраз настоящего времени.",
+      "scene": "Знакомство: сообщите имя, профессию, город и состояние. Смысловой глагол действия здесь не нужен.",
+      "visual": "I am at home.",
+      "parts": [
+        {
+          "text": "I",
+          "label": "Кто?"
+        },
+        {
+          "text": "am",
+          "label": "Связка"
+        },
+        {
+          "text": "at home",
+          "label": "Где?"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "I am tired.",
+          "ru": "Я устал.",
+          "note": "Tired — состояние, нужна связка."
+        },
+        {
+          "en": "I work.",
+          "ru": "Я работаю.",
+          "note": "Work — действие, не добавляем am."
+        }
+      ],
+      "speaking": [
+        "Where are you now?",
+        "Are you tired?",
+        "What is your job?"
+      ]
+    },
+    "writingTask": "Представьтесь и опишите себя, своего друга и место, где находитесь. Используйте am, is и are.",
+    "modelAnswer": "I am Roman. I am at home. My friend is busy. We are ready to study. My room is quiet."
   },
   "a1-02": {
     "title": "To be: вопросы и отрицания",
@@ -211,6 +328,46 @@
       {
         "en": "No, it isn't. It's in the city centre.",
         "ru": "Нет. Он в центре города."
+      },
+      {
+        "en": "Am I late?",
+        "ru": "Я опоздал?"
+      },
+      {
+        "en": "Are you ready?",
+        "ru": "Ты готов?"
+      },
+      {
+        "en": "Is he at home?",
+        "ru": "Он дома?"
+      },
+      {
+        "en": "Is it open?",
+        "ru": "Оно открыто?"
+      },
+      {
+        "en": "Are we early?",
+        "ru": "Мы пришли рано?"
+      },
+      {
+        "en": "Are they busy?",
+        "ru": "Они заняты?"
+      },
+      {
+        "en": "I am not tired.",
+        "ru": "Я не устал."
+      },
+      {
+        "en": "She isn't here.",
+        "ru": "Её здесь нет."
+      },
+      {
+        "en": "We aren't late.",
+        "ru": "Мы не опоздали."
+      },
+      {
+        "en": "Yes, he is.",
+        "ru": "Да."
       }
     ],
     "mistakes": [
@@ -294,8 +451,86 @@
         "correctIndex": 2,
         "explanation": "Not ready — не готов.",
         "audioText": "No, I'm not ready yet."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте вопрос: She is ready.",
+        "options": [
+          "Is she ready"
+        ],
+        "correctIndex": 0,
+        "explanation": "Is перед she."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте отрицание: They are busy.",
+        "options": [
+          "They are not busy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Not после are.",
+        "acceptedAnswers": [
+          "They aren't busy",
+          "They're not busy"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Are you ready? — Yes, I ___.",
+        "options": [
+          "am"
+        ],
+        "correctIndex": 0,
+        "explanation": "Краткий ответ сохраняет be."
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: Do you are tired?",
+        "options": [
+          "Are you tired"
+        ],
+        "correctIndex": 0,
+        "explanation": "Do не нужен с be."
       }
-    ]
+    ],
+    "pedagogy": {
+      "idea": "В английском вопрос и отрицание строятся по типу глагола. У be уже есть собственные формы: для вопроса передвиньте am/is/are перед подлежащим, для отрицания поставьте not после него.",
+      "scene": "Вы созваниваетесь с коллегой: хотите узнать, на месте ли он, готов ли документ и свободны ли остальные.",
+      "visual": "She is ready. → Is she ready? → She is not ready.",
+      "parts": [
+        {
+          "text": "Is",
+          "label": "Связка в начале"
+        },
+        {
+          "text": "she",
+          "label": "Кто?"
+        },
+        {
+          "text": "ready",
+          "label": "Состояние?"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "Is she busy?",
+          "ru": "Она занята?",
+          "note": "Be стоит перед подлежащим."
+        },
+        {
+          "en": "Does she work here?",
+          "ru": "Она работает здесь?",
+          "note": "Для действия work нужен does."
+        }
+      ],
+      "speaking": [
+        "Are you at home?",
+        "Is your phone new?",
+        "Are your friends busy today?"
+      ]
+    },
+    "writingTask": "Задайте пять вопросов о состоянии и месте и ответьте на них полными или краткими ответами.",
+    "modelAnswer": "Are you ready? Yes, I am. Is he at work? No, he isn't. Are they busy? Yes, they are. Is the office open? Yes, it is. Am I late? No, I'm not."
   },
   "ling-02": {
     "title": "Present Simple — простое настоящее время",
@@ -356,6 +591,46 @@
         "en": "Water boils at 100°C at sea level.",
         "ru": "Вода кипит при 100 °C на уровне моря.",
         "note": "Present Simple используется для общеизвестных фактов."
+      },
+      {
+        "en": "I wake up at seven.",
+        "ru": "Я просыпаюсь в семь."
+      },
+      {
+        "en": "She takes the train to work.",
+        "ru": "Она ездит на работу на поезде."
+      },
+      {
+        "en": "We don't work on Sundays.",
+        "ru": "Мы не работаем по воскресеньям."
+      },
+      {
+        "en": "Does he speak English?",
+        "ru": "Он говорит по-английски?"
+      },
+      {
+        "en": "Where do you live?",
+        "ru": "Где ты живёшь?"
+      },
+      {
+        "en": "I know the answer.",
+        "ru": "Я знаю ответ."
+      },
+      {
+        "en": "She likes coffee.",
+        "ru": "Она любит кофе."
+      },
+      {
+        "en": "The train leaves at six tomorrow.",
+        "ru": "Поезд отправляется завтра в шесть."
+      },
+      {
+        "en": "The Earth goes around the Sun.",
+        "ru": "Земля вращается вокруг Солнца."
+      },
+      {
+        "en": "I usually check my messages in the morning.",
+        "ru": "Обычно я проверяю сообщения утром."
       }
     ],
     "mistakes": [
@@ -504,8 +779,110 @@
         "correctIndex": 2,
         "explanation": "At nine.",
         "audioText": "The office opens at nine every morning."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте отрицание: She works on Saturdays.",
+        "options": [
+          "She doesn't work on Saturdays"
+        ],
+        "correctIndex": 0,
+        "explanation": "Doesn't уже выражает лицо.",
+        "acceptedAnswers": [
+          "She does not work on Saturdays"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте вопрос: He lives here.",
+        "options": [
+          "Does he live here"
+        ],
+        "correctIndex": 0,
+        "explanation": "Does + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "Переведите «Я не знаю ответ».",
+        "options": [
+          "I don't know the answer"
+        ],
+        "correctIndex": 0,
+        "explanation": "Do not + know.",
+        "acceptedAnswers": [
+          "I do not know the answer"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: Does she likes coffee?",
+        "options": [
+          "Does she like coffee"
+        ],
+        "correctIndex": 0,
+        "explanation": "После does — V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "Соберите: usually / I / at seven / wake up.",
+        "options": [
+          "I usually wake up at seven"
+        ],
+        "correctIndex": 0,
+        "explanation": "Usually перед смысловым глаголом."
       }
-    ]
+    ],
+    "pedagogy": {
+      "idea": "Present Simple нужен не только для повторений. Он описывает то, что говорящий представляет как обычную картину, факт, свойство, состояние или расписание. I know the answer — это состояние сейчас, а не повторяющееся действие.",
+      "scene": "Коллега впервые спрашивает о вашей работе и расписании. Вы объясняете типичный день, а не то, что происходит прямо в секунду разговора.",
+      "visual": "She works on weekdays.",
+      "parts": [
+        {
+          "text": "Пн",
+          "label": "work"
+        },
+        {
+          "text": "Вт",
+          "label": "work"
+        },
+        {
+          "text": "Ср",
+          "label": "work"
+        },
+        {
+          "text": "Чт",
+          "label": "work"
+        },
+        {
+          "text": "Пт",
+          "label": "work"
+        },
+        {
+          "text": "Сб/Вс",
+          "label": "rest"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "I work in Moscow.",
+          "ru": "Я работаю в Москве.",
+          "note": "Обычная ситуация."
+        },
+        {
+          "en": "I'm working from home today.",
+          "ru": "Сегодня я работаю дома.",
+          "note": "Временная ситуация."
+        }
+      ],
+      "speaking": [
+        "Where do you work?",
+        "What time do you usually wake up?",
+        "Do you work on Sundays?",
+        "What do you like doing after work?"
+      ]
+    },
+    "writingTask": "Расскажите о своём обычном дне в 8 предложениях. Добавьте два факта о себе, два отрицания и два вопроса к собеседнику.",
+    "modelAnswer": "I live in Moscow. I work with clients. I usually start work at nine. I take the train. I don't drive to work. I don't work on Sundays. What time do you start? Do you study in the evening?"
   },
   "ling-01": {
     "title": "Present Continuous — настоящее длительное время",
@@ -556,6 +933,46 @@
       {
         "en": "Are you waiting for someone?",
         "ru": "Ты кого-то ждёшь?"
+      },
+      {
+        "en": "I am working now.",
+        "ru": "Я сейчас работаю."
+      },
+      {
+        "en": "She is talking to a client.",
+        "ru": "Она разговаривает с клиентом."
+      },
+      {
+        "en": "They are waiting outside.",
+        "ru": "Они ждут снаружи."
+      },
+      {
+        "en": "We are studying this week.",
+        "ru": "Мы учимся на этой неделе."
+      },
+      {
+        "en": "He isn't sleeping.",
+        "ru": "Он не спит."
+      },
+      {
+        "en": "Are you listening?",
+        "ru": "Ты слушаешь?"
+      },
+      {
+        "en": "What are you doing?",
+        "ru": "Что ты делаешь?"
+      },
+      {
+        "en": "The weather is getting colder.",
+        "ru": "Погода становится холоднее."
+      },
+      {
+        "en": "I'm staying with a friend this week.",
+        "ru": "На этой неделе я живу у друга."
+      },
+      {
+        "en": "We are meeting tomorrow.",
+        "ru": "Мы встречаемся завтра."
       }
     ],
     "mistakes": [
@@ -654,8 +1071,89 @@
         "correctIndex": 1,
         "explanation": "Checking the documents.",
         "audioText": "I'm checking the documents right now."
+      },
+      {
+        "kind": "cloze",
+        "q": "She is ___ an email. (write)",
+        "options": [
+          "writing"
+        ],
+        "correctIndex": 0,
+        "explanation": "Is + V-ing."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте вопрос: You are waiting.",
+        "options": [
+          "Are you waiting"
+        ],
+        "correctIndex": 0,
+        "explanation": "Are перед you."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте отрицание: He is working.",
+        "options": [
+          "He isn't working"
+        ],
+        "correctIndex": 0,
+        "explanation": "Not после is.",
+        "acceptedAnswers": [
+          "He is not working",
+          "He's not working"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: I working now.",
+        "options": [
+          "I am working now"
+        ],
+        "correctIndex": 0,
+        "explanation": "Нужен be.",
+        "acceptedAnswers": [
+          "I'm working now"
+        ]
       }
-    ]
+    ],
+    "pedagogy": {
+      "idea": "Present Continuous показывает процесс или временную ситуацию вокруг текущего момента. Это как включить камеру на развивающееся действие; процесс не обязательно идёт именно в секунду речи: this week тоже может быть временным периодом.",
+      "scene": "Друг звонит вам в середине рабочего дня. Скажите, что вы сейчас делаете, и уточните, чем занят он.",
+      "visual": "I am reading an email.",
+      "parts": [
+        {
+          "text": "Раньше",
+          "label": "начало"
+        },
+        {
+          "text": "СЕЙЧАС",
+          "label": "am reading"
+        },
+        {
+          "text": "Позже",
+          "label": "продолжение / конец"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "I read emails every morning.",
+          "ru": "Я читаю письма каждое утро.",
+          "note": "Обычная привычка."
+        },
+        {
+          "en": "I'm reading an email now.",
+          "ru": "Я сейчас читаю письмо.",
+          "note": "Конкретный процесс."
+        }
+      ],
+      "speaking": [
+        "What are you doing right now?",
+        "What are you learning this week?",
+        "Is anyone waiting for you?"
+      ]
+    },
+    "writingTask": "Опишите происходящее вокруг и временные события этой недели. Используйте утверждения, отрицания и вопросы.",
+    "modelAnswer": "I'm studying English right now. I'm sitting at home. I'm not watching TV. My friend is working. We're preparing for a trip this week. What are you doing now?"
   },
   "ling-03": {
     "title": "Present Simple или Present Continuous?",
@@ -693,6 +1191,46 @@
       {
         "en": "I don't usually eat breakfast, but I'm having breakfast today.",
         "ru": "Обычно я не завтракаю, но сегодня завтракаю."
+      },
+      {
+        "en": "I usually walk to work.",
+        "ru": "Я обычно хожу на работу пешком."
+      },
+      {
+        "en": "I'm taking the bus today.",
+        "ru": "Сегодня я еду на автобусе."
+      },
+      {
+        "en": "He speaks English.",
+        "ru": "Он говорит по-английски."
+      },
+      {
+        "en": "He's speaking to a client now.",
+        "ru": "Сейчас он разговаривает с клиентом."
+      },
+      {
+        "en": "We eat at home.",
+        "ru": "Мы едим дома."
+      },
+      {
+        "en": "We're eating out tonight.",
+        "ru": "Сегодня вечером мы едим вне дома."
+      },
+      {
+        "en": "I understand you.",
+        "ru": "Я понимаю тебя."
+      },
+      {
+        "en": "I'm thinking about the offer.",
+        "ru": "Я обдумываю предложение."
+      },
+      {
+        "en": "I think it is useful.",
+        "ru": "Я думаю, это полезно."
+      },
+      {
+        "en": "Prices are rising.",
+        "ru": "Цены растут."
       }
     ],
     "mistakes": [
@@ -776,8 +1314,82 @@
         "correctIndex": 0,
         "explanation": "Working from home.",
         "audioText": "I usually work at the office, but I'm working from home this week."
+      },
+      {
+        "kind": "cloze",
+        "q": "Normally I ___ at home. (work)",
+        "options": [
+          "work"
+        ],
+        "correctIndex": 0,
+        "explanation": "Привычка."
+      },
+      {
+        "kind": "cloze",
+        "q": "Today I am ___ at the office. (work)",
+        "options": [
+          "working"
+        ],
+        "correctIndex": 0,
+        "explanation": "Временная ситуация."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ the answer. (know, состояние)",
+        "options": [
+          "know"
+        ],
+        "correctIndex": 0,
+        "explanation": "Know обычно не в Continuous."
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: I am understanding you.",
+        "options": [
+          "I understand you"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understand в обычном значении — состояние."
       }
-    ]
+    ],
+    "pedagogy": {
+      "idea": "Выбор времени меняет смысл, даже если глагол тот же. Simple даёт обычную картину, Continuous — процесс или ограниченный период. Некоторые глаголы состояния, например know, обычно используют Simple даже сейчас.",
+      "scene": "Один человек обычно работает в офисе, но на этой неделе работает дома. Обе фразы правдивы одновременно.",
+      "visual": "I usually work in the office, but I'm working at home this week.",
+      "parts": [
+        {
+          "text": "Обычно",
+          "label": "I work"
+        },
+        {
+          "text": "Эта неделя",
+          "label": "I'm working"
+        },
+        {
+          "text": "После недели",
+          "label": "обычный режим"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "She lives in London.",
+          "ru": "Она живёт в Лондоне.",
+          "note": "Относительно постоянная ситуация."
+        },
+        {
+          "en": "She's staying in London this week.",
+          "ru": "Она остановилась в Лондоне на этой неделе.",
+          "note": "Временное пребывание."
+        }
+      ],
+      "speaking": [
+        "What do you normally do on weekdays?",
+        "What are you doing differently this week?",
+        "What do you think about your job?"
+      ]
+    },
+    "writingTask": "Составьте четыре пары «обычно — сегодня» о своей жизни и поясните, почему выбрали время.",
+    "modelAnswer": "I usually work in the office, but I'm working from home today. I usually drive, but I'm taking the train this week. I usually drink coffee, but I'm drinking tea now."
   },
   "a1-03": {
     "title": "Personal pronouns — личные местоимения",
@@ -1006,6 +1618,42 @@
       {
         "en": "I need a new phone.",
         "ru": "Мне нужен новый телефон."
+      },
+      {
+        "en": "I am a student.",
+        "ru": "Я студент."
+      },
+      {
+        "en": "We need a taxi.",
+        "ru": "Нам нужно такси."
+      },
+      {
+        "en": "He has a phone.",
+        "ru": "У него есть телефон."
+      },
+      {
+        "en": "It's an old house.",
+        "ru": "Это старый дом."
+      },
+      {
+        "en": "It's a university.",
+        "ru": "Это университет."
+      },
+      {
+        "en": "I'll be there in an hour.",
+        "ru": "Я буду там через час."
+      },
+      {
+        "en": "I bought a book.",
+        "ru": "Я купил книгу."
+      },
+      {
+        "en": "We have an idea.",
+        "ru": "У нас есть идея."
+      },
+      {
+        "en": "I need information.",
+        "ru": "Мне нужна информация."
       }
     ],
     "mistakes": [
@@ -1079,8 +1727,85 @@
         "correctIndex": 2,
         "explanation": "Engineer — инженер.",
         "audioText": "She's an engineer."
+      },
+      {
+        "kind": "cloze",
+        "q": "She's ___ engineer.",
+        "options": [
+          "an"
+        ],
+        "correctIndex": 0,
+        "explanation": "Начальный гласный звук."
+      },
+      {
+        "kind": "cloze",
+        "q": "It's ___ university.",
+        "options": [
+          "a"
+        ],
+        "correctIndex": 0,
+        "explanation": "Начальный /j/ — согласный звук."
+      },
+      {
+        "kind": "cloze",
+        "q": "It takes ___ hour.",
+        "options": [
+          "an"
+        ],
+        "correctIndex": 0,
+        "explanation": "H не произносится."
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: I need an information.",
+        "options": [
+          "I need information"
+        ],
+        "correctIndex": 0,
+        "explanation": "Information неисчисляемое.",
+        "acceptedAnswers": [
+          "I need some information"
+        ]
       }
-    ]
+    ],
+    "pedagogy": {
+      "idea": "A/an помогает представить один предмет или человека как представителя класса, когда собеседнику не нужно заранее знать, какой именно. Выбор a/an зависит от первого звука следующего слова.",
+      "scene": "Вы знакомите коллегу с новым сотрудником и объясняете, что нужно купить в офис.",
+      "visual": "I need an umbrella.",
+      "parts": [
+        {
+          "text": "I need",
+          "label": "Мне нужен"
+        },
+        {
+          "text": "an",
+          "label": "Один неопределённый"
+        },
+        {
+          "text": "umbrella",
+          "label": "Предмет"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "I need a pen.",
+          "ru": "Мне нужна ручка.",
+          "note": "Любая подходящая ручка."
+        },
+        {
+          "en": "I need the pen on your desk.",
+          "ru": "Мне нужна ручка на твоём столе.",
+          "note": "Конкретная известная ручка."
+        }
+      ],
+      "speaking": [
+        "What is your job?",
+        "What do you need today?",
+        "Do you have a question?"
+      ]
+    },
+    "writingTask": "Опишите комнату и назовите пять предметов, которые там есть или нужны. Используйте a/an и одно неисчисляемое слово.",
+    "modelAnswer": "I have a desk, a chair and an old laptop. I need a lamp and an umbrella. I also need some information about the new course."
   },
   "a1-06": {
     "title": "Plural nouns — множественное число",
@@ -1410,6 +2135,46 @@
       {
         "en": "Can I use your phone?",
         "ru": "Можно воспользоваться твоим телефоном?"
+      },
+      {
+        "en": "I can swim.",
+        "ru": "Я умею плавать."
+      },
+      {
+        "en": "He can drive.",
+        "ru": "Он умеет водить."
+      },
+      {
+        "en": "She can't come today.",
+        "ru": "Она не может прийти сегодня."
+      },
+      {
+        "en": "Can you help me?",
+        "ru": "Можешь помочь мне?"
+      },
+      {
+        "en": "Can I sit here?",
+        "ru": "Могу я здесь сесть?"
+      },
+      {
+        "en": "We can meet at six.",
+        "ru": "Мы можем встретиться в шесть."
+      },
+      {
+        "en": "I can understand you.",
+        "ru": "Я могу понять тебя."
+      },
+      {
+        "en": "They cannot enter.",
+        "ru": "Они не могут войти."
+      },
+      {
+        "en": "Yes, I can.",
+        "ru": "Да, могу."
+      },
+      {
+        "en": "No, I can't.",
+        "ru": "Нет, не могу."
       }
     ],
     "mistakes": [
@@ -1483,8 +2248,90 @@
         "correctIndex": 1,
         "explanation": "Swim — плавать.",
         "audioText": "I can swim, but I can't drive."
+      },
+      {
+        "kind": "cloze",
+        "q": "He can ___ English. (speak)",
+        "options": [
+          "speak"
+        ],
+        "correctIndex": 0,
+        "explanation": "Can + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте вопрос: You can help.",
+        "options": [
+          "Can you help"
+        ],
+        "correctIndex": 0,
+        "explanation": "Can перед subject."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте отрицание: She can drive.",
+        "options": [
+          "She can't drive"
+        ],
+        "correctIndex": 0,
+        "explanation": "Can + not.",
+        "acceptedAnswers": [
+          "She cannot drive",
+          "She can not drive"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: He cans swim.",
+        "options": [
+          "He can swim"
+        ],
+        "correctIndex": 0,
+        "explanation": "Модальный can не получает -s."
       }
-    ]
+    ],
+    "pedagogy": {
+      "idea": "Can обозначает способность, возможность или разрешение. Это модальный глагол: он уже несёт грамматическую функцию и не требует do. После него — обычная начальная форма без to.",
+      "scene": "Вы знакомитесь с новым коллегой, рассказываете о навыках и просите его помочь.",
+      "visual": "She can speak English.",
+      "parts": [
+        {
+          "text": "She",
+          "label": "Кто?"
+        },
+        {
+          "text": "can",
+          "label": "Может / умеет"
+        },
+        {
+          "text": "speak",
+          "label": "V1 без to"
+        },
+        {
+          "text": "English",
+          "label": "Что?"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "She can speak English.",
+          "ru": "Она умеет говорить по-английски.",
+          "note": "Способность."
+        },
+        {
+          "en": "Can you open the window?",
+          "ru": "Можешь открыть окно?",
+          "note": "Просьба в контексте."
+        }
+      ],
+      "speaking": [
+        "Can you cook?",
+        "Can you speak English?",
+        "Can I ask you a question?"
+      ]
+    },
+    "writingTask": "Опишите пять своих навыков и сформулируйте три просьбы с can.",
+    "modelAnswer": "I can speak English a little. I can cook. I can use a computer. I can't drive a truck. Can you help me? Can I ask a question?"
   },
   "a1-10": {
     "title": "Numbers — числа и количество",
@@ -1713,6 +2560,46 @@
       {
         "en": "Did she call you last night?",
         "ru": "Она звонила тебе вчера вечером?"
+      },
+      {
+        "en": "I woke up late.",
+        "ru": "Я поздно проснулся."
+      },
+      {
+        "en": "She went home.",
+        "ru": "Она ушла домой."
+      },
+      {
+        "en": "We took a taxi.",
+        "ru": "Мы взяли такси."
+      },
+      {
+        "en": "They arrived at noon.",
+        "ru": "Они приехали в полдень."
+      },
+      {
+        "en": "I didn't see him.",
+        "ru": "Я не видел его."
+      },
+      {
+        "en": "Did you call?",
+        "ru": "Ты звонил?"
+      },
+      {
+        "en": "Where did you go?",
+        "ru": "Куда ты пошёл?"
+      },
+      {
+        "en": "He was tired.",
+        "ru": "Он устал."
+      },
+      {
+        "en": "We were at home.",
+        "ru": "Мы были дома."
+      },
+      {
+        "en": "The meeting started at nine.",
+        "ru": "Встреча началась в девять."
       }
     ],
     "mistakes": [
@@ -1786,8 +2673,85 @@
         "correctIndex": 1,
         "explanation": "Invoice — счёт.",
         "audioText": "We sent the invoice yesterday."
+      },
+      {
+        "kind": "cloze",
+        "q": "Yesterday she ___ home. (go)",
+        "options": [
+          "went"
+        ],
+        "correctIndex": 0,
+        "explanation": "V2 от go."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте вопрос: He called yesterday.",
+        "options": [
+          "Did he call yesterday"
+        ],
+        "correctIndex": 0,
+        "explanation": "После did — V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте отрицание: We saw him.",
+        "options": [
+          "We didn't see him"
+        ],
+        "correctIndex": 0,
+        "explanation": "Didn't + V1.",
+        "acceptedAnswers": [
+          "We did not see him"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: Did you went home?",
+        "options": [
+          "Did you go home"
+        ],
+        "correctIndex": 0,
+        "explanation": "Did уже выражает прошлое."
       }
-    ]
+    ],
+    "pedagogy": {
+      "idea": "Past Simple помещает событие или состояние в завершённый прошлый контекст. В утверждении обычный глагол принимает V2, а в вопросе и отрицании did выражает прошлое вместо смыслового глагола.",
+      "scene": "Вчера вы опоздали на поезд и пришлось изменить планы. Расскажите, что произошло в хронологическом порядке.",
+      "visual": "I missed the train yesterday.",
+      "parts": [
+        {
+          "text": "ВЧЕРА",
+          "label": "missed the train"
+        },
+        {
+          "text": "СЕЙЧАС",
+          "label": "рассказываю"
+        },
+        {
+          "text": "ЗАВТРА",
+          "label": "другое время"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "I sent the email yesterday.",
+          "ru": "Я отправил письмо вчера.",
+          "note": "Завершённое прошлое с конкретным временем."
+        },
+        {
+          "en": "I've sent the email.",
+          "ru": "Я отправил письмо.",
+          "note": "Результат важен сейчас; время не уточнено."
+        }
+      ],
+      "speaking": [
+        "What did you do yesterday?",
+        "Where did you go last weekend?",
+        "Did you meet anyone interesting?"
+      ]
+    },
+    "writingTask": "Расскажите историю вчерашнего дня из 8 предложений: начало, два события, проблема, решение, итог и два вопроса.",
+    "modelAnswer": "I woke up late yesterday. I missed the train. I took a taxi. I arrived at work at ten. My colleague helped me. We finished the report. Did you work yesterday? What did you do?"
   },
   "ling-06": {
     "title": "Past Continuous",
@@ -2420,6 +3384,46 @@
       {
         "en": "Were you at the office yesterday?",
         "ru": "Ты был вчера в офисе?"
+      },
+      {
+        "en": "Are you busy?",
+        "ru": "Ты занят?"
+      },
+      {
+        "en": "Do you live here?",
+        "ru": "Ты здесь живёшь?"
+      },
+      {
+        "en": "Does he drive?",
+        "ru": "Он водит?"
+      },
+      {
+        "en": "Did they call?",
+        "ru": "Они звонили?"
+      },
+      {
+        "en": "Can you help?",
+        "ru": "Можешь помочь?"
+      },
+      {
+        "en": "Have you finished?",
+        "ru": "Ты закончил?"
+      },
+      {
+        "en": "Will she come?",
+        "ru": "Она придёт?"
+      },
+      {
+        "en": "What do you need?",
+        "ru": "Что тебе нужно?"
+      },
+      {
+        "en": "Where is the office?",
+        "ru": "Где офис?"
+      },
+      {
+        "en": "Why did you leave?",
+        "ru": "Почему ты ушёл?"
       }
     ],
     "mistakes": [
@@ -2493,8 +3497,86 @@
         "correctIndex": 2,
         "explanation": "Is the order ready?",
         "audioText": "Is the order ready?"
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте вопрос: They work here.",
+        "options": [
+          "Do they work here"
+        ],
+        "correctIndex": 0,
+        "explanation": "Do + subject + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте вопрос: She is ready.",
+        "options": [
+          "Is she ready"
+        ],
+        "correctIndex": 0,
+        "explanation": "Be перед subject."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте вопрос: He called yesterday.",
+        "options": [
+          "Did he call yesterday"
+        ],
+        "correctIndex": 0,
+        "explanation": "Did + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте вопрос: You have finished.",
+        "options": [
+          "Have you finished"
+        ],
+        "correctIndex": 0,
+        "explanation": "Перестановка have."
       }
-    ]
+    ],
+    "pedagogy": {
+      "idea": "Сначала определите, какой глагол управляет предложением. Для be и уже существующего вспомогательного — перестановка. Для обычного Simple — добавление do/does/did. Вопросительное слово, если есть, идёт в начало.",
+      "scene": "Вы узнаёте, готов ли заказ, работает ли коллега сегодня и отправил ли он документы.",
+      "visual": "Does she work here?",
+      "parts": [
+        {
+          "text": "Does",
+          "label": "Помощник"
+        },
+        {
+          "text": "she",
+          "label": "Подлежащее"
+        },
+        {
+          "text": "work",
+          "label": "V1"
+        },
+        {
+          "text": "here",
+          "label": "Место"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "Is she ready?",
+          "ru": "Она готова?",
+          "note": "Переставляем be."
+        },
+        {
+          "en": "Does she work here?",
+          "ru": "Она здесь работает?",
+          "note": "Добавляем does."
+        }
+      ],
+      "speaking": [
+        "Do you study every day?",
+        "Are you busy right now?",
+        "Did you work yesterday?"
+      ]
+    },
+    "writingTask": "Составьте интервью из восьми вопросов: о работе, месте, привычках, прошлом и планах.",
+    "modelAnswer": "Do you work here? Where do you live? Are you busy? What do you do every day? Did you call yesterday? Have you finished? Can you help? Will you come tomorrow?"
   },
   "ling-50": {
     "title": "Wh-questions — специальные вопросы",
@@ -2723,6 +3805,46 @@
       {
         "en": "Could you give me a piece of advice?",
         "ru": "Не мог бы ты дать мне совет?"
+      },
+      {
+        "en": "I need a document.",
+        "ru": "Мне нужен документ."
+      },
+      {
+        "en": "I need some information.",
+        "ru": "Мне нужна информация."
+      },
+      {
+        "en": "We have three boxes.",
+        "ru": "У нас три коробки."
+      },
+      {
+        "en": "We have some equipment.",
+        "ru": "У нас есть оборудование."
+      },
+      {
+        "en": "Could you give me some advice?",
+        "ru": "Можешь дать совет?"
+      },
+      {
+        "en": "A piece of advice",
+        "ru": "Один совет."
+      },
+      {
+        "en": "How much time do we have?",
+        "ru": "Сколько у нас времени?"
+      },
+      {
+        "en": "How many people are here?",
+        "ru": "Сколько здесь людей?"
+      },
+      {
+        "en": "I'd like two coffees.",
+        "ru": "Я хотел бы две порции кофе."
+      },
+      {
+        "en": "The news is good.",
+        "ru": "Новости хорошие."
       }
     ],
     "mistakes": [
@@ -2796,8 +3918,85 @@
         "correctIndex": 2,
         "explanation": "Not much time.",
         "audioText": "We don't have much time."
+      },
+      {
+        "kind": "cloze",
+        "q": "How ___ information do you need?",
+        "options": [
+          "much"
+        ],
+        "correctIndex": 0,
+        "explanation": "Information неисчисляемое."
+      },
+      {
+        "kind": "cloze",
+        "q": "How ___ boxes are there?",
+        "options": [
+          "many"
+        ],
+        "correctIndex": 0,
+        "explanation": "Boxes — исчисляемое."
+      },
+      {
+        "kind": "cloze",
+        "q": "A piece ___ advice.",
+        "options": [
+          "of"
+        ],
+        "correctIndex": 0,
+        "explanation": "Piece of."
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: I need informations.",
+        "options": [
+          "I need information"
+        ],
+        "correctIndex": 0,
+        "explanation": "Нет обычного множественного числа.",
+        "acceptedAnswers": [
+          "I need some information"
+        ]
       }
-    ]
+    ],
+    "pedagogy": {
+      "idea": "В английском важно не то, можно ли вообще посчитать физические предметы, а как язык упаковывает понятие: отдельными единицами или как массу/абстрактную величину. Information — не отдельная штука, но a piece of information — одна единица.",
+      "scene": "Вы готовите рабочие документы и покупаете продукты: некоторые вещи считаете поштучно, другие измеряете количеством.",
+      "visual": "Two bottles of water.",
+      "parts": [
+        {
+          "text": "Two",
+          "label": "Сколько?"
+        },
+        {
+          "text": "bottles",
+          "label": "Считаем ёмкости"
+        },
+        {
+          "text": "of water",
+          "label": "Неисчисляемое"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "How many bottles?",
+          "ru": "Сколько бутылок?",
+          "note": "Countable plural."
+        },
+        {
+          "en": "How much water?",
+          "ru": "Сколько воды?",
+          "note": "Uncountable."
+        }
+      ],
+      "speaking": [
+        "How much time do you have today?",
+        "How many emails do you get?",
+        "What equipment do you need?"
+      ]
+    },
+    "writingTask": "Составьте список покупок и рабочих ресурсов, используя much, many, some, a piece of, a bottle of.",
+    "modelAnswer": "I need two bottles of water, some food and three boxes. I don't have much time. I need some information and a piece of advice."
   },
   "ling-69": {
     "title": "A / An / The — основные случаи",
@@ -9329,6 +10528,46 @@
         "en": "The train arrived.",
         "ru": "Поезд прибыл.",
         "note": "Дополнение не требуется."
+      },
+      {
+        "en": "He reads a book.",
+        "ru": "Он читает книгу."
+      },
+      {
+        "en": "We live in Moscow.",
+        "ru": "Мы живём в Москве."
+      },
+      {
+        "en": "She works from home.",
+        "ru": "Она работает из дома."
+      },
+      {
+        "en": "They arrived yesterday.",
+        "ru": "Они приехали вчера."
+      },
+      {
+        "en": "My phone is new.",
+        "ru": "Мой телефон новый."
+      },
+      {
+        "en": "It is cold outside.",
+        "ru": "На улице холодно."
+      },
+      {
+        "en": "I have a question.",
+        "ru": "У меня есть вопрос."
+      },
+      {
+        "en": "The office opens at nine.",
+        "ru": "Офис открывается в девять."
+      },
+      {
+        "en": "We meet clients every week.",
+        "ru": "Мы встречаемся с клиентами каждую неделю."
+      },
+      {
+        "en": "My colleague speaks English well.",
+        "ru": "Мой коллега хорошо говорит по-английски."
       }
     ],
     "mistakes": [
@@ -9434,10 +10673,96 @@
         "correctIndex": 1,
         "explanation": "Study English at home.",
         "audioText": "I study English at home every evening."
+      },
+      {
+        "kind": "cloze",
+        "q": "Соберите: every morning / tea / I / drink.",
+        "options": [
+          "I drink tea every morning"
+        ],
+        "correctIndex": 0,
+        "explanation": "Нейтральный порядок S + V + O + time.",
+        "acceptedAnswers": [
+          "Every morning I drink tea"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: I am live in Moscow.",
+        "options": [
+          "I live in Moscow"
+        ],
+        "correctIndex": 0,
+        "explanation": "Live уже является глаголом."
+      },
+      {
+        "kind": "cloze",
+        "q": "Соберите: tired / my friend / is.",
+        "options": [
+          "My friend is tired"
+        ],
+        "correctIndex": 0,
+        "explanation": "Подлежащее + связка + характеристика."
+      },
+      {
+        "kind": "cloze",
+        "q": "Переведите «Она работает дома».",
+        "options": [
+          "She works at home"
+        ],
+        "correctIndex": 0,
+        "explanation": "She + works + место.",
+        "acceptedAnswers": [
+          "She works from home"
+        ]
       }
     ],
-    "writingTask": "Напишите 6 фраз: три действия, два состояния, одну фразу без объекта. Подчеркните мысленно подлежащее и глагол.",
-    "modelAnswer": "I work in an office. I read books. I drink tea. I am tired. My room is quiet. I sleep."
+    "writingTask": "Расскажите о себе в шести предложениях: два действия, два состояния, место и привычка. После каждого предложения назовите подлежащее и глагол.",
+    "modelAnswer": "I live in Moscow. I work with clients. I am interested in languages. My office is far from home. I usually take the train. I study English in the evening.",
+    "pedagogy": {
+      "idea": "В русском «Я дома» — уже предложение. В английском обычно необходимо назвать подлежащее и явно выразить сказуемое. Именно поэтому I am at home, но I work at home: в первом случае am связывает человека и место, во втором work уже выполняет роль глагола.",
+      "scene": "Представьте, что собеседник спрашивает, кто вы, где находитесь и что делаете. Соберите ответ из смысловых частей, а не из отдельных переводов.",
+      "visual": "I study English at home every evening.",
+      "parts": [
+        {
+          "text": "I",
+          "label": "Кто? · S"
+        },
+        {
+          "text": "study",
+          "label": "Что делает? · V"
+        },
+        {
+          "text": "English",
+          "label": "Что? · O"
+        },
+        {
+          "text": "at home",
+          "label": "Где?"
+        },
+        {
+          "text": "every evening",
+          "label": "Когда?"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "I work.",
+          "ru": "Я работаю.",
+          "note": "Work — самостоятельное сказуемое."
+        },
+        {
+          "en": "I am busy.",
+          "ru": "Я занят.",
+          "note": "Busy — признак, поэтому нужна связка am."
+        }
+      ],
+      "speaking": [
+        "Where do you live?",
+        "What do you do every day?",
+        "How do you feel today?"
+      ]
+    }
   },
   "deep-word-classes": {
     "level": "A1",
@@ -9476,6 +10801,46 @@
         "en": "It is a useful book.",
         "ru": "Это полезная книга.",
         "note": "Useful описывает book."
+      },
+      {
+        "en": "I need help.",
+        "ru": "Мне нужна помощь."
+      },
+      {
+        "en": "Can you help?",
+        "ru": "Можешь помочь?"
+      },
+      {
+        "en": "We have a quiet room.",
+        "ru": "У нас тихая комната."
+      },
+      {
+        "en": "Please speak quietly.",
+        "ru": "Пожалуйста, говорите тихо."
+      },
+      {
+        "en": "The train is fast.",
+        "ru": "Поезд быстрый."
+      },
+      {
+        "en": "The train moves fast.",
+        "ru": "Поезд движется быстро."
+      },
+      {
+        "en": "He is a careful driver.",
+        "ru": "Он осторожный водитель."
+      },
+      {
+        "en": "He drives carefully.",
+        "ru": "Он водит осторожно."
+      },
+      {
+        "en": "The work is hard.",
+        "ru": "Работа трудная."
+      },
+      {
+        "en": "She works hard.",
+        "ru": "Она усердно работает."
       }
     ],
     "mistakes": [
@@ -9571,10 +10936,86 @@
         "correctIndex": 0,
         "explanation": "Slowly and clearly.",
         "audioText": "Please speak slowly and clearly."
+      },
+      {
+        "kind": "cloze",
+        "q": "She is ___. (careful/carefully)",
+        "options": [
+          "careful"
+        ],
+        "correctIndex": 0,
+        "explanation": "После связки is — прилагательное."
+      },
+      {
+        "kind": "cloze",
+        "q": "She drives ___. (careful/carefully)",
+        "options": [
+          "carefully"
+        ],
+        "correctIndex": 0,
+        "explanation": "Наречие описывает действие."
+      },
+      {
+        "kind": "cloze",
+        "q": "Назовите существительное: I read books.",
+        "options": [
+          "books"
+        ],
+        "correctIndex": 0,
+        "explanation": "Books — название предметов."
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: These are news books. (новые книги)",
+        "options": [
+          "These are new books"
+        ],
+        "correctIndex": 0,
+        "explanation": "Прилагательное не получает -s."
       }
     ],
-    "writingTask": "Составьте четыре пары: предмет + признак, действие + способ.",
-    "modelAnswer": "a quiet room; the room is quiet; a clear message; speak clearly; a careful driver; drive carefully; a new plan; work efficiently."
+    "writingTask": "Опишите комнату и свои привычки: три прилагательных и три наречия.",
+    "modelAnswer": "My room is quiet and comfortable. I have a small desk. I speak slowly when I practise. I work carefully. I learn quickly when the explanation is clear.",
+    "pedagogy": {
+      "idea": "Сначала выясните, какую работу слово выполняет в предложении. Например, work может быть названием работы и самим действием. Нельзя выбирать форму только по переводу.",
+      "scene": "Друг говорит, что его работа трудная, а он работает усердно. Сравните, где слово описывает предмет, а где действие.",
+      "visual": "She speaks English clearly.",
+      "parts": [
+        {
+          "text": "She",
+          "label": "Местоимение"
+        },
+        {
+          "text": "speaks",
+          "label": "Глагол"
+        },
+        {
+          "text": "English",
+          "label": "Существительное"
+        },
+        {
+          "text": "clearly",
+          "label": "Наречие"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "Her English is clear.",
+          "ru": "Её английская речь понятна.",
+          "note": "Clear — характеристика речи."
+        },
+        {
+          "en": "She speaks clearly.",
+          "ru": "Она говорит чётко.",
+          "note": "Clearly — способ действия."
+        }
+      ],
+      "speaking": [
+        "What is a quiet place for you?",
+        "Do you speak quickly or slowly?",
+        "What do you do well?"
+      ]
+    }
   },
   "deep-verb-engine": {
     "level": "A1",
@@ -9755,6 +11196,46 @@
       {
         "en": "Did you write it?",
         "ru": "Ты написал это?"
+      },
+      {
+        "en": "I go to work.",
+        "ru": "Я езжу на работу."
+      },
+      {
+        "en": "She goes to work.",
+        "ru": "Она ездит на работу."
+      },
+      {
+        "en": "I went home.",
+        "ru": "Я ушёл домой."
+      },
+      {
+        "en": "He has gone home.",
+        "ru": "Он ушёл домой."
+      },
+      {
+        "en": "We are going home.",
+        "ru": "Мы едем домой."
+      },
+      {
+        "en": "I take notes.",
+        "ru": "Я делаю заметки."
+      },
+      {
+        "en": "I took a taxi.",
+        "ru": "Я взял такси."
+      },
+      {
+        "en": "I have taken the photo.",
+        "ru": "Я сделал фото."
+      },
+      {
+        "en": "She is making tea.",
+        "ru": "Она готовит чай."
+      },
+      {
+        "en": "Did you see it?",
+        "ru": "Ты это видел?"
       }
     ],
     "mistakes": [
@@ -9852,10 +11333,90 @@
         "correctIndex": 2,
         "explanation": "Have written — готовый результат.",
         "audioText": "I've written the email already."
+      },
+      {
+        "kind": "cloze",
+        "q": "После did: Did you ___ it? (write)",
+        "options": [
+          "write"
+        ],
+        "correctIndex": 0,
+        "explanation": "Did уже передаёт прошлое."
+      },
+      {
+        "kind": "cloze",
+        "q": "После have: I have ___ it. (see)",
+        "options": [
+          "seen"
+        ],
+        "correctIndex": 0,
+        "explanation": "Нужна V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "She ___ every day. (study)",
+        "options": [
+          "studies"
+        ],
+        "correctIndex": 0,
+        "explanation": "He/she/it + -s, study → studies."
+      },
+      {
+        "kind": "cloze",
+        "q": "I am ___ a report. (write)",
+        "options": [
+          "writing"
+        ],
+        "correctIndex": 0,
+        "explanation": "Be + V-ing."
       }
     ],
-    "writingTask": "Составьте по три формы для go, see, take, speak, give, make, work и study; используйте пять из них в предложениях.",
-    "modelAnswer": "go–went–gone; see–saw–seen; take–took–taken; speak–spoke–spoken; give–gave–given; make–made–made; work–worked–worked; study–studied–studied. I went home. I've seen it. She took a taxi. We made a plan. I studied yesterday."
+    "writingTask": "Выберите пять частых глаголов и употребите каждый в трёх формах: привычка, прошлое, результат.",
+    "modelAnswer": "I write emails every day. I wrote one yesterday. I've written one today. I go to work. I went there yesterday. I've gone there many times.",
+    "pedagogy": {
+      "idea": "Глагол — как набор инструментов. Write, wrote и written — не три разных слова, а формы одного глагола. Вспомогательный глагол или смысл времени определяет, какую взять.",
+      "scene": "Вчера вы написали письмо. Сейчас пишете другое. Первое уже написано. Один глагол, три разные точки зрения.",
+      "visual": "write → wrote → written",
+      "parts": [
+        {
+          "text": "write",
+          "label": "V1 · основа"
+        },
+        {
+          "text": "wrote",
+          "label": "V2 · прошлое"
+        },
+        {
+          "text": "written",
+          "label": "V3 · причастие"
+        },
+        {
+          "text": "writing",
+          "label": "-ing · процесс"
+        },
+        {
+          "text": "writes",
+          "label": "-s · he/she/it"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "I wrote it yesterday.",
+          "ru": "Я написал это вчера.",
+          "note": "Past Simple: V2."
+        },
+        {
+          "en": "I have written it.",
+          "ru": "Я уже написал это.",
+          "note": "Have + V3."
+        }
+      ],
+      "speaking": [
+        "What did you do yesterday?",
+        "What are you doing now?",
+        "What have you already done today?"
+      ]
+    }
   },
   "deep-negation": {
     "level": "A1",
@@ -9896,6 +11457,46 @@
       {
         "en": "They didn't call.",
         "ru": "Они не позвонили."
+      },
+      {
+        "en": "I'm not ready.",
+        "ru": "Я не готов."
+      },
+      {
+        "en": "He isn't at home.",
+        "ru": "Он не дома."
+      },
+      {
+        "en": "We aren't waiting.",
+        "ru": "Мы не ждём."
+      },
+      {
+        "en": "I don't know.",
+        "ru": "Я не знаю."
+      },
+      {
+        "en": "She doesn't drive.",
+        "ru": "Она не водит."
+      },
+      {
+        "en": "They didn't arrive.",
+        "ru": "Они не приехали."
+      },
+      {
+        "en": "I haven't finished.",
+        "ru": "Я не закончил."
+      },
+      {
+        "en": "He can't come.",
+        "ru": "Он не может прийти."
+      },
+      {
+        "en": "We won't be late.",
+        "ru": "Мы не опоздаем."
+      },
+      {
+        "en": "I never smoke.",
+        "ru": "Я никогда не курю."
       }
     ],
     "mistakes": [
@@ -9989,10 +11590,95 @@
         "correctIndex": 1,
         "explanation": "Don't work.",
         "audioText": "I don't work on Sundays."
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте отрицание: He knows the answer.",
+        "options": [
+          "He doesn't know the answer"
+        ],
+        "correctIndex": 0,
+        "explanation": "Doesn't + V1.",
+        "acceptedAnswers": [
+          "He does not know the answer"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте отрицание: She went home.",
+        "options": [
+          "She didn't go home"
+        ],
+        "correctIndex": 0,
+        "explanation": "Did + V1.",
+        "acceptedAnswers": [
+          "She did not go home"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Сделайте отрицание: I am ready.",
+        "options": [
+          "I am not ready"
+        ],
+        "correctIndex": 0,
+        "explanation": "Be + not.",
+        "acceptedAnswers": [
+          "I'm not ready"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Исправьте: He doesn't works.",
+        "options": [
+          "He doesn't work"
+        ],
+        "correctIndex": 0,
+        "explanation": "Не дублируйте -s."
       }
     ],
-    "writingTask": "Возьмите шесть утверждений из предыдущих уроков и сделайте отрицания.",
-    "modelAnswer": "I am not late. She isn't busy. We don't work here. He doesn't drive. They didn't call. I haven't finished."
+    "writingTask": "Напишите пять реальных отрицаний о себе, используя разные конструкции.",
+    "modelAnswer": "I am not tired. I don't drink coffee at night. I didn't go out yesterday. I haven't finished the report. I can't drive a truck.",
+    "pedagogy": {
+      "idea": "Отрицание в английском не прикрепляется к любому слову произвольно. Not относится к вспомогательному или модальному глаголу, а если у обычного Simple его нет — добавляется do/does/did.",
+      "scene": "Вы уточняете у клиента, что не готовы, не получаете письма по выходным и не получили документ вчера.",
+      "visual": "She doesn't work.",
+      "parts": [
+        {
+          "text": "She",
+          "label": "Кто?"
+        },
+        {
+          "text": "does",
+          "label": "Лицо и время"
+        },
+        {
+          "text": "n't",
+          "label": "Отрицание"
+        },
+        {
+          "text": "work",
+          "label": "V1"
+        }
+      ],
+      "contrast": [
+        {
+          "en": "I am not busy.",
+          "ru": "Я не занят.",
+          "note": "Be + not."
+        },
+        {
+          "en": "I don't work today.",
+          "ru": "Я сегодня не работаю.",
+          "note": "Do + not + V1."
+        }
+      ],
+      "speaking": [
+        "What don't you like?",
+        "What didn't you do yesterday?",
+        "What haven't you finished yet?"
+      ]
+    }
   },
   "deep-subject-questions": {
     "level": "A2",
