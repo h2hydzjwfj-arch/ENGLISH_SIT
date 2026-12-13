@@ -857,7 +857,7 @@
   function renderBusiness() {
     var lessons=state.businessLessons||[];
     var content='<section class="section-head"><div><p class="eyebrow">ПРОФЕССИОНАЛЬНАЯ КОММУНИКАЦИЯ</p><h1>Business English</h1><p>Практика делового английского на реальных рабочих сценариях. Уровни B1–C1.</p></div></section><section class="panel"><p class="eyebrow">ПОСЛЕДОВАТЕЛЬНЫЙ МАРШРУТ</p><div class="unit-list">';
-    lessons.forEach(function(item){var p=item.progress||{};var status=item.locked?'Закрыто':p.status==='mastered'?'Освоено':p.status==='practicing'?'В процессе':'Не начато';content+='<button class="unit-row" '+(item.locked?'disabled aria-disabled="true"':'data-action="open-business-lesson" data-id="'+esc(item.id)+'"')+'><span><strong>'+esc(item.title)+'</strong><span class="meta">'+esc(item.level)+' · '+esc(item.goal)+'</span></span><span class="status '+(p.status==='mastered'?'mastered':'')+'">'+status+(item.locked?' · Завершите предыдущий урок':' →')+'</span></button>';});
+    lessons.forEach(function(item){var p=item.progress||{};var status=item.locked?'Закрыто':p.status==='mastered'?'Освоено':p.status==='practicing'?'В процессе':'Не начато';content+='<button class="unit-row" data-action="open-business-lesson" data-id="'+esc(item.id)+'" '+(item.locked?'aria-disabled="true"':'')+'><span><strong>'+esc(item.title)+'</strong><span class="meta">'+esc(item.level)+' · '+esc(item.goal)+'</span></span><span class="status '+(p.status==='mastered'?'mastered':'')+'">'+status+(item.locked?' · Завершите предыдущий урок':' →')+'</span></button>';});
     if(!lessons.length)content+='<p class="muted">Не удалось загрузить программу. Обновите страницу.</p>';
     root.innerHTML=shell(content+'</div></section>');
   }
