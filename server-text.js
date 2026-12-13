@@ -622,10 +622,21 @@ app.post('/api/assessment/:id/submit', requireSession, async function (req, res)
 app.get('/api/assessment/current', requireSession, async function (req, res) {
   try {
     if (!requireDatabase(res)) return;
-    const rows = await dbRequest('assessment_attempts?user_id=eq.' + encodeURIComponent(req.userId) +
-      '&status=eq.in_progress&select=id,question_set,answers,started_at&order=started_at.desc&limit=1');
-    const attempt = Array.isArray(rows) ? rows[0] : null;
+    const userFilter = 'user_id=eq.' + encodeURIComponent(req.userId);
+    const results = await Promise.all([
+      dbRequest('assessment_attempts?' + userFilter +
+        '&status=eq.in_progress&select=id,question_set,answers,started_at&order=started_at.desc&limit=1'),
+      dbRequest('assessment_attempts?' + userFilter +
+        '&status=eq.completed&select=completed_at&order=completed_at.desc&limit=1')
+    ]);
+    const attempt = Array.isArray(results[0]) ? results[0][0] : null;
+    const latestCompleted = Array.isArray(results[1]) ? results[1][0] : null;
     if (!attempt) return res.json({ ok: true, current: null });
+    // A stale unfinished attempt from before a completed diagnosis must not be resumed.
+    if (latestCompleted && latestCompleted.completed_at &&
+        new Date(attempt.started_at).getTime() <= new Date(latestCompleted.completed_at).getTime()) {
+      return res.json({ ok: true, current: null });
+    }
     res.json({
       ok: true,
       current: {
