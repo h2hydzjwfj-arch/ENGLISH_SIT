@@ -746,7 +746,7 @@
         content += '<div class="feedback ' + (state.lessonFeedback.correct ? 'correct' : 'incorrect') + '">' +
           (state.lessonFeedback.correct ? 'Верно. ' : 'Пока неверно. Правильный ответ: ' + esc(state.lessonFeedback.answer) + '. ') +
           esc(state.lessonFeedback.explanation) + '</div>';
-        content += state.lessonFeedback.correct
+        content += true
           ? '<button class="primary-button" data-action="lesson-next">' + (state.lessonIndex + 1 >= practice.length ? 'Завершить урок' : 'Следующее задание') + '</button>'
           : '<button class="secondary-button" data-action="lesson-retry">Я понял, проверить ещё раз</button>';
       } else {
@@ -968,15 +968,15 @@
     var practice = lesson.detail && lesson.detail.practice ? lesson.detail.practice : (lesson.unit.exercises || []);
     var total = practice.length || 1;
     try {
-      await post((lesson.module === 'business' ? '/api/business/lesson/' : '/api/lesson/') + encodeURIComponent(lesson.unit.id) + '/complete', { correct:state.lessonCorrect, total:total });
+      await post((lesson.module === 'business' ? '/api/business/lesson/' : '/api/lesson/') + encodeURIComponent(lesson.unit.id) + '/complete', { answers:state.lessonAnswers });
       await loadData();
-    } catch (_) {}
+    } catch (e) { alert('Не удалось сохранить результат. Повторите попытку.'); return; }
     var score = Math.round(state.lessonCorrect / total * 100);
     root.innerHTML = shell('<section class="result-panel"><p class="eyebrow">УРОК ЗАВЕРШЁН</p><h1>' +
       (score >= 80 ? 'Тема освоена.' : 'Нужно немного практики.') + '</h1><div class="result-score">' + score + '%</div>' +
       '<p class="muted">Верных ответов: ' + state.lessonCorrect + ' из ' + total + '. ' +
       (score >= 80 ? 'Результат сохранён в вашем профиле.' : 'Вернитесь к объяснению и закрепите тему ещё раз.') + '</p>' +
-      '<div class="button-row"><button class="primary-button" data-action="go-home">Вернуться к программе</button><button class="secondary-button" data-action="lesson-again" data-id="' + esc(lesson.unit.id) + '">Повторить урок</button></div></section>');
+      '<div class="mistake-list">' + practice.map(function(q,i){var k=Number(q.correctIndex != null?q.correctIndex:q.correct);return state.lessonAnswers[i]===k?'':'<p><strong>Задание '+(i+1)+'</strong>: '+esc((q.options||[])[state.lessonAnswers[i]]||'Нет ответа')+' → '+esc((q.options||[])[k])+'<br>'+esc(q.explanation||lesson.unit.grammar||'Повторите правило.')+'</p>';}).join('')+'</div>'+ '<div class="button-row"><button class="primary-button" data-action="go-home">Вернуться к программе</button><button class="secondary-button" data-action="lesson-again" data-id="' + esc(lesson.unit.id) + '">Повторить урок</button></div></section>');
   }
 
   document.addEventListener('click', async function (event) {
@@ -1072,7 +1072,7 @@
       if (!question || state.lessonSelected == null) return;
       var correct = Number(question.correctIndex != null ? question.correctIndex : question.correct);
       var ok = state.lessonSelected === correct;
-      if (ok) state.lessonCorrect++;
+      if (state.lessonAnswers[state.lessonIndex] == null) state.lessonAnswers[state.lessonIndex] = state.lessonSelected; state.lessonCorrect = practice.filter(function(q,i){return state.lessonAnswers[i] === Number(q.correctIndex != null ? q.correctIndex : q.correct);}).length;
       var explanation = question.explanation || (lesson.unit.grammar || 'Сравните выбранную форму с правилом урока.');
       state.lessonFeedback = {
         correct:ok,
