@@ -190,11 +190,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
   --muted:#69737d;
   --line:rgba(255,255,255,.52);
   --soft:rgba(255,255,255,.22);
-  --accent:var(--accent);
-  --accent-strong:var(--accent);
-  --accent-soft:var(--accent-soft);
-  --good:var(--accent);
-  --good-bg:var(--accent-soft);
+  --accent:#2563EB;
+  --accent-strong:#1D4ED8;
+  --accent-soft:rgba(37,99,235,.09);
+  --good:#166534;
+  --good-bg:rgba(22,101,52,.08);
   --bad:#a34f48;
   --bad-bg:rgba(210,112,101,.12);
   --glass-bg:rgba(255,255,255,.15);
@@ -493,11 +493,11 @@ hr { margin:22px 0;border:0;border-top:1px solid rgba(100,115,130,.15); }
   --muted:#b1bac5;
   --line:rgba(255,255,255,.12);
   --soft:rgba(255,255,255,.065);
-  --accent:var(--accent);
-  --accent-strong:var(--accent);
-  --accent-soft:var(--accent-soft);
-  --good:var(--accent);
-  --good-bg:var(--accent-soft);
+  --accent:#2563EB;
+  --accent-strong:#1D4ED8;
+  --accent-soft:rgba(37,99,235,.09);
+  --good:#166534;
+  --good-bg:rgba(22,101,52,.08);
   --bad:#f0b1a9;
   --bad-bg:rgba(190,78,68,.16);
 }
@@ -1025,8 +1025,8 @@ body {display:block;padding:0}
  transform:none;will-change:auto;min-width:0;overflow-wrap:anywhere;
 }
 :root[data-theme=dark] :is(.card,.panel,.lesson-panel,.question-panel,.result-panel,.auth-panel,.stat,.unit-row,.reading-row,.word-row) {background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.18);box-shadow:0 16px 42px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.12)}
-body {background-image:radial-gradient(ellipse at 12% 8%,#ffd5bc,transparent 45%),radial-gradient(ellipse at 83% 28%,#b8dcfa,transparent 48%),radial-gradient(ellipse at 45% 82%,#ded8fa,transparent 43%)}
-:root[data-theme=dark] body {background-image:radial-gradient(ellipse at 12% 8%,rgba(91,53,80,.54),transparent 45%),radial-gradient(ellipse at 83% 28%,rgba(36,66,107,.65),transparent 48%),radial-gradient(ellipse at 45% 82%,rgba(41,83,74,.45),transparent 43%)}
+
+
 .home-overview .panel:hover {transform:none}
 .real-chart {display:block;width:100%;height:auto;overflow:visible;min-height:145px}
 .chart-axis-label {font-size:13px;fill:var(--ink)}
@@ -1241,3 +1241,11 @@ h3 {font-size:16px;font-weight:650;line-height:1.4;letter-spacing:-.02em}
 }
 @media(max-height:460px) and (min-width:801px){#ioma-free .ioma-free-stage{height:104px}#ioma-free.folded .ioma-free-stage{height:64px}}
 @media(prefers-reduced-motion:reduce){.ioma-skeleton,.ioma-free-canvas canvas{animation:none!important;transition:none!important}}
+
+/* Keep authentication compact and distinguish chart series without extra hues. */
+.auth-page.page {width:min(480px,calc(100% - 32px));margin:10vh auto 48px}
+.chart-legend span:nth-child(2) i{height:0;background:none!important;border-top:3px dashed var(--chart-vocabulary);border-radius:0}
+.chart-legend span:nth-child(3) i{height:0;background:none!important;border-top:3px dotted var(--chart-reading);border-radius:0}
+.chart-legend span:nth-child(4) i{height:0;background:none!important;border-top:3px dashed var(--chart-listening);border-radius:0}
+:root[data-theme] .nav button:focus-visible,.nav button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:800px){.auth-page.page{margin:8vh auto 32px}}
