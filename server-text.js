@@ -593,8 +593,9 @@ function scoreAssessment(questions, answers, targetLevel, currentLevel) {
   Object.keys(levels).forEach(function (name) {
     byLevel[name] = levels[name].total ? Math.round(levels[name].correct / levels[name].total * 100) : 0;
   });
+  const overall = Math.round(correctTotal / questions.length * 100);
   const ordered = ['A1', 'A2', 'B1', 'B2', 'C1'];
-  let level = targetLevel ? ((Object.values(skillScores).reduce(function(a,b){return a+b;},0) / Math.max(1,Object.keys(skillScores).length)) >= 70 ? targetLevel : (currentLevel || 'A1')) : 'A1';
+  let level = targetLevel ? (overall >= 70 ? targetLevel : (currentLevel || 'A1')) : 'A1';
   for (let i = 0; !targetLevel && i < ordered.length; i++) {
     const current = byLevel[ordered[i]];
     const previous = i === 0 ? 100 : byLevel[ordered[i - 1]];
@@ -606,7 +607,7 @@ function scoreAssessment(questions, answers, targetLevel, currentLevel) {
     return wrongTopics[b] - wrongTopics[a] || a.localeCompare(b);
   }).slice(0, 8);
   return {
-    level: level, overall: Math.round(correctTotal / questions.length * 100),
+    level: level, overall: overall,
     skillScores: skillScores, levelScores: byLevel, weakTopics: weakTopics,
     strongSkills: Object.keys(skillScores).sort(function(a,b){return skillScores[b]-skillScores[a];}).slice(0,2),
     weakSkills: Object.keys(skillScores).sort(function(a,b){return skillScores[a]-skillScores[b];}).slice(0,2),
