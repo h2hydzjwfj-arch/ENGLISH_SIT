@@ -12,7 +12,7 @@ const BUSINESS = require('./content/business-lessons.json');
 function nextCefrLevel(level) { const order = ['A1','A2','B1','B2','C1']; const index = order.indexOf(String(level || '').toUpperCase()); return index >= 0 && index < order.length - 1 ? order[index + 1] : null; }
 async function curriculumUnits() {
   const units = [];
-  LEVEL_ORDER.forEach(function(code){ if (!CURRICULUM[code]) return; (CURRICULUM[code].units || []).forEach(function(unit){ units.push(Object.assign({level:code,book:CURRICULUM[code].book},unit)); }); });
+  ['A1','A2','B1','B2'].forEach(function(code){ if (!CURRICULUM[code]) return; (CURRICULUM[code].units || []).forEach(function(unit){ units.push(Object.assign({level:code,book:CURRICULUM[code].book},unit)); }); });
   return units;
 }
 async function isCurriculumLessonUnlocked(userId, lessonId) {
