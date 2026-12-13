@@ -47,15 +47,7 @@
     miniBtn.id = 'iomaRobotMini';
     miniBtn.className = 'ioma-robot-mini';
     miniBtn.setAttribute('aria-label', 'ioma — помощник');
-    miniBtn.innerHTML = ''
-      + '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">'
-      + '<line x1="40" y1="14" x2="40" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
-      + '<circle cx="40" cy="4" r="3.5" fill="currentColor"/>'
-      + '<rect x="12" y="14" width="56" height="48" rx="12" fill="none" stroke="currentColor" stroke-width="2.5"/>'
-      + '<circle cx="30" cy="36" r="4" fill="currentColor"/>'
-      + '<circle cx="50" cy="36" r="4" fill="currentColor"/>'
-      + '<path d="M30 50 Q40 56 50 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'
-      + '</svg>';
+    miniBtn.innerHTML = '<img class="ioma-avatar-mini" src="/ioma-avatar.svg" alt="ioma" draggable="false">';
     document.body.appendChild(miniBtn);
 
     // 2. Подсказка
@@ -82,7 +74,7 @@
 
     figure = document.createElement('div');
     figure.className = 'ioma-robot-figure';
-    figure.innerHTML = robotSVG();
+    figure.innerHTML = '<img class="ioma-avatar-full" src="/ioma-avatar.svg" alt="ioma — твой помощник по английскому" draggable="false">';
 
     root.appendChild(bubble);
     root.appendChild(figure);
