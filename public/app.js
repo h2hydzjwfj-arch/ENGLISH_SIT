@@ -6,7 +6,7 @@
     units: [], progress: [], lesson: null, lessonIndex: 0,
     lessonSelected: null, lessonFeedback: null, lessonCorrect: 0, lessonAnswers: {},
     assessment: null, assessmentResult: null,
-    reading: [], activeReading: null, readingAnswers: {}, readingFeedback: null,
+    reading: [], activeReading: null, readingAnswers: {}, readingFeedback: null, readingIndex: 0,
     resumeAssessment: null,
     vocabulary: []
   };
@@ -404,31 +404,31 @@
         content += '<span class="vocab-pill"><strong>' + esc(v.word) + '</strong> — ' + esc(v.translation) + '</span>';
       });
       content += '</div></section><section class="question-panel"><p class="eyebrow">ПРОВЕРКА ПОНИМАНИЯ</p><h2>Ответьте на вопросы по тексту</h2>';
-      (p.questions || []).forEach(function (q, qIndex) {
-        content += '<div class="rule-block"><div class="question-count"><span>Вопрос ' + (qIndex + 1) + '</span><span>' + esc(q.topic || 'Reading') + '</span></div>' +
+      var readingQuestion = (p.questions || [])[state.readingIndex] || (p.questions || [])[0];
+      if (readingQuestion) {
+        var qIndex = state.readingIndex;
+        var q = readingQuestion;
+        content += '<div class="rule-block"><div class="question-count"><span>Вопрос ' + (qIndex + 1) + ' из ' + p.questions.length + '</span><span>' + esc(q.topic || 'Reading') + '</span></div>' +
+          '<div class="progress-line"><span style="width:' + Math.round((qIndex / p.questions.length) * 100) + '%"></span></div>' +
           '<div class="question-text">' + esc(q.prompt) + '</div><div class="options">';
         (q.options || []).forEach(function (option, index) {
           var selected = state.readingAnswers[q.id] === index;
           content += '<button class="option-button ' + (selected ? 'selected' : '') + '" data-action="reading-option" data-qid="' + esc(q.id) + '" data-index="' + index + '">' + esc(option) + '</button>';
         });
         content += '</div>';
+        if (state.readingIndex > 0 && !state.readingFeedback) content += '<button class="quiet-button question-back" data-action="reading-prev" type="button">← Назад к предыдущему вопросу</button>';
         if (state.readingFeedback) {
           var itemFeedback = state.readingFeedback.items.find(function (item) { return item.id === q.id; });
-          if (itemFeedback) {
-            content += '<div class="feedback ' + (itemFeedback.correct ? 'correct' : 'incorrect') + '">' +
-              (itemFeedback.correct ? 'Верно. ' : 'Правильный ответ: ' + esc(itemFeedback.answer) + '. ') +
-              esc(itemFeedback.explanation || '') + '</div>';
-          }
+          if (itemFeedback) content += '<div class="feedback ' + (itemFeedback.correct ? 'correct' : 'incorrect') + '">' + (itemFeedback.correct ? 'Верно. ' : 'Правильный ответ: ' + esc(itemFeedback.answer) + '. ') + esc(itemFeedback.explanation || '') + '</div>';
         }
         content += '</div>';
-      });
+      }
       if (state.readingFeedback) {
         content += '<div class="notice ' + (state.readingFeedback.score >= 80 ? 'good' : '') + '">Результат: ' +
           state.readingFeedback.correct + ' из ' + state.readingFeedback.total + ' (' + state.readingFeedback.score + '%). Результат сохранён.</div>' +
           '<button class="secondary-button" data-action="reading-reset">Пройти ещё раз</button>';
-      } else {
-        var allAnswered = (p.questions || []).every(function (q) { return state.readingAnswers[q.id] != null; });
-        content += '<div class="button-row"><button class="primary-button" data-action="reading-submit" ' + (allAnswered ? '' : 'disabled') + '>Проверить ответы</button></div>';
+      } else if (readingQuestion && state.readingIndex > 0) {
+        content += '<div class="button-row"><button class="secondary-button" data-action="reading-prev">← Назад</button></div>';
       }
       content += '</section>';
     } else {
@@ -676,14 +676,23 @@
       try {
         var readingResult = await api('/api/reading/' + encodeURIComponent(id));
         state.activeReading = readingResult.passage;
-        state.readingAnswers = {}; state.readingFeedback = null;
+        state.readingAnswers = {}; state.readingFeedback = null; state.readingIndex = 0;
       } catch (_) { state.activeReading = null; }
       renderReading();
     } else if (action === 'reading-option') {
-      if (!state.readingFeedback) {
-        state.readingAnswers[button.getAttribute('data-qid')] = Number(button.getAttribute('data-index'));
+      if (!state.readingFeedback && state.activeReading) {
+        var readingQuestions = state.activeReading.questions || [];
+        var readingQ = readingQuestions[state.readingIndex];
+        if (!readingQ) return;
+        state.readingAnswers[readingQ.id] = Number(button.getAttribute('data-index'));
+        if (state.readingIndex + 1 >= readingQuestions.length) {
+          try { state.readingFeedback = await post('/api/reading/' + encodeURIComponent(state.activeReading.id) + '/submit', { answers:state.readingAnswers }); }
+          catch (_) { alert('Не удалось проверить и сохранить ответы.'); }
+        } else state.readingIndex++;
         renderReading();
       }
+    } else if (action === 'reading-prev') {
+      if (state.readingIndex > 0 && !state.readingFeedback) { state.readingIndex--; renderReading(); }
     } else if (action === 'reading-submit') {
       if (!state.activeReading) return;
       try {
@@ -693,7 +702,7 @@
         renderReading();
       } catch (_) { alert('Не удалось проверить и сохранить ответы.'); }
     } else if (action === 'reading-reset') {
-      state.readingAnswers = {}; state.readingFeedback = null; renderReading();
+      state.readingAnswers = {}; state.readingFeedback = null; state.readingIndex = 0; renderReading();
     } else if (action === 'reading-back') {
       state.activeReading = null; renderReading();
     } else if (action === 'save-lesson-word') {
