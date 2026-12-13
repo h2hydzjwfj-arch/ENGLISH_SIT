@@ -1,7 +1,7 @@
 'use strict';
 require('dotenv').config();
 const express = require('express');
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const crypto = require('crypto');
 const path = require('path');
 const { CURRICULUM } = require('./lib/curriculum');
@@ -848,7 +848,7 @@ app.get('/api/business/lessons', requireSession, async function(req,res){
     const mastered=new Set(progress.filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
     const lessons=Object.keys(BUSINESS).map(function(id,index){
       const lesson=BUSINESS[id];
-      return {id:id,level:lesson.level,title:lesson.title,goal:lesson.goal,locked:index>0&&!Object.keys(BUSINESS).slice(0,index).every(function(previous){return mastered.has('business:'+previous);}),progress:progress.find(function(row){return row.lesson_id==='business:'+id;})||null};
+      return {id:id,level:lesson.level,title:lesson.title,goal:lesson.goal,practiceCount:lesson.practice.length,locked:index>0&&!Object.keys(BUSINESS).slice(0,index).every(function(previous){return mastered.has('business:'+previous);}),progress:progress.find(function(row){return row.lesson_id==='business:'+id;})||null};
     });
     res.json({ok:true,lessons:lessons});
   } catch(error){console.error('[business-list]',error.message);res.status(503).json({ok:false,error:'Не удалось загрузить Business English.'});}
@@ -858,7 +858,7 @@ app.get('/api/business/lesson/:id', requireSession, async function(req,res){
     const lesson=BUSINESS[req.params.id];
     if(!lesson) return res.status(404).json({ok:false,error:'lesson_not_found'});
     if(!(await isBusinessLessonUnlocked(req.userId,req.params.id))) return res.status(423).json({ok:false,error:'lesson_locked'});
-    res.json({ok:true,level:lesson.level,unit:{id:lesson.id,title:lesson.title,grammar:lesson.goal,exercises:lesson.practice},detail:{title:lesson.title,goal:lesson.goal,explanation:lesson.theory,examples:lesson.examples,vocabulary:lesson.vocabulary,practice:lesson.practice},module:'business'});
+    res.json({ok:true,level:lesson.level,unit:{id:lesson.id,title:lesson.title,grammar:lesson.goal,exercises:lesson.practice},detail:{title:lesson.title,goal:lesson.goal,explanation:lesson.theory,examples:lesson.examples,vocabulary:lesson.vocabulary,practice:lesson.practice,scenario:lesson.scenario,writingTask:lesson.writingTask,modelAnswer:lesson.modelAnswer},module:'business'});
   } catch(error){console.error('[business-lesson]',error.message);res.status(503).json({ok:false,error:'Не удалось открыть урок.'});}
 });
 app.post('/api/business/lesson/:id/complete', requireSession, async function(req,res){
@@ -868,14 +868,15 @@ app.post('/api/business/lesson/:id/complete', requireSession, async function(req
     if(!lesson) return res.status(404).json({ok:false,error:'lesson_not_found'});
     if(!(await isBusinessLessonUnlocked(req.userId,req.params.id))) return res.status(423).json({ok:false,error:'lesson_locked'});
     const practice=lesson.practice||[],answers=req.body.answers||{};
-    if(!practice.length||!practice.every((q,i)=>Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<(q.options||[]).length))return res.status(400).json({ok:false,error:'incomplete_answers'});
-    const total=practice.length,correct=practice.filter((q,i)=>answers[i]===Number(q.correctIndex??q.correct)).length;
+    if(!practice.length||!practice.every((q,i)=>q.kind==='cloze'&&typeof answers[i]==='string'?answers[i].trim().length>0&&answers[i].length<=120:Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<(q.options||[]).length))return res.status(400).json({ok:false,error:'incomplete_answers'});
+    const normalize=v=>String(v??'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+    const total=practice.length,correct=practice.filter((q,i)=>q.kind==='cloze'&&typeof answers[i]==='string'?normalize(answers[i])===normalize(q.options[Number(q.correctIndex??q.correct)]):answers[i]===Number(q.correctIndex??q.correct)).length;
     const score=Math.min(100,Math.round(correct/total*100));
     const lessonId='business:'+req.params.id;
     const existing=await dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(req.userId)+'&lesson_id=eq.'+encodeURIComponent(lessonId)+'&select=attempts,best_score');
     const previous=Array.isArray(existing)&&existing[0]?existing[0]:{attempts:0,best_score:0};
-    await dbRequest('lesson_progress?on_conflict=user_id,lesson_id',{method:'POST',body:{user_id:req.userId,lesson_id:lessonId,level:lesson.level,status:score>=80?'mastered':'practicing',last_score:score,best_score:Math.max(Number(previous.best_score)||0,score),attempts:(Number(previous.attempts)||0)+1,last_attempt_at:new Date().toISOString(),completed_at:score>=80?new Date().toISOString():null},prefer:'resolution=merge-duplicates,return=minimal'});
-    res.json({ok:true,score:score,status:score>=80?'mastered':'practicing'});
+    await dbRequest('lesson_progress?on_conflict=user_id,lesson_id',{method:'POST',body:{user_id:req.userId,lesson_id:lessonId,level:lesson.level,status:Math.max(Number(previous.best_score)||0,score)>=80?'mastered':'practicing',last_score:score,best_score:Math.max(Number(previous.best_score)||0,score),attempts:(Number(previous.attempts)||0)+1,last_attempt_at:new Date().toISOString(),completed_at:score>=80?new Date().toISOString():null},prefer:'resolution=merge-duplicates,return=minimal'});
+    res.json({ok:true,score:score,status:Math.max(Number(previous.best_score)||0,score)>=80?'mastered':'practicing'});
   } catch(error){console.error('[business-complete]',error.message);res.status(503).json({ok:false,error:'Не удалось сохранить результат.'});}
 });
 app.get('/api/reading/:id', requireSession, function (req, res) {
@@ -1144,8 +1145,8 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
 
     const providers = [
       ['OpenAI', process.env.ENABLE_OPENAI === 'true' ? process.env.OPENAI_API_KEY : '', 'https://api.openai.com/v1/chat/completions', process.env.OPENAI_MODEL || 'gpt-4o-mini'],
-      ['Groq', process.env.GROQ_API_KEY, 'https://api.groq.com/openai/v1/chat/completions', process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'],
-      ['Gemini', process.env.GEMINI_API_KEY, 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite']
+      ['Groq', process.env.ENABLE_GROQ === 'true' ? process.env.GROQ_API_KEY : '', 'https://api.groq.com/openai/v1/chat/completions', process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'],
+      ['Gemini', process.env.ENABLE_GEMINI === 'true' ? process.env.GEMINI_API_KEY : '', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite']
     ];
     let answer = null;
     for (const [name,key,url,model] of providers) {
@@ -1166,7 +1167,7 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
         [/to be|ту би/i,'To be — быть. В настоящем времени: I am, he/she/it is, you/we/they are. I am a student — я студент. Попробуй: She ___ happy.']
       ];
       const rule=rules.find(([re])=>re.test(t));
-      answer={reply:rule?rule[1]:'Сейчас бесплатные нейросети недоступны. Учебные материалы и упражнения продолжают работать. Могу объяснить Present Simple, Present Continuous или to be без подключения к нейросети.',action:{type:'none',targetId:'',caption:''}};
+      answer={reply:rule?rule[1]:'Внешняя нейросеть сейчас не подключена или недоступна. Учебные материалы и упражнения продолжают работать. Могу объяснить Present Simple, Present Continuous или to be без подключения к нейросети.',action:{type:'none',targetId:'',caption:''}};
     }
     const reply = String(answer.reply || '').trim().slice(0, 1200);
     const action = answer.action && typeof answer.action === 'object' ? answer.action : {};
@@ -1191,7 +1192,8 @@ app.get('/health', function (req, res) {
   res.json({ ok: true, databaseReady: DB_READY, telegramReady: TELEGRAM_READY });
 });
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0 }));
-app.use(function (req, res) { res.sendFile(path.join(__dirname, 'public', 'index.html')); });
+app.use('/api',function(req,res){res.status(404).json({ok:false,error:'route_not_found'});});
+app.use(function (req, res) { if(req.method!=='GET'||path.extname(req.path))return res.status(404).send('Not found');res.sendFile(path.join(__dirname, 'public', 'index.html')); });
 app.use(function errorHandler(error, req, res, next) {
   console.error('[server]', error.message);
   if (res.headersSent) return next(error);
