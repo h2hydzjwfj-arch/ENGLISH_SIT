@@ -5837,5 +5837,3453 @@
     ],
     "writingTask": "Переформулируйте для клиента сообщение поставщика: срок фиксирован, упаковка требует уточнения, окончательная цена зависит от объёма.",
     "modelAnswer": "The supplier has confirmed the deadline. However, the packing details still need clarification, and the final price depends on the shipment volume."
+  },
+  "grammar-a1-possession": {
+    "level": "A1",
+    "title": "Принадлежность: my, mine, ’s",
+    "source": "Essential Grammar in Use, разделы 61–65",
+    "goal": "Понимать, кому принадлежит предмет.",
+    "explanation": [
+      "Притяжательное слово my, your, his, her, its, our, their стоит перед существительным: my laptop. Самостоятельная форма mine, yours, his, hers, ours, theirs заменяет всё сочетание. У its нет обычной самостоятельной формы.",
+      "Для владельца можно добавить ’s: Nina’s laptop. У правильного множественного числа на -s ставим только апостроф: the drivers’ room. У неправильного множественного числа — ’s: the children’s room.",
+      "Не путайте its (принадлежность) с it’s (it is или it has). Русское «свой» в английском обычно передаётся обычным притяжательным словом по подлежащему."
+    ],
+    "forms": [
+      {
+        "name": "Перед существительным",
+        "pattern": "my / your / his / her / its / our / their + noun",
+        "examples": []
+      },
+      {
+        "name": "Вместо существительного",
+        "pattern": "mine / yours / his / hers / ours / theirs",
+        "examples": []
+      },
+      {
+        "name": "Владелец",
+        "pattern": "singular noun + ’s / plural in -s + ’",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Is this your bag? — No, it’s hers.",
+        "ru": "Это твоя сумка? — Нет, её.",
+        "note": "Hers заменяет her bag."
+      },
+      {
+        "en": "The drivers’ documents are here.",
+        "ru": "Документы водителей здесь.",
+        "note": "Апостроф после s указывает на нескольких водителей."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "This is mine phone.",
+        "right": "This is my phone.",
+        "why": "Перед существительным употребляется my."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "owner",
+        "translation": "владелец",
+        "example": "Who is the owner?"
+      },
+      {
+        "word": "belong to",
+        "translation": "принадлежать",
+        "example": "It belongs to me."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "This is ___ desk. (мой)",
+        "options": [
+          "my"
+        ],
+        "correctIndex": 0,
+        "explanation": "Перед desk нужна зависимая форма."
+      },
+      {
+        "kind": "cloze",
+        "q": "The desk is ___. (мой)",
+        "options": [
+          "mine"
+        ],
+        "correctIndex": 0,
+        "explanation": "Mine заменяет my desk."
+      },
+      {
+        "kind": "cloze",
+        "q": "My ___ name is Leo. (один брат; brother)",
+        "options": [
+          "brother's"
+        ],
+        "correctIndex": 0,
+        "explanation": "Один владелец + ’s."
+      },
+      {
+        "q": "Выберите правильный вариант.",
+        "options": [
+          "Theirs office is new.",
+          "Them office is new.",
+          "Their office is new."
+        ],
+        "correctIndex": 2,
+        "explanation": "Their стоит перед существительным."
+      },
+      {
+        "q": "Что означает its?",
+        "options": [
+          "их",
+          "его/её для предмета или животного",
+          "it is"
+        ],
+        "correctIndex": 1,
+        "explanation": "Its — притяжательная форма."
+      },
+      {
+        "q": "The ___ toys. (children)",
+        "options": [
+          "children's",
+          "childrens'",
+          "children"
+        ],
+        "correctIndex": 0,
+        "explanation": "Children — неправильное множественное число."
+      },
+      {
+        "kind": "listening",
+        "q": "Чья сумка?",
+        "options": [
+          "говорящего",
+          "водителей",
+          "Анны"
+        ],
+        "correctIndex": 2,
+        "explanation": "Anna’s bag — сумка Анны.",
+        "audioText": "This isn't my bag. It's Anna's."
+      }
+    ],
+    "writingTask": "Опишите три свои вещи и две чужие вещи. Используйте my, mine и ’s.",
+    "modelAnswer": "My phone is black. This laptop is mine. My bag is small. This is Anna's coat. The keys are my brother's."
+  },
+  "grammar-a1-reflexive": {
+    "level": "A1",
+    "title": "Myself, yourself: возвратные местоимения",
+    "source": "Essential Grammar in Use, раздел 64",
+    "goal": "Отличать объект действия от самого действующего лица.",
+    "explanation": [
+      "Если подлежащее и дополнение обозначают одного человека, используем myself, yourself, himself, herself, itself, ourselves, yourselves, themselves: She introduced herself.",
+      "Возвратная форма может подчёркивать самостоятельность: I fixed it myself. By myself часто означает в одиночку или без помощи. Не используйте её вместо обычного I/me без причины.",
+      "Не все русские глаголы на -ся требуют возвратного местоимения: I get dressed, I relax. Взаимное действие передаёт each other: They help each other."
+    ],
+    "forms": [
+      {
+        "name": "Самому себе",
+        "pattern": "subject + verb + matching reflexive",
+        "examples": []
+      },
+      {
+        "name": "Подчёркивание",
+        "pattern": "subject + verb + object + myself etc.",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I taught myself to cook.",
+        "ru": "Я сам научился готовить.",
+        "note": "Один человек учит и учится."
+      },
+      {
+        "en": "They introduced each other.",
+        "ru": "Они представили друг друга.",
+        "note": "Взаимное действие."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "We enjoyed ourself.",
+        "right": "We enjoyed ourselves.",
+        "why": "We требует ourselves."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "introduce",
+        "translation": "представлять",
+        "example": "Let me introduce myself."
+      },
+      {
+        "word": "alone",
+        "translation": "один",
+        "example": "He lives alone."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "She introduced ___.",
+        "options": [
+          "herself"
+        ],
+        "correctIndex": 0,
+        "explanation": "She → herself."
+      },
+      {
+        "kind": "cloze",
+        "q": "We did it by ___.",
+        "options": [
+          "ourselves"
+        ],
+        "correctIndex": 0,
+        "explanation": "We → ourselves."
+      },
+      {
+        "kind": "cloze",
+        "q": "They helped ___ other.",
+        "options": [
+          "each"
+        ],
+        "correctIndex": 0,
+        "explanation": "Each other — друг друга."
+      },
+      {
+        "q": "Как сказать «я сделал это сам»?",
+        "options": [
+          "I did it myself.",
+          "Myself did it.",
+          "I did it me."
+        ],
+        "correctIndex": 0,
+        "explanation": "Myself подчёркивает исполнителя."
+      },
+      {
+        "q": "He hurt ___.",
+        "options": [
+          "hisself",
+          "him",
+          "himself"
+        ],
+        "correctIndex": 2,
+        "explanation": "He и объект — один человек."
+      },
+      {
+        "q": "Выберите естественное предложение.",
+        "options": [
+          "I am relax myself.",
+          "I relax after work.",
+          "I relax myself after work always."
+        ],
+        "correctIndex": 1,
+        "explanation": "Relax обычно не требует возвратного дополнения."
+      },
+      {
+        "kind": "listening",
+        "q": "Кто приготовил ужин?",
+        "options": [
+          "говорящий сам",
+          "соседи",
+          "его брат"
+        ],
+        "correctIndex": 0,
+        "explanation": "Myself подчёркивает самостоятельность.",
+        "audioText": "I cooked dinner myself."
+      }
+    ],
+    "writingTask": "Составьте рассказ о том, что умеете делать самостоятельно.",
+    "modelAnswer": "I taught myself to use the software. I prepare reports by myself, but my colleagues and I help each other."
+  },
+  "grammar-a1-quantifiers": {
+    "level": "A1",
+    "title": "Количество: much, many, a few, a little",
+    "source": "Essential Grammar in Use, разделы 84–85",
+    "goal": "Выбирать слова количества по типу существительного.",
+    "explanation": [
+      "Many и (a) few относятся к исчисляемому множественному числу, much и (a) little — к неисчисляемому. A lot of подходит к обоим: a lot of files, a lot of work.",
+      "A few и a little обозначают некоторое количество, обычно достаточное для цели. Few и little без a подчёркивают нехватку. Это разница смысла, а не только формы.",
+      "В обычном утвердительном разговоре a lot of часто естественнее much. В вопросах и отрицаниях much/many обычны. How much спрашивает о количестве вещества или цене, how many — о числе предметов."
+    ],
+    "forms": [
+      {
+        "name": "Считаем поштучно",
+        "pattern": "many / a few / few + plural noun",
+        "examples": []
+      },
+      {
+        "name": "Измеряем количество",
+        "pattern": "much / a little / little + uncountable noun",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We have a little time.",
+        "ru": "У нас есть немного времени.",
+        "note": "Есть некоторое время."
+      },
+      {
+        "en": "Few suppliers replied.",
+        "ru": "Мало поставщиков ответило.",
+        "note": "Подчёркивается нехватка."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "How many information do you need?",
+        "right": "How much information do you need?",
+        "why": "Information неисчисляемое."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "equipment",
+        "translation": "оборудование",
+        "example": "We need some equipment."
+      },
+      {
+        "word": "enough",
+        "translation": "достаточно",
+        "example": "We have enough time."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "How ___ boxes are there?",
+        "options": [
+          "many"
+        ],
+        "correctIndex": 0,
+        "explanation": "Boxes исчисляемое множественное."
+      },
+      {
+        "kind": "cloze",
+        "q": "How ___ money do you need?",
+        "options": [
+          "much"
+        ],
+        "correctIndex": 0,
+        "explanation": "Money неисчисляемое."
+      },
+      {
+        "kind": "cloze",
+        "q": "There is a ___ milk left. (немного)",
+        "options": [
+          "little"
+        ],
+        "correctIndex": 0,
+        "explanation": "Milk неисчисляемое."
+      },
+      {
+        "q": "We have ___ documents, enough to start.",
+        "options": [
+          "much",
+          "a few",
+          "a little"
+        ],
+        "correctIndex": 1,
+        "explanation": "A few означает некоторое количество."
+      },
+      {
+        "q": "Как выразить нехватку времени?",
+        "options": [
+          "We have little time.",
+          "We have many time.",
+          "We have a few time."
+        ],
+        "correctIndex": 0,
+        "explanation": "Little подчёркивает недостаток."
+      },
+      {
+        "q": "A lot of подходит к:",
+        "options": [
+          "только множественному числу",
+          "только неисчисляемым",
+          "обоим типам существительных"
+        ],
+        "correctIndex": 2,
+        "explanation": "A lot of work / files."
+      },
+      {
+        "kind": "listening",
+        "q": "Хватит ли времени на короткий разговор?",
+        "options": [
+          "Есть три дня",
+          "Есть немного времени",
+          "Времени совсем нет"
+        ],
+        "correctIndex": 1,
+        "explanation": "A little time означает некоторое время.",
+        "audioText": "I have a little time before the meeting."
+      }
+    ],
+    "writingTask": "Опишите количество времени, денег, документов и свободных дней.",
+    "modelAnswer": "I have a little time and a few days off. I don't have much money, but I have all the documents."
+  },
+  "grammar-a2-negatives": {
+    "level": "A2",
+    "title": "Nobody, nothing, anywhere: отрицание",
+    "source": "Essential Grammar in Use, разделы 78–80",
+    "goal": "Строить естественные отрицания и неопределённые выражения.",
+    "explanation": [
+      "Somebody/something/somewhere часто употребляются в утвердительном предложении; anybody/anything/anywhere — в вопросах и отрицаниях. В предложениях и просьбах some также возможно.",
+      "Nobody, nothing, nowhere уже содержат отрицание. В стандартном английском не добавляем don't для того же отрицания: I saw nobody = I didn't see anybody.",
+      "Неопределённые местоимения на -body, -one, -thing требуют глагола единственного числа: Everyone is ready. Для последующего местоимения о человеке широко используется they."
+    ],
+    "forms": [
+      {
+        "name": "Отрицание с any",
+        "pattern": "subject + don't/doesn't/didn't + verb + anybody/anything",
+        "examples": []
+      },
+      {
+        "name": "Отрицательное местоимение",
+        "pattern": "Nobody / nothing + singular verb",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Nobody answered the phone.",
+        "ru": "Никто не ответил на звонок."
+      },
+      {
+        "en": "Did you find anything useful?",
+        "ru": "Ты нашёл что-нибудь полезное?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I didn't see nobody.",
+        "right": "I didn't see anybody.",
+        "why": "В стандартном английском не нужно двойное отрицание."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "anywhere",
+        "translation": "где-либо",
+        "example": "Is there anywhere to sit?"
+      },
+      {
+        "word": "everyone",
+        "translation": "все",
+        "example": "Everyone is invited."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I didn't find ___. (ничего; anything/nothing)",
+        "options": [
+          "anything"
+        ],
+        "correctIndex": 0,
+        "explanation": "После didn't употребляем anything."
+      },
+      {
+        "kind": "cloze",
+        "q": "Nobody ___ here. (be, present)",
+        "options": [
+          "is"
+        ],
+        "correctIndex": 0,
+        "explanation": "Nobody требует единственного числа."
+      },
+      {
+        "kind": "cloze",
+        "q": "I have ___ to tell you. (кое-что)",
+        "options": [
+          "something"
+        ],
+        "correctIndex": 0,
+        "explanation": "Some- для неопределённого утверждения."
+      },
+      {
+        "q": "Выберите стандартную фразу.",
+        "options": [
+          "Nobody called.",
+          "Nobody didn't call.",
+          "Nobody call."
+        ],
+        "correctIndex": 0,
+        "explanation": "Nobody уже отрицательное."
+      },
+      {
+        "q": "Everyone ___ ready.",
+        "options": [
+          "are",
+          "be",
+          "is"
+        ],
+        "correctIndex": 2,
+        "explanation": "Everyone грамматически единственное число."
+      },
+      {
+        "q": "Would you like ___ to drink?",
+        "options": [
+          "no one",
+          "something",
+          "nothing never"
+        ],
+        "correctIndex": 1,
+        "explanation": "Предложение с some- естественно."
+      },
+      {
+        "kind": "listening",
+        "q": "Получил ли говорящий ответ?",
+        "options": [
+          "Нет",
+          "Да",
+          "Два ответа"
+        ],
+        "correctIndex": 0,
+        "explanation": "Nobody replied — никто не ответил.",
+        "audioText": "I sent an email, but nobody replied."
+      }
+    ],
+    "writingTask": "Опишите день, когда ничего не получилось найти, и задайте два вопроса.",
+    "modelAnswer": "I didn't find anything useful. Nobody was at the office. Is anyone available? Can we meet somewhere else?"
+  },
+  "grammar-a2-past-be": {
+    "level": "A2",
+    "title": "Was / were: состояние в прошлом",
+    "source": "Essential Grammar in Use, разделы 11, 39",
+    "goal": "Описывать местоположение, состояние и наличие в прошлом.",
+    "explanation": [
+      "Was — прошедшая форма be для I, he, she, it. Were — для you, we, they. С be не нужны did и didn't: Was she busy? She wasn't busy.",
+      "Для наличия в прошлом используем there was/there were. Согласование зависит от числа следующего существительного. There was a delay; there were two delays.",
+      "Past Simple смыслового глагола строится иначе: Did they work? С be вопрос образуется перестановкой was/were, а отрицание добавлением not."
+    ],
+    "forms": [
+      {
+        "name": "Утверждение",
+        "pattern": "I/he/she/it was; you/we/they were",
+        "examples": []
+      },
+      {
+        "name": "Вопрос",
+        "pattern": "Was/Were + subject + complement?",
+        "examples": []
+      },
+      {
+        "name": "Наличие",
+        "pattern": "there was / there were",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I was at home yesterday.",
+        "ru": "Вчера я был дома."
+      },
+      {
+        "en": "Were there any delays?",
+        "ru": "Были ли задержки?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Did you were busy?",
+        "right": "Were you busy?",
+        "why": "Be самостоятельно образует вопрос."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "available",
+        "translation": "доступный",
+        "example": "The driver was available."
+      },
+      {
+        "word": "absent",
+        "translation": "отсутствующий",
+        "example": "She was absent."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I ___ tired yesterday.",
+        "options": [
+          "was"
+        ],
+        "correctIndex": 0,
+        "explanation": "I + was."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ they in the office?",
+        "options": [
+          "were"
+        ],
+        "correctIndex": 0,
+        "explanation": "They + were."
+      },
+      {
+        "kind": "cloze",
+        "q": "There ___ three calls yesterday.",
+        "options": [
+          "were"
+        ],
+        "correctIndex": 0,
+        "explanation": "Three calls — множественное число."
+      },
+      {
+        "q": "She ___ at work. (отрицание)",
+        "options": [
+          "didn't was",
+          "weren't",
+          "wasn't"
+        ],
+        "correctIndex": 2,
+        "explanation": "She wasn't."
+      },
+      {
+        "q": "Как спросить, был ли он дома?",
+        "options": [
+          "Were he at home?",
+          "Was he at home?",
+          "Did he was home?"
+        ],
+        "correctIndex": 1,
+        "explanation": "Was + he."
+      },
+      {
+        "q": "Как спросить о действии в прошлом?",
+        "options": [
+          "Did she work?",
+          "Was she work?",
+          "Were she worked?"
+        ],
+        "correctIndex": 0,
+        "explanation": "Смысловой глагол требует did."
+      },
+      {
+        "kind": "listening",
+        "q": "Где был человек утром?",
+        "options": [
+          "Дома",
+          "В аэропорту",
+          "В офисе"
+        ],
+        "correctIndex": 2,
+        "explanation": "At the office.",
+        "audioText": "I was at the office this morning."
+      }
+    ],
+    "writingTask": "Расскажите, где были вчера и что происходило вокруг.",
+    "modelAnswer": "I was at work yesterday. My colleagues were busy. There were two meetings, but there wasn't a delay."
+  },
+  "grammar-a2-habit": {
+    "level": "A2",
+    "title": "Used to: привычки, которые остались в прошлом",
+    "source": "Essential Grammar in Use, раздел 37; Murphy, 5-е изд., unit 18",
+    "goal": "Отличать прошлую привычку от настоящего состояния.",
+    "explanation": [
+      "Used to + начальная форма описывает привычное действие или состояние в прошлом, которое больше не характерно для настоящего. Это не просто один завершённый эпизод.",
+      "В вопросе и отрицании после did/didn't обычно пишем use to: Did you use to…? I didn't use to… . Для нынешней привычки используем Present Simple.",
+      "Be used to + существительное/-ing значит быть привычным к чему-то; get used to — привыкать. Здесь to является предлогом, а не частью инфинитива."
+    ],
+    "forms": [
+      {
+        "name": "Раньше",
+        "pattern": "subject + used to + V1",
+        "examples": []
+      },
+      {
+        "name": "Привычно сейчас",
+        "pattern": "be used to + noun / V-ing",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I used to work weekends.",
+        "ru": "Раньше я работал по выходным."
+      },
+      {
+        "en": "I'm used to working early.",
+        "ru": "Я привык рано работать."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I am used to wake up early.",
+        "right": "I am used to waking up early.",
+        "why": "После be used to — -ing."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "habit",
+        "translation": "привычка",
+        "example": "It's a good habit."
+      },
+      {
+        "word": "get used to",
+        "translation": "привыкать",
+        "example": "I'm getting used to the schedule."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I ___ to live near the station. (раньше)",
+        "options": [
+          "used"
+        ],
+        "correctIndex": 0,
+        "explanation": "Used to + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "Did you ___ to travel often?",
+        "options": [
+          "use"
+        ],
+        "correctIndex": 0,
+        "explanation": "После did — use."
+      },
+      {
+        "kind": "cloze",
+        "q": "I'm used to ___ early. (work)",
+        "options": [
+          "working"
+        ],
+        "correctIndex": 0,
+        "explanation": "После предлога to — -ing."
+      },
+      {
+        "q": "Что описывает used to?",
+        "options": [
+          "будущее обещание",
+          "прежнее регулярное состояние или действие",
+          "только один случай вчера"
+        ],
+        "correctIndex": 1,
+        "explanation": "Used to выражает бывшую привычку."
+      },
+      {
+        "q": "I didn't ___ to cook.",
+        "options": [
+          "use",
+          "used",
+          "using"
+        ],
+        "correctIndex": 0,
+        "explanation": "Didn't уже выражает прошедшее."
+      },
+      {
+        "q": "Как сказать «я привыкаю к работе»?",
+        "options": [
+          "I used to the job.",
+          "I use to job.",
+          "I'm getting used to the job."
+        ],
+        "correctIndex": 2,
+        "explanation": "Get used to — процесс привыкания."
+      },
+      {
+        "kind": "listening",
+        "q": "Работает ли человек по выходным сейчас?",
+        "options": [
+          "Только завтра",
+          "Нет, раньше работал",
+          "Да, всегда"
+        ],
+        "correctIndex": 1,
+        "explanation": "But not anymore — теперь нет.",
+        "audioText": "I used to work weekends, but not anymore."
+      }
+    ],
+    "writingTask": "Сравните две прежние привычки с настоящим.",
+    "modelAnswer": "I used to stay up late. Now I go to bed earlier. I didn't use to study every day, but I'm getting used to it."
+  },
+  "grammar-a2-time-clauses": {
+    "level": "A2",
+    "title": "When, before, after, until: связи во времени",
+    "source": "Essential Grammar in Use, разделы 99, 104–105; Murphy, unit 25",
+    "goal": "Соединять события во времени и говорить о будущем.",
+    "explanation": [
+      "After, before, when, as soon as, until связывают главное действие с другим событием. В придаточном времени, относящемся к будущему, обычно Present Simple, а не will.",
+      "Until описывает продолжительность до границы, by — крайний срок достижения результата. I’ll stay until six; I’ll finish by six.",
+      "During — предлог перед существительным (during the meeting); while — союз перед предложением (while we were meeting). Before и after могут стоять перед существительным или придаточным."
+    ],
+    "forms": [
+      {
+        "name": "Будущее придаточное",
+        "pattern": "when/as soon as + present, main clause with will",
+        "examples": []
+      },
+      {
+        "name": "Граница",
+        "pattern": "by + deadline / until + end of duration",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I'll call you when I arrive.",
+        "ru": "Я позвоню, когда приеду."
+      },
+      {
+        "en": "We waited until the office opened.",
+        "ru": "Мы ждали, пока откроется офис."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I'll call when I will arrive.",
+        "right": "I'll call when I arrive.",
+        "why": "Будущее время в придаточном с when выражается Present Simple."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "as soon as",
+        "translation": "как только",
+        "example": "Call as soon as you arrive."
+      },
+      {
+        "word": "during",
+        "translation": "во время",
+        "example": "During the call."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I'll text you when I ___. (arrive)",
+        "options": [
+          "arrive"
+        ],
+        "correctIndex": 0,
+        "explanation": "В придаточном времени — Present Simple."
+      },
+      {
+        "kind": "cloze",
+        "q": "We stayed ___ five. (до)",
+        "options": [
+          "until"
+        ],
+        "correctIndex": 0,
+        "explanation": "Продолжительность до границы."
+      },
+      {
+        "kind": "cloze",
+        "q": "Please finish ___ Friday. (к сроку)",
+        "options": [
+          "by"
+        ],
+        "correctIndex": 0,
+        "explanation": "By — крайний срок."
+      },
+      {
+        "q": "___ the meeting, I took notes.",
+        "options": [
+          "During",
+          "While",
+          "When we"
+        ],
+        "correctIndex": 0,
+        "explanation": "During + noun."
+      },
+      {
+        "q": "I'll wait until she ___.",
+        "options": [
+          "will come",
+          "coming",
+          "comes"
+        ],
+        "correctIndex": 2,
+        "explanation": "Present Simple после until."
+      },
+      {
+        "q": "While I ___, the phone rang.",
+        "options": [
+          "will work",
+          "was working",
+          "during work"
+        ],
+        "correctIndex": 1,
+        "explanation": "While + clause."
+      },
+      {
+        "kind": "listening",
+        "q": "Когда пришлют документ?",
+        "options": [
+          "Как только получат его",
+          "До начала дня",
+          "На следующей неделе"
+        ],
+        "correctIndex": 0,
+        "explanation": "As soon as — как только.",
+        "audioText": "I'll send the document as soon as I receive it."
+      }
+    ],
+    "writingTask": "Напишите план действий с when, before, after и by.",
+    "modelAnswer": "Before I leave, I'll check my email. When I arrive, I'll call you. After the meeting ends, I'll send the report by five."
+  },
+  "grammar-b1-perfect-detail": {
+    "level": "B1",
+    "title": "Been и gone, for / since / ago",
+    "source": "Murphy, 5-е изд., units 7–14",
+    "goal": "Точно говорить об опыте, отсутствии и длительности.",
+    "explanation": [
+      "Has gone to обычно означает, что человек отправился куда-то и пока отсутствует; has been to — посетил место и вернулся. Have been in обозначает пребывание, которое в подходящем контексте может продолжаться.",
+      "For вводит период, since — начальную точку, ago — расстояние в прошлое от настоящего момента. С ago обычно Past Simple: I started two years ago.",
+      "Вопрос How long have you… относится к продолжающемуся состоянию. When did you… спрашивает о времени события. Если период завершился, Past Simple может сочетаться с for."
+    ],
+    "forms": [
+      {
+        "name": "Длительность до сейчас",
+        "pattern": "have/has + V3 + for/since",
+        "examples": []
+      },
+      {
+        "name": "Событие в прошлом",
+        "pattern": "V2 + period + ago",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "She's gone to the warehouse.",
+        "ru": "Она ушла на склад (её здесь нет)."
+      },
+      {
+        "en": "She's been to the warehouse twice today.",
+        "ru": "Она сегодня дважды побывала на складе."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I live here since 2022.",
+        "right": "I've lived here since 2022.",
+        "why": "Продолжающееся состояние требует Present Perfect."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "so far",
+        "translation": "до сих пор",
+        "example": "We've received two replies so far."
+      },
+      {
+        "word": "recently",
+        "translation": "недавно",
+        "example": "I've been there recently."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I've worked here ___ six months.",
+        "options": [
+          "for"
+        ],
+        "correctIndex": 0,
+        "explanation": "For + длительность."
+      },
+      {
+        "kind": "cloze",
+        "q": "We've known him ___ March.",
+        "options": [
+          "since"
+        ],
+        "correctIndex": 0,
+        "explanation": "Since + начало."
+      },
+      {
+        "kind": "cloze",
+        "q": "I started three years ___.",
+        "options": [
+          "ago"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ago отсчитывает назад."
+      },
+      {
+        "q": "He isn't here; he's ___ to the bank.",
+        "options": [
+          "went",
+          "gone",
+          "been"
+        ],
+        "correctIndex": 1,
+        "explanation": "Gone означает отсутствие."
+      },
+      {
+        "q": "Have you ever ___ to Spain?",
+        "options": [
+          "been",
+          "gone",
+          "went"
+        ],
+        "correctIndex": 0,
+        "explanation": "Been to — опыт посещения."
+      },
+      {
+        "q": "Как спросить о дате начала?",
+        "options": [
+          "How long did you start?",
+          "When have you start?",
+          "When did you start?"
+        ],
+        "correctIndex": 2,
+        "explanation": "When did — завершённое событие."
+      },
+      {
+        "kind": "listening",
+        "q": "С какого момента человек работает здесь?",
+        "options": [
+          "До марта",
+          "С марта",
+          "Три недели"
+        ],
+        "correctIndex": 1,
+        "explanation": "Since March.",
+        "audioText": "I've been working here since March."
+      }
+    ],
+    "writingTask": "Напишите о своём опыте, длительности работы и событии в прошлом.",
+    "modelAnswer": "I've been to two countries. I've worked in logistics for six months. I started my current job several months ago."
+  },
+  "grammar-b1-question-tags": {
+    "level": "B1",
+    "title": "Разделительные вопросы и краткие реакции",
+    "source": "Murphy, units 51–52; Essential, разделы 41–43",
+    "goal": "Проверять понимание и реагировать в живом диалоге.",
+    "explanation": [
+      "Question tag — короткий вопрос после утверждения. Обычно положительное утверждение имеет отрицательный хвост, отрицательное — положительный: You work here, don't you? She isn't late, is she?",
+      "Выбирайте вспомогательный глагол основного предложения. Если его нет в Present/Past Simple, используйте do/does/did. Для I am используется aren't I? После Let's часто shall we?",
+      "So + auxiliary + subject выражает согласие с положительным утверждением; neither/nor + auxiliary + subject — с отрицательным. Восходящая интонация обычно приглашает подтвердить, нисходящая — предполагает согласие."
+    ],
+    "forms": [
+      {
+        "name": "Разделительный вопрос",
+        "pattern": "positive clause + negative tag / negative clause + positive tag",
+        "examples": []
+      },
+      {
+        "name": "Согласие",
+        "pattern": "So / Neither + auxiliary + subject",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "You've sent it, haven't you?",
+        "ru": "Ты ведь это отправил?"
+      },
+      {
+        "en": "I don't drive. — Neither do I.",
+        "ru": "Я не вожу. — Я тоже."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She works here, isn't she?",
+        "right": "She works here, doesn't she?",
+        "why": "Present Simple требует does."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "exactly",
+        "translation": "именно",
+        "example": "Exactly, that's right."
+      },
+      {
+        "word": "neither",
+        "translation": "тоже нет",
+        "example": "Neither do I."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "You work here, ___ you?",
+        "options": [
+          "don't"
+        ],
+        "correctIndex": 0,
+        "explanation": "Positive Present Simple → don't."
+      },
+      {
+        "kind": "cloze",
+        "q": "She isn't ready, ___ she?",
+        "options": [
+          "is"
+        ],
+        "correctIndex": 0,
+        "explanation": "Negative be → positive tag."
+      },
+      {
+        "kind": "cloze",
+        "q": "They left, ___ they?",
+        "options": [
+          "didn't"
+        ],
+        "correctIndex": 0,
+        "explanation": "Past Simple → didn't."
+      },
+      {
+        "q": "I can't swim. — ___ can I.",
+        "options": [
+          "So",
+          "Also",
+          "Neither"
+        ],
+        "correctIndex": 2,
+        "explanation": "Neither — согласие с отрицанием."
+      },
+      {
+        "q": "Let's go, ___ we?",
+        "options": [
+          "are",
+          "shall",
+          "do"
+        ],
+        "correctIndex": 1,
+        "explanation": "Let's → shall we."
+      },
+      {
+        "q": "I am late, ___ I?",
+        "options": [
+          "aren't",
+          "amn't",
+          "don't"
+        ],
+        "correctIndex": 0,
+        "explanation": "Устойчивый tag aren't I."
+      },
+      {
+        "kind": "listening",
+        "q": "Чего хочет собеседник?",
+        "options": [
+          "Нового файла",
+          "Отменить заказ",
+          "Подтверждения отправки"
+        ],
+        "correctIndex": 2,
+        "explanation": "Tag приглашает подтвердить.",
+        "audioText": "You've sent the email, haven't you?"
+      }
+    ],
+    "writingTask": "Составьте диалог с двумя tags и реакциями so/neither.",
+    "modelAnswer": "You're free tomorrow, aren't you? Yes, I am. I don't work on Sundays. Neither do I."
+  },
+  "grammar-b1-indirect": {
+    "level": "B1",
+    "title": "Косвенные вопросы: Do you know where…?",
+    "source": "Murphy, unit 50; Essential, раздел 50",
+    "goal": "Задавать вежливые вопросы без ошибочной инверсии.",
+    "explanation": [
+      "В прямом вопросе вспомогательный глагол часто идёт перед подлежащим. Внутри косвенного вопроса используется порядок утверждения: Where is the office? → Could you tell me where the office is?",
+      "В общем вопросе без вопросительного слова используем if/whether: Do you know whether the order is ready? В косвенной части do/does/did не нужны только ради вопроса.",
+      "Вопросительный знак относится к всему предложению. I wonder where he is — утверждение о сомнении; Could you tell me where he is? — прямой вопрос с вложенной частью."
+    ],
+    "forms": [
+      {
+        "name": "Wh-вопрос",
+        "pattern": "Could you tell me + wh-word + subject + verb?",
+        "examples": []
+      },
+      {
+        "name": "Yes/no вопрос",
+        "pattern": "Do you know + if/whether + subject + verb?",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Could you tell me when the train leaves?",
+        "ru": "Не могли бы вы сказать, когда отправляется поезд?"
+      },
+      {
+        "en": "I wonder whether the offer is still valid.",
+        "ru": "Интересно, действует ли ещё предложение."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Do you know where is the office?",
+        "right": "Do you know where the office is?",
+        "why": "Вложенная часть имеет прямой порядок слов."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "wonder",
+        "translation": "интересоваться",
+        "example": "I wonder why it happened."
+      },
+      {
+        "word": "valid",
+        "translation": "действительный",
+        "example": "Is the offer valid?"
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Could you tell me where he ___? (be, present)",
+        "options": [
+          "is"
+        ],
+        "correctIndex": 0,
+        "explanation": "Subject he precedes is."
+      },
+      {
+        "kind": "cloze",
+        "q": "Do you know ___ she is coming? (whether/what)",
+        "options": [
+          "whether"
+        ],
+        "correctIndex": 0,
+        "explanation": "Вложенный общий вопрос."
+      },
+      {
+        "kind": "cloze",
+        "q": "Do you know when the shop ___? (close, present)",
+        "options": [
+          "closes"
+        ],
+        "correctIndex": 0,
+        "explanation": "После when — subject + verb."
+      },
+      {
+        "q": "Выберите верное предложение.",
+        "options": [
+          "I don't know where she live.",
+          "I don't know where she lives.",
+          "I don't know where does she live."
+        ],
+        "correctIndex": 1,
+        "explanation": "Вложенный вопрос без do."
+      },
+      {
+        "q": "Could you tell me how much ___?",
+        "options": [
+          "it costs",
+          "does it cost",
+          "cost it"
+        ],
+        "correctIndex": 0,
+        "explanation": "Прямой порядок слов."
+      },
+      {
+        "q": "Как вежливо спросить о наличии?",
+        "options": [
+          "Do you know is it available?",
+          "Where if available?",
+          "Do you know if it is available?"
+        ],
+        "correctIndex": 2,
+        "explanation": "If + subject + verb."
+      },
+      {
+        "kind": "listening",
+        "q": "Что хочет узнать человек?",
+        "options": [
+          "Сколько стоит билет",
+          "Когда уезжает поезд",
+          "Где его багаж"
+        ],
+        "correctIndex": 1,
+        "explanation": "When the train leaves.",
+        "audioText": "Could you tell me when the train leaves?"
+      }
+    ],
+    "writingTask": "Преобразуйте три прямых вопроса в вежливые косвенные.",
+    "modelAnswer": "Could you tell me where the office is? Do you know whether the order is ready? Could you tell me how much it costs?"
+  },
+  "grammar-b1-articles": {
+    "level": "B1",
+    "title": "The или нулевой артикль: общий и конкретный смысл",
+    "source": "Murphy, units 69–78",
+    "goal": "Управлять определённостью и типичными исключениями.",
+    "explanation": [
+      "Артикль the показывает, что адресат может определить объект из контекста, предыдущего упоминания или уникальности в ситуации. A/an вводит один неопределённый исчисляемый предмет.",
+      "Множественное число и неисчисляемые существительные в общем значении обычно не имеют артикля: Books are useful; Information is valuable. The books on my desk — конкретная группа.",
+      "School, prison, hospital и другие учреждения имеют особые сочетания: go to school как ученик, go to the school как посетитель здания. В американском английском in the hospital обычно даже для пациента, в британском часто in hospital."
+    ],
+    "forms": [
+      {
+        "name": "Общее значение",
+        "pattern": "plural / uncountable noun without article",
+        "examples": []
+      },
+      {
+        "name": "Определённая группа",
+        "pattern": "the + noun + identifying context",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Coffee is expensive here.",
+        "ru": "Кофе здесь дорогой (в общем)."
+      },
+      {
+        "en": "The coffee you ordered is ready.",
+        "ru": "Кофе, который ты заказал, готов."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The information is important in general.",
+        "right": "Information is important.",
+        "why": "Для обобщения неисчисляемого существительного артикль обычно не нужен."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "specific",
+        "translation": "конкретный",
+        "example": "A specific document."
+      },
+      {
+        "word": "context",
+        "translation": "контекст",
+        "example": "It depends on the context."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I saw a cat. ___ cat was sleeping.",
+        "options": [
+          "the"
+        ],
+        "correctIndex": 0,
+        "explanation": "Второе упоминание определено."
+      },
+      {
+        "kind": "cloze",
+        "q": "She is ___ architect.",
+        "options": [
+          "an"
+        ],
+        "correctIndex": 0,
+        "explanation": "Профессия, первый звук гласный."
+      },
+      {
+        "kind": "cloze",
+        "q": "The report is on ___ desk near the window.",
+        "options": [
+          "the"
+        ],
+        "correctIndex": 0,
+        "explanation": "Контекст определяет стол."
+      },
+      {
+        "q": "Как сказать «музыка помогает» в общем?",
+        "options": [
+          "A music helps.",
+          "Music helps.",
+          "The music helps always."
+        ],
+        "correctIndex": 1,
+        "explanation": "Music неисчисляемое обобщение."
+      },
+      {
+        "q": "He goes to ___ school as a pupil.",
+        "options": [
+          "— (без артикля)",
+          "the всегда",
+          "a всегда"
+        ],
+        "correctIndex": 0,
+        "explanation": "School как институт обучения."
+      },
+      {
+        "q": "Как назвать конкретные книги?",
+        "options": [
+          "Books in general",
+          "A books",
+          "The books you lent me"
+        ],
+        "correctIndex": 2,
+        "explanation": "The + определение."
+      },
+      {
+        "kind": "listening",
+        "q": "Какой документ просят?",
+        "options": [
+          "Два документа",
+          "Тот, что на столе",
+          "Любой документ"
+        ],
+        "correctIndex": 1,
+        "explanation": "The document on the desk — определённый.",
+        "audioText": "Please bring me the document on the desk."
+      }
+    ],
+    "writingTask": "Опишите свою работу с тремя общими существительными и тремя конкретными.",
+    "modelAnswer": "Documents are important. Time is valuable. Experience helps. The invoice on my desk is ready. The meeting starts at nine. The client has replied."
+  },
+  "grammar-b1-used-patterns": {
+    "level": "B1",
+    "title": "Remember, stop, try: смысл зависит от формы глагола",
+    "source": "Murphy, units 53–61, 67",
+    "goal": "Учитывать изменение значения при выборе -ing или to.",
+    "explanation": [
+      "Remember to do — вспомнить о необходимости выполнить действие; remember doing — помнить сам прошлый опыт. Forget to do — забыть выполнить.",
+      "Stop doing — прекратить процесс; stop to do — остановить другое действие ради новой цели. Try to do — попытаться достичь результата; try doing — испытать способ.",
+      "После предлога обычно -ing, даже если предлог to: look forward to hearing. После see/hear + object возможны bare infinitive для целого события или -ing для процесса."
+    ],
+    "forms": [
+      {
+        "name": "Не забыть действие",
+        "pattern": "remember + to + verb",
+        "examples": []
+      },
+      {
+        "name": "Вспоминать опыт",
+        "pattern": "remember + V-ing",
+        "examples": []
+      },
+      {
+        "name": "Проверить способ",
+        "pattern": "try + V-ing",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Remember to lock the door.",
+        "ru": "Не забудь запереть дверь."
+      },
+      {
+        "en": "Try restarting the app.",
+        "ru": "Попробуй перезапустить приложение (как способ решения)."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I look forward to hear from you.",
+        "right": "I look forward to hearing from you.",
+        "why": "To здесь предлог."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "attempt",
+        "translation": "попытка",
+        "example": "Make an attempt."
+      },
+      {
+        "word": "look forward to",
+        "translation": "с нетерпением ждать",
+        "example": "I look forward to meeting you."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Remember ___ send the invoice.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Не забыть выполнить."
+      },
+      {
+        "kind": "cloze",
+        "q": "I remember ___ her last year. (meet)",
+        "options": [
+          "meeting"
+        ],
+        "correctIndex": 0,
+        "explanation": "Воспоминание о событии."
+      },
+      {
+        "kind": "cloze",
+        "q": "I look forward to ___ from you. (hear)",
+        "options": [
+          "hearing"
+        ],
+        "correctIndex": 0,
+        "explanation": "После предлога to — -ing."
+      },
+      {
+        "q": "Он остановился, чтобы позвонить.",
+        "options": [
+          "He stopped calling.",
+          "He stopped call.",
+          "He stopped to call."
+        ],
+        "correctIndex": 2,
+        "explanation": "Stop to выражает цель."
+      },
+      {
+        "q": "Как предложить проверить способ?",
+        "options": [
+          "Try change settings.",
+          "Try changing the settings.",
+          "Try to changing the settings."
+        ],
+        "correctIndex": 1,
+        "explanation": "Try doing — эксперимент."
+      },
+      {
+        "q": "I saw him ___ the room (весь эпизод).",
+        "options": [
+          "leave",
+          "to leave",
+          "left"
+        ],
+        "correctIndex": 0,
+        "explanation": "See + object + bare infinitive."
+      },
+      {
+        "kind": "listening",
+        "q": "Что предлагают попробовать?",
+        "options": [
+          "Удалить письмо",
+          "Закрыть офис",
+          "Перезапустить приложение"
+        ],
+        "correctIndex": 2,
+        "explanation": "Try restarting.",
+        "audioText": "If that doesn't work, try restarting the app."
+      }
+    ],
+    "writingTask": "Составьте пары предложений с remember, stop и try, меняя смысл.",
+    "modelAnswer": "I remember meeting her. Remember to call her. I stopped working. I stopped to rest. Try restarting the device. I'll try to fix it."
+  },
+  "grammar-b1-phrasal": {
+    "level": "B1",
+    "title": "Фразовые глаголы: частица и дополнение",
+    "source": "Murphy, units 137–145; Essential, разделы 114–115",
+    "goal": "Использовать фразовые глаголы и правильный порядок слов.",
+    "explanation": [
+      "Фразовый глагол — сочетание глагола и частицы, которое может иметь новое значение. Turn down может означать уменьшить громкость или отклонить предложение; контекст важен.",
+      "В разделяемых переходных сочетаниях существительное часто можно поставить до или после частицы: turn the radio off / turn off the radio. Личное местоимение ставим между глаголом и частицей: turn it off.",
+      "Не все сочетания разделяемы: look after someone, run into someone, look forward to something. Учите значение вместе с моделью управления, а не только перевод."
+    ],
+    "forms": [
+      {
+        "name": "Разделяемый",
+        "pattern": "turn + noun + off / turn off + noun; turn it off",
+        "examples": []
+      },
+      {
+        "name": "Неразделяемый",
+        "pattern": "look after + noun/pronoun",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Please fill in the form.",
+        "ru": "Пожалуйста, заполните форму."
+      },
+      {
+        "en": "I'll look into it.",
+        "ru": "Я разберусь с этим."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Turn off it.",
+        "right": "Turn it off.",
+        "why": "Местоимение между глаголом и отделяемой частицей."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "put off",
+        "translation": "отложить",
+        "example": "We put off the meeting."
+      },
+      {
+        "word": "find out",
+        "translation": "выяснить",
+        "example": "I'll find out the details."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Turn it ___. (выключи)",
+        "options": [
+          "off"
+        ],
+        "correctIndex": 0,
+        "explanation": "Местоимение перед частицей."
+      },
+      {
+        "kind": "cloze",
+        "q": "Please look ___ the children. (присматривать)",
+        "options": [
+          "after"
+        ],
+        "correctIndex": 0,
+        "explanation": "Look after — присматривать."
+      },
+      {
+        "kind": "cloze",
+        "q": "We need to find ___ the price.",
+        "options": [
+          "out"
+        ],
+        "correctIndex": 0,
+        "explanation": "Find out — выяснить."
+      },
+      {
+        "q": "Как сказать «отложить встречу»?",
+        "options": [
+          "Put the meeting after.",
+          "Look off the meeting.",
+          "Put off the meeting."
+        ],
+        "correctIndex": 2,
+        "explanation": "Put off — отложить."
+      },
+      {
+        "q": "Как сказать «заполни её» о форме?",
+        "options": [
+          "Fill it on.",
+          "Fill it in.",
+          "Fill in it."
+        ],
+        "correctIndex": 1,
+        "explanation": "Fill in — разделяемый."
+      },
+      {
+        "q": "Look forward to ___ you.",
+        "options": [
+          "meeting",
+          "meet",
+          "met"
+        ],
+        "correctIndex": 0,
+        "explanation": "To здесь предлог."
+      },
+      {
+        "kind": "listening",
+        "q": "Что обещает человек?",
+        "options": [
+          "Отменить заказ",
+          "Позвонить домой",
+          "Выяснить детали"
+        ],
+        "correctIndex": 2,
+        "explanation": "Find out the details.",
+        "audioText": "I'll find out the details and get back to you."
+      }
+    ],
+    "writingTask": "Напишите короткую рабочую переписку с четырьмя фразовыми глаголами.",
+    "modelAnswer": "I'll look into the issue. Please fill in the form and send it back. I'll find out the details and get back to you."
+  },
+  "grammar-b2-deduction": {
+    "level": "B2",
+    "title": "Must have, might have, can’t have: выводы о прошлом",
+    "source": "Murphy, units 27–30; Hewings, units 17–18",
+    "goal": "Различать уверенность, возможность и невозможность по косвенным признакам.",
+    "explanation": [
+      "Must have + V3 выражает сильный логический вывод о прошлом, а не прошлую обязанность. Для обязанности используем had to. Can't have + V3 — вывод, что событие в прошлом практически невозможно.",
+      "May/might/could have + V3 выражают возможное прошлое событие. Could have также может описывать нереализованную возможность, особенно с but или when the opportunity is clear.",
+      "Для вывода о настоящем используем modal + V1 или modal + be + V-ing. Не называйте предположение подтверждённым фактом."
+    ],
+    "forms": [
+      {
+        "name": "Сильный вывод",
+        "pattern": "must have + V3",
+        "examples": []
+      },
+      {
+        "name": "Возможность",
+        "pattern": "may/might/could have + V3",
+        "examples": []
+      },
+      {
+        "name": "Невозможность",
+        "pattern": "can't have + V3",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "She must have missed the call.",
+        "ru": "Должно быть, она пропустила звонок."
+      },
+      {
+        "en": "They might have sent it to the wrong address.",
+        "ru": "Возможно, они отправили это не туда."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "He must have work yesterday (обязанность).",
+        "right": "He had to work yesterday.",
+        "why": "Had to выражает прошлую обязанность."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "evidence",
+        "translation": "свидетельства",
+        "example": "There is little evidence."
+      },
+      {
+        "word": "assume",
+        "translation": "предполагать",
+        "example": "Don't assume it is true."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "He must have ___ the email. (forget)",
+        "options": [
+          "forgotten"
+        ],
+        "correctIndex": 0,
+        "explanation": "Must have + V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "She might have ___ early. (leave)",
+        "options": [
+          "left"
+        ],
+        "correctIndex": 0,
+        "explanation": "Might have + V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ to work yesterday. (обязанность)",
+        "options": [
+          "had"
+        ],
+        "correctIndex": 0,
+        "explanation": "Had to — необходимость."
+      },
+      {
+        "q": "It is impossible that he saw us.",
+        "options": [
+          "He can't have seen us.",
+          "He must have seen us.",
+          "He had to see us."
+        ],
+        "correctIndex": 0,
+        "explanation": "Can't have — вывод о невозможности."
+      },
+      {
+        "q": "Выберите осторожный вывод.",
+        "options": [
+          "They certainly lied.",
+          "They must to misunderstand.",
+          "They may have misunderstood."
+        ],
+        "correctIndex": 2,
+        "explanation": "May have выражает вероятность."
+      },
+      {
+        "q": "He ___ be waiting now.",
+        "options": [
+          "might to",
+          "might",
+          "might have"
+        ],
+        "correctIndex": 1,
+        "explanation": "Modal + be + V-ing."
+      },
+      {
+        "kind": "listening",
+        "q": "Насколько уверен говорящий?",
+        "options": [
+          "Предполагает, но не уверен",
+          "Знает точно",
+          "Выражает приказ"
+        ],
+        "correctIndex": 0,
+        "explanation": "Might have — возможность.",
+        "audioText": "They might have missed the last train."
+      }
+    ],
+    "writingTask": "Опишите три возможные причины задержки, отметив степень уверенности.",
+    "modelAnswer": "The driver might have taken a different route. The office must have closed by now. The parcel can't have arrived before it was collected."
+  },
+  "grammar-b2-causative": {
+    "level": "B2",
+    "title": "Have something done: поручаем действие",
+    "source": "Murphy, units 42–46",
+    "goal": "Описывать услуги и действия, выполненные другим человеком.",
+    "explanation": [
+      "Have/get + object + past participle означает организовать действие над объектом: have the car repaired. Время выражает have/get, а не причастие.",
+      "Have + person + base verb означает поручить конкретному человеку действие; get + person + to-infinitive — добиться, чтобы человек сделал что-то.",
+      "Have something done также может описывать неприятное событие, затронувшее человека: had his bag stolen. Значение определяется контекстом."
+    ],
+    "forms": [
+      {
+        "name": "Услуга",
+        "pattern": "have/get + object + V3",
+        "examples": []
+      },
+      {
+        "name": "Поручение",
+        "pattern": "have + person + V1 / get + person + to + V1",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We had the documents translated.",
+        "ru": "Мы заказали перевод документов."
+      },
+      {
+        "en": "I'll have the technician check it.",
+        "ru": "Я поручу специалисту проверить это."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I had my car repair.",
+        "right": "I had my car repaired.",
+        "why": "Объект испытывает действие, нужен V3."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "service",
+        "translation": "услуга",
+        "example": "We arranged a service."
+      },
+      {
+        "word": "technician",
+        "translation": "специалист",
+        "example": "A technician inspected it."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "We had the invoice ___. (check)",
+        "options": [
+          "checked"
+        ],
+        "correctIndex": 0,
+        "explanation": "Object + V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "I'll have her ___ it. (review)",
+        "options": [
+          "review"
+        ],
+        "correctIndex": 0,
+        "explanation": "Have + person + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "We got him ___ confirm it.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Get + person + to-infinitive."
+      },
+      {
+        "q": "Кто ремонтировал машину в I had it repaired?",
+        "options": [
+          "Другой человек",
+          "Обязательно сам говорящий",
+          "Никто"
+        ],
+        "correctIndex": 0,
+        "explanation": "Causative означает организованную услугу."
+      },
+      {
+        "q": "She had her phone ___.",
+        "options": [
+          "steal",
+          "to steal",
+          "stolen"
+        ],
+        "correctIndex": 2,
+        "explanation": "V3 для события над объектом."
+      },
+      {
+        "q": "Как заказать перевод?",
+        "options": [
+          "I'll have translated it myself.",
+          "I'll have it translated.",
+          "I'll have it translate."
+        ],
+        "correctIndex": 1,
+        "explanation": "Have + object + V3."
+      },
+      {
+        "kind": "listening",
+        "q": "Кто перевёл документы?",
+        "options": [
+          "Привлечённый переводчик",
+          "Обязательно говорящий",
+          "Их не перевели"
+        ],
+        "correctIndex": 0,
+        "explanation": "Had the documents translated.",
+        "audioText": "We had the documents translated yesterday."
+      }
+    ],
+    "writingTask": "Опишите три действия, которые поручите другим людям.",
+    "modelAnswer": "I'll have the documents checked. We'll get the package weighed. I'll have our accountant review the invoice."
+  },
+  "grammar-b2-wish": {
+    "level": "B2",
+    "title": "Wish, if only, would rather, it’s time",
+    "source": "Murphy, units 35, 39–41, 59",
+    "goal": "Выражать сожаления, предпочтения и желательные изменения.",
+    "explanation": [
+      "Wish + Past Simple выражает нереальное настоящее: I wish I had more time. Wish + Past Perfect — сожаление о прошлом. Wish + would часто выражает желание изменения поведения или ситуации, а не обычное желание собственного будущего действия.",
+      "Would rather + base verb относится к предпочтению самого говорящего: I'd rather stay. Would rather + subject + past form — предпочтение относительно чужого действия: I'd rather you stayed.",
+      "It's time + to-infinitive — пора сделать; it's time + subject + past form часто подчёркивает, что действовать уже пора."
+    ],
+    "forms": [
+      {
+        "name": "Сожаление о настоящем",
+        "pattern": "wish + past simple",
+        "examples": []
+      },
+      {
+        "name": "Сожаление о прошлом",
+        "pattern": "wish + past perfect",
+        "examples": []
+      },
+      {
+        "name": "Предпочтение",
+        "pattern": "would rather + V1 / subject + past form",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I wish I knew the answer.",
+        "ru": "Хотелось бы знать ответ."
+      },
+      {
+        "en": "I'd rather you called first.",
+        "ru": "Я предпочёл бы, чтобы ты сначала позвонил."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I wish I know the answer.",
+        "right": "I wish I knew the answer.",
+        "why": "Нереальное настоящее выражается прошедшей формой."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "regret",
+        "translation": "сожалеть",
+        "example": "I regret the mistake."
+      },
+      {
+        "word": "rather",
+        "translation": "предпочтительнее",
+        "example": "I'd rather wait."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I wish I ___ more time. (have)",
+        "options": [
+          "had"
+        ],
+        "correctIndex": 0,
+        "explanation": "Нереальное настоящее."
+      },
+      {
+        "kind": "cloze",
+        "q": "I wish I had ___ earlier. (leave)",
+        "options": [
+          "left"
+        ],
+        "correctIndex": 0,
+        "explanation": "Сожаление о прошлом."
+      },
+      {
+        "kind": "cloze",
+        "q": "I'd rather ___ here. (stay)",
+        "options": [
+          "stay"
+        ],
+        "correctIndex": 0,
+        "explanation": "После would rather — V1."
+      },
+      {
+        "q": "I'd rather you ___ tomorrow.",
+        "options": [
+          "come to",
+          "coming",
+          "came"
+        ],
+        "correctIndex": 2,
+        "explanation": "Другое подлежащее + past form."
+      },
+      {
+        "q": "It's time we ___.",
+        "options": [
+          "are leave",
+          "left",
+          "will leave"
+        ],
+        "correctIndex": 1,
+        "explanation": "It's time + past form."
+      },
+      {
+        "q": "Как выразить раздражение чужой привычкой?",
+        "options": [
+          "I wish he'd stop interrupting.",
+          "I wish he will stop interrupting yesterday.",
+          "I wish he stop to interrupt."
+        ],
+        "correctIndex": 0,
+        "explanation": "Wish + would — желаемое изменение."
+      },
+      {
+        "kind": "listening",
+        "q": "О чём сожалеет человек?",
+        "options": [
+          "Не купил билет завтра",
+          "Не знает имя",
+          "Не проверил договор раньше"
+        ],
+        "correctIndex": 2,
+        "explanation": "Wish I'd checked — сожаление о прошлом.",
+        "audioText": "I wish I'd checked the contract earlier."
+      }
+    ],
+    "writingTask": "Опишите два сожаления и два предпочтения.",
+    "modelAnswer": "I wish I had started learning earlier. I wish I had more time now. I'd rather study in the evening. I'd rather we met tomorrow."
+  },
+  "grammar-b2-linking": {
+    "level": "B2",
+    "title": "Despite, although, unless, provided: логические связи",
+    "source": "Murphy, units 113–120",
+    "goal": "Соединять сложные мысли без нарушения структуры.",
+    "explanation": [
+      "Although/even though + полноценное предложение обозначают уступку. Despite/in spite of + существительное или -ing; с полноценным предложением можно использовать despite the fact that.",
+      "Unless означает if not, но не заменяет его механически в любом контексте. Provided/providing/as long as задают условие, при котором действие возможно.",
+      "In case объясняет меру предосторожности: take a copy in case the system fails. If the system fails, use the copy — действие после возникновения условия."
+    ],
+    "forms": [
+      {
+        "name": "Уступка",
+        "pattern": "although + clause / despite + noun or -ing",
+        "examples": []
+      },
+      {
+        "name": "Условие",
+        "pattern": "provided that / unless + clause",
+        "examples": []
+      },
+      {
+        "name": "Предосторожность",
+        "pattern": "in case + clause",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Despite the delay, we met the deadline.",
+        "ru": "Несмотря на задержку, мы уложились в срок."
+      },
+      {
+        "en": "We'll proceed provided that you approve the quote.",
+        "ru": "Продолжим при условии одобрения предложения."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Despite it was late, we stayed.",
+        "right": "Although it was late, we stayed.",
+        "why": "Despite не присоединяет простое предложение напрямую."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "provided that",
+        "translation": "при условии, что",
+        "example": "Provided that we agree."
+      },
+      {
+        "word": "precaution",
+        "translation": "мера предосторожности",
+        "example": "Take precautions."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "___ the rain, we went out. (despite/although)",
+        "options": [
+          "despite"
+        ],
+        "correctIndex": 0,
+        "explanation": "Rain — существительное."
+      },
+      {
+        "kind": "cloze",
+        "q": "We'll proceed ___ you object. (если не)",
+        "options": [
+          "unless"
+        ],
+        "correctIndex": 0,
+        "explanation": "Unless = if not."
+      },
+      {
+        "kind": "cloze",
+        "q": "Take a copy in ___ the file is lost.",
+        "options": [
+          "case"
+        ],
+        "correctIndex": 0,
+        "explanation": "In case — мера предосторожности."
+      },
+      {
+        "q": "___ the rate was higher, we accepted.",
+        "options": [
+          "Despite",
+          "In spite of",
+          "Although"
+        ],
+        "correctIndex": 2,
+        "explanation": "Clause после although."
+      },
+      {
+        "q": "Как ввести условие согласования?",
+        "options": [
+          "During you approve it.",
+          "Provided that you approve it.",
+          "Despite you approve it."
+        ],
+        "correctIndex": 1,
+        "explanation": "Provided that + clause."
+      },
+      {
+        "q": "Как выразить уступку с существительным?",
+        "options": [
+          "In spite of the cost",
+          "Although the cost",
+          "Unless the cost"
+        ],
+        "correctIndex": 0,
+        "explanation": "In spite of + noun."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое условие названо?",
+        "options": [
+          "Отмена встречи",
+          "Доставка завтра",
+          "Подтверждение цены"
+        ],
+        "correctIndex": 2,
+        "explanation": "Provided that you confirm the price.",
+        "audioText": "We can proceed provided that you confirm the price."
+      }
+    ],
+    "writingTask": "Напишите четыре предложения: уступка, условие, исключение, мера предосторожности.",
+    "modelAnswer": "Although it costs more, it is faster. We'll proceed provided that the client agrees. We won't book unless we get approval. Save a copy in case the system fails."
+  },
+  "grammar-b2-reporting-verbs": {
+    "level": "B2",
+    "title": "Suggest, admit, deny, insist: модели косвенной речи",
+    "source": "Murphy, units 47–48, 53–62; Hewings, units 32–39",
+    "goal": "Передавать действия и позиции собеседников точными глаголами.",
+    "explanation": [
+      "Reporting verbs передают не только слова, но и функцию: admit — признать, deny — отрицать, recommend — рекомендовать, warn — предупреждать. За каждым глаголом закреплены модели управления.",
+      "Suggest/recommend могут иметь -ing или that-clause; не используют suggest someone to do в стандартной модели. Advise someone to do, remind someone to do, warn someone not to do.",
+      "Insist on + -ing/noun выражает настойчивость. Insist that + clause может означать утверждение факта или требование; контекст определяет последующую форму."
+    ],
+    "forms": [
+      {
+        "name": "Рекомендация",
+        "pattern": "suggest/recommend + V-ing / that-clause",
+        "examples": []
+      },
+      {
+        "name": "Совет адресату",
+        "pattern": "advise + person + to + V1",
+        "examples": []
+      },
+      {
+        "name": "Признание",
+        "pattern": "admit/deny + V-ing / that-clause",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "She suggested checking the figures.",
+        "ru": "Она предложила проверить цифры."
+      },
+      {
+        "en": "He warned us not to sign yet.",
+        "ru": "Он предупредил нас пока не подписывать."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She suggested me to call.",
+        "right": "She suggested that I call.",
+        "why": "Suggest не требует модели advise someone to."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "admit",
+        "translation": "признавать",
+        "example": "He admitted the error."
+      },
+      {
+        "word": "insist on",
+        "translation": "настаивать на",
+        "example": "They insist on checking it."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "He denied ___ the file. (delete)",
+        "options": [
+          "deleting"
+        ],
+        "correctIndex": 0,
+        "explanation": "Deny + -ing."
+      },
+      {
+        "kind": "cloze",
+        "q": "She advised me ___ wait.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Advise + person + to."
+      },
+      {
+        "kind": "cloze",
+        "q": "They insisted ___ reviewing it.",
+        "options": [
+          "on"
+        ],
+        "correctIndex": 0,
+        "explanation": "Insist on."
+      },
+      {
+        "q": "Выберите правильную рекомендацию.",
+        "options": [
+          "She suggested checking it.",
+          "She suggested us to check it.",
+          "She suggested check it."
+        ],
+        "correctIndex": 0,
+        "explanation": "Suggest + -ing."
+      },
+      {
+        "q": "Как передать предупреждение?",
+        "options": [
+          "He warned us don't enter.",
+          "He warned to us enter.",
+          "He warned us not to enter."
+        ],
+        "correctIndex": 2,
+        "explanation": "Warn + object + not to."
+      },
+      {
+        "q": "He admitted ___ a mistake.",
+        "options": [
+          "make",
+          "making",
+          "to make"
+        ],
+        "correctIndex": 1,
+        "explanation": "Admit + -ing."
+      },
+      {
+        "kind": "listening",
+        "q": "Что рекомендовано?",
+        "options": [
+          "Проверить цифры",
+          "Отменить поездку",
+          "Подписать немедленно"
+        ],
+        "correctIndex": 0,
+        "explanation": "Suggested checking.",
+        "audioText": "The manager suggested checking the figures again."
+      }
+    ],
+    "writingTask": "Перескажите три реплики: «проверьте цифры», «не подписывайте», «я допустил ошибку».",
+    "modelAnswer": "She suggested checking the figures. He warned us not to sign. He admitted making a mistake."
+  },
+  "grammar-b2-noun-phrases": {
+    "level": "B2",
+    "title": "Именные группы: noun + noun, of, ’s, сложные определения",
+    "source": "Murphy, units 79–81, 98–99; Hewings, unit 43",
+    "goal": "Читать и строить длинные профессиональные именные группы.",
+    "explanation": [
+      "Главное существительное в сочетании noun + noun обычно стоит справа: cargo insurance — страхование груза, insurance policy — страховой полис. Первое существительное часто в единственном числе, но устойчивые исключения существуют.",
+      "’s часто выражает принадлежность людей, организаций и времени: the company’s policy, a day’s work. Of удобен для отношений части и целого или длинного определения.",
+      "Прилагательные обычно предшествуют существительному. Несколько определений надо упорядочить так, чтобы связь была ясна; сложное определение перед существительным может требовать дефиса: a three-day delay."
+    ],
+    "forms": [
+      {
+        "name": "Классификация",
+        "pattern": "noun modifier + head noun",
+        "examples": []
+      },
+      {
+        "name": "Принадлежность",
+        "pattern": "owner's + noun / noun + of + phrase",
+        "examples": []
+      },
+      {
+        "name": "Сложное определение",
+        "pattern": "number + singular noun + noun (hyphenated modifier)",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "a customs clearance document",
+        "ru": "документ таможенного оформления",
+        "note": "Главное слово document."
+      },
+      {
+        "en": "a two-week delivery window",
+        "ru": "двухнедельное окно доставки",
+        "note": "Week в определении — единственное число."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "a three days delay",
+        "right": "a three-day delay",
+        "why": "Составное определение перед noun употребляется в единственном числе."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "head noun",
+        "translation": "главное существительное",
+        "example": "Identify the head noun."
+      },
+      {
+        "word": "policy",
+        "translation": "политика / полис",
+        "example": "The insurance policy."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "a two-___ trip (week)",
+        "options": [
+          "week"
+        ],
+        "correctIndex": 0,
+        "explanation": "Составное определение — singular."
+      },
+      {
+        "kind": "cloze",
+        "q": "the ___ policy (одна компания; company)",
+        "options": [
+          "company's"
+        ],
+        "correctIndex": 0,
+        "explanation": "Организация как владелец."
+      },
+      {
+        "kind": "cloze",
+        "q": "the end ___ the month",
+        "options": [
+          "of"
+        ],
+        "correctIndex": 0,
+        "explanation": "Часть целого."
+      },
+      {
+        "q": "Главное слово в delivery confirmation email:",
+        "options": [
+          "email",
+          "delivery",
+          "confirmation"
+        ],
+        "correctIndex": 0,
+        "explanation": "Главное существительное справа."
+      },
+      {
+        "q": "Выберите правильную форму.",
+        "options": [
+          "a five-days course",
+          "a five dayS course",
+          "a five-day course"
+        ],
+        "correctIndex": 2,
+        "explanation": "Day без -s в составном определении."
+      },
+      {
+        "q": "Что такое insurance policy?",
+        "options": [
+          "грузовая накладная",
+          "страховой полис",
+          "страховая компания"
+        ],
+        "correctIndex": 1,
+        "explanation": "Policy — главное слово."
+      },
+      {
+        "kind": "listening",
+        "q": "Сколько длится задержка?",
+        "options": [
+          "Три дня",
+          "Три недели",
+          "Один день"
+        ],
+        "correctIndex": 0,
+        "explanation": "Three-day delay.",
+        "audioText": "We're expecting a three-day delay."
+      }
+    ],
+    "writingTask": "Составьте пять профессиональных именных групп и расшифруйте их по-русски.",
+    "modelAnswer": "a shipment tracking number; the client's contact details; a two-day delay; the cost of delivery; a customs clearance document."
+  },
+  "grammar-c1-agreement": {
+    "level": "C1",
+    "title": "Согласование подлежащего и сказуемого в сложных фразах",
+    "source": "Hewings, units 40–42",
+    "goal": "Находить грамматический центр длинного подлежащего.",
+    "explanation": [
+      "Сказуемое обычно согласуется с главным словом подлежащего, а не с ближайшим существительным: The list of items is ready. В A number of requests are…, a number of действует как количественное выражение; The number of requests is… — число как единая величина.",
+      "Каждое из each/every + singular noun обычно требует единственного числа. С коллективными существительными возможны различия: в американском английском the team is обычно, в британском the team are также возможно при фокусе на отдельных членах.",
+      "После either…or / neither…nor согласование часто ориентируется на ближайшее подлежащее; если сочетание звучит неловко, перестройте предложение. В формальном тексте избегайте двусмысленности."
+    ],
+    "forms": [
+      {
+        "name": "Главное слово",
+        "pattern": "the list of plural nouns + singular verb",
+        "examples": []
+      },
+      {
+        "name": "Количество",
+        "pattern": "a number of + plural verb / the number of + singular verb",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The list of prices is attached.",
+        "ru": "Список цен приложен."
+      },
+      {
+        "en": "A number of clients have replied.",
+        "ru": "Несколько клиентов ответили."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The number of orders are increasing.",
+        "right": "The number of orders is increasing.",
+        "why": "Главное слово number обозначает число."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "agreement",
+        "translation": "согласование",
+        "example": "Check subject–verb agreement."
+      },
+      {
+        "word": "collective",
+        "translation": "собирательный",
+        "example": "A collective noun."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "The list of suppliers ___ ready.",
+        "options": [
+          "is"
+        ],
+        "correctIndex": 0,
+        "explanation": "Главное слово list."
+      },
+      {
+        "kind": "cloze",
+        "q": "A number of employees ___ replied.",
+        "options": [
+          "have"
+        ],
+        "correctIndex": 0,
+        "explanation": "A number of + plural."
+      },
+      {
+        "kind": "cloze",
+        "q": "Each of the files ___ correct. (be)",
+        "options": [
+          "is"
+        ],
+        "correctIndex": 0,
+        "explanation": "Each требует singular."
+      },
+      {
+        "q": "The number of errors ___ decreased.",
+        "options": [
+          "has",
+          "have",
+          "are"
+        ],
+        "correctIndex": 0,
+        "explanation": "The number — единая величина."
+      },
+      {
+        "q": "Какой вариант стандартен в AmE?",
+        "options": [
+          "The team am ready.",
+          "The team be ready.",
+          "The team is ready."
+        ],
+        "correctIndex": 2,
+        "explanation": "Collective noun обычно singular в AmE."
+      },
+      {
+        "q": "Главное слово в The results of the review:",
+        "options": [
+          "the",
+          "results",
+          "review"
+        ],
+        "correctIndex": 1,
+        "explanation": "Results — главное множественное."
+      },
+      {
+        "kind": "listening",
+        "q": "Что готово?",
+        "options": [
+          "Список цен",
+          "Все поставщики",
+          "Сами документы ещё нет"
+        ],
+        "correctIndex": 0,
+        "explanation": "The list of prices is ready.",
+        "audioText": "The list of prices is ready, but the documents are still being checked."
+      }
+    ],
+    "writingTask": "Напишите три предложения о работе с длинными подлежащими и проверьте согласование.",
+    "modelAnswer": "The list of outstanding orders is ready. A number of suppliers have replied. Each of the documents has been reviewed."
+  },
+  "grammar-c1-participle": {
+    "level": "C1",
+    "title": "Причастные обороты: -ing, -ed, having done",
+    "source": "Hewings, units 58–59; Murphy, units 68, 97",
+    "goal": "Сжимать сложные предложения без потери логической связи.",
+    "explanation": [
+      "Причастный оборот с -ing часто выражает одновременный процесс, причину или обстоятельство: Walking to work, I called the client. Его логический субъект обычно совпадает с подлежащим главного предложения.",
+      "Having + V3 подчёркивает предшествование: Having checked the figures, we sent the report. V3-оборот часто имеет пассивный смысл: Built last year, the warehouse is already full.",
+      "Избегайте dangling participle: Having checked the documents, the order was released — получается, что документы проверил заказ. Уточняйте исполнителя или используйте полноценное придаточное."
+    ],
+    "forms": [
+      {
+        "name": "Одновременность / причина",
+        "pattern": "V-ing clause, subject + verb",
+        "examples": []
+      },
+      {
+        "name": "Предшествование",
+        "pattern": "Having + V3, subject + verb",
+        "examples": []
+      },
+      {
+        "name": "Пассивный смысл",
+        "pattern": "V3 clause, subject + verb",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Having reviewed the quote, we accepted it.",
+        "ru": "Проверив предложение, мы приняли его."
+      },
+      {
+        "en": "Located near the port, the warehouse is convenient.",
+        "ru": "Склад, расположенный рядом с портом, удобен."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Having reviewed the quote, the price was accepted.",
+        "right": "Having reviewed the quote, we accepted the price.",
+        "why": "Логический субъект — we, не price."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "precede",
+        "translation": "предшествовать",
+        "example": "The review preceded approval."
+      },
+      {
+        "word": "revise",
+        "translation": "уточнять / пересматривать",
+        "example": "We revised the draft."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Having ___ the file, we sent it. (check)",
+        "options": [
+          "checked"
+        ],
+        "correctIndex": 0,
+        "explanation": "Having + V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ near the port, the warehouse is convenient. (locate)",
+        "options": [
+          "located"
+        ],
+        "correctIndex": 0,
+        "explanation": "Пассивный оборот."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ for the bus, I checked my phone. (wait)",
+        "options": [
+          "waiting"
+        ],
+        "correctIndex": 0,
+        "explanation": "Одновременность."
+      },
+      {
+        "q": "Выберите логичный оборот.",
+        "options": [
+          "Having read the contract, it was signed.",
+          "Having read the contract, the desk was empty.",
+          "Having read the contract, we signed it."
+        ],
+        "correctIndex": 2,
+        "explanation": "We — исполнитель."
+      },
+      {
+        "q": "Как подчеркнуть предшествование?",
+        "options": [
+          "To completing review",
+          "Having completed the review",
+          "Completing tomorrow always"
+        ],
+        "correctIndex": 1,
+        "explanation": "Having + V3."
+      },
+      {
+        "q": "The goods ___ yesterday are ready.",
+        "options": [
+          "received",
+          "receiving by us",
+          "receive"
+        ],
+        "correctIndex": 0,
+        "explanation": "V3 — сокращённое пассивное определение."
+      },
+      {
+        "kind": "listening",
+        "q": "Что сделали перед отправкой?",
+        "options": [
+          "Позвонили завтра",
+          "Поменяли адрес",
+          "Проверили документ"
+        ],
+        "correctIndex": 2,
+        "explanation": "Having checked the document.",
+        "audioText": "Having checked the document, we sent it to the client."
+      }
+    ],
+    "writingTask": "Сократите три предложения с after/because/which, сохранив исполнителя.",
+    "modelAnswer": "Having received approval, we booked the shipment. Located near the terminal, the office is accessible. Not knowing the final price, I asked for clarification."
+  },
+  "grammar-c1-subjunctive": {
+    "level": "C1",
+    "title": "Subjunctive: требования и рекомендации в формальном английском",
+    "source": "Hewings, unit 39",
+    "goal": "Различать факты, требования и рекомендации в that-clause.",
+    "explanation": [
+      "После глаголов и прилагательных требования/рекомендации в формальном английском возможен mandative subjunctive: We recommend that she attend. Форма attend не меняется по лицу и времени; be остаётся be.",
+      "В британском английском часто используется should + base form: It is essential that he should be informed. В американском формальном стиле base form распространена. В определённых контекстах индикатив также возможен, но может изменить смысл.",
+      "Insist that she is ready — утверждение, что она готова; insist that she be ready — требование готовности. Отрицание subjunctive строится с not перед базовой формой: that he not sign."
+    ],
+    "forms": [
+      {
+        "name": "Требование",
+        "pattern": "recommend/require/insist + that + subject + base verb",
+        "examples": []
+      },
+      {
+        "name": "Вариант BrE",
+        "pattern": "that + subject + should + base verb",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We request that the invoice be revised.",
+        "ru": "Просим пересмотреть счёт."
+      },
+      {
+        "en": "It is vital that every detail be verified.",
+        "ru": "Крайне важно проверить каждую деталь."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "We recommend that he attends (формальная mandative модель).",
+        "right": "We recommend that he attend.",
+        "why": "В выбранной модели нет -s."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "require",
+        "translation": "требовать",
+        "example": "The policy requires approval."
+      },
+      {
+        "word": "essential",
+        "translation": "необходимый",
+        "example": "It is essential that we act."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "We require that she ___ present. (be)",
+        "options": [
+          "be"
+        ],
+        "correctIndex": 0,
+        "explanation": "Subjunctive — bare form."
+      },
+      {
+        "kind": "cloze",
+        "q": "They recommend that he ___ early. (arrive)",
+        "options": [
+          "arrive"
+        ],
+        "correctIndex": 0,
+        "explanation": "Нет -s в mandative subjunctive."
+      },
+      {
+        "kind": "cloze",
+        "q": "We request that he not ___ it. (sign)",
+        "options": [
+          "sign"
+        ],
+        "correctIndex": 0,
+        "explanation": "Not + bare verb."
+      },
+      {
+        "q": "Как выразить требование в AmE формально?",
+        "options": [
+          "It is vital that the file to check.",
+          "It is vital that the file be checked.",
+          "It is vital that the file is check."
+        ],
+        "correctIndex": 1,
+        "explanation": "Be checked — passive subjunctive."
+      },
+      {
+        "q": "Insist that he is right означает:",
+        "options": [
+          "настаивать на истинности факта",
+          "приказать ему быть правым",
+          "попросить его уйти"
+        ],
+        "correctIndex": 0,
+        "explanation": "Indicative передаёт утверждение."
+      },
+      {
+        "q": "Британский вариант:",
+        "options": [
+          "that he should attends",
+          "that he to attend",
+          "that he should attend"
+        ],
+        "correctIndex": 2,
+        "explanation": "Should + base form."
+      },
+      {
+        "kind": "listening",
+        "q": "Что требует организация?",
+        "options": [
+          "Подписать без проверки",
+          "Проверить файл до подписания",
+          "Отменить проверку"
+        ],
+        "correctIndex": 1,
+        "explanation": "Require that it be checked.",
+        "audioText": "We require that the document be checked before signing."
+      }
+    ],
+    "writingTask": "Сформулируйте три формальных требования и одну рекомендацию.",
+    "modelAnswer": "We require that the data be verified. We request that the invoice be revised. It is essential that the supplier confirm the date. We recommend that the client keep a copy."
+  },
+  "grammar-c1-ellipsis": {
+    "level": "C1",
+    "title": "Эллипсис и замещение: so, not, do so, one/ones",
+    "source": "Hewings, units 60–65",
+    "goal": "Избегать неестественных повторов, сохраняя ясность.",
+    "explanation": [
+      "One/ones заменяют исчисляемое существительное: the red one, the cheaper ones. Не используют one для неисчисляемого water/information в обычном значении.",
+      "So/not заменяют содержание придаточного после ряда глаголов: I think so, I hope not, I'm afraid so. Не все глаголы допускают обе формы одинаково естественно.",
+      "Do so заменяет ранее названное действие, особенно в формальном тексте. В разговоре часто достаточно вспомогательного глагола: She can help, and I can too. Эллипсис не должен оставлять читателя без ясного референта."
+    ],
+    "forms": [
+      {
+        "name": "Замещение существительного",
+        "pattern": "one / ones",
+        "examples": []
+      },
+      {
+        "name": "Замещение придаточного",
+        "pattern": "think/hope/assume + so / not",
+        "examples": []
+      },
+      {
+        "name": "Замещение действия",
+        "pattern": "do so / auxiliary alone",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Which offer? — The cheaper one.",
+        "ru": "Какое предложение? — Более дешёвое."
+      },
+      {
+        "en": "Will they approve it? — I hope so.",
+        "ru": "Они одобрят? — Надеюсь."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I hope no.",
+        "right": "I hope not.",
+        "why": "Not заменяет отрицательное содержание."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "substitute",
+        "translation": "заменять",
+        "example": "Use a substitute."
+      },
+      {
+        "word": "referent",
+        "translation": "обозначаемый объект",
+        "example": "Keep the referent clear."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Which bag? The blue ___.",
+        "options": [
+          "one"
+        ],
+        "correctIndex": 0,
+        "explanation": "One заменяет bag."
+      },
+      {
+        "kind": "cloze",
+        "q": "Will it fail? I hope ___. (надеюсь, нет)",
+        "options": [
+          "not"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hope not."
+      },
+      {
+        "kind": "cloze",
+        "q": "She can do it and I can ___. (тоже)",
+        "options": [
+          "too"
+        ],
+        "correctIndex": 0,
+        "explanation": "Сокращённая реакция."
+      },
+      {
+        "q": "Какая форма заменит plural boxes?",
+        "options": [
+          "so",
+          "ones",
+          "one"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ones заменяет множественное число."
+      },
+      {
+        "q": "He agreed to reply but failed to do ___.",
+        "options": [
+          "so",
+          "one",
+          "such"
+        ],
+        "correctIndex": 0,
+        "explanation": "Do so заменяет действие."
+      },
+      {
+        "q": "Как ответить «думаю, да»?",
+        "options": [
+          "I think yes it.",
+          "I think one.",
+          "I think so."
+        ],
+        "correctIndex": 2,
+        "explanation": "Think so."
+      },
+      {
+        "kind": "listening",
+        "q": "Ожидает ли человек одобрения?",
+        "options": [
+          "Не понял вопрос",
+          "Надеется на одобрение",
+          "Знает, что отказали"
+        ],
+        "correctIndex": 1,
+        "explanation": "I hope so.",
+        "audioText": "Will the client approve the proposal? I hope so."
+      }
+    ],
+    "writingTask": "Перепишите диалог, убирая повторы с one, so и do so.",
+    "modelAnswer": "Which quote do you prefer? The shorter one. Will the client accept it? I hope so. They promised to reply, but haven't done so yet."
+  },
+  "grammar-c1-adverbs": {
+    "level": "C1",
+    "title": "Наречия степени, фокус и позиция: only, even, hardly",
+    "source": "Hewings, units 74–78; Murphy, units 100–112",
+    "goal": "Управлять смысловым акцентом и степенью уверенности.",
+    "explanation": [
+      "Позиция фокусирующих наречий может изменить смысл: Only Nina checked the invoice — никто другой; Nina checked only the invoice — ничего другого. Смысл должен быть однозначным.",
+      "Hardly означает почти не, hard — усердно или сильно. Late — поздно, lately — в последнее время. Наречия с -ly не всегда являются простым аналогом прилагательного.",
+      "Viewpoint adverbs обозначают точку зрения: technically, financially, personally. Comment adverbs выражают оценку: fortunately, frankly. Ставьте их так, чтобы читатель понимал, к какой части относится комментарий."
+    ],
+    "forms": [
+      {
+        "name": "Фокус",
+        "pattern": "only/even + focused constituent",
+        "examples": []
+      },
+      {
+        "name": "Степень",
+        "pattern": "hardly + verb / adjective; hard after verb",
+        "examples": []
+      },
+      {
+        "name": "Комментарий",
+        "pattern": "Fortunately, + clause",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Only Alex approved the estimate.",
+        "ru": "Только Алекс одобрил смету."
+      },
+      {
+        "en": "I can hardly hear you.",
+        "ru": "Я почти не слышу тебя."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She works hardly (усердно).",
+        "right": "She works hard.",
+        "why": "Hardly означает почти не."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "lately",
+        "translation": "в последнее время",
+        "example": "Have you travelled lately?"
+      },
+      {
+        "word": "technically",
+        "translation": "с технической точки зрения",
+        "example": "Technically, it is possible."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I can ___ hear you. (почти не)",
+        "options": [
+          "hardly"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hardly — almost not."
+      },
+      {
+        "kind": "cloze",
+        "q": "She works ___. (усердно)",
+        "options": [
+          "hard"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hard — усердно."
+      },
+      {
+        "kind": "cloze",
+        "q": "Have you seen him ___? (в последнее время)",
+        "options": [
+          "lately"
+        ],
+        "correctIndex": 0,
+        "explanation": "Lately — recently."
+      },
+      {
+        "q": "Only Mia sent the file означает:",
+        "options": [
+          "Миа отправила только файл",
+          "Файл отправили все",
+          "Никто кроме Мии не отправил файл"
+        ],
+        "correctIndex": 2,
+        "explanation": "Only ограничивает Mia."
+      },
+      {
+        "q": "Nina checked only the invoice означает:",
+        "options": [
+          "Она его не проверила",
+          "Она проверила только счёт",
+          "Только Нина его проверила"
+        ],
+        "correctIndex": 1,
+        "explanation": "Only ограничивает the invoice."
+      },
+      {
+        "q": "Как ввести точку зрения?",
+        "options": [
+          "Financially, the plan is sound.",
+          "Financial, the plan is sound.",
+          "Finance, the plan sound."
+        ],
+        "correctIndex": 0,
+        "explanation": "Financially — viewpoint adverb."
+      },
+      {
+        "kind": "listening",
+        "q": "Что проверил человек?",
+        "options": [
+          "Все документы",
+          "Только договоры",
+          "Только счета"
+        ],
+        "correctIndex": 2,
+        "explanation": "Only the invoices.",
+        "audioText": "I checked only the invoices, not the contracts."
+      }
+    ],
+    "writingTask": "Создайте три пары предложений, меняя место only, и объясните разницу.",
+    "modelAnswer": "Only I reviewed the contract. I reviewed only the contract. Even Mia agreed. Mia agreed even to the revised deadline."
+  },
+  "grammar-c1-future": {
+    "level": "C1",
+    "title": "Будущее в прошлом и формальные планы: was to, was about to",
+    "source": "Hewings, units 12–14",
+    "goal": "Точно описывать планы, ожидания и события, которые могли не состояться.",
+    "explanation": [
+      "Future in the past рассматривает будущее с точки зрения прошлого: She said she would call; We were going to leave. Само по себе выражение плана не доказывает, что действие произошло.",
+      "Be to + infinitive характерно для формальных договорённостей и официальных инструкций: The meeting is to take place on Friday. Was/were to have + V3 часто обозначает прежний план, который не осуществился.",
+      "Be about to + V1 обозначает действие непосредственно перед началом. Be due to + V1 — ожидаемое по графику; due to + noun может означать причину, поэтому различайте структуры."
+    ],
+    "forms": [
+      {
+        "name": "Будущее из прошлого",
+        "pattern": "would + V1 / was going to + V1",
+        "examples": []
+      },
+      {
+        "name": "Формальный план",
+        "pattern": "be to + V1",
+        "examples": []
+      },
+      {
+        "name": "Неосуществлённый план",
+        "pattern": "was/were to have + V3",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We were about to leave when she called.",
+        "ru": "Мы уже собирались уходить, когда она позвонила."
+      },
+      {
+        "en": "The shipment was to have arrived on Monday.",
+        "ru": "Груз должен был прибыть в понедельник (план не осуществился в данном контексте)."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She said she will to call.",
+        "right": "She said she would call.",
+        "why": "Future in the past: would + V1."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "due",
+        "translation": "ожидаемый по графику",
+        "example": "The train is due to arrive."
+      },
+      {
+        "word": "arrangement",
+        "translation": "договорённость",
+        "example": "A formal arrangement."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "He said he ___ call later.",
+        "options": [
+          "would"
+        ],
+        "correctIndex": 0,
+        "explanation": "Будущее в прошлом."
+      },
+      {
+        "kind": "cloze",
+        "q": "We were about ___ leave.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Be about to."
+      },
+      {
+        "kind": "cloze",
+        "q": "The meeting is due to ___ at nine. (start)",
+        "options": [
+          "start"
+        ],
+        "correctIndex": 0,
+        "explanation": "Due to + V1."
+      },
+      {
+        "q": "Что выражает was going to?",
+        "options": [
+          "прошлое намерение, не гарантирует результат",
+          "точно состоявшийся факт",
+          "только настоящее"
+        ],
+        "correctIndex": 0,
+        "explanation": "Намерение могло не осуществиться."
+      },
+      {
+        "q": "The minister is ___ visit next week.",
+        "options": [
+          "for",
+          "about of",
+          "to"
+        ],
+        "correctIndex": 2,
+        "explanation": "Be to — официальный план."
+      },
+      {
+        "q": "They were to have ___ yesterday.",
+        "options": [
+          "arriving",
+          "arrived",
+          "arrive"
+        ],
+        "correctIndex": 1,
+        "explanation": "To have + V3."
+      },
+      {
+        "kind": "listening",
+        "q": "Что было почти начато?",
+        "options": [
+          "Отъезд",
+          "Переговоры завтра",
+          "Оплата"
+        ],
+        "correctIndex": 0,
+        "explanation": "About to leave.",
+        "audioText": "We were about to leave when the customer called."
+      }
+    ],
+    "writingTask": "Опишите прежний план, изменённый план и официальный будущий срок.",
+    "modelAnswer": "We were going to leave at noon, but the meeting ran late. The shipment was to have arrived yesterday. The revised delivery is due to take place on Friday."
+  },
+  "grammar-c2-inversion": {
+    "level": "C2",
+    "title": "Инверсия для акцента: never, hardly, only then",
+    "source": "Hewings, units 99–100",
+    "goal": "Распознавать и использовать формальную инверсию без искусственной речи.",
+    "explanation": [
+      "Если в начало выносится отрицательное или ограничительное обстоятельство, в формальном стиле часто требуется инверсия вспомогательного глагола: Never have I seen…, Rarely does he… . Без вынесения обычный порядок: I have never seen… .",
+      "После only then/only after… инверсия относится к главному предложению, а не к придаточному: Only after we checked the figures did we proceed.",
+      "Hardly/scarcely + past perfect + when и no sooner + past perfect + than описывают быстрое следование событий. Используйте их ради выразительности, а не как обязательную замену нейтральным конструкциям."
+    ],
+    "forms": [
+      {
+        "name": "Отрицательное начало",
+        "pattern": "Never/Rarely + auxiliary + subject + verb",
+        "examples": []
+      },
+      {
+        "name": "Ограничительное начало",
+        "pattern": "Only after + clause + auxiliary + subject + verb",
+        "examples": []
+      },
+      {
+        "name": "Последовательность",
+        "pattern": "No sooner had + subject + V3 + than …",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Never have we received such a detailed report.",
+        "ru": "Никогда прежде мы не получали настолько подробного отчёта."
+      },
+      {
+        "en": "Only then did we realise the problem.",
+        "ru": "Лишь тогда мы осознали проблему."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Never I have seen this.",
+        "right": "Never have I seen this.",
+        "why": "Вынесенное never требует инверсии."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "rarely",
+        "translation": "редко",
+        "example": "Rarely do we see this."
+      },
+      {
+        "word": "scarcely",
+        "translation": "едва",
+        "example": "Scarcely had we arrived."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Never ___ I seen such a result.",
+        "options": [
+          "have"
+        ],
+        "correctIndex": 0,
+        "explanation": "Инверсия have + I."
+      },
+      {
+        "kind": "cloze",
+        "q": "Only then ___ we understand. (past)",
+        "options": [
+          "did"
+        ],
+        "correctIndex": 0,
+        "explanation": "Did + subject + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "No sooner had he arrived ___ the phone rang.",
+        "options": [
+          "than"
+        ],
+        "correctIndex": 0,
+        "explanation": "No sooner … than."
+      },
+      {
+        "q": "Выберите грамматически верную фразу.",
+        "options": [
+          "Rarely does she complain.",
+          "Rarely she does complain.",
+          "Rarely does complains she."
+        ],
+        "correctIndex": 0,
+        "explanation": "Вынесенное rarely + does."
+      },
+      {
+        "q": "Only after we checked the data ___ we proceed.",
+        "options": [
+          "were",
+          "had to",
+          "did"
+        ],
+        "correctIndex": 2,
+        "explanation": "Инверсия главной части."
+      },
+      {
+        "q": "Hardly had we left ___ it started raining.",
+        "options": [
+          "because of",
+          "when",
+          "than"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hardly … when."
+      },
+      {
+        "kind": "listening",
+        "q": "Когда поняли ошибку?",
+        "options": [
+          "Только после проверки",
+          "До проверки",
+          "Никогда"
+        ],
+        "correctIndex": 0,
+        "explanation": "Only after checking.",
+        "audioText": "Only after checking the figures did we understand the mistake."
+      }
+    ],
+    "writingTask": "Перепишите три нейтральных предложения с инверсией, затем сравните тон.",
+    "modelAnswer": "Never have I seen such a clear explanation. Only then did I understand the issue. No sooner had we finished than another request arrived."
+  },
+  "grammar-c2-focus": {
+    "level": "C2",
+    "title": "Cleft sentences: выделяем нужную часть мысли",
+    "source": "Hewings, unit 98",
+    "goal": "Подчёркивать причину, человека или результат в сложном высказывании.",
+    "explanation": [
+      "It-cleft разделяет предложение: It was the delay that caused the problem. Выделенная часть следует за be, оставшаяся информация — после that/who. Сравните нейтральное The delay caused the problem.",
+      "What-cleft выделяет нужный результат или действие: What we need is a confirmed date. What-clause функционирует как именная группа. Возможна обратная конструкция: A confirmed date is what we need.",
+      "Выбор конструкции зависит от информационной структуры: что известно собеседнику, а что новое или противопоставлено. Избегайте избыточного акцента во всех предложениях."
+    ],
+    "forms": [
+      {
+        "name": "It-cleft",
+        "pattern": "It + be + focused phrase + that/who + clause",
+        "examples": []
+      },
+      {
+        "name": "What-cleft",
+        "pattern": "What + clause + be + focused phrase",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "It was the address that caused the delay.",
+        "ru": "Именно адрес стал причиной задержки."
+      },
+      {
+        "en": "What we need is a clear answer.",
+        "ru": "Нам нужен именно ясный ответ."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "What we need are a clear answer.",
+        "right": "What we need is a clear answer.",
+        "why": "Выделяем единичный результат."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "emphasis",
+        "translation": "акцент",
+        "example": "The emphasis is on accuracy."
+      },
+      {
+        "word": "contrast",
+        "translation": "противопоставление",
+        "example": "A clear contrast."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "It was Nina ___ called. (that/who; введите who)",
+        "options": [
+          "who"
+        ],
+        "correctIndex": 0,
+        "explanation": "Who возможно для человека."
+      },
+      {
+        "kind": "cloze",
+        "q": "What we need ___ a decision.",
+        "options": [
+          "is"
+        ],
+        "correctIndex": 0,
+        "explanation": "Выделяем единичный результат."
+      },
+      {
+        "kind": "cloze",
+        "q": "It ___ the price that worried us. (past be)",
+        "options": [
+          "was"
+        ],
+        "correctIndex": 0,
+        "explanation": "It was + focus + that."
+      },
+      {
+        "q": "Как выделить причину?",
+        "options": [
+          "What the delay that caused.",
+          "It was the delay that caused the problem.",
+          "It the delay was problem."
+        ],
+        "correctIndex": 1,
+        "explanation": "It-cleft."
+      },
+      {
+        "q": "Как выделить необходимое действие?",
+        "options": [
+          "What we need to do is check the figures.",
+          "What we need to do check is figures.",
+          "What do we need is to check."
+        ],
+        "correctIndex": 0,
+        "explanation": "What-clause + be."
+      },
+      {
+        "q": "В It was Mia who called выделено:",
+        "options": [
+          "когда",
+          "как долго",
+          "кто именно"
+        ],
+        "correctIndex": 2,
+        "explanation": "Mia — фокус."
+      },
+      {
+        "kind": "listening",
+        "q": "Что именно нужно?",
+        "options": [
+          "Новый адрес",
+          "Подтверждённый срок",
+          "Скидка"
+        ],
+        "correctIndex": 1,
+        "explanation": "What we need is a confirmed date.",
+        "audioText": "What we need is a confirmed date, not another estimate."
+      }
+    ],
+    "writingTask": "Переформулируйте три рабочих фразы, меняя смысловой акцент.",
+    "modelAnswer": "It was the missing address that caused the delay. What we need is written confirmation. It was yesterday that we received the reply."
   }
 }
