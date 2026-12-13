@@ -687,7 +687,7 @@
       if (!saved) return;
       var resumeIndex = saved.questions.findIndex(function (q) { return saved.answers[q.id] == null; });
       if (resumeIndex < 0) resumeIndex = Math.max(0, saved.questions.length - 1);
-      state.assessment = { attemptId:saved.attemptId, questions:saved.questions, answers:saved.answers || {}, index:resumeIndex, selected:saved.answers[saved.questions[resumeIndex].id] == null ? null : Number(saved.answers[saved.questions[resumeIndex].id]) };
+      state.assessment = { attemptId:saved.attemptId, targetLevel:saved.targetLevel || null, questions:saved.questions, answers:saved.answers || {}, index:resumeIndex, selected:saved.answers[saved.questions[resumeIndex].id] == null ? null : Number(saved.answers[saved.questions[resumeIndex].id]) };
       state.view = 'assessment'; renderAssessment();
     } else if (action === 'assessment-option') {
       var assessmentState = state.assessment;
