@@ -496,7 +496,7 @@
       ? new Date(results[1].latest.completed_at).getTime() : 0;
     var pendingAt = pending && pending.startedAt ? new Date(pending.startedAt).getTime() : 0;
     // Once a diagnosis has produced a level, do not surface an older or duplicate unfinished attempt on the dashboard.
-    state.resumeAssessment = !state.assessmentResult && !(state.profile && state.profile.last_assessment_at) && pending && (!completedAt || pendingAt > completedAt) ? pending : null;
+    state.resumeAssessment = pending && pendingAt > completedAt ? pending : null;
   }
   async function init() {
     applyTheme(getTheme());
@@ -612,7 +612,7 @@
       renderLogin();
     } else if (action === 'nav') {
       var view = button.getAttribute('data-view');
-      if (view === 'assessment') { if(state.profile&&state.profile.level){state.assessmentPrompt=true;render();}else await startAssessment(); return; }
+      if (view === 'assessment') { if(state.profile&&state.profile.level){state.view='home';state.assessmentPrompt=true;render();}else await startAssessment(); return; }
       state.view = view;
       if (view === 'vocabulary') {
         try { state.vocabulary = (await api('/api/vocabulary')).items || []; } catch (_) { state.vocabulary = []; }
