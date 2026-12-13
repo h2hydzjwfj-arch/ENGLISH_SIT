@@ -11,401 +11,7 @@
     vocabulary: [], history: [], recommendations: [], businessLessons: [], assessmentPrompt: false
   };
 
-  const LOCAL_BUSINESS_LESSONS = [
-  {
-    "id": "biz_1",
-    "title": "Деловые письма (Business Emails)",
-    "level": "B1",
-    "goal": "Научиться писать вежливые и профессиональные письма коллегам и клиентам.",
-    "explanation": [
-      "Деловые письма должны быть вежливыми, краткими и понятными.",
-      "Для просьб используйте Could you please или Would you mind.",
-      "Для начала письма подойдут Dear Mr Smith или Hello John — выбор зависит от степени формальности.",
-      "Для завершения используйте Best regards или Kind regards.",
-      "Избегайте слишком прямых приказов и разговорных сокращений."
-    ],
-    "forms": [
-      {
-        "name": "Polite Request",
-        "pattern": "Could you please + verb",
-        "examples": [
-          "Could you please send me the updated price list?",
-          "Could you please confirm the delivery date?"
-        ]
-      },
-      {
-        "name": "Asking for Information",
-        "pattern": "I would like to know + question clause",
-        "examples": [
-          "I would like to know if the goods are ready.",
-          "I would like to know when we can expect the shipment."
-        ]
-      },
-      {
-        "name": "Attaching a File",
-        "pattern": "Please find attached + noun",
-        "examples": [
-          "Please find attached our commercial offer.",
-          "Please find attached the shipping documents."
-        ]
-      }
-    ],
-    "mistakes": [
-      {
-        "wrong": "Send me the invoice.",
-        "right": "Could you please send me the invoice?",
-        "why": "Повелительная форма звучит слишком резко в деловой переписке."
-      },
-      {
-        "wrong": "I want your price.",
-        "right": "Could you please provide your quotation?",
-        "why": "I want звучит требовательно. Provide your quotation — более профессиональная формулировка."
-      },
-      {
-        "wrong": "I wait your answer.",
-        "right": "I look forward to your reply.",
-        "why": "В английском нельзя использовать wait без предлога for. В деловой переписке есть более естественная формула."
-      }
-    ],
-    "vocabulary": [
-      {
-        "word": "attachment",
-        "translation": "вложение",
-        "example": "Please find the invoice in the attachment."
-      },
-      {
-        "word": "quotation",
-        "translation": "коммерческое предложение, ценовое предложение",
-        "example": "We have prepared a quotation for your shipment."
-      },
-      {
-        "word": "inquiry",
-        "translation": "запрос",
-        "example": "Thank you for your inquiry about our services."
-      },
-      {
-        "word": "confirmation",
-        "translation": "подтверждение",
-        "example": "We are waiting for your confirmation."
-      },
-      {
-        "word": "deadline",
-        "translation": "крайний срок",
-        "example": "Could you please confirm the deadline?"
-      }
-    ],
-    "practice": [
-      {
-        "q": "Выберите наиболее вежливую просьбу:",
-        "options": [
-          "Send me the documents.",
-          "Could you please send me the documents?",
-          "You must send the documents."
-        ],
-        "correctIndex": 1,
-        "explanation": "Could you please — стандартная вежливая конструкция для деловых просьб."
-      },
-      {
-        "q": "Как правильно сообщить, что вы прикрепили файл?",
-        "options": [
-          "Please find attached the invoice.",
-          "Please see attach invoice.",
-          "I attached you invoice."
-        ],
-        "correctIndex": 0,
-        "explanation": "Please find attached — распространённая формула для указания на вложение."
-      },
-      {
-        "q": "Выберите правильное завершение письма:",
-        "options": [
-          "I wait your answer.",
-          "I look forward to your reply.",
-          "I waiting your reply."
-        ],
-        "correctIndex": 1,
-        "explanation": "I look forward to your reply — грамматически правильная и профессиональная формулировка."
-      },
-      {
-        "q": "Как запросить информацию о дате доставки?",
-        "options": [
-          "Tell me delivery date.",
-          "I want delivery date.",
-          "Could you please confirm the delivery date?"
-        ],
-        "correctIndex": 2,
-        "explanation": "Could you please confirm — вежливый способ запросить подтверждение информации."
-      }
-    ]
-  },
-  {
-    "id": "biz_2",
-    "title": "Деловые переговоры (Business Negotiations)",
-    "level": "B2",
-    "goal": "Научиться обсуждать цены, условия сотрудничества, сроки и находить взаимовыгодные решения.",
-    "explanation": [
-      "Во время переговоров важно выражать позицию уверенно, но дипломатично.",
-      "Вместо категоричного отказа используйте конструкцию I'm afraid that...",
-      "Для предложения альтернативы используйте We could consider...",
-      "Чтобы обсудить компромисс, применяйте If you could..., we would be willing to...",
-      "Необходимо различать согласие, частичное согласие и несогласие.",
-      "В профессиональных переговорах важно аргументировать свою позицию, а не просто настаивать на ней."
-    ],
-    "forms": [
-      {
-        "name": "Making a Counteroffer",
-        "pattern": "Would you be able to + verb ... if ...?",
-        "examples": [
-          "Would you be able to offer a lower rate if we increased the shipment volume?",
-          "Would you be able to reduce the price if we signed a long-term contract?"
-        ]
-      },
-      {
-        "name": "Diplomatic Disagreement",
-        "pattern": "I'm afraid that + clause",
-        "examples": [
-          "I'm afraid that this price is beyond our budget.",
-          "I'm afraid that we cannot accept these delivery terms."
-        ]
-      },
-      {
-        "name": "Finding a Compromise",
-        "pattern": "If you could + verb, we would be willing to + verb",
-        "examples": [
-          "If you could reduce the handling fee, we would be willing to proceed.",
-          "If you could guarantee the delivery date, we would be willing to sign the agreement."
-        ]
-      }
-    ],
-    "mistakes": [
-      {
-        "wrong": "Your price is too expensive.",
-        "right": "Your quotation is higher than our expected budget.",
-        "why": "Формулировка right звучит дипломатичнее и не обесценивает предложение партнёра."
-      },
-      {
-        "wrong": "We don't agree with you.",
-        "right": "I'm afraid we see this differently.",
-        "why": "Второй вариант позволяет выразить несогласие без излишней конфронтации."
-      },
-      {
-        "wrong": "Give us a discount and we will buy.",
-        "right": "Would you consider offering a discount if we placed a larger order?",
-        "why": "Второй вариант превращает требование в предложение с понятным встречным условием."
-      }
-    ],
-    "vocabulary": [
-      {
-        "word": "counteroffer",
-        "translation": "встречное предложение",
-        "example": "We would like to make a counteroffer based on the proposed terms."
-      },
-      {
-        "word": "terms and conditions",
-        "translation": "условия договора",
-        "example": "We need to review the terms and conditions before signing."
-      },
-      {
-        "word": "concession",
-        "translation": "уступка",
-        "example": "We are prepared to make a small concession on the delivery schedule."
-      },
-      {
-        "word": "mutually beneficial",
-        "translation": "взаимовыгодный",
-        "example": "We hope to reach a mutually beneficial agreement."
-      },
-      {
-        "word": "negotiate",
-        "translation": "вести переговоры",
-        "example": "We are ready to negotiate the final price."
-      }
-    ],
-    "practice": [
-      {
-        "q": "Как дипломатично сообщить партнёру, что цена выше бюджета?",
-        "options": [
-          "Your price is terrible.",
-          "I'm afraid this price is beyond our budget.",
-          "Make it cheaper."
-        ],
-        "correctIndex": 1,
-        "explanation": "I'm afraid that... позволяет мягко сообщить о проблеме."
-      },
-      {
-        "q": "Выберите правильную конструкцию для встречного предложения:",
-        "options": [
-          "Would you be able to reduce the rate if we increased the volume?",
-          "You reduce rate, we increase volume.",
-          "If you reduced rate, we will increased volume."
-        ],
-        "correctIndex": 0,
-        "explanation": "Would you be able to... if... — корректная и вежливая конструкция для переговоров."
-      },
-      {
-        "q": "Как сказать «взаимовыгодное соглашение»?",
-        "options": [
-          "Mutually expensive agreement",
-          "Mutually beneficial agreement",
-          "Mutually difficult agreement"
-        ],
-        "correctIndex": 1,
-        "explanation": "Mutually beneficial означает «взаимовыгодный»."
-      },
-      {
-        "q": "Как корректно выразить несогласие?",
-        "options": [
-          "You are wrong.",
-          "We don't care about your offer.",
-          "I'm afraid we see this differently."
-        ],
-        "correctIndex": 2,
-        "explanation": "I'm afraid we see this differently — профессиональный способ обозначить иную позицию."
-      }
-    ]
-  },
-  {
-    "id": "biz_3",
-    "title": "Собеседование на английском (Job Interview)",
-    "level": "B2",
-    "goal": "Научиться уверенно рассказывать о своём опыте, навыках, достижениях и отвечать на типичные вопросы работодателя.",
-    "explanation": [
-      "На собеседовании важно отвечать структурированно и приводить конкретные примеры.",
-      "Для рассказа о предыдущем опыте используйте Past Simple, а для описания текущих обязанностей — Present Simple или Present Perfect.",
-      "Метод STAR помогает строить ответы: Situation — ситуация, Task — задача, Action — действия, Result — результат.",
-      "Не ограничивайтесь общими словами вроде I'm hardworking. Подкрепляйте качества реальными примерами.",
-      "При описании достижений используйте активные глаголы: managed, coordinated, improved, achieved.",
-      "Если вы не поняли вопрос, попросите интервьюера повторить или уточнить его."
-    ],
-    "forms": [
-      {
-        "name": "Describing Experience",
-        "pattern": "I have experience in + noun / verb-ing",
-        "examples": [
-          "I have experience in international logistics.",
-          "I have experience in coordinating shipments from China."
-        ]
-      },
-      {
-        "name": "Describing Achievements",
-        "pattern": "I managed to + verb",
-        "examples": [
-          "I managed to improve the customer response time.",
-          "I managed to secure a new client through direct negotiations."
-        ]
-      },
-      {
-        "name": "Explaining Career Motivation",
-        "pattern": "I'm interested in this position because + clause",
-        "examples": [
-          "I'm interested in this position because it offers opportunities for professional growth.",
-          "I'm interested in this role because I enjoy working with international clients."
-        ]
-      }
-    ],
-    "mistakes": [
-      {
-        "wrong": "I am working here since two years.",
-        "right": "I have been working here for two years.",
-        "why": "Для действия, начавшегося в прошлом и продолжающегося сейчас, используется Present Perfect Continuous. For указывает продолжительность."
-      },
-      {
-        "wrong": "I very like this job.",
-        "right": "I really enjoy this job.",
-        "why": "В английском нельзя ставить very перед like. Really enjoy звучит естественнее в профессиональном контексте."
-      },
-      {
-        "wrong": "My responsibility was work with clients.",
-        "right": "My responsibilities included working with clients.",
-        "why": "После included используется форма глагола с окончанием -ing. Responsibilities во множественном числе естественно описывает круг обязанностей."
-      }
-    ],
-    "vocabulary": [
-      {
-        "word": "responsibilities",
-        "translation": "обязанности",
-        "example": "My main responsibilities included managing customer accounts."
-      },
-      {
-        "word": "achievement",
-        "translation": "достижение",
-        "example": "One of my main achievements was securing a long-term client."
-      },
-      {
-        "word": "strengths",
-        "translation": "сильные стороны",
-        "example": "One of my key strengths is problem-solving."
-      },
-      {
-        "word": "professional development",
-        "translation": "профессиональное развитие",
-        "example": "I'm looking for opportunities for professional development."
-      },
-      {
-        "word": "handle",
-        "translation": "заниматься, справляться с",
-        "example": "I can handle several customer requests at the same time."
-      },
-      {
-        "word": "coordinate",
-        "translation": "координировать",
-        "example": "I coordinate shipments and communicate with suppliers."
-      }
-    ],
-    "practice": [
-      {
-        "q": "Как правильно сказать «У меня есть опыт в международной логистике»?",
-        "options": [
-          "I have experience in international logistics.",
-          "I have an experience on international logistics.",
-          "I am experience in international logistics."
-        ],
-        "correctIndex": 0,
-        "explanation": "Experience в значении профессионального опыта обычно неисчисляемое существительное и используется без артикля."
-      },
-      {
-        "q": "Как правильно описать достижение?",
-        "options": [
-          "I managed improve customer service.",
-          "I managed to improve customer service.",
-          "I managed improving customer service."
-        ],
-        "correctIndex": 1,
-        "explanation": "После managed используется инфинитив с to."
-      },
-      {
-        "q": "Какой ответ лучше всего описывает сильную сторону кандидата?",
-        "options": [
-          "I am good person.",
-          "I work very good.",
-          "One of my key strengths is problem-solving."
-        ],
-        "correctIndex": 2,
-        "explanation": "Третий вариант грамматически корректен и звучит профессионально."
-      },
-      {
-        "q": "Как правильно попросить повторить вопрос?",
-        "options": [
-          "What?",
-          "Could you please repeat the question?",
-          "Say again."
-        ],
-        "correctIndex": 1,
-        "explanation": "Could you please repeat the question? — вежливая и естественная просьба на собеседовании."
-      },
-      {
-        "q": "Какой метод помогает структурировать ответ о рабочем опыте?",
-        "options": [
-          "STAR: Situation, Task, Action, Result",
-          "FAST: Feelings, Answer, Story, Time",
-          "WORK: Words, Opinion, Reason, Knowledge"
-        ],
-        "correctIndex": 0,
-        "explanation": "Метод STAR помогает дать последовательный ответ с конкретным результатом."
-      }
-    ]
-  }
-];
-  state.businessLessons = [...LOCAL_BUSINESS_LESSONS];
+  // Business lessons are loaded exclusively from the authenticated API.
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
@@ -683,6 +289,9 @@
     });
     root.innerHTML = shell(content);
   }
+  function normalAnswer(v){return String(v??'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]+$/,'');}
+  function lessonAnswerCorrect(q,v){return q.kind==='cloze'&&typeof v==='string'?normalAnswer(v)===normalAnswer(q.options[Number(q.correctIndex??q.correct)]):v===Number(q.correctIndex??q.correct);}
+  function answerLabel(q,v){return typeof v==='string'?v:(q.options||[])[v]||'Нет ответа';}
   function renderLesson() {
     var lesson = state.lesson;
     if (!lesson) return;
@@ -690,7 +299,7 @@
     var detail = lesson.detail || {};
     var content = '<div class="lesson-header"><button class="quiet-button" data-action="nav" data-view="' + (lesson.module === 'business' ? 'business' : 'grammar') + '">← ' + (lesson.module === 'business' ? 'Business English' : 'Все темы') + '</button><span class="level-label">' + esc(lesson.level) + '</span></div>';
     content += '<h1>' + esc(detail.title || unit.title) + '</h1>';
-    if (detail.goal) content += '<p class="lede">' + esc(detail.goal) + '</p>';
+    if (detail.goal) content += '<p class="lede">' + esc(detail.goal) + '</p>'; if(detail.scenario)content+='<section class="lesson-panel business-case"><p class="eyebrow">WORKPLACE SCENARIO</p><h2>Рабочая ситуация</h2><p>'+esc(detail.scenario)+'</p></section>';
     content += '<section class="lesson-panel"><p class="eyebrow">ОБЪЯСНЕНИЕ</p>';
     if (detail.explanation && detail.explanation.length) {
       detail.explanation.forEach(function (paragraph) { content += '<p>' + esc(paragraph) + '</p>'; });
@@ -725,9 +334,10 @@
     }
     if (detail.vocabulary && detail.vocabulary.length) {
       content += '<section class="lesson-panel"><p class="eyebrow">ЛЕКСИКА К УРОКУ</p><table class="vocab-table"><thead><tr><th>Слово</th><th>Перевод</th><th>Пример</th><th></th></tr></thead><tbody>';
-      detail.vocabulary.forEach(function (v) { content += '<tr><td><strong>' + esc(v.word) + '</strong></td><td>' + esc(v.translation) + '</td><td>' + esc(v.example) + '</td><td><button class="quiet-button" data-action="save-lesson-word" data-word="' + esc(v.word) + '" data-translation="' + esc(v.translation) + '" data-example="' + esc(v.example) + '">В словарь</button></td></tr>'; });
+      detail.vocabulary.forEach(function (v) { content += '<tr><td><strong>' + esc(v.word) + '</strong> <button class="pronounce-button" type="button" data-action="pronounce" data-text="'+esc(v.word)+'" aria-label="Прослушать '+esc(v.word)+'" title="Прослушать произношение">◖))</button></td><td>' + esc(v.translation) + '</td><td>' + esc(v.example) + '</td><td><button class="quiet-button" data-action="save-lesson-word" data-word="' + esc(v.word) + '" data-translation="' + esc(v.translation) + '" data-example="' + esc(v.example) + '">В словарь</button></td></tr>'; });
       content += '</tbody></table></section>';
     }
+    if(detail.writingTask)content+='<section class="lesson-panel business-writing"><p class="eyebrow">WRITING LAB · САМОПРОВЕРКА</p><h2>Практика письма</h2><p>'+esc(detail.writingTask)+'</p><label for="business-draft">Ваш ответ на английском</label><textarea id="business-draft" rows="5" maxlength="4000" placeholder="Write your answer here…">'+esc((state.businessDrafts||{})[unit.id]||'')+'</textarea><details><summary>Сравнить с примером ответа</summary><p class="model-answer">'+esc(detail.modelAnswer||'')+'</p></details><p class="small muted">Самостоятельная письменная практика не входит в автоматический балл.</p></section>';
     var practice = detail.practice || unit.exercises || [];
     content += '<section class="question-panel"><p class="eyebrow">ПРАКТИКА</p><h2>Проверьте, как вы поняли тему</h2>';
     if (!practice.length) {
@@ -737,11 +347,12 @@
       content += '<div class="question-count"><span>Задание ' + (state.lessonIndex + 1) + ' из ' + practice.length + '</span><span>' + Math.round((state.lessonIndex / practice.length) * 100) + '%</span></div>';
       content += '<div class="progress-line"><span style="width:' + Math.round((state.lessonIndex / practice.length) * 100) + '%"></span></div>';
       if (state.lessonIndex > 0) content += '<button class="quiet-button question-back" data-action="lesson-prev" type="button">← Назад к предыдущему вопросу</button>';
-      content += '<div class="question-text">' + esc(q.q || q.prompt || '') + '</div><div class="options">';
+      if(q.kind==='listening')content+='<div class="audio-task"><p class="eyebrow">LISTENING · АУДИРОВАНИЕ</p><button class="secondary-button" type="button" data-action="lesson-audio">▶ Прослушать запись</button><span class="small muted audio-status" role="status"></span></div>'; else if(q.kind==='case')content+='<p class="eyebrow">BUSINESS CASE</p>'; else if(q.kind==='cloze')content+='<p class="eyebrow">FILL IN THE BLANK</p>';
+      content += '<div class="question-text">' + esc(q.q || q.prompt || '') + '</div>'; if(q.kind==='cloze'){content+='<form id="cloze-form" class="cloze-form"><label for="cloze-answer">Введите пропущенное слово</label><input id="cloze-answer" name="answer" autocomplete="off" maxlength="120" value="'+esc(typeof state.lessonSelected==='string'?state.lessonSelected:'')+'" '+(state.lessonFeedback?'disabled':'')+' required><button class="primary-button" type="submit" '+(state.lessonFeedback?'hidden':'')+'>Проверить ответ</button></form>';}else{content+='<div class="options">';
       (q.options || []).forEach(function (option, index) {
-        content += '<button type="button" class="option-button ' + (state.lessonSelected === index ? 'selected' : '') + '" data-action="lesson-option" data-index="' + index + '">' + esc(option) + '</button>';
+        content += '<button type="button" class="option-button ' + (state.lessonSelected === index ? 'selected' : '') + '" data-action="lesson-option" data-index="' + index + '" '+(state.lessonFeedback?'disabled':'')+'>' + esc(option) + '</button>';
       });
-      content += '</div>';
+      content += '</div>'; }
       if (state.lessonFeedback) {
         content += '<div class="feedback ' + (state.lessonFeedback.correct ? 'correct' : 'incorrect') + '">' +
           (state.lessonFeedback.correct ? 'Верно. ' : 'Пока неверно. Правильный ответ: ' + esc(state.lessonFeedback.answer) + '. ') +
@@ -749,7 +360,7 @@
         content += true
           ? '<button class="primary-button" data-action="lesson-next">' + (state.lessonIndex + 1 >= practice.length ? 'Завершить урок' : 'Следующее задание') + '</button>'
           : '<button class="secondary-button" data-action="lesson-retry">Я понял, проверить ещё раз</button>';
-      } else {
+      } else if(q.kind!=='cloze') {
         content += '<div class="button-row"><button class="primary-button" data-action="lesson-check" ' + (state.lessonSelected == null ? 'disabled' : '') + '>Проверить ответ</button></div>';
       }
     }
@@ -856,8 +467,8 @@
   }
   function renderBusiness() {
     var lessons=state.businessLessons||[];
-    var content='<section class="section-head"><div><p class="eyebrow">ПРОФЕССИОНАЛЬНАЯ КОММУНИКАЦИЯ</p><h1>Business English</h1><p>Практика делового английского на реальных рабочих сценариях. Уровни B1–C1.</p></div></section><section class="panel"><p class="eyebrow">ПОСЛЕДОВАТЕЛЬНЫЙ МАРШРУТ</p><div class="unit-list">';
-    lessons.forEach(function(item){var p=item.progress||{};var status=item.locked?'Закрыто':p.status==='mastered'?'Освоено':p.status==='practicing'?'В процессе':'Не начато';content+='<button class="unit-row" data-action="open-business-lesson" data-id="'+esc(item.id)+'" '+(item.locked?'aria-disabled="true"':'')+'><span><strong>'+esc(item.title)+'</strong><span class="meta">'+esc(item.level)+' · '+esc(item.goal)+'</span></span><span class="status '+(p.status==='mastered'?'mastered':'')+'">'+status+(item.locked?' · Завершите предыдущий урок':' →')+'</span></button>';});
+    var content='<section class="section-head"><div><p class="eyebrow">ПРОФЕССИОНАЛЬНАЯ КОММУНИКАЦИЯ</p><h1>Business English</h1><p>Практика делового английского на реальных рабочих сценариях. Уровни B1–C1.</p></div></section><section class="panel business-route"><p class="eyebrow">ПОСЛЕДОВАТЕЛЬНЫЙ МАРШРУТ</p><p class="muted">Кейсы, аудирование, письмо и словарь. Для перехода — не менее 80%.</p><div class="business-grid">';
+    lessons.forEach(function(item){var p=item.progress||{};var status=item.locked?'Закрыто':p.status==='mastered'?'Освоено':p.status==='practicing'?'В процессе':'Не начато';content+='<button class="unit-row business-course-card" data-action="open-business-lesson" data-id="'+esc(item.id)+'" '+(item.locked?'disabled aria-disabled="true"':'')+'><span><strong>'+esc(item.title)+'</strong><span class="meta">'+esc(item.level)+' · '+esc(item.goal)+' · '+esc(item.practiceCount||0)+' заданий'+'</span></span><span class="status '+(p.status==='mastered'?'mastered':'')+'">'+status+(item.locked?' · Завершите предыдущий урок':' →')+'</span></button>';});
     if(!lessons.length)content+='<p class="muted">Не удалось загрузить программу. Обновите страницу.</p>';
     root.innerHTML=shell(content+'</div></section>');
   }
@@ -881,13 +492,14 @@
       api('/api/curriculum?level=' + encodeURIComponent(level)),
       api('/api/assessment/latest').catch(function () { return { latest:null }; }),
       api('/api/assessment/history').catch(function(){return {history:[]};}),
-      api('/api/recommendations').catch(function(){return {recommendations:[]};})
+      api('/api/recommendations').catch(function(){return {recommendations:[]};}),
+      api('/api/business/lessons').catch(function(){return {lessons:[],unavailable:true};})
     ]);
     state.units = results[0].units || [];
     state.progress = results[0].progress || [];
     state.assessmentResult = results[1].latest ? results[1].latest.result : null;
     state.history = results[2].history || [];
-    state.recommendations = results[3].recommendations || [];
+    state.recommendations = results[3].recommendations || []; state.businessLessons=results[4].lessons||[];
     var current = await api('/api/assessment/current').catch(function () { return { current:null }; });
     var pending = current.current || null;
     var completedAt = results[1].latest && results[1].latest.completed_at
@@ -949,9 +561,9 @@
       alert('Не удалось сохранить результат. Попробуйте ещё раз.');
     }
   }
-  async function openLesson(id) {
+  async function openLesson(id, business) {
     try {
-      state.lesson = await api('/api/lesson/' + encodeURIComponent(id));
+      state.lesson = await api((business?'/api/business/lesson/':'/api/lesson/') + encodeURIComponent(id));
       state.lessonIndex = 0;
       state.lessonSelected = null;
       state.lessonFeedback = null;
@@ -959,8 +571,8 @@
       state.lessonAnswers = {};
       state.view = 'lesson';
       render();
-      window.scrollTo(0,0);
-    } catch (_) { alert('Не удалось открыть урок.'); }
+      root.scrollTo(0,0); window.scrollTo(0,0);
+    } catch (e) { alert(e.status===423?'Сначала освоите предыдущий урок (не менее 80%).':'Не удалось открыть урок. Попробуйте ещё раз.'); }
   }
   async function finishLesson() {
     var lesson = state.lesson;
@@ -968,21 +580,26 @@
     var practice = lesson.detail && lesson.detail.practice ? lesson.detail.practice : (lesson.unit.exercises || []);
     var total = practice.length || 1;
     try {
-      await post((lesson.module === 'business' ? '/api/business/lesson/' : '/api/lesson/') + encodeURIComponent(lesson.unit.id) + '/complete', { answers:state.lessonAnswers });
+      var saved=await post((lesson.module === 'business' ? '/api/business/lesson/' : '/api/lesson/') + encodeURIComponent(lesson.unit.id) + '/complete', { answers:state.lessonAnswers });
       await loadData();
     } catch (e) { alert('Не удалось сохранить результат. Повторите попытку.'); return; }
-    var score = Math.round(state.lessonCorrect / total * 100);
+    var score = Number.isFinite(saved?.score)?saved.score:Math.round(state.lessonCorrect / total * 100);
     root.innerHTML = shell('<section class="result-panel"><p class="eyebrow">УРОК ЗАВЕРШЁН</p><h1>' +
       (score >= 80 ? 'Тема освоена.' : 'Нужно немного практики.') + '</h1><div class="result-score">' + score + '%</div>' +
       '<p class="muted">Верных ответов: ' + state.lessonCorrect + ' из ' + total + '. ' +
       (score >= 80 ? 'Результат сохранён в вашем профиле.' : 'Вернитесь к объяснению и закрепите тему ещё раз.') + '</p>' +
-      '<div class="mistake-list">' + practice.map(function(q,i){var k=Number(q.correctIndex != null?q.correctIndex:q.correct);return state.lessonAnswers[i]===k?'':'<p><strong>Задание '+(i+1)+'</strong>: '+esc((q.options||[])[state.lessonAnswers[i]]||'Нет ответа')+' → '+esc((q.options||[])[k])+'<br>'+esc(q.explanation||lesson.unit.grammar||'Повторите правило.')+'</p>';}).join('')+'</div>'+ '<div class="button-row"><button class="primary-button" data-action="go-home">Вернуться к программе</button><button class="secondary-button" data-action="lesson-again" data-id="' + esc(lesson.unit.id) + '">Повторить урок</button></div></section>');
+      '<div class="mistake-list">' + practice.map(function(q,i){var k=Number(q.correctIndex != null?q.correctIndex:q.correct);return lessonAnswerCorrect(q,state.lessonAnswers[i])?'':'<p><strong>Задание '+(i+1)+'</strong>: '+esc(answerLabel(q,state.lessonAnswers[i]))+' → '+esc((q.options||[])[k])+'<br>'+esc(q.explanation||lesson.unit.grammar||'Повторите правило.')+'</p>';}).join('')+'</div>'+ '<div class="button-row"><button class="primary-button" data-action="go-home">Вернуться к программе</button><button class="secondary-button" data-action="lesson-again" data-id="' + esc(lesson.unit.id) + '">Повторить урок</button></div></section>');
   }
 
+  function checkLessonAnswer(value){var lesson=state.lesson,practice=lesson.detail?.practice||lesson.unit.exercises||[],q=practice[state.lessonIndex];if(!q||state.lessonFeedback||value==null)return;state.lessonSelected=value;state.lessonAnswers[state.lessonIndex]=value;state.lessonCorrect=practice.filter(function(item,i){return lessonAnswerCorrect(item,state.lessonAnswers[i]);}).length;state.lessonFeedback={correct:lessonAnswerCorrect(q,value),answer:q.options[Number(q.correctIndex??q.correct)],explanation:q.explanation||lesson.unit.grammar||'Сравните ответ с правилом.'};renderLesson();}
+  function playLessonText(t,button){if(!t)return;var status=button.parentElement.querySelector('.audio-status');if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){if(status)status.textContent='Озвучивание недоступно в этом браузере.';else alert('Озвучивание недоступно в этом браузере.');return;}window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;u.onstart=function(){if(status)status.textContent='Воспроизведение…';};u.onend=function(){if(status)status.textContent='Можно прослушать повторно.';};u.onerror=function(e){if(e.error==='interrupted'||e.error==='canceled')return;console.warn('[lesson audio]',e.error);if(status)status.textContent='Не удалось озвучить: '+e.error;};window.speechSynthesis.speak(u);}
+  document.addEventListener('input',function(e){if(e.target.id==='business-draft'&&state.lesson){state.businessDrafts=state.businessDrafts||{};state.businessDrafts[state.lesson.unit.id]=e.target.value;}});
+  document.addEventListener('submit',function(e){if(e.target.id==='cloze-form'){e.preventDefault();var v=e.target.elements.answer.value.trim();if(v)checkLessonAnswer(v);}},true);
   document.addEventListener('click', async function (event) {
     var button = event.target.closest('[data-action]');
     if (!button) return;
     var action = button.getAttribute('data-action');
+    if(action==='lesson-audio'){var q=state.lesson?.detail?.practice?.[state.lessonIndex];playLessonText(q?.audioText,button);return;} if(action==='pronounce'){playLessonText(button.dataset.text,button);return;}
     if (action === 'play-audio') {
       var audioQuestion=state.assessment&&state.assessment.questions[state.assessment.index];
       if(audioQuestion&&audioQuestion.audioText&&window.speechSynthesis){window.speechSynthesis.cancel();var utterance=new SpeechSynthesisUtterance(audioQuestion.audioText);utterance.lang='en-US';utterance.rate=.88;window.speechSynthesis.speak(utterance);}
@@ -1029,57 +646,13 @@
     } else if (action === 'close-assessment-prompt') {
       state.assessmentPrompt=false;render();
     } else if (action === 'open-business-lesson') {
-      var businessLessonId = button.getAttribute('data-id');
-      var businessLesson = LOCAL_BUSINESS_LESSONS.find(function (item) { return item.id === businessLessonId; });
-      if (!businessLesson) { alert('Урок не найден.'); return; }
-      if (businessLesson.locked) { alert('Сначала завершите предыдущий Business-урок с результатом не ниже 80%.'); return; }
-      state.lesson = { unit:businessLesson, detail:businessLesson, level:businessLesson.level, module:'business' };
-      state.lesson.module = 'business';
-      state.lessonIndex = 0;
-      state.lessonSelected = null;
-      state.lessonFeedback = null;
-      state.lessonCorrect = 0;
-      state.lessonAnswers = {};
-      state.view = 'lesson';
-      render();
-      window.scrollTo(0,0);
+      await openLesson(button.getAttribute('data-id'),true);
     } else if (action === 'open-lesson') {
       await openLesson(button.getAttribute('data-id'));
     } else if (action === 'lesson-option') {
-      var lessonNow = state.lesson;
-      var practiceNow = lessonNow.detail && lessonNow.detail.practice ? lessonNow.detail.practice : (lessonNow.unit.exercises || []);
-      var questionNow = practiceNow[state.lessonIndex];
-      if (!questionNow) return;
-      var picked = Number(button.getAttribute('data-index'));
-      var oldPicked = state.lessonAnswers[state.lessonIndex];
-      var correctNow = Number(questionNow.correctIndex != null ? questionNow.correctIndex : questionNow.correct);
-      if (oldPicked != null && oldPicked === correctNow) state.lessonCorrect = Math.max(0, state.lessonCorrect - 1);
-      state.lessonAnswers[state.lessonIndex] = picked;
-      if (picked === correctNow) state.lessonCorrect++;
-      state.lessonSelected = picked;
-      state.lessonFeedback = { correct:picked === correctNow, answer:(questionNow.options || [])[correctNow], explanation:questionNow.explanation || (lessonNow.unit.grammar || 'Сравните ответ с правилом урока.') };
-      var answeredIndex = state.lessonIndex;
-      renderLesson();
-      window.setTimeout(function () {
-        if (!state.lesson || state.view !== 'lesson' || state.lessonIndex !== answeredIndex) return;
-        if (answeredIndex + 1 >= practiceNow.length) finishLesson();
-        else { state.lessonIndex++; state.lessonSelected = state.lessonAnswers[state.lessonIndex] == null ? null : state.lessonAnswers[state.lessonIndex]; state.lessonFeedback = null; renderLesson(); }
-      }, 420);
+      if(state.lessonFeedback)return; state.lessonSelected=Number(button.getAttribute('data-index')); renderLesson();
     } else if (action === 'lesson-check') {
-      var lesson = state.lesson;
-      var practice = lesson.detail && lesson.detail.practice ? lesson.detail.practice : (lesson.unit.exercises || []);
-      var question = practice[state.lessonIndex];
-      if (!question || state.lessonSelected == null) return;
-      var correct = Number(question.correctIndex != null ? question.correctIndex : question.correct);
-      var ok = state.lessonSelected === correct;
-      if (state.lessonAnswers[state.lessonIndex] == null) state.lessonAnswers[state.lessonIndex] = state.lessonSelected; state.lessonCorrect = practice.filter(function(q,i){return state.lessonAnswers[i] === Number(q.correctIndex != null ? q.correctIndex : q.correct);}).length;
-      var explanation = question.explanation || (lesson.unit.grammar || 'Сравните выбранную форму с правилом урока.');
-      state.lessonFeedback = {
-        correct:ok,
-        answer:(question.options || [])[correct],
-        explanation:explanation
-      };
-      renderLesson();
+      checkLessonAnswer(state.lessonSelected);
     } else if (action === 'lesson-retry') {
       state.lessonSelected = null; state.lessonFeedback = null; renderLesson();
     } else if (action === 'lesson-prev') {
@@ -1088,7 +661,7 @@
       var l = state.lesson;
       var practice2 = l.detail && l.detail.practice ? l.detail.practice : (l.unit.exercises || []);
       if (state.lessonIndex + 1 >= practice2.length) await finishLesson();
-      else { state.lessonIndex++; state.lessonSelected = null; state.lessonFeedback = null; renderLesson(); }
+      else { state.lessonIndex++; state.lessonSelected = state.lessonAnswers[state.lessonIndex]??null; state.lessonFeedback = null; renderLesson(); }
     } else if (action === 'resume-assessment') {
       var saved = state.resumeAssessment;
       if (!saved) return;
@@ -1131,7 +704,7 @@
       await loadData().catch(function(){});
       render();
     } else if (action === 'lesson-again') {
-      await openLesson(button.getAttribute('data-id'));
+      await openLesson(button.getAttribute('data-id'),state.lesson?.module==='business');
     } else if (action === 'open-reading') {
       var id = button.getAttribute('data-id');
       try {
