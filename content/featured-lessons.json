@@ -5,7 +5,8 @@
     "explanation": [
       "В английском предложении обычно нужен глагол. Русский язык часто позволяет сказать «Я дома» без слова «есть», но английский так не строит: I am at home.",
       "To be переводится как «быть», «являться» или «находиться». В настоящем времени у него три основные формы: am, is и are. Выбор зависит от того, кто является подлежащим.",
-      "To be используется, когда после подлежащего идёт существительное, прилагательное или указание места: I am a student; She is tired; They are at work. Не ставьте do/does перед to be."
+      "To be используется, когда после подлежащего идёт существительное, прилагательное или указание места: I am a student; She is tired; They are at work. Не ставьте do/does перед to be.",
+      "Не используйте am/is/are перед обычным глаголом в Present Simple: I work, а не I am work. Для описания состояния или места, напротив, нужен be."
     ],
     "forms": [
       {
@@ -96,22 +97,22 @@
       {
         "q": "I ___ from Russia.",
         "options": [
+          "are",
           "am",
-          "is",
-          "are"
+          "is"
         ],
-        "correct": 0,
-        "explanation": "С I используется am."
+        "explanation": "С I используется am.",
+        "correctIndex": 1
       },
       {
         "q": "My parents ___ at work.",
         "options": [
-          "am",
           "is",
-          "are"
+          "are",
+          "am"
         ],
-        "correct": 2,
-        "explanation": "My parents = they, поэтому are."
+        "explanation": "My parents = they, поэтому are.",
+        "correctIndex": 1
       },
       {
         "q": "___ your brother tired?",
@@ -120,28 +121,50 @@
           "Is",
           "Are"
         ],
-        "correct": 1,
-        "explanation": "Your brother = he, поэтому в вопросе используем Is."
+        "explanation": "Your brother = he, поэтому в вопросе используем Is.",
+        "correctIndex": 1
       },
       {
         "q": "Choose the correct sentence.",
         "options": [
+          "She are happy.",
           "Do she happy?",
-          "She is happy.",
-          "She are happy."
+          "She is happy."
         ],
-        "correct": 1,
-        "explanation": "После she нужна форма is; прилагательное happy описывает состояние."
+        "explanation": "После she нужна форма is; прилагательное happy описывает состояние.",
+        "correctIndex": 2
       },
       {
         "q": "Translate: «Мы не заняты».",
         "options": [
-          "We not busy.",
           "We don't busy.",
-          "We aren't busy."
+          "We aren't busy.",
+          "We not busy."
         ],
-        "correct": 2,
-        "explanation": "Отрицание to be: we are not = we aren't."
+        "explanation": "Отрицание to be: we are not = we aren't.",
+        "correctIndex": 1
+      },
+      {
+        "q": "We ___ ready for the meeting.",
+        "options": [
+          "am",
+          "are",
+          "is"
+        ],
+        "correctIndex": 1,
+        "explanation": "We + are."
+      },
+      {
+        "kind": "listening",
+        "q": "Где находится говорящий?",
+        "options": [
+          "В аэропорту",
+          "В офисе",
+          "Дома"
+        ],
+        "correctIndex": 1,
+        "explanation": "At the office — в офисе.",
+        "audioText": "I'm at the office now."
       }
     ]
   },
@@ -151,7 +174,8 @@
     "explanation": [
       "В отрицании частица not ставится сразу после формы to be. В вопросе am/is/are переносится перед подлежащим.",
       "Сокращения естественны в обычной переписке: isn't = is not; aren't = are not. С I используется am not; отдельной стандартной формы amn't в современном английском нет.",
-      "Краткий ответ повторяет форму to be: Are you ready? — Yes, I am. Не отвечайте Yes, I do, если вопрос был с are."
+      "Краткий ответ повторяет форму to be: Are you ready? — Yes, I am. Не отвечайте Yes, I do, если вопрос был с are.",
+      "Краткий ответ сохраняет форму be: Are you ready? — Yes, I am. В положительном кратком ответе не сокращайте Yes, I am до Yes, I'm."
     ],
     "forms": [
       {
@@ -226,28 +250,50 @@
           "Are",
           "Is"
         ],
-        "correct": 1,
-        "explanation": "They сочетается с are."
+        "explanation": "They сочетается с are.",
+        "correctIndex": 1
       },
       {
         "q": "He ___ not available.",
         "options": [
+          "are",
           "am",
-          "is",
-          "are"
+          "is"
         ],
-        "correct": 1,
-        "explanation": "С he используется is."
+        "explanation": "С he используется is.",
+        "correctIndex": 2
       },
       {
         "q": "Are you tired? — No, ___.",
         "options": [
-          "I don't",
           "I'm not",
-          "I isn't"
+          "I isn't",
+          "I don't"
         ],
-        "correct": 1,
-        "explanation": "Краткий отрицательный ответ: No, I'm not."
+        "explanation": "Краткий отрицательный ответ: No, I'm not.",
+        "correctIndex": 0
+      },
+      {
+        "q": "Is he ready? — No, he ___.",
+        "options": [
+          "isn't",
+          "don't",
+          "aren't"
+        ],
+        "correctIndex": 0,
+        "explanation": "He + is; отрицание isn't."
+      },
+      {
+        "kind": "listening",
+        "q": "Готов ли собеседник?",
+        "options": [
+          "Неизвестно",
+          "Да",
+          "Нет"
+        ],
+        "correctIndex": 2,
+        "explanation": "Not ready — не готов.",
+        "audioText": "No, I'm not ready yet."
       }
     ]
   },
@@ -258,7 +304,8 @@
       "Present Simple описывает то, что происходит регулярно, является привычкой, фактом или постоянной характеристикой. Это не обязательно происходит прямо в момент разговора.",
       "В утвердительном предложении с I, you, we, they используется обычная форма глагола: I work. С he, she, it к глаголу добавляется -s или -es: She works; He watches.",
       "В вопросах и отрицаниях с обычными смысловыми глаголами нужны do/does. После does глагол возвращается к начальной форме: Does she work? — не Does she works. В отрицании: She doesn't work.",
-      "Глагол to be — отдельный случай. С ним не нужны do/does: Are you busy? Но с обычным глаголом нужен do: Do you work here?"
+      "Глагол to be — отдельный случай. С ним не нужны do/does: Are you busy? Но с обычным глаголом нужен do: Do you work here?",
+      "В расписаниях и регулярных действиях используйте Present Simple. Наречия частоты обычно идут перед смысловым глаголом, но после be: I often work; I am often busy."
     ],
     "forms": [
       {
@@ -369,12 +416,12 @@
       {
         "q": "My colleague ___ to the office by train.",
         "options": [
-          "go",
           "goes",
-          "is go"
+          "is go",
+          "go"
         ],
-        "correct": 1,
-        "explanation": "My colleague = he/she; в утверждении Present Simple добавляем -s: goes."
+        "explanation": "My colleague = he/she; в утверждении Present Simple добавляем -s: goes.",
+        "correctIndex": 0
       },
       {
         "q": "We ___ work on Sundays.",
@@ -383,28 +430,28 @@
           "don't",
           "aren't"
         ],
-        "correct": 1,
-        "explanation": "С we отрицание строится через don't + начальная форма глагола."
+        "explanation": "С we отрицание строится через don't + начальная форма глагола.",
+        "correctIndex": 1
       },
       {
         "q": "___ your manager speak English?",
         "options": [
+          "Is",
           "Do",
-          "Does",
-          "Is"
+          "Does"
         ],
-        "correct": 1,
-        "explanation": "Your manager = he/she, поэтому вопрос начинается с Does."
+        "explanation": "Your manager = he/she, поэтому вопрос начинается с Does.",
+        "correctIndex": 2
       },
       {
         "q": "She doesn't ___ coffee.",
         "options": [
-          "drinks",
           "drink",
-          "drinking"
+          "drinking",
+          "drinks"
         ],
-        "correct": 1,
-        "explanation": "После doesn't всегда идёт начальная форма глагола: drink."
+        "explanation": "После doesn't всегда идёт начальная форма глагола: drink.",
+        "correctIndex": 0
       },
       {
         "q": "Which sentence is correct?",
@@ -413,28 +460,50 @@
           "He works here.",
           "He does works here."
         ],
-        "correct": 1,
-        "explanation": "В утвердительном Present Simple используется He + works."
+        "explanation": "В утвердительном Present Simple используется He + works.",
+        "correctIndex": 1
       },
       {
         "q": "«Ты работаешь здесь?»",
         "options": [
+          "Does you work here?",
           "Are you work here?",
-          "Do you work here?",
-          "Does you work here?"
+          "Do you work here?"
         ],
-        "correct": 1,
-        "explanation": "Work — смысловой глагол; с you нужен вспомогательный do."
+        "explanation": "Work — смысловой глагол; с you нужен вспомогательный do.",
+        "correctIndex": 2
       },
       {
         "q": "Choose the correct sentence.",
         "options": [
-          "She is usually busy.",
           "She usually is busy.",
-          "She busy usually."
+          "She busy usually.",
+          "She is usually busy."
         ],
-        "correct": 0,
-        "explanation": "Когда busy — прилагательное, нужен to be. Наречие usually обычно стоит после am/is/are."
+        "explanation": "Когда busy — прилагательное, нужен to be. Наречие usually обычно стоит после am/is/are.",
+        "correctIndex": 2
+      },
+      {
+        "q": "He usually ___ at nine.",
+        "options": [
+          "start",
+          "starts",
+          "starting"
+        ],
+        "correctIndex": 1,
+        "explanation": "He + глагол с -s."
+      },
+      {
+        "kind": "listening",
+        "q": "Когда открывается офис?",
+        "options": [
+          "В десять",
+          "В восемь",
+          "В девять"
+        ],
+        "correctIndex": 2,
+        "explanation": "At nine.",
+        "audioText": "The office opens at nine every morning."
       }
     ]
   },
@@ -445,7 +514,8 @@
       "Present Continuous показывает процесс, который происходит прямо сейчас или в текущий период. Например, I am reading now — я сейчас читаю.",
       "Формула: am/is/are + глагол с окончанием -ing. В отличие от Present Simple, здесь всегда нужна форма to be.",
       "Отрицание: am/is/are + not + V-ing. Вопрос: Am/Is/Are + подлежащее + V-ing?",
-      "Не все глаголы обычно употребляются в Continuous. Глаголы состояния, такие как know, want, need, understand, обычно остаются в Simple: I know the answer, а не I am knowing the answer."
+      "Не все глаголы обычно употребляются в Continuous. Глаголы состояния, такие как know, want, need, understand, обычно остаются в Simple: I know the answer, а не I am knowing the answer.",
+      "Временное действие может длиться не буквально в момент речи: I'm working on a project this week. Удвоение последней согласной встречается в run → running; make → making."
     ],
     "forms": [
       {
@@ -526,12 +596,12 @@
       {
         "q": "Look! It ___ outside.",
         "options": [
-          "rains",
           "is raining",
-          "rain"
+          "rain",
+          "rains"
         ],
-        "correct": 1,
-        "explanation": "Look! указывает на действие прямо сейчас: is raining."
+        "explanation": "Look! указывает на действие прямо сейчас: is raining.",
+        "correctIndex": 0
       },
       {
         "q": "They ___ not working today.",
@@ -540,28 +610,50 @@
           "are",
           "is"
         ],
-        "correct": 1,
-        "explanation": "С they используется are; отрицание are not working."
+        "explanation": "С they используется are; отрицание are not working.",
+        "correctIndex": 1
       },
       {
         "q": "___ he talking to the client?",
         "options": [
+          "Do",
           "Does",
-          "Is",
-          "Do"
+          "Is"
         ],
-        "correct": 1,
-        "explanation": "Для вопроса в Present Continuous ставим Is перед he."
+        "explanation": "Для вопроса в Present Continuous ставим Is перед he.",
+        "correctIndex": 2
       },
       {
         "q": "Choose the correct sentence.",
         "options": [
-          "I am understanding you.",
           "I understand you.",
-          "I understanding you."
+          "I understanding you.",
+          "I am understanding you."
         ],
-        "correct": 1,
-        "explanation": "Understand обычно является глаголом состояния и используется в Present Simple."
+        "explanation": "Understand обычно является глаголом состояния и используется в Present Simple.",
+        "correctIndex": 0
+      },
+      {
+        "q": "We are ___ on a new project.",
+        "options": [
+          "work",
+          "working",
+          "worked"
+        ],
+        "correctIndex": 1,
+        "explanation": "Are + V-ing."
+      },
+      {
+        "kind": "listening",
+        "q": "Что делает говорящий?",
+        "options": [
+          "Обедает",
+          "Проверяет документы",
+          "Пишет письмо"
+        ],
+        "correctIndex": 1,
+        "explanation": "Checking the documents.",
+        "audioText": "I'm checking the documents right now."
       }
     ]
   },
@@ -572,7 +664,8 @@
       "Present Simple отвечает на вопрос «как обычно / вообще?». Present Continuous отвечает на вопрос «что происходит сейчас / в текущий период?».",
       "Present Simple: I work in Moscow — это постоянная характеристика. Present Continuous: I am working from home this week — временная ситуация.",
       "Маркеры помогают, но не заменяют смысл. Usually, often, every day часто встречаются с Simple; now, right now, at the moment — с Continuous.",
-      "Сначала определите смысл, затем выбирайте форму. Не выбирайте время только по одному слову-маркеру: today может описывать и привычку, и временную ситуацию."
+      "Сначала определите смысл, затем выбирайте форму. Не выбирайте время только по одному слову-маркеру: today может описывать и привычку, и временную ситуацию.",
+      "Сравните постоянное место работы и временную ситуацию: I work in Moscow, but I'm working from home this week. Не выбирайте время только по одному слову-маркеру."
     ],
     "forms": [
       {
@@ -635,12 +728,12 @@
       {
         "q": "She usually ___ at 7, but today she ___ late.",
         "options": [
-          "gets up / is sleeping",
           "is getting up / sleeps",
-          "get up / sleep"
+          "get up / sleep",
+          "gets up / is sleeping"
         ],
-        "correct": 0,
-        "explanation": "Usually — привычка (gets up); today в контексте временной ситуации — is sleeping."
+        "explanation": "Usually — привычка (gets up); today в контексте временной ситуации — is sleeping.",
+        "correctIndex": 2
       },
       {
         "q": "I ___ this word. Can you explain it?",
@@ -649,18 +742,40 @@
           "don't understand",
           "not understanding"
         ],
-        "correct": 1,
-        "explanation": "Understand обычно не используется в Continuous."
+        "explanation": "Understand обычно не используется в Continuous.",
+        "correctIndex": 1
       },
       {
         "q": "Why ___ you ___ now?",
         "options": [
+          "does / leave",
           "do / leave",
-          "are / leaving",
-          "does / leave"
+          "are / leaving"
         ],
-        "correct": 1,
-        "explanation": "Now показывает действие в процессе: are + leaving."
+        "explanation": "Now показывает действие в процессе: are + leaving.",
+        "correctIndex": 2
+      },
+      {
+        "q": "Normally I drive, but today I ___ the bus.",
+        "options": [
+          "am taking",
+          "takes",
+          "take always"
+        ],
+        "correctIndex": 0,
+        "explanation": "Today здесь обозначает временную ситуацию."
+      },
+      {
+        "kind": "listening",
+        "q": "Как человек работает на этой неделе?",
+        "options": [
+          "Из дома",
+          "В офисе",
+          "В отпуске"
+        ],
+        "correctIndex": 0,
+        "explanation": "Working from home.",
+        "audioText": "I usually work at the office, but I'm working from home this week."
       }
     ]
   },
@@ -668,7 +783,8 @@
     "title": "Personal pronouns — личные местоимения",
     "goal": "Выбирать форму местоимения по роли в предложении.",
     "explanation": [
-      "Subject pronouns (I, you, he, she, it, we, they) обычно стоят перед глаголом. Object pronouns (me, you, him, her, it, us, them) — после глагола или предлога. Притяжательные my/your/his/her/our/their ставятся перед существительным; mine/yours/hers/ours/theirs используются самостоятельно."
+      "Subject pronouns (I, you, he, she, it, we, they) обычно стоят перед глаголом. Object pronouns (me, you, him, her, it, us, them) — после глагола или предлога. Притяжательные my/your/his/her/our/their ставятся перед существительным; mine/yours/hers/ours/theirs используются самостоятельно.",
+      "Если предмет не назван, выбирайте самостоятельную притяжательную форму: The bag is mine. После предлога используется объектная форма: with me, for them."
     ],
     "forms": [
       {
@@ -713,12 +829,12 @@
       {
         "q": "Tom is my friend. ___ lives nearby.",
         "options": [
-          "Him",
           "He",
-          "His"
+          "His",
+          "Him"
         ],
-        "correct": 1,
-        "explanation": "He — форма подлежащего перед глаголом lives."
+        "explanation": "He — форма подлежащего перед глаголом lives.",
+        "correctIndex": 0
       },
       {
         "q": "I called ___ yesterday.",
@@ -727,18 +843,40 @@
           "her",
           "hers"
         ],
-        "correct": 1,
-        "explanation": "После called нужна форма дополнения her."
+        "explanation": "После called нужна форма дополнения her.",
+        "correctIndex": 1
       },
       {
         "q": "This is ___ desk.",
         "options": [
+          "me",
           "mine",
-          "my",
-          "me"
+          "my"
         ],
-        "correct": 1,
-        "explanation": "Перед существительным desk используется my."
+        "explanation": "Перед существительным desk используется my.",
+        "correctIndex": 2
+      },
+      {
+        "q": "This seat is ___. (наш)",
+        "options": [
+          "ours",
+          "us",
+          "our"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ours заменяет our seat."
+      },
+      {
+        "kind": "listening",
+        "q": "Кого пригласили?",
+        "options": [
+          "Его",
+          "Её",
+          "Их"
+        ],
+        "correctIndex": 2,
+        "explanation": "Them — их.",
+        "audioText": "We invited them to the meeting."
       }
     ]
   },
@@ -746,7 +884,8 @@
     "title": "This / That / These / Those",
     "goal": "Указывать на один или несколько предметов рядом и на расстоянии.",
     "explanation": [
-      "This/these относятся к предметам рядом; that/those — к более удалённым. This/that используются с единственным числом, these/those — с множественным. После указательного слова не ставится артикль: this book, those boxes."
+      "This/these относятся к предметам рядом; that/those — к более удалённым. This/that используются с единственным числом, these/those — с множественным. После указательного слова не ставится артикль: this book, those boxes.",
+      "Указательные слова работают и без существительного: This is new. В разговоре по телефону This is Alex — естественный способ представиться."
     ],
     "forms": [
       {
@@ -795,28 +934,50 @@
           "These",
           "That"
         ],
-        "correct": 1,
-        "explanation": "Books — множественное число; для близких предметов используется these."
+        "explanation": "Books — множественное число; для близких предметов используется these.",
+        "correctIndex": 1
       },
       {
         "q": "Look at ___ car over there.",
         "options": [
+          "this",
           "that",
-          "these",
-          "this"
+          "these"
         ],
-        "correct": 0,
-        "explanation": "Car — единственное число; over there указывает на расстояние."
+        "explanation": "Car — единственное число; over there указывает на расстояние.",
+        "correctIndex": 1
       },
       {
         "q": "___ is my colleague, Alex.",
         "options": [
-          "Those",
           "This",
-          "These"
+          "These",
+          "Those"
         ],
-        "correct": 1,
-        "explanation": "При представлении одного человека используется This is."
+        "explanation": "При представлении одного человека используется This is.",
+        "correctIndex": 0
+      },
+      {
+        "q": "___ boxes over there are empty.",
+        "options": [
+          "Those",
+          "That",
+          "This"
+        ],
+        "correctIndex": 0,
+        "explanation": "Those: несколько предметов на расстоянии."
+      },
+      {
+        "kind": "listening",
+        "q": "О каких предметах говорит человек?",
+        "options": [
+          "Об одном ключе",
+          "О документах рядом",
+          "О здании вдали"
+        ],
+        "correctIndex": 1,
+        "explanation": "These documents — эти документы.",
+        "audioText": "These documents are ready."
       }
     ]
   },
@@ -824,7 +985,8 @@
     "title": "A / An — неопределённый артикль",
     "goal": "Использовать a/an перед исчисляемым существительным в единственном числе.",
     "explanation": [
-      "A/an вводит один неконкретный предмет или предмет, упомянутый впервые. A ставится перед согласным звуком, an — перед гласным. Важен звук, а не буква: a university, an hour. Перед множественным числом и неисчисляемыми словами a/an не ставятся."
+      "A/an вводит один неконкретный предмет или предмет, упомянутый впервые. A ставится перед согласным звуком, an — перед гласным. Важен звук, а не буква: a university, an hour. Перед множественным числом и неисчисляемыми словами a/an не ставятся.",
+      "A/an выбирается по первому звуку, а не по букве. An hour начинается с гласного звука, a university — с /j/. Артикль не ставится перед my или this."
     ],
     "forms": [
       {
@@ -869,22 +1031,22 @@
       {
         "q": "He bought ___ umbrella.",
         "options": [
+          "the",
           "a",
-          "an",
-          "the"
+          "an"
         ],
-        "correct": 1,
-        "explanation": "Umbrella начинается с гласного звука."
+        "explanation": "Umbrella начинается с гласного звука.",
+        "correctIndex": 2
       },
       {
         "q": "My sister is ___ doctor.",
         "options": [
-          "a",
           "an",
-          "—"
+          "—",
+          "a"
         ],
-        "correct": 0,
-        "explanation": "Doctor начинается с согласного звука."
+        "explanation": "Doctor начинается с согласного звука.",
+        "correctIndex": 2
       },
       {
         "q": "Choose the correct phrase.",
@@ -893,8 +1055,30 @@
           "a university",
           "a information"
         ],
-        "correct": 1,
-        "explanation": "University начинается со звука /j/; information неисчисляемое."
+        "explanation": "University начинается со звука /j/; information неисчисляемое.",
+        "correctIndex": 1
+      },
+      {
+        "q": "It's ___ hour away.",
+        "options": [
+          "the a",
+          "a",
+          "an"
+        ],
+        "correctIndex": 2,
+        "explanation": "В hour буква h не произносится."
+      },
+      {
+        "kind": "listening",
+        "q": "Какую профессию назвали?",
+        "options": [
+          "Водитель",
+          "Врач",
+          "Инженер"
+        ],
+        "correctIndex": 2,
+        "explanation": "Engineer — инженер.",
+        "audioText": "She's an engineer."
       }
     ]
   },
@@ -902,7 +1086,8 @@
     "title": "Plural nouns — множественное число",
     "goal": "Образовывать множественное число регулярных и неправильных существительных.",
     "explanation": [
-      "Обычно добавляется -s: book/books. После -s, -sh, -ch, -x часто добавляется -es: bus/buses. После согласной + y используется -ies: city/cities. Неправильные формы нужно запоминать: child/children, person/people, man/men."
+      "Обычно добавляется -s: book/books. После -s, -sh, -ch, -x часто добавляется -es: bus/buses. После согласной + y используется -ies: city/cities. Неправильные формы нужно запоминать: child/children, person/people, man/men.",
+      "У слов с согласной перед y обычно y меняется на ies: city → cities. С гласной перед y добавляется s: day → days. Children, people, feet — особые формы."
     ],
     "forms": [
       {
@@ -947,12 +1132,12 @@
       {
         "q": "One city, two ___.",
         "options": [
-          "citys",
           "cities",
-          "cityes"
+          "cityes",
+          "citys"
         ],
-        "correct": 1,
-        "explanation": "Согласная + y меняется на -ies."
+        "explanation": "Согласная + y меняется на -ies.",
+        "correctIndex": 0
       },
       {
         "q": "One bus, three ___.",
@@ -961,18 +1146,40 @@
           "buss",
           "bus"
         ],
-        "correct": 0,
-        "explanation": "После -s добавляется -es."
+        "explanation": "После -s добавляется -es.",
+        "correctIndex": 0
       },
       {
         "q": "One child, two ___.",
         "options": [
+          "childes",
           "childs",
-          "children",
-          "childes"
+          "children"
         ],
-        "correct": 1,
-        "explanation": "Неправильная форма — children."
+        "explanation": "Неправильная форма — children.",
+        "correctIndex": 2
+      },
+      {
+        "q": "Two ___ are waiting.",
+        "options": [
+          "children",
+          "childes",
+          "childs"
+        ],
+        "correctIndex": 0,
+        "explanation": "Children — неправильное множественное число."
+      },
+      {
+        "kind": "listening",
+        "q": "Сколько коробок?",
+        "options": [
+          "Одна",
+          "Две",
+          "Три"
+        ],
+        "correctIndex": 2,
+        "explanation": "Three boxes.",
+        "audioText": "There are three boxes on the table."
       }
     ]
   },
@@ -980,7 +1187,8 @@
     "title": "Have got / Has got",
     "goal": "Говорить о наличии, принадлежности и характеристиках.",
     "explanation": [
-      "Have got используется с I/you/we/they, has got — с he/she/it. Вопрос строится переносом have/has перед подлежащим; отрицание — haven't got / hasn't got. Не используйте do/does вместе с have got."
+      "Have got используется с I/you/we/they, has got — с he/she/it. Вопрос строится переносом have/has перед подлежащим; отрицание — haven't got / hasn't got. Не используйте do/does вместе с have got.",
+      "Have got часто используется для владения и характеристик в настоящем. Have может описывать действия: have breakfast; здесь обычно не говорят have got breakfast в значении «завтракать»."
     ],
     "forms": [
       {
@@ -1029,28 +1237,50 @@
           "has",
           "is"
         ],
-        "correct": 1,
-        "explanation": "My brother = he, поэтому has got."
+        "explanation": "My brother = he, поэтому has got.",
+        "correctIndex": 1
       },
       {
         "q": "___ you got any questions?",
         "options": [
+          "Has",
           "Do",
-          "Have",
-          "Has"
+          "Have"
         ],
-        "correct": 1,
-        "explanation": "Вопрос начинается с Have."
+        "explanation": "Вопрос начинается с Have.",
+        "correctIndex": 2
       },
       {
         "q": "They ___ got enough time.",
         "options": [
-          "hasn't",
           "haven't",
-          "isn't"
+          "isn't",
+          "hasn't"
         ],
-        "correct": 1,
-        "explanation": "С they используется haven't got."
+        "explanation": "С they используется haven't got.",
+        "correctIndex": 0
+      },
+      {
+        "q": "She ___ got a new phone.",
+        "options": [
+          "have",
+          "has",
+          "is"
+        ],
+        "correctIndex": 1,
+        "explanation": "She + has got."
+      },
+      {
+        "kind": "listening",
+        "q": "Что есть у говорящего?",
+        "options": [
+          "Собака",
+          "Новый телефон",
+          "Машина"
+        ],
+        "correctIndex": 1,
+        "explanation": "A new phone.",
+        "audioText": "I've got a new phone."
       }
     ]
   },
@@ -1058,7 +1288,8 @@
     "title": "There is / There are",
     "goal": "Сообщать, что предмет или несколько предметов находятся в определённом месте.",
     "explanation": [
-      "There is используется с существительным в единственном числе и с неисчисляемым словом; there are — с множественным числом. В вопросе is/are ставится перед there. Для прошлого используются there was и there were."
+      "There is используется с существительным в единственном числе и с неисчисляемым словом; there are — с множественным числом. В вопросе is/are ставится перед there. Для прошлого используются there was и there were.",
+      "There is вводит один предмет или неисчисляемое количество, there are — несколько. Не путайте местоимение there в конструкции с обстоятельством there «там»."
     ],
     "forms": [
       {
@@ -1103,22 +1334,22 @@
       {
         "q": "There ___ a message for you.",
         "options": [
+          "have",
           "are",
-          "is",
-          "have"
+          "is"
         ],
-        "correct": 1,
-        "explanation": "A message — единственное число."
+        "explanation": "A message — единственное число.",
+        "correctIndex": 2
       },
       {
         "q": "There ___ many people outside.",
         "options": [
-          "is",
           "are",
-          "has"
+          "has",
+          "is"
         ],
-        "correct": 1,
-        "explanation": "Many people — множественное число."
+        "explanation": "Many people — множественное число.",
+        "correctIndex": 0
       },
       {
         "q": "___ there a bus stop near here?",
@@ -1127,8 +1358,30 @@
           "Do",
           "Is"
         ],
-        "correct": 2,
-        "explanation": "Bus stop — единственное число."
+        "explanation": "Bus stop — единственное число.",
+        "correctIndex": 2
+      },
+      {
+        "q": "___ any chairs in the room?",
+        "options": [
+          "There are",
+          "Are there",
+          "Is there"
+        ],
+        "correctIndex": 1,
+        "explanation": "Множественное число требует Are there."
+      },
+      {
+        "kind": "listening",
+        "q": "Что есть в комнате?",
+        "options": [
+          "Один стол",
+          "Нет окон",
+          "Два стула"
+        ],
+        "correctIndex": 2,
+        "explanation": "Two chairs.",
+        "audioText": "There are two chairs in the room."
       }
     ]
   },
@@ -1136,7 +1389,8 @@
     "title": "Can / Can't",
     "goal": "Выражать умение, возможность и разрешение.",
     "explanation": [
-      "Can используется для способности, возможности и разрешения. После can ставится начальная форма глагола без to; форма одинакова для всех лиц. Отрицание — cannot/can't, вопрос начинается с Can."
+      "Can используется для способности, возможности и разрешения. После can ставится начальная форма глагола без to; форма одинакова для всех лиц. Отрицание — cannot/can't, вопрос начинается с Can.",
+      "Can не меняется по лицам, а после него идёт начальная форма без to. Для вежливой просьбы также используют Can you…? В ответах на вопрос о способности — Yes, I can."
     ],
     "forms": [
       {
@@ -1181,12 +1435,12 @@
       {
         "q": "My sister ___ speak English.",
         "options": [
-          "cans",
           "can",
-          "can to"
+          "can to",
+          "cans"
         ],
-        "correct": 1,
-        "explanation": "После she используется can без окончания и без to."
+        "explanation": "После she используется can без окончания и без to.",
+        "correctIndex": 0
       },
       {
         "q": "___ I open the window?",
@@ -1195,18 +1449,40 @@
           "Am",
           "Can"
         ],
-        "correct": 2,
-        "explanation": "Для разрешения используется Can I...?"
+        "explanation": "Для разрешения используется Can I...?",
+        "correctIndex": 2
       },
       {
         "q": "We ___ come today. We are busy.",
         "options": [
+          "can to",
           "can't",
-          "don't can",
-          "can to"
+          "don't can"
         ],
-        "correct": 0,
-        "explanation": "Отрицательная форма can — can't."
+        "explanation": "Отрицательная форма can — can't.",
+        "correctIndex": 1
+      },
+      {
+        "q": "She can ___ English.",
+        "options": [
+          "speak",
+          "to speak",
+          "speaks"
+        ],
+        "correctIndex": 0,
+        "explanation": "После can — базовая форма."
+      },
+      {
+        "kind": "listening",
+        "q": "Что умеет человек?",
+        "options": [
+          "Водить машину",
+          "Плавать",
+          "Готовить"
+        ],
+        "correctIndex": 1,
+        "explanation": "Swim — плавать.",
+        "audioText": "I can swim, but I can't drive."
       }
     ]
   },
@@ -1214,7 +1490,8 @@
     "title": "Numbers — числа и количество",
     "goal": "Читать числа, писать составные числительные и использовать числа в цене, возрасте и количестве.",
     "explanation": [
-      "Различайте числа 13–19 и десятки: thirteen/thirty, fourteen/forty. Составные числа записываются через дефис: twenty-one. После точного числа hundred не получает -s: two hundred. Возраст выражается через to be: I am twenty-two."
+      "Различайте числа 13–19 и десятки: thirteen/thirty, fourteen/forty. Составные числа записываются через дефис: twenty-one. После точного числа hundred не получает -s: two hundred. Возраст выражается через to be: I am twenty-two.",
+      "Различайте -teen и -ty: thirteen и thirty. Уточняйте цифры в разговоре повторением: Did you say thirteen or thirty? Телефонные номера произносят по цифрам."
     ],
     "forms": [
       {
@@ -1263,28 +1540,50 @@
           "forty",
           "fourteen"
         ],
-        "correct": 1,
-        "explanation": "40 — forty; fourteen — 14."
+        "explanation": "40 — forty; fourteen — 14.",
+        "correctIndex": 1
       },
       {
         "q": "What number is “sixty-three”?",
         "options": [
+          "73",
           "36",
-          "63",
-          "73"
+          "63"
         ],
-        "correct": 1,
-        "explanation": "Sixty + three = 63."
+        "explanation": "Sixty + three = 63.",
+        "correctIndex": 2
       },
       {
         "q": "Choose the correct phrase.",
         "options": [
-          "two hundreds people",
           "two hundred people",
-          "two hundred of people"
+          "two hundred of people",
+          "two hundreds people"
         ],
-        "correct": 1,
-        "explanation": "После точного числа hundred не получает -s."
+        "explanation": "После точного числа hundred не получает -s.",
+        "correctIndex": 0
+      },
+      {
+        "q": "Как записать seventy?",
+        "options": [
+          "17",
+          "70",
+          "7"
+        ],
+        "correctIndex": 1,
+        "explanation": "Seventy = 70."
+      },
+      {
+        "kind": "listening",
+        "q": "Сколько единиц нужно?",
+        "options": [
+          "3",
+          "13",
+          "30"
+        ],
+        "correctIndex": 2,
+        "explanation": "Thirty означает 30.",
+        "audioText": "We need thirty units."
       }
     ]
   },
@@ -1292,7 +1591,8 @@
     "title": "Stative verbs — глаголы состояния",
     "goal": "Отличать состояние от процесса и правильно выбирать Present Simple или Continuous.",
     "explanation": [
-      "Глаголы состояния описывают знание, мнение, чувства, желания, владение или восприятие: know, believe, want, need, own, understand. Обычно они используются в Present Simple даже при значении настоящего момента. Некоторые глаголы меняют значение: think = считать, be thinking = обдумывать."
+      "Глаголы состояния описывают знание, мнение, чувства, желания, владение или восприятие: know, believe, want, need, own, understand. Обычно они используются в Present Simple даже при значении настоящего момента. Некоторые глаголы меняют значение: think = считать, be thinking = обдумывать.",
+      "Некоторые глаголы меняют значение: I think it's right — мнение; I'm thinking about the offer — процесс размышления. Have a car — владение; having lunch — действие."
     ],
     "forms": [
       {
@@ -1337,12 +1637,12 @@
       {
         "q": "I ___ what you mean.",
         "options": [
-          "am understanding",
           "understand",
-          "understanding"
+          "understanding",
+          "am understanding"
         ],
-        "correct": 1,
-        "explanation": "Understand обычно является глаголом состояния."
+        "explanation": "Understand обычно является глаголом состояния.",
+        "correctIndex": 0
       },
       {
         "q": "She ___ about changing jobs now.",
@@ -1351,18 +1651,40 @@
           "is thinking",
           "think"
         ],
-        "correct": 1,
-        "explanation": "Здесь think означает обдумывать, то есть процесс."
+        "explanation": "Здесь think означает обдумывать, то есть процесс.",
+        "correctIndex": 1
       },
       {
         "q": "They ___ a large house.",
         "options": [
+          "owns",
           "are owning",
-          "own",
-          "owns"
+          "own"
         ],
-        "correct": 1,
-        "explanation": "Own в значении владения обычно Simple."
+        "explanation": "Own в значении владения обычно Simple.",
+        "correctIndex": 2
+      },
+      {
+        "q": "I ___ your point. (понимаю)",
+        "options": [
+          "am understanding usually",
+          "understands",
+          "understand"
+        ],
+        "correctIndex": 2,
+        "explanation": "Understand обычно обозначает состояние."
+      },
+      {
+        "kind": "listening",
+        "q": "О чём думает человек?",
+        "options": [
+          "О предложении",
+          "О погоде",
+          "О работе"
+        ],
+        "correctIndex": 0,
+        "explanation": "Thinking about the offer.",
+        "audioText": "I'm thinking about the offer."
       }
     ]
   },
@@ -1370,7 +1692,8 @@
     "title": "Past Simple",
     "goal": "Описывать завершённые действия в прошлом и строить утверждения, отрицания и вопросы.",
     "explanation": [
-      "Past Simple используется для завершённых событий в прошлом: yesterday, last week, in 2022, two days ago. Правильные глаголы получают -ed; неправильные имеют отдельную вторую форму. В вопросах используется did + V1, в отрицаниях — didn't + V1."
+      "Past Simple используется для завершённых событий в прошлом: yesterday, last week, in 2022, two days ago. Правильные глаголы получают -ed; неправильные имеют отдельную вторую форму. В вопросах используется did + V1, в отрицаниях — didn't + V1.",
+      "В вопросе и отрицании did уже выражает прошлое, поэтому смысловой глагол возвращается к базовой форме: Did you send? I didn't send. Be образует вопросы без did."
     ],
     "forms": [
       {
@@ -1419,28 +1742,50 @@
           "called",
           "have called"
         ],
-        "correct": 1,
-        "explanation": "Yesterday указывает на завершённое прошлое."
+        "explanation": "Yesterday указывает на завершённое прошлое.",
+        "correctIndex": 1
       },
       {
         "q": "Did he ___ the email?",
         "options": [
+          "sends",
           "sent",
-          "send",
-          "sends"
+          "send"
         ],
-        "correct": 1,
-        "explanation": "После did ставится send."
+        "explanation": "После did ставится send.",
+        "correctIndex": 2
       },
       {
         "q": "They didn't ___ the order.",
         "options": [
-          "received",
           "receive",
-          "receives"
+          "receives",
+          "received"
         ],
-        "correct": 1,
-        "explanation": "После didn't нужна первая форма receive."
+        "explanation": "После didn't нужна первая форма receive.",
+        "correctIndex": 0
+      },
+      {
+        "q": "Did she ___ yesterday?",
+        "options": [
+          "called",
+          "call",
+          "calls"
+        ],
+        "correctIndex": 1,
+        "explanation": "После did — V1."
+      },
+      {
+        "kind": "listening",
+        "q": "Что отправили вчера?",
+        "options": [
+          "Договор",
+          "Счёт",
+          "Посылку"
+        ],
+        "correctIndex": 1,
+        "explanation": "Invoice — счёт.",
+        "audioText": "We sent the invoice yesterday."
       }
     ]
   },
@@ -1448,7 +1793,8 @@
     "title": "Past Continuous",
     "goal": "Описывать действие в процессе в конкретный момент прошлого и фоновое действие в истории.",
     "explanation": [
-      "Past Continuous показывает процесс в прошлом: was/were + V-ing. С I/he/she/it используется was, с you/we/they — were. Часто Past Continuous описывает фон, а Past Simple — короткое событие: I was driving when you called."
+      "Past Continuous показывает процесс в прошлом: was/were + V-ing. С I/he/she/it используется was, с you/we/they — were. Часто Past Continuous описывает фон, а Past Simple — короткое событие: I was driving when you called.",
+      "Past Continuous помогает описать ситуацию в конкретный прошлый момент. Два процесса можно соединить while, короткое завершённое событие — when."
     ],
     "forms": [
       {
@@ -1493,22 +1839,22 @@
       {
         "q": "At nine yesterday, I ___ dinner.",
         "options": [
+          "am cooking",
           "cooked",
-          "was cooking",
-          "am cooking"
+          "was cooking"
         ],
-        "correct": 1,
-        "explanation": "Действие было в процессе в конкретный момент прошлого."
+        "explanation": "Действие было в процессе в конкретный момент прошлого.",
+        "correctIndex": 2
       },
       {
         "q": "They ___ talking when I arrived.",
         "options": [
-          "was",
           "were",
-          "are"
+          "are",
+          "was"
         ],
-        "correct": 1,
-        "explanation": "С they используется were."
+        "explanation": "С they используется were.",
+        "correctIndex": 0
       },
       {
         "q": "While he ___, the lights went out.",
@@ -1517,8 +1863,30 @@
           "drove",
           "is driving"
         ],
-        "correct": 0,
-        "explanation": "Длительный процесс — was driving."
+        "explanation": "Длительный процесс — was driving.",
+        "correctIndex": 0
+      },
+      {
+        "q": "At eight yesterday, I ___ working.",
+        "options": [
+          "were",
+          "am",
+          "was"
+        ],
+        "correctIndex": 2,
+        "explanation": "I was + V-ing."
+      },
+      {
+        "kind": "listening",
+        "q": "Что происходило в восемь?",
+        "options": [
+          "Уже спали",
+          "Уехали",
+          "Проверяли заказ"
+        ],
+        "correctIndex": 2,
+        "explanation": "Checking the order.",
+        "audioText": "At eight last night, I was checking the order."
       }
     ]
   },
@@ -1526,7 +1894,8 @@
     "title": "Have / Have got",
     "goal": "Различать have для владения и have в выражениях о действиях.",
     "explanation": [
-      "Have и have got могут выражать владение. Have без got также используется в устойчивых выражениях: have breakfast, have a shower, have a meeting. Вопросы и отрицания с такими действиями строятся через do/does/did."
+      "Have и have got могут выражать владение. Have без got также используется в устойчивых выражениях: have breakfast, have a shower, have a meeting. Вопросы и отрицания с такими действиями строятся через do/does/did.",
+      "Have got используется главным образом для настоящего владения. В прошлом говорим had; для действий have breakfast, have a meeting используются обычные формы do/does/did."
     ],
     "forms": [
       {
@@ -1571,12 +1940,12 @@
       {
         "q": "My sister ___ got a new laptop.",
         "options": [
-          "have",
           "has",
-          "is"
+          "is",
+          "have"
         ],
-        "correct": 1,
-        "explanation": "С she используется has got."
+        "explanation": "С she используется has got.",
+        "correctIndex": 0
       },
       {
         "q": "What time do you ___ lunch?",
@@ -1585,18 +1954,40 @@
           "has",
           "having"
         ],
-        "correct": 0,
-        "explanation": "После do используется have."
+        "explanation": "После do используется have.",
+        "correctIndex": 0
       },
       {
         "q": "___ you have a good trip yesterday?",
         "options": [
+          "Do",
           "Have",
-          "Did",
-          "Do"
+          "Did"
         ],
-        "correct": 1,
-        "explanation": "В Past Simple вопрос строится через did."
+        "explanation": "В Past Simple вопрос строится через did.",
+        "correctIndex": 2
+      },
+      {
+        "q": "Yesterday we ___ a meeting.",
+        "options": [
+          "have got",
+          "has",
+          "had"
+        ],
+        "correctIndex": 2,
+        "explanation": "Past Simple от have — had."
+      },
+      {
+        "kind": "listening",
+        "q": "Что запланировано на сегодня?",
+        "options": [
+          "Встреча",
+          "Отпуск",
+          "Поездка"
+        ],
+        "correctIndex": 0,
+        "explanation": "A meeting.",
+        "audioText": "We have a meeting this afternoon."
       }
     ]
   },
@@ -1604,7 +1995,8 @@
     "title": "Be going to — планы и прогнозы",
     "goal": "Говорить о заранее принятых намерениях и прогнозах по видимым признакам.",
     "explanation": [
-      "Be going to используется для плана, который существовал до момента речи, и для прогноза по очевидным признакам. Форма be меняется по подлежащему; после going to используется начальная форма глагола."
+      "Be going to используется для плана, который существовал до момента речи, и для прогноза по очевидным признакам. Форма be меняется по подлежащему; после going to используется начальная форма глагола.",
+      "Be going to описывает намерение или прогноз на основании видимых признаков. Не путайте с буквальным перемещением: I'm going to London; I'm going to call."
     ],
     "forms": [
       {
@@ -1653,28 +2045,50 @@
           "are",
           "am"
         ],
-        "correct": 1,
-        "explanation": "С they используется are."
+        "explanation": "С they используется are.",
+        "correctIndex": 1
       },
       {
         "q": "It ___ going to rain. Look at the sky.",
         "options": [
+          "has",
           "is",
-          "does",
-          "has"
+          "does"
         ],
-        "correct": 0,
-        "explanation": "Прогноз по видимым признакам: is going to rain."
+        "explanation": "Прогноз по видимым признакам: is going to rain.",
+        "correctIndex": 1
       },
       {
         "q": "Are you going to ___ tonight?",
         "options": [
-          "studies",
           "studying",
-          "study"
+          "study",
+          "studies"
         ],
-        "correct": 2,
-        "explanation": "После going to нужен инфинитив без to."
+        "explanation": "После going to нужен инфинитив без to.",
+        "correctIndex": 1
+      },
+      {
+        "q": "Look at those clouds. It ___ rain.",
+        "options": [
+          "is going to",
+          "going",
+          "will to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Видимые признаки → be going to."
+      },
+      {
+        "kind": "listening",
+        "q": "Что собирается сделать человек?",
+        "options": [
+          "Оплатить счёт",
+          "Позвонить клиенту",
+          "Отменить заказ"
+        ],
+        "correctIndex": 1,
+        "explanation": "Going to call the client.",
+        "audioText": "I'm going to call the client after lunch."
       }
     ]
   },
@@ -1682,7 +2096,8 @@
     "title": "Will — решения, обещания и прогнозы",
     "goal": "Использовать will для спонтанных решений, обещаний, предложений и прогнозов.",
     "explanation": [
-      "Will часто употребляется, когда решение принимается сейчас. Также выражает обещание или готовность помочь и прогноз, основанный на мнении: I think it will be fine. После will используется V1; отрицание — won't."
+      "Will часто употребляется, когда решение принимается сейчас. Также выражает обещание или готовность помочь и прогноз, основанный на мнении: I think it will be fine. После will используется V1; отрицание — won't.",
+      "Will не требует -s или to. Для заранее согласованной встречи естественно также Present Continuous: I'm meeting Sam tomorrow."
     ],
     "forms": [
       {
@@ -1727,22 +2142,22 @@
       {
         "q": "The phone is ringing. I ___ answer it.",
         "options": [
+          "will to",
           "will",
-          "am will",
-          "will to"
+          "am will"
         ],
-        "correct": 0,
-        "explanation": "Решение принимается в момент речи."
+        "explanation": "Решение принимается в момент речи.",
+        "correctIndex": 1
       },
       {
         "q": "She ___ be late. She left early.",
         "options": [
-          "won't",
           "doesn't will",
-          "isn't will"
+          "isn't will",
+          "won't"
         ],
-        "correct": 0,
-        "explanation": "Отрицательная форма will — won't."
+        "explanation": "Отрицательная форма will — won't.",
+        "correctIndex": 2
       },
       {
         "q": "___ you help me with this box?",
@@ -1751,8 +2166,30 @@
           "Will",
           "Are"
         ],
-        "correct": 1,
-        "explanation": "Вопрос о готовности помочь: Will you...?"
+        "explanation": "Вопрос о готовности помочь: Will you...?",
+        "correctIndex": 1
+      },
+      {
+        "q": "I promise I ___ forget.",
+        "options": [
+          "not will",
+          "won't",
+          "don't will"
+        ],
+        "correctIndex": 1,
+        "explanation": "Won't — отрицательное will."
+      },
+      {
+        "kind": "listening",
+        "q": "Что обещают?",
+        "options": [
+          "Приехать",
+          "Оплатить",
+          "Позвонить"
+        ],
+        "correctIndex": 2,
+        "explanation": "I'll call.",
+        "audioText": "I'll call you as soon as I arrive."
       }
     ]
   },
@@ -1760,7 +2197,8 @@
     "title": "Shall — предложения и совместные действия",
     "goal": "Использовать shall в вопросах Shall I...? и Shall we...?",
     "explanation": [
-      "В современном английском shall чаще всего используется в вопросах с I и we, когда мы предлагаем действие или спрашиваем, что сделать. После shall ставится глагол без to. Для обычного будущего чаще используется will."
+      "В современном английском shall чаще всего используется в вопросах с I и we, когда мы предлагаем действие или спрашиваем, что сделать. После shall ставится глагол без to. Для обычного будущего чаще используется will.",
+      "Shall I…? и Shall we…? чаще используются для предложения в британском английском. В обычном американском общении распространены Should we…? и Let's…"
     ],
     "forms": [
       {
@@ -1805,12 +2243,12 @@
       {
         "q": "___ we begin?",
         "options": [
-          "Shall",
           "Are",
-          "Do"
+          "Do",
+          "Shall"
         ],
-        "correct": 0,
-        "explanation": "Shall we...? предлагает совместное действие."
+        "explanation": "Shall we...? предлагает совместное действие.",
+        "correctIndex": 2
       },
       {
         "q": "Shall I ___ you with the bags?",
@@ -1819,18 +2257,40 @@
           "help",
           "helping"
         ],
-        "correct": 1,
-        "explanation": "После shall используется начальная форма help."
+        "explanation": "После shall используется начальная форма help.",
+        "correctIndex": 1
       },
       {
         "q": "Choose a natural offer.",
         "options": [
+          "Am I open the door?",
           "Shall I open the door?",
-          "Do I open the door?",
-          "Am I open the door?"
+          "Do I open the door?"
         ],
-        "correct": 0,
-        "explanation": "Shall I...? — естественная формула предложения помощи."
+        "explanation": "Shall I...? — естественная формула предложения помощи.",
+        "correctIndex": 1
+      },
+      {
+        "q": "___ we take a break?",
+        "options": [
+          "Does",
+          "Are",
+          "Shall"
+        ],
+        "correctIndex": 2,
+        "explanation": "Shall we — предложение."
+      },
+      {
+        "kind": "listening",
+        "q": "Что предлагает собеседник?",
+        "options": [
+          "Перерыв",
+          "Новую цену",
+          "Уехать"
+        ],
+        "correctIndex": 0,
+        "explanation": "Take a break.",
+        "audioText": "Shall we take a short break?"
       }
     ]
   },
@@ -1838,7 +2298,8 @@
     "title": "Can / Could / Would you...? — вежливые просьбы",
     "goal": "Формулировать просьбы разной степени вежливости.",
     "explanation": [
-      "Can you...? — нейтральная просьба; Could you...? звучит мягче и вежливее; Would you...? спрашивает о готовности. После модального глагола используется V1 без to. Конструкция Would you mind требует -ing."
+      "Can you...? — нейтральная просьба; Could you...? звучит мягче и вежливее; Would you...? спрашивает о готовности. После модального глагола используется V1 без to. Конструкция Would you mind требует -ing.",
+      "Could you…? выражает просьбу, а не прошедшее время в этом контексте. Would you mind + -ing — другая вежливая модель; ответ Not at all означает согласие помочь."
     ],
     "forms": [
       {
@@ -1887,28 +2348,50 @@
           "Are",
           "Do"
         ],
-        "correct": 0,
-        "explanation": "Could you...? — вежливая просьба."
+        "explanation": "Could you...? — вежливая просьба.",
+        "correctIndex": 0
       },
       {
         "q": "Would you mind ___ here?",
         "options": [
+          "waiting",
           "wait",
-          "to wait",
-          "waiting"
+          "to wait"
         ],
-        "correct": 2,
-        "explanation": "После would you mind нужна форма -ing."
+        "explanation": "После would you mind нужна форма -ing.",
+        "correctIndex": 0
       },
       {
         "q": "Choose the correct phrase.",
         "options": [
-          "Can you to help?",
           "Can you help?",
-          "Do you can help?"
+          "Do you can help?",
+          "Can you to help?"
         ],
-        "correct": 1,
-        "explanation": "После can используется глагол без to."
+        "explanation": "После can используется глагол без to.",
+        "correctIndex": 0
+      },
+      {
+        "q": "Would you mind ___ the window?",
+        "options": [
+          "opening",
+          "to open",
+          "open"
+        ],
+        "correctIndex": 0,
+        "explanation": "Would you mind + -ing."
+      },
+      {
+        "kind": "listening",
+        "q": "Что просят сделать?",
+        "options": [
+          "Позвонить",
+          "Прислать файл",
+          "Открыть дверь"
+        ],
+        "correctIndex": 1,
+        "explanation": "Send the file.",
+        "audioText": "Could you please send the file today?"
       }
     ]
   },
@@ -1916,7 +2399,8 @@
     "title": "General questions — общие вопросы",
     "goal": "Строить вопросы, на которые обычно отвечают yes или no.",
     "explanation": [
-      "В английском вопросе вспомогательный или модальный глагол ставится перед подлежащим. С to be переносится am/is/are; с обычным глаголом в Present Simple нужен do/does, в Past Simple — did; с Perfect — have/has."
+      "В английском вопросе вспомогательный или модальный глагол ставится перед подлежащим. С to be переносится am/is/are; с обычным глаголом в Present Simple нужен do/does, в Past Simple — did; с Perfect — have/has.",
+      "Чтобы задать вопрос, сначала определите главный глагол. С be не нужен do; с обычным смысловым глаголом нужен do/does/did. С модальным глаголом переставьте сам модальный."
     ],
     "forms": [
       {
@@ -1961,22 +2445,22 @@
       {
         "q": "___ your brother at home?",
         "options": [
+          "Do",
           "Does",
-          "Is",
-          "Do"
+          "Is"
         ],
-        "correct": 1,
-        "explanation": "At home — местонахождение, используем to be."
+        "explanation": "At home — местонахождение, используем to be.",
+        "correctIndex": 2
       },
       {
         "q": "___ they speak English?",
         "options": [
-          "Are",
           "Does",
-          "Do"
+          "Do",
+          "Are"
         ],
-        "correct": 2,
-        "explanation": "Для смыслового глагола speak нужен do."
+        "explanation": "Для смыслового глагола speak нужен do.",
+        "correctIndex": 1
       },
       {
         "q": "___ you see him yesterday?",
@@ -1985,8 +2469,30 @@
           "Do",
           "Were"
         ],
-        "correct": 0,
-        "explanation": "Yesterday указывает на Past Simple, нужен did."
+        "explanation": "Yesterday указывает на Past Simple, нужен did.",
+        "correctIndex": 0
+      },
+      {
+        "q": "___ she work here?",
+        "options": [
+          "Has",
+          "Is",
+          "Does"
+        ],
+        "correctIndex": 2,
+        "explanation": "Does + she + V1."
+      },
+      {
+        "kind": "listening",
+        "q": "О чём спрашивают?",
+        "options": [
+          "Где заказ",
+          "Сколько он стоит",
+          "Готов ли заказ"
+        ],
+        "correctIndex": 2,
+        "explanation": "Is the order ready?",
+        "audioText": "Is the order ready?"
       }
     ]
   },
@@ -1994,7 +2500,8 @@
     "title": "Wh-questions — специальные вопросы",
     "goal": "Задавать вопросы о месте, времени, причине, человеке и способе.",
     "explanation": [
-      "Специальный вопрос начинается с who, what, where, when, why, which, whose или how. Далее используется порядок соответствующего времени: Where do you live? When did she arrive? Если who/what — подлежащее, вспомогательный глагол обычно не нужен: Who called?"
+      "Специальный вопрос начинается с who, what, where, when, why, which, whose или how. Далее используется порядок соответствующего времени: Where do you live? When did she arrive? Если who/what — подлежащее, вспомогательный глагол обычно не нужен: Who called?",
+      "Когда who или what является подлежащим, do/does/did обычно не нужен: Who called? Если это дополнение, используйте обычную вопросительную структуру: Who did you call?"
     ],
     "forms": [
       {
@@ -2039,12 +2546,12 @@
       {
         "q": "___ do you start work?",
         "options": [
-          "When",
           "Whose",
-          "Who"
+          "Who",
+          "When"
         ],
-        "correct": 0,
-        "explanation": "When задаёт вопрос о времени."
+        "explanation": "When задаёт вопрос о времени.",
+        "correctIndex": 2
       },
       {
         "q": "How often ___ she travel?",
@@ -2053,18 +2560,40 @@
           "does",
           "do"
         ],
-        "correct": 1,
-        "explanation": "С she используется does."
+        "explanation": "С she используется does.",
+        "correctIndex": 1
       },
       {
         "q": "___ opened the door?",
         "options": [
+          "Who does",
           "Who did",
-          "Who",
-          "Who does"
+          "Who"
         ],
-        "correct": 1,
-        "explanation": "Who является подлежащим; вспомогательный глагол не нужен."
+        "explanation": "Who является подлежащим; вспомогательный глагол не нужен.",
+        "correctIndex": 2
+      },
+      {
+        "q": "___ called you yesterday?",
+        "options": [
+          "Where",
+          "When",
+          "Who"
+        ],
+        "correctIndex": 2,
+        "explanation": "Who — подлежащее вопроса."
+      },
+      {
+        "kind": "listening",
+        "q": "Какую информацию хотят узнать?",
+        "options": [
+          "Место",
+          "Время",
+          "Причину"
+        ],
+        "correctIndex": 1,
+        "explanation": "When спрашивает время.",
+        "audioText": "When does the train leave?"
       }
     ]
   },
@@ -2072,7 +2601,8 @@
     "title": "Auxiliary verbs — вспомогательные глаголы",
     "goal": "Понимать функции do, be и have в вопросах, отрицаниях и временах.",
     "explanation": [
-      "Do/does/did помогают строить вопросы и отрицания с обычными глаголами в Simple. Be используется в Continuous и Passive, have/has — в Perfect. В кратком ответе повторяется вспомогательный глагол из вопроса."
+      "Do/does/did помогают строить вопросы и отрицания с обычными глаголами в Simple. Be используется в Continuous и Passive, have/has — в Perfect. В кратком ответе повторяется вспомогательный глагол из вопроса.",
+      "Вспомогательные do, be и have выполняют разные функции. Do помогает образовать вопросы и отрицания Simple; be строит Continuous и пассив; have строит Perfect."
     ],
     "forms": [
       {
@@ -2121,28 +2651,50 @@
           "Do",
           "Have"
         ],
-        "correct": 1,
-        "explanation": "Present Simple с обычным глаголом использует do."
+        "explanation": "Present Simple с обычным глаголом использует do.",
+        "correctIndex": 1
       },
       {
         "q": "They ___ working now.",
         "options": [
+          "have",
           "do",
-          "are",
-          "have"
+          "are"
         ],
-        "correct": 1,
-        "explanation": "Present Continuous требует be."
+        "explanation": "Present Continuous требует be.",
+        "correctIndex": 2
       },
       {
         "q": "___ she finished the task?",
         "options": [
-          "Has",
           "Does",
-          "Is"
+          "Is",
+          "Has"
         ],
-        "correct": 0,
-        "explanation": "Present Perfect использует have/has + V3."
+        "explanation": "Present Perfect использует have/has + V3.",
+        "correctIndex": 2
+      },
+      {
+        "q": "___ you finished the report?",
+        "options": [
+          "Have",
+          "Do",
+          "Are"
+        ],
+        "correctIndex": 0,
+        "explanation": "Have + V3 — Present Perfect."
+      },
+      {
+        "kind": "listening",
+        "q": "Завершён ли отчёт?",
+        "options": [
+          "Неизвестно",
+          "Да",
+          "Нет"
+        ],
+        "correctIndex": 1,
+        "explanation": "Yes, I have.",
+        "audioText": "Have you finished the report? Yes, I have."
       }
     ]
   },
@@ -2150,7 +2702,8 @@
     "title": "Countable and uncountable nouns",
     "goal": "Различать исчисляемые и неисчисляемые существительные и правильно использовать слова количества.",
     "explanation": [
-      "Исчисляемые предметы можно посчитать; с ними употребляются a/an, many, few, a few. Неисчисляемые слова обозначают вещество или абстрактное понятие: water, information, advice, furniture. С ними используются much, little, a little. A lot of подходит обоим типам."
+      "Исчисляемые предметы можно посчитать; с ними употребляются a/an, many, few, a few. Неисчисляемые слова обозначают вещество или абстрактное понятие: water, information, advice, furniture. С ними используются much, little, a little. A lot of подходит обоим типам.",
+      "Некоторые существительные меняют исчисляемость в разных значениях: coffee как напиток и two coffees как две порции. Information и advice обычно не имеют множественного числа."
     ],
     "forms": [
       {
@@ -2195,22 +2748,22 @@
       {
         "q": "How ___ employees work here?",
         "options": [
+          "little",
           "much",
-          "many",
-          "little"
+          "many"
         ],
-        "correct": 1,
-        "explanation": "Employees — исчисляемое множественное число."
+        "explanation": "Employees — исчисляемое множественное число.",
+        "correctIndex": 2
       },
       {
         "q": "We need more ___.",
         "options": [
-          "informations",
           "information",
-          "an information"
+          "an information",
+          "informations"
         ],
-        "correct": 1,
-        "explanation": "Information неисчисляемое."
+        "explanation": "Information неисчисляемое.",
+        "correctIndex": 0
       },
       {
         "q": "There isn't ___ milk left.",
@@ -2219,8 +2772,30 @@
           "much",
           "few"
         ],
-        "correct": 1,
-        "explanation": "Milk — неисчисляемое."
+        "explanation": "Milk — неисчисляемое.",
+        "correctIndex": 1
+      },
+      {
+        "q": "Could you give me ___ advice?",
+        "options": [
+          "many",
+          "an",
+          "some"
+        ],
+        "correctIndex": 2,
+        "explanation": "Advice неисчисляемое."
+      },
+      {
+        "kind": "listening",
+        "q": "Чего не хватает?",
+        "options": [
+          "Стульев",
+          "Сотрудников",
+          "Времени"
+        ],
+        "correctIndex": 2,
+        "explanation": "Not much time.",
+        "audioText": "We don't have much time."
       }
     ]
   },
@@ -2228,7 +2803,8 @@
     "title": "A / An / The — основные случаи",
     "goal": "Выбирать артикль по смыслу: первое упоминание, конкретный предмет или обобщение.",
     "explanation": [
-      "A/an вводит один неконкретный предмет или предмет, упомянутый впервые. The используется, когда предмет уже известен или конкретен. Нулевой артикль часто используется при обобщении с множественным числом и неисчисляемыми словами: Dogs are friendly; Water is important."
+      "A/an вводит один неконкретный предмет или предмет, упомянутый впервые. The используется, когда предмет уже известен или конкретен. Нулевой артикль часто используется при обобщении с множественным числом и неисчисляемыми словами: Dogs are friendly; Water is important.",
+      "A/an представляет один предмет впервые; the указывает на уже известный или определённый предмет. Обобщённое множественное число часто используется без артикля."
     ],
     "forms": [
       {
@@ -2273,12 +2849,12 @@
       {
         "q": "I saw ___ cat. ___ cat was black.",
         "options": [
-          "a / The",
           "the / A",
-          "— / The"
+          "— / The",
+          "a / The"
         ],
-        "correct": 0,
-        "explanation": "Первое упоминание — a, повторное — the."
+        "explanation": "Первое упоминание — a, повторное — the.",
+        "correctIndex": 2
       },
       {
         "q": "___ water is essential for life.",
@@ -2287,18 +2863,40 @@
           "The",
           "—"
         ],
-        "correct": 2,
-        "explanation": "Water в общем значении — нулевой артикль."
+        "explanation": "Water в общем значении — нулевой артикль.",
+        "correctIndex": 2
       },
       {
         "q": "Please close ___ door.",
         "options": [
+          "—",
           "a",
-          "the",
-          "—"
+          "the"
         ],
-        "correct": 1,
-        "explanation": "В ситуации обычно имеется в виду конкретная дверь."
+        "explanation": "В ситуации обычно имеется в виду конкретная дверь.",
+        "correctIndex": 2
+      },
+      {
+        "q": "I saw a dog. ___ dog was black.",
+        "options": [
+          "The",
+          "An",
+          "A"
+        ],
+        "correctIndex": 0,
+        "explanation": "Второе упоминание известного объекта — the."
+      },
+      {
+        "kind": "listening",
+        "q": "Какой предмет уже известен?",
+        "options": [
+          "Документ на столе",
+          "Любая книга",
+          "Новый автомобиль"
+        ],
+        "correctIndex": 0,
+        "explanation": "The document on the desk.",
+        "audioText": "Please send me the document on the desk."
       }
     ]
   },
@@ -2306,7 +2904,8 @@
     "title": "There is vs It is",
     "goal": "Различать сообщение о наличии предмета и описание уже известного объекта или ситуации.",
     "explanation": [
-      "There is/are сообщает о наличии объекта: There is a bank near here. It is относится к известному объекту или используется для погоды, времени и оценок: It is cold; It is five o'clock; The office is new. It is large."
+      "There is/are сообщает о наличии объекта: There is a bank near here. It is относится к известному объекту или используется для погоды, времени и оценок: It is cold; It is five o'clock; The office is new. It is large.",
+      "It is используется для погоды, времени и оценки: It is late. There is вводит наличие: There is a problem. Не переводите русский «есть» механически."
     ],
     "forms": [
       {
@@ -2355,28 +2954,50 @@
           "There is",
           "There are"
         ],
-        "correct": 1,
-        "explanation": "Сообщаем о наличии одного супермаркета."
+        "explanation": "Сообщаем о наличии одного супермаркета.",
+        "correctIndex": 1
       },
       {
         "q": "___ is very cold today.",
         "options": [
+          "They",
           "There",
-          "It",
-          "They"
+          "It"
         ],
-        "correct": 1,
-        "explanation": "Для описания погоды используется it."
+        "explanation": "Для описания погоды используется it.",
+        "correctIndex": 2
       },
       {
         "q": "There is a new app. ___ is easy to use.",
         "options": [
-          "There",
           "It",
-          "They"
+          "They",
+          "There"
         ],
-        "correct": 1,
-        "explanation": "It заменяет уже упомянутое приложение."
+        "explanation": "It заменяет уже упомянутое приложение.",
+        "correctIndex": 0
+      },
+      {
+        "q": "___ cold outside.",
+        "options": [
+          "There is",
+          "It is",
+          "There are"
+        ],
+        "correctIndex": 1,
+        "explanation": "Погода: It is cold."
+      },
+      {
+        "kind": "listening",
+        "q": "Что есть возле станции?",
+        "options": [
+          "Банк",
+          "Кафе",
+          "Отель"
+        ],
+        "correctIndex": 1,
+        "explanation": "There is a café.",
+        "audioText": "There's a café near the station."
       }
     ]
   },
@@ -2384,7 +3005,8 @@
     "title": "Some / Any",
     "goal": "Выбирать some и any в утверждениях, вопросах и отрицаниях.",
     "explanation": [
-      "Some обычно используется в утверждениях с множественным числом и неисчисляемыми словами. Any часто используется в отрицаниях и обычных вопросах. Some сохраняется в предложениях и просьбах: Would you like some tea?"
+      "Some обычно используется в утверждениях с множественным числом и неисчисляемыми словами. Any часто используется в отрицаниях и обычных вопросах. Some сохраняется в предложениях и просьбах: Would you like some tea?",
+      "Some часто употребляется в утверждениях, any — в вопросах и отрицаниях. В предложениях и просьбах some естественно: Would you like some tea?"
     ],
     "forms": [
       {
@@ -2429,22 +3051,22 @@
       {
         "q": "There are ___ emails for you.",
         "options": [
+          "much",
           "some",
-          "any",
-          "much"
+          "any"
         ],
-        "correct": 0,
-        "explanation": "В утвердительном предложении обычно some."
+        "explanation": "В утвердительном предложении обычно some.",
+        "correctIndex": 1
       },
       {
         "q": "I don't have ___ cash.",
         "options": [
-          "some",
           "any",
-          "many"
+          "many",
+          "some"
         ],
-        "correct": 1,
-        "explanation": "В отрицании используется any."
+        "explanation": "В отрицании используется any.",
+        "correctIndex": 0
       },
       {
         "q": "Would you like ___ coffee?",
@@ -2453,8 +3075,30 @@
           "some",
           "many"
         ],
-        "correct": 1,
-        "explanation": "В предложении/угощении обычно some."
+        "explanation": "В предложении/угощении обычно some.",
+        "correctIndex": 1
+      },
+      {
+        "q": "Would you like ___ coffee?",
+        "options": [
+          "many",
+          "some",
+          "no"
+        ],
+        "correctIndex": 1,
+        "explanation": "Предложение напитка — some."
+      },
+      {
+        "kind": "listening",
+        "q": "Что предлагают?",
+        "options": [
+          "Кофе",
+          "Воду",
+          "Чай"
+        ],
+        "correctIndex": 2,
+        "explanation": "Some tea.",
+        "audioText": "Would you like some tea?"
       }
     ]
   },
@@ -2462,7 +3106,8 @@
     "title": "Good vs Well",
     "goal": "Различать прилагательное good и наречие well.",
     "explanation": [
-      "Good — прилагательное и описывает предмет или человека: a good idea, The result is good. Well чаще наречие и описывает, как выполняется действие: speak well, work well. В выражении feel well оно описывает самочувствие."
+      "Good — прилагательное и описывает предмет или человека: a good idea, The result is good. Well чаще наречие и описывает, как выполняется действие: speak well, work well. В выражении feel well оно описывает самочувствие.",
+      "После глаголов-связок look, sound, taste может стоять прилагательное good: The plan sounds good. Well описывает способ выполнения или здоровье."
     ],
     "forms": [
       {
@@ -2507,12 +3152,12 @@
       {
         "q": "She speaks English very ___.",
         "options": [
-          "good",
           "well",
-          "betterly"
+          "betterly",
+          "good"
         ],
-        "correct": 1,
-        "explanation": "Well — наречие, описывающее действие."
+        "explanation": "Well — наречие, описывающее действие.",
+        "correctIndex": 0
       },
       {
         "q": "That's a ___ idea.",
@@ -2521,18 +3166,39 @@
           "good",
           "bestly"
         ],
-        "correct": 1,
-        "explanation": "Перед существительным используется good."
+        "explanation": "Перед существительным используется good.",
+        "correctIndex": 1
       },
       {
         "q": "I don't feel ___ today.",
         "options": [
           "well",
-          "goodly",
           "goodly"
         ],
-        "correct": 0,
-        "explanation": "Well употребляется для описания самочувствия."
+        "explanation": "Well употребляется для описания самочувствия.",
+        "correctIndex": 0
+      },
+      {
+        "q": "The plan sounds ___.",
+        "options": [
+          "good",
+          "goodly",
+          "wellly"
+        ],
+        "correctIndex": 0,
+        "explanation": "Sound здесь глагол-связка; нужно прилагательное."
+      },
+      {
+        "kind": "listening",
+        "q": "Как команда справляется?",
+        "options": [
+          "Хорошо",
+          "Плохо",
+          "Неизвестно"
+        ],
+        "correctIndex": 0,
+        "explanation": "Works well.",
+        "audioText": "The team works well together."
       }
     ]
   },
@@ -2540,7 +3206,8 @@
     "title": "Comparatives — сравнительная степень",
     "goal": "Сравнивать два объекта с помощью -er, more, less и as...as.",
     "explanation": [
-      "Короткие прилагательные часто получают -er: fast/faster. Длинные используют more: more convenient. После сравнительной формы обычно используется than. Для равенства — as + adjective + as; для меньшей степени — less + adjective + than. Неправильные формы: good/better, bad/worse."
+      "Короткие прилагательные часто получают -er: fast/faster. Длинные используют more: more convenient. После сравнительной формы обычно используется than. Для равенства — as + adjective + as; для меньшей степени — less + adjective + than. Неправильные формы: good/better, bad/worse.",
+      "Для коротких прилагательных обычно -er, для длинных more. После сравнительной степени используется than. Irregular: good → better, bad → worse."
     ],
     "forms": [
       {
@@ -2585,12 +3252,12 @@
       {
         "q": "This task is ___ than the previous one.",
         "options": [
-          "easy",
           "easier",
-          "more easy"
+          "more easy",
+          "easy"
         ],
-        "correct": 1,
-        "explanation": "Easy меняет y на i и получает -er."
+        "explanation": "Easy меняет y на i и получает -er.",
+        "correctIndex": 0
       },
       {
         "q": "The train is ___ than the bus.",
@@ -2599,18 +3266,40 @@
           "more fast",
           "fastest"
         ],
-        "correct": 0,
-        "explanation": "Fast — короткое прилагательное."
+        "explanation": "Fast — короткое прилагательное.",
+        "correctIndex": 0
       },
       {
         "q": "This phone is as expensive ___ that one.",
         "options": [
+          "as",
           "than",
-          "like",
-          "as"
+          "like"
         ],
-        "correct": 2,
-        "explanation": "Конструкция равенства — as ... as."
+        "explanation": "Конструкция равенства — as ... as.",
+        "correctIndex": 0
+      },
+      {
+        "q": "This option is ___ than the first.",
+        "options": [
+          "reliabler",
+          "most reliable",
+          "more reliable"
+        ],
+        "correctIndex": 2,
+        "explanation": "Reliable → more reliable."
+      },
+      {
+        "kind": "listening",
+        "q": "Какой вариант дешевле?",
+        "options": [
+          "Автомобильный",
+          "Авиа",
+          "Оба одинаковы"
+        ],
+        "correctIndex": 0,
+        "explanation": "Road is cheaper.",
+        "audioText": "Road transport is cheaper than air freight."
       }
     ]
   },
@@ -2618,7 +3307,8 @@
     "title": "Superlatives — превосходная степень",
     "goal": "Выделять один предмет как самый обладающий качеством в группе.",
     "explanation": [
-      "Короткие прилагательные получают -est: the fastest. Длинные используют the most + adjective. Неправильные формы: good/the best, bad/the worst. Для указания группы часто используется in или of."
+      "Короткие прилагательные получают -est: the fastest. Длинные используют the most + adjective. Неправильные формы: good/the best, bad/the worst. Для указания группы часто используется in или of.",
+      "Превосходная степень сравнивает один объект с группой: the fastest route. Good → best, bad → worst. В определённой группе обычно используем the."
     ],
     "forms": [
       {
@@ -2667,28 +3357,50 @@
           "the tallest",
           "the most tall"
         ],
-        "correct": 1,
-        "explanation": "Tall образует превосходную степень с -est."
+        "explanation": "Tall образует превосходную степень с -est.",
+        "correctIndex": 1
       },
       {
         "q": "It was ___ interesting film I've seen.",
         "options": [
+          "the more",
           "the most",
-          "most",
-          "the more"
+          "most"
         ],
-        "correct": 0,
-        "explanation": "С длинным прилагательным используется the most."
+        "explanation": "С длинным прилагательным используется the most.",
+        "correctIndex": 1
       },
       {
         "q": "Good → ___.",
         "options": [
-          "the goodest",
           "the best",
-          "the better"
+          "the better",
+          "the goodest"
         ],
-        "correct": 1,
-        "explanation": "Правильная форма — the best."
+        "explanation": "Правильная форма — the best.",
+        "correctIndex": 0
+      },
+      {
+        "q": "This is ___ route of the three.",
+        "options": [
+          "fastest",
+          "the fastest",
+          "faster"
+        ],
+        "correctIndex": 1,
+        "explanation": "The + превосходная степень."
+      },
+      {
+        "kind": "listening",
+        "q": "Какой вариант самый быстрый?",
+        "options": [
+          "Море",
+          "Авиа",
+          "Поезд"
+        ],
+        "correctIndex": 1,
+        "explanation": "Air is the fastest.",
+        "audioText": "Air is the fastest of the three options."
       }
     ]
   },
@@ -2696,7 +3408,8 @@
     "title": "Word order — порядок слов",
     "goal": "Ставить подлежащее, глагол, дополнение и обстоятельства в естественном порядке.",
     "explanation": [
-      "Базовый порядок английского утверждения — Subject + Verb + Object. Обстоятельства места и времени часто стоят после дополнения. Наречия частотности usually/often/never обычно стоят перед смысловым глаголом, но после to be."
+      "Базовый порядок английского утверждения — Subject + Verb + Object. Обстоятельства места и времени часто стоят после дополнения. Наречия частотности usually/often/never обычно стоят перед смысловым глаголом, но после to be.",
+      "Утвердительный порядок: подлежащее + глагол + дополнение. Обстоятельства частоты обычно ставят перед смысловым глаголом, места и времени — после объекта."
     ],
     "forms": [
       {
@@ -2741,22 +3454,22 @@
       {
         "q": "Choose the natural word order.",
         "options": [
+          "The report yesterday finished manager.",
           "The manager finished the report yesterday.",
-          "Finished the manager yesterday the report.",
-          "The report yesterday finished manager."
+          "Finished the manager yesterday the report."
         ],
-        "correct": 0,
-        "explanation": "Базовый порядок: подлежащее + глагол + дополнение + время."
+        "explanation": "Базовый порядок: подлежащее + глагол + дополнение + время.",
+        "correctIndex": 1
       },
       {
         "q": "I ___ drink coffee in the evening.",
         "options": [
-          "usually",
           "am usually",
-          "usually am"
+          "usually am",
+          "usually"
         ],
-        "correct": 0,
-        "explanation": "Usually стоит перед смысловым глаголом."
+        "explanation": "Usually стоит перед смысловым глаголом.",
+        "correctIndex": 2
       },
       {
         "q": "She is ___ late.",
@@ -2765,8 +3478,30 @@
           "late never",
           "never is"
         ],
-        "correct": 0,
-        "explanation": "С to be наречие обычно стоит после is."
+        "explanation": "С to be наречие обычно стоит после is.",
+        "correctIndex": 0
+      },
+      {
+        "q": "Выберите правильное предложение.",
+        "options": [
+          "Check we orders every day.",
+          "We every day check orders.",
+          "We check orders every day."
+        ],
+        "correctIndex": 2,
+        "explanation": "Subject + verb + object + time."
+      },
+      {
+        "kind": "listening",
+        "q": "Когда отправляют отчёты?",
+        "options": [
+          "Утром каждый день",
+          "По средам",
+          "По пятницам"
+        ],
+        "correctIndex": 2,
+        "explanation": "Every Friday.",
+        "audioText": "We send the reports every Friday."
       }
     ]
   },
@@ -2774,7 +3509,8 @@
     "title": "At / On / In — предлоги времени",
     "goal": "Выбирать предлог для точного времени, дней, дат, месяцев и лет.",
     "explanation": [
-      "At используется с точным временем и выражениями at noon/at night. On — с днями недели и датами. In — с месяцами, годами, сезонами и частями суток. Перед this, next, last и every в типичных выражениях предлог не нужен."
+      "At используется с точным временем и выражениями at noon/at night. On — с днями недели и датами. In — с месяцами, годами, сезонами и частями суток. Перед this, next, last и every в типичных выражениях предлог не нужен.",
+      "At используется для точного времени, on — для дней и дат, in — для месяцев, лет и периодов. Перед next/last/every предлог обычно отсутствует."
     ],
     "forms": [
       {
@@ -2819,12 +3555,12 @@
       {
         "q": "The lesson starts ___ 9 o'clock.",
         "options": [
-          "in",
           "on",
-          "at"
+          "at",
+          "in"
         ],
-        "correct": 2,
-        "explanation": "Точное время — at."
+        "explanation": "Точное время — at.",
+        "correctIndex": 1
       },
       {
         "q": "My birthday is ___ August.",
@@ -2833,18 +3569,40 @@
           "on",
           "at"
         ],
-        "correct": 0,
-        "explanation": "С месяцами используется in."
+        "explanation": "С месяцами используется in.",
+        "correctIndex": 0
       },
       {
         "q": "We have a meeting ___ Thursday.",
+        "options": [
+          "in",
+          "at",
+          "on"
+        ],
+        "explanation": "С днями недели используется on.",
+        "correctIndex": 2
+      },
+      {
+        "q": "The call is ___ Monday.",
         "options": [
           "at",
           "on",
           "in"
         ],
-        "correct": 1,
-        "explanation": "С днями недели используется on."
+        "correctIndex": 1,
+        "explanation": "On + день недели."
+      },
+      {
+        "kind": "listening",
+        "q": "Когда встреча?",
+        "options": [
+          "Во вторник в 10",
+          "В среду в 9",
+          "В пятницу в 10"
+        ],
+        "correctIndex": 0,
+        "explanation": "On Tuesday at ten.",
+        "audioText": "The meeting is on Tuesday at ten."
       }
     ]
   },
@@ -2852,7 +3610,8 @@
     "title": "In / At / On — предлоги места",
     "goal": "Описывать расположение внутри пространства, на поверхности или в конкретной точке.",
     "explanation": [
-      "In обозначает нахождение внутри пространства или области: in a room, in London. On часто показывает контакт с поверхностью или этаж: on the table, on the second floor. At указывает на точку или место деятельности: at the station, at work, at the entrance."
+      "In обозначает нахождение внутри пространства или области: in a room, in London. On часто показывает контакт с поверхностью или этаж: on the table, on the second floor. At указывает на точку или место деятельности: at the station, at work, at the entrance.",
+      "At указывает на точку или место деятельности, in — внутри пространства, on — на поверхности. Контекст определяет выбор: at the station, in the station building."
     ],
     "forms": [
       {
@@ -2901,28 +3660,50 @@
           "on",
           "at"
         ],
-        "correct": 1,
-        "explanation": "Ключи находятся на поверхности стола."
+        "explanation": "Ключи находятся на поверхности стола.",
+        "correctIndex": 1
       },
       {
         "q": "She lives ___ Berlin.",
         "options": [
+          "in",
           "at",
-          "on",
-          "in"
+          "on"
         ],
-        "correct": 2,
-        "explanation": "С городами обычно используется in."
+        "explanation": "С городами обычно используется in.",
+        "correctIndex": 0
       },
       {
         "q": "I'll wait for you ___ the station.",
         "options": [
-          "at",
           "in",
-          "on"
+          "on",
+          "at"
         ],
-        "correct": 0,
-        "explanation": "Station как точка встречи — at the station."
+        "explanation": "Station как точка встречи — at the station.",
+        "correctIndex": 2
+      },
+      {
+        "q": "The keys are ___ the table.",
+        "options": [
+          "on",
+          "at",
+          "in"
+        ],
+        "correctIndex": 0,
+        "explanation": "On — на поверхности."
+      },
+      {
+        "kind": "listening",
+        "q": "Где ожидают клиента?",
+        "options": [
+          "В машине",
+          "На станции",
+          "Дома"
+        ],
+        "correctIndex": 1,
+        "explanation": "At the station.",
+        "audioText": "I'll meet you at the station."
       }
     ]
   },
@@ -2977,21 +3758,21 @@
       {
         "q": "Что произносят при spelling?",
         "options": [
+          "Только гласные",
           "Названия букв",
-          "Перевод слова",
-          "Только гласные"
+          "Перевод слова"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Spelling передаёт последовательность букв."
       },
       {
         "q": "Как называется буква E?",
         "options": [
-          "/eɪ/",
           "/iː/",
-          "/aɪ/"
+          "/aɪ/",
+          "/eɪ/"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "E имеет название /iː/."
       },
       {
@@ -3007,11 +3788,11 @@
       {
         "q": "Какое имя произнесено по буквам?",
         "options": [
+          "Eva",
           "Amy",
-          "Anna",
-          "Eva"
+          "Anna"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "A-M-Y соответствует Amy.",
         "kind": "listening",
         "audioText": "My name is Amy. A, M, Y."
@@ -3019,11 +3800,11 @@
       {
         "q": "Вы не расслышали фамилию. Что сказать?",
         "options": [
-          "Could you spell that, please?",
           "How old are you?",
-          "See you tomorrow."
+          "See you tomorrow.",
+          "Could you spell that, please?"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Spell that — произнести по буквам."
       }
     ],
@@ -3079,21 +3860,21 @@
       {
         "q": "Какое сочетание обычно даёт /ʃ/?",
         "options": [
+          "ph",
           "sh",
-          "th",
-          "ph"
+          "th"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "В shop sh передаёт /ʃ/."
       },
       {
         "q": "Где th звучит звонко /ð/?",
         "options": [
-          "think",
           "this",
-          "thin"
+          "thin",
+          "think"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "В this используется звонкий звук."
       },
       {
@@ -3109,11 +3890,11 @@
       {
         "q": "Какое слово услышали?",
         "options": [
+          "care",
           "chair",
-          "share",
-          "care"
+          "share"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Chair начинается с /tʃ/.",
         "kind": "listening",
         "audioText": "Please take a chair."
@@ -3121,11 +3902,11 @@
       {
         "q": "Какое утверждение верно?",
         "options": [
-          "Правила чтения не имеют исключений",
           "Произношение проверяют по словарю",
-          "Название буквы всегда равно звуку"
+          "Название буквы всегда равно звуку",
+          "Правила чтения не имеют исключений"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Орфография английского не полностью фонетическая."
       }
     ],
@@ -3189,21 +3970,21 @@
       {
         "q": "My name ___ Alex.",
         "options": [
+          "are",
           "am",
-          "is",
-          "are"
+          "is"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Name — существительное единственного числа."
       },
       {
         "q": "Как вежливо попросить повторить?",
         "options": [
-          "Could you repeat that, please?",
           "You repeat now.",
-          "Repeat you?"
+          "Repeat you?",
+          "Could you repeat that, please?"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Could you + глагол — вежливая просьба."
       },
       {
@@ -3221,11 +4002,11 @@
       {
         "q": "Как спросить имя?",
         "options": [
+          "How your name?",
           "What your name?",
-          "What's your name?",
-          "How your name?"
+          "What's your name?"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Нужен глагол is."
       }
     ],
@@ -3279,21 +4060,21 @@
       {
         "q": "While I ___, the phone rang.",
         "options": [
+          "am work",
           "was working",
-          "worked tomorrow",
-          "am work"
+          "worked tomorrow"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Фоновый процесс в прошлом — was working."
       },
       {
         "q": "Как обозначить последний этап?",
         "options": [
-          "finally",
           "yesterday",
-          "because"
+          "because",
+          "finally"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Finally завершает последовательность."
       },
       {
@@ -3309,11 +4090,11 @@
       {
         "q": "Что произошло во время ожидания?",
         "options": [
+          "Офис закрылся",
           "Начался дождь",
-          "Поезд ушёл",
-          "Офис закрылся"
+          "Поезд ушёл"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "It started to rain.",
         "kind": "listening",
         "audioText": "I was waiting for a taxi when it started to rain."
@@ -3321,11 +4102,11 @@
       {
         "q": "Выберите верную фразу.",
         "options": [
-          "While she was reading, I cooked.",
           "While she reading, I cooked.",
-          "While she is read, I cooked."
+          "While she is read, I cooked.",
+          "While she was reading, I cooked."
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "While + was reading описывает фон."
       }
     ],
@@ -3384,11 +4165,11 @@
       {
         "q": "You ___ smoke here. It is forbidden.",
         "options": [
-          "mustn't",
           "don't have to",
-          "might"
+          "might",
+          "mustn't"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Mustn't означает запрет."
       },
       {
@@ -3404,21 +4185,21 @@
       {
         "q": "You look tired. You ___ rest.",
         "options": [
+          "may not",
           "should",
-          "mustn't",
-          "may not"
+          "mustn't"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Should — совет."
       },
       {
         "q": "Что говорит сотрудник?",
         "options": [
-          "Встреча отменена",
           "Встреча обязательна",
-          "Посещение необязательно"
+          "Посещение необязательно",
+          "Встреча отменена"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "You don't have to attend.",
         "kind": "listening",
         "audioText": "You don't have to attend the meeting if you're busy."
@@ -3484,11 +4265,11 @@
       {
         "q": "I ___ the report yesterday.",
         "options": [
-          "sent",
           "have sent",
-          "send"
+          "send",
+          "sent"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Yesterday указывает на завершённое время."
       },
       {
@@ -3504,21 +4285,21 @@
       {
         "q": "Have you ever ___ abroad?",
         "options": [
+          "working",
           "work",
-          "worked",
-          "working"
+          "worked"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Нужна третья форма worked."
       },
       {
         "q": "Каков статус документа?",
         "options": [
-          "Его отправят завтра",
           "Его уже отправили",
-          "Его потеряли"
+          "Его потеряли",
+          "Его отправят завтра"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Have already sent означает готовый результат.",
         "kind": "listening",
         "audioText": "We've already sent the documents, but we haven't received confirmation yet."
@@ -3584,21 +4365,21 @@
       {
         "q": "We've been working ___ three hours.",
         "options": [
+          "during",
           "since",
-          "for",
-          "during"
+          "for"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "For + период."
       },
       {
         "q": "I've known her ___ 2019.",
         "options": [
-          "for",
           "since",
-          "at"
+          "at",
+          "for"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Since + начальная дата."
       },
       {
@@ -3614,11 +4395,11 @@
       {
         "q": "Сколько времени ждут?",
         "options": [
+          "С понедельника",
           "Два часа",
-          "Два дня",
-          "С понедельника"
+          "Два дня"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "For two hours означает два часа.",
         "kind": "listening",
         "audioText": "We've been waiting for two hours."
@@ -3626,11 +4407,11 @@
       {
         "q": "Выберите естественную фразу.",
         "options": [
-          "I've known him for years.",
           "I've been knowing him for years.",
-          "I know him since years."
+          "I know him since years.",
+          "I've known him for years."
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Know обычно не используется в Continuous."
       }
     ],
@@ -3689,21 +4470,21 @@
       {
         "q": "The order ___ shipped yesterday.",
         "options": [
+          "has",
           "was",
-          "is",
-          "has"
+          "is"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Past Simple passive: was + V3."
       },
       {
         "q": "The documents will ___ checked.",
         "options": [
-          "be",
           "been",
-          "being"
+          "being",
+          "be"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Will be + V3."
       },
       {
@@ -3719,11 +4500,11 @@
       {
         "q": "Когда проверят товар?",
         "options": [
+          "Вчера",
           "Сегодня",
-          "Завтра",
-          "Вчера"
+          "Завтра"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Tomorrow — завтра.",
         "kind": "listening",
         "audioText": "The goods will be inspected tomorrow."
@@ -3731,11 +4512,11 @@
       {
         "q": "The report has ___ approved.",
         "options": [
-          "be",
           "been",
-          "being"
+          "being",
+          "be"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Present Perfect passive: has been + V3."
       }
     ],
@@ -3799,21 +4580,21 @@
       {
         "q": "If I ___ you, I'd ask.",
         "options": [
+          "am tomorrow",
           "were",
-          "will be",
-          "am tomorrow"
+          "will be"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "If I were you — гипотетический совет."
       },
       {
         "q": "If water freezes, it ___ solid.",
         "options": [
-          "becomes",
           "will became",
-          "would becoming"
+          "would becoming",
+          "becomes"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Закономерность — Present Simple."
       },
       {
@@ -3831,11 +4612,11 @@
       {
         "q": "If I had enough money, I ___ travel.",
         "options": [
+          "have",
           "would",
-          "will",
-          "have"
+          "will"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Second conditional: would + глагол."
       }
     ],
@@ -3889,11 +4670,11 @@
       {
         "q": "The man ___ called is here.",
         "options": [
-          "who",
           "where",
-          "what"
+          "what",
+          "who"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Who относится к человеку."
       },
       {
@@ -3909,21 +4690,21 @@
       {
         "q": "Our office, ___ opened in May, is busy.",
         "options": [
+          "where",
           "that",
-          "which",
-          "where"
+          "which"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "После запятой используем which, не that."
       },
       {
         "q": "Кто ждёт?",
         "options": [
-          "Клиент, который звонил",
           "Новый сотрудник",
-          "Водитель"
+          "Водитель",
+          "Клиент, который звонил"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "The client who called.",
         "kind": "listening",
         "audioText": "The client who called yesterday is waiting for a reply."
@@ -3989,11 +4770,11 @@
       {
         "q": "I enjoy ___ English.",
         "options": [
-          "learning",
           "to learn",
-          "learn"
+          "learn",
+          "learning"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Enjoy + -ing."
       },
       {
@@ -4009,21 +4790,21 @@
       {
         "q": "I'm interested in ___.",
         "options": [
+          "to learn",
           "learn",
-          "learning",
-          "to learn"
+          "learning"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "После предлога in — -ing."
       },
       {
         "q": "Что просит собеседник?",
         "options": [
-          "Вспомнить прошлое",
           "Не забыть отправить файл",
-          "Перестать писать"
+          "Перестать писать",
+          "Вспомнить прошлое"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Remember to send — не забыть сделать.",
         "kind": "listening",
         "audioText": "Remember to send the file before lunch."
@@ -4089,21 +4870,21 @@
       {
         "q": "He ___ me that he was late.",
         "options": [
+          "spoke",
           "said",
-          "told",
-          "spoke"
+          "told"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Tell + человек."
       },
       {
         "q": "She asked where I ___.",
         "options": [
-          "live",
           "did lived",
-          "lived"
+          "lived",
+          "live"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "Косвенный вопрос с прошедшим контекстом."
       },
       {
@@ -4119,11 +4900,11 @@
       {
         "q": "Что попросила менеджер?",
         "options": [
+          "Заплатить заранее",
           "Подтвердить сроки",
-          "Отменить встречу",
-          "Заплатить заранее"
+          "Отменить встречу"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "She asked us to confirm the deadline.",
         "kind": "listening",
         "audioText": "The manager asked us to confirm the deadline."
@@ -4131,11 +4912,11 @@
       {
         "q": "Выберите верный косвенный вопрос.",
         "options": [
-          "He asked where was I.",
           "He asked where I was.",
-          "He asked where did I be."
+          "He asked where did I be.",
+          "He asked where was I."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Порядок слов утверждения."
       }
     ],
@@ -4189,11 +4970,11 @@
       {
         "q": "If we had left earlier, we ___ arrived on time.",
         "options": [
-          "would have",
           "will have",
-          "would"
+          "would",
+          "would have"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Third conditional — would have + V3."
       },
       {
@@ -4209,21 +4990,21 @@
       {
         "q": "We should have ___ sooner.",
         "options": [
+          "calling",
           "called",
-          "call",
-          "calling"
+          "call"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Should have + V3."
       },
       {
         "q": "Почему задержались?",
         "options": [
-          "Не проверили адрес",
           "Позвонили заранее",
-          "Уже приехали"
+          "Уже приехали",
+          "Не проверили адрес"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Условное предложение подразумевает, что адрес не проверили.",
         "kind": "listening",
         "audioText": "If we had checked the address, we would have avoided the delay."
@@ -4294,11 +5075,11 @@
       {
         "q": "By Monday, we ___ finished.",
         "options": [
-          "will have",
           "will be",
-          "had tomorrow"
+          "had tomorrow",
+          "will have"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Future Perfect."
       },
       {
@@ -4314,21 +5095,21 @@
       {
         "q": "At noon tomorrow, we will be ___.",
         "options": [
+          "meet",
           "meeting",
-          "met",
-          "meet"
+          "met"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Future Continuous."
       },
       {
         "q": "К какому сроку завершат?",
         "options": [
-          "К пятнице",
           "После пятницы",
-          "В субботу"
+          "В субботу",
+          "К пятнице"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "By Friday.",
         "kind": "listening",
         "audioText": "By Friday, we will have completed the review."
@@ -4399,21 +5180,21 @@
       {
         "q": "Выберите нейтральную просьбу.",
         "options": [
+          "You owe me a file.",
           "Send it now!",
-          "Could you please send the file?",
-          "You owe me a file."
+          "Could you please send the file?"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Could you please — вежливая просьба."
       },
       {
         "q": "I am writing ___ request an update.",
         "options": [
-          "for",
           "to",
-          "at"
+          "at",
+          "for"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "To + глагол обозначает цель."
       },
       {
@@ -4429,11 +5210,11 @@
       {
         "q": "Что запрашивают?",
         "options": [
+          "Новый пароль",
           "Подтверждение получения",
-          "Скидку",
-          "Новый пароль"
+          "Скидку"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Confirm receipt.",
         "kind": "listening",
         "audioText": "Could you please confirm receipt of the attached document?"
@@ -4441,11 +5222,11 @@
       {
         "q": "Как лучше закончить письмо?",
         "options": [
-          "Thanks for your help. Kind regards, Alex",
           "Do it. Bye.",
-          "Whatever."
+          "Whatever.",
+          "Thanks for your help. Kind regards, Alex"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Уместные благодарность и подпись."
       }
     ],
@@ -4514,21 +5295,21 @@
       {
         "q": "The evidence is incomplete. ___, we need more data.",
         "options": [
+          "Unless",
           "Therefore",
-          "Despite",
-          "Unless"
+          "Despite"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Therefore показывает следствие."
       },
       {
         "q": "Как выразить неопределённость?",
         "options": [
-          "Demand will certainly double.",
           "Demand may increase.",
-          "Demand is guaranteed."
+          "Demand is guaranteed.",
+          "Demand will certainly double."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "May обозначает возможность."
       },
       {
@@ -4546,11 +5327,11 @@
       {
         "q": "Выберите аргумент с причиной.",
         "options": [
+          "I don't care.",
           "I recommend B because it meets the deadline.",
-          "B is best, obviously.",
-          "I don't care."
+          "B is best, obviously."
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Конкретная причина улучшает аргумент."
       }
     ],
@@ -4604,11 +5385,11 @@
       {
         "q": "Как осторожно сформулировать вывод?",
         "options": [
-          "The data proves everything.",
           "The data suggests a possible improvement.",
-          "There is no uncertainty."
+          "There is no uncertainty.",
+          "The data proves everything."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Suggests a possible improvement отражает ограниченность данных."
       },
       {
@@ -4624,21 +5405,21 @@
       {
         "q": "___ the results are encouraging, more data is needed.",
         "options": [
+          "Unless",
           "While",
-          "Therefore",
-          "Unless"
+          "Therefore"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "While вводит уступку."
       },
       {
         "q": "Что известно о выводах?",
         "options": [
-          "Окончательны",
           "Предварительны",
-          "Опровергнуты"
+          "Опровергнуты",
+          "Окончательны"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Tentative означает предварительный.",
         "kind": "listening",
         "audioText": "These findings are tentative because the sample is small."
@@ -4714,21 +5495,21 @@
       {
         "q": "The author cautions ___ early conclusions.",
         "options": [
+          "at",
           "against",
-          "for",
-          "at"
+          "for"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Caution against + -ing/noun."
       },
       {
         "q": "A supports the plan, ___ B questions it.",
         "options": [
-          "whereas",
           "because of",
-          "despite of"
+          "despite of",
+          "whereas"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Whereas сопоставляет позиции."
       },
       {
@@ -4746,11 +5527,11 @@
       {
         "q": "Как передать чужое мнение?",
         "options": [
+          "I know the author is wrong.",
           "The author argues that costs may rise.",
-          "Costs will definitely rise.",
-          "I know the author is wrong."
+          "Costs will definitely rise."
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Reporting verb сохраняет принадлежность тезиса."
       }
     ],
@@ -4804,11 +5585,11 @@
       {
         "q": "Subject to approval означает:",
         "options": [
-          "гарантировано",
           "при условии одобрения",
-          "без одобрения"
+          "без одобрения",
+          "гарантировано"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Subject to вводит условие."
       },
       {
@@ -4824,21 +5605,21 @@
       {
         "q": "Chargeable weight в логистике:",
         "options": [
+          "номер договора",
           "расчётный вес",
-          "чистая прибыль",
-          "номер договора"
+          "чистая прибыль"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Термин относится к расчёту тарифа."
       },
       {
         "q": "Что может измениться?",
         "options": [
-          "Ставка",
           "Имя клиента",
-          "Дата рождения"
+          "Дата рождения",
+          "Ставка"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "The rate may change.",
         "kind": "listening",
         "audioText": "The rate may change if the dimensions are revised."
@@ -4904,11 +5685,11 @@
       {
         "q": "Only Alex approved the plan означает:",
         "options": [
-          "Алекс одобрил только план",
           "Только Алекс одобрил план",
-          "План не одобрили"
+          "План не одобрили",
+          "Алекс одобрил только план"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Only ограничивает Alex."
       },
       {
@@ -4924,21 +5705,21 @@
       {
         "q": "Что проверяют первым при редактировании?",
         "options": [
+          "Количество сложных слов",
           "Цвет шрифта",
-          "Смысл и факты",
-          "Количество сложных слов"
+          "Смысл и факты"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Смысловая проверка предшествует стилистической."
       },
       {
         "q": "Что было одобрено?",
         "options": [
-          "Только бюджет",
           "Всё",
-          "Только график"
+          "Только график",
+          "Только бюджет"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Only the budget.",
         "kind": "listening",
         "audioText": "The committee approved only the budget."
@@ -5014,21 +5795,21 @@
       {
         "q": "Что делать при неоднозначном условии?",
         "options": [
+          "Убрать условие",
           "Додумать смысл",
-          "Уточнить условие",
-          "Убрать условие"
+          "Уточнить условие"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Уточнение защищает смысл."
       },
       {
         "q": "Could you clarify ___ insurance is included?",
         "options": [
-          "whether",
           "because",
-          "despite"
+          "despite",
+          "whether"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Whether вводит косвенный вопрос."
       },
       {
@@ -5046,11 +5827,11 @@
       {
         "q": "Какая медиация полезна?",
         "options": [
+          "Добавить собственные обещания",
           "Упростить текст, сохранив ограничения",
-          "Удалить все условия",
-          "Добавить собственные обещания"
+          "Удалить все условия"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Адаптация не должна менять смысл."
       }
     ],
