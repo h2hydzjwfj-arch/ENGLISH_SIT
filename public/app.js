@@ -603,7 +603,7 @@
         if (!state.lesson || state.view !== 'lesson' || state.lessonIndex !== answeredIndex) return;
         if (answeredIndex + 1 >= practiceNow.length) finishLesson();
         else { state.lessonIndex++; state.lessonSelected = state.lessonAnswers[state.lessonIndex] == null ? null : state.lessonAnswers[state.lessonIndex]; state.lessonFeedback = null; renderLesson(); }
-      }, 650);
+      }, 420);
     } else if (action === 'lesson-check') {
       var lesson = state.lesson;
       var practice = lesson.detail && lesson.detail.practice ? lesson.detail.practice : (lesson.unit.exercises || []);
@@ -640,8 +640,8 @@
       assessmentState.selected = Number(button.getAttribute('data-index'));
       var currentQuestion = assessmentState.questions[assessmentState.index];
       assessmentState.answers[currentQuestion.id] = assessmentState.selected;
-      await post('/api/assessment/' + encodeURIComponent(assessmentState.attemptId) + '/save', { answers:assessmentState.answers }).catch(function(){});
-      if (assessmentState.index + 1 >= assessmentState.questions.length) { await submitAssessment(); return; }
+      var saveAnswers = post('/api/assessment/' + encodeURIComponent(assessmentState.attemptId) + '/save', { answers:assessmentState.answers }).catch(function(){});
+      if (assessmentState.index + 1 >= assessmentState.questions.length) { await saveAnswers; await submitAssessment(); return; }
       assessmentState.index++;
       var followingQuestion = assessmentState.questions[assessmentState.index];
       assessmentState.selected = assessmentState.answers[followingQuestion.id] == null ? null : Number(assessmentState.answers[followingQuestion.id]);
