@@ -427,8 +427,6 @@
         content += '<div class="notice ' + (state.readingFeedback.score >= 80 ? 'good' : '') + '">Результат: ' +
           state.readingFeedback.correct + ' из ' + state.readingFeedback.total + ' (' + state.readingFeedback.score + '%). Результат сохранён.</div>' +
           '<button class="secondary-button" data-action="reading-reset">Пройти ещё раз</button>';
-      } else if (readingQuestion && state.readingIndex > 0) {
-        content += '<div class="button-row"><button class="secondary-button" data-action="reading-prev">← Назад</button></div>';
       }
       content += '</section>';
     } else {
