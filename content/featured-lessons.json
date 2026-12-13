@@ -663,5 +663,2267 @@
         "explanation": "Now показывает действие в процессе: are + leaving."
       }
     ]
+  },
+  "a1-03": {
+    "title": "Personal pronouns — личные местоимения",
+    "goal": "Выбирать форму местоимения по роли в предложении.",
+    "explanation": [
+      "Subject pronouns (I, you, he, she, it, we, they) обычно стоят перед глаголом. Object pronouns (me, you, him, her, it, us, them) — после глагола или предлога. Притяжательные my/your/his/her/our/their ставятся перед существительным; mine/yours/hers/ours/theirs используются самостоятельно."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "subject + verb + object · my + noun · mine without a noun",
+        "examples": [
+          "She knows him. — Она знает его.",
+          "This is our office. The office is ours. — Это наш офис. Этот офис наш."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "She knows him.",
+        "ru": "Она знает его."
+      },
+      {
+        "en": "This is our office. The office is ours.",
+        "ru": "Это наш офис. Этот офис наш."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Her works here.",
+        "right": "She works here.",
+        "why": "Перед глаголом нужна форма подлежащего she."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "colleague",
+        "translation": "коллега",
+        "example": "He is my colleague."
+      },
+      {
+        "word": "ours",
+        "translation": "наш",
+        "example": "This office is ours."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Tom is my friend. ___ lives nearby.",
+        "options": [
+          "Him",
+          "He",
+          "His"
+        ],
+        "correct": 1,
+        "explanation": "He — форма подлежащего перед глаголом lives."
+      },
+      {
+        "q": "I called ___ yesterday.",
+        "options": [
+          "she",
+          "her",
+          "hers"
+        ],
+        "correct": 1,
+        "explanation": "После called нужна форма дополнения her."
+      },
+      {
+        "q": "This is ___ desk.",
+        "options": [
+          "mine",
+          "my",
+          "me"
+        ],
+        "correct": 1,
+        "explanation": "Перед существительным desk используется my."
+      }
+    ]
+  },
+  "a1-04": {
+    "title": "This / That / These / Those",
+    "goal": "Указывать на один или несколько предметов рядом и на расстоянии.",
+    "explanation": [
+      "This/these относятся к предметам рядом; that/those — к более удалённым. This/that используются с единственным числом, these/those — с множественным. После указательного слова не ставится артикль: this book, those boxes."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "this + singular · that + singular · these + plural · those + plural",
+        "examples": [
+          "This document is ready. — Этот документ готов.",
+          "Those buildings are old. — Те здания старые."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "This document is ready.",
+        "ru": "Этот документ готов."
+      },
+      {
+        "en": "Those buildings are old.",
+        "ru": "Те здания старые."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "These book is new.",
+        "right": "This book is new.",
+        "why": "Book — единственное число, поэтому this."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "near",
+        "translation": "рядом",
+        "example": "The station is near."
+      },
+      {
+        "word": "far away",
+        "translation": "далеко",
+        "example": "That house is far away."
+      }
+    ],
+    "practice": [
+      {
+        "q": "___ books are mine. (рядом, несколько)",
+        "options": [
+          "This",
+          "These",
+          "That"
+        ],
+        "correct": 1,
+        "explanation": "Books — множественное число; для близких предметов используется these."
+      },
+      {
+        "q": "Look at ___ car over there.",
+        "options": [
+          "that",
+          "these",
+          "this"
+        ],
+        "correct": 0,
+        "explanation": "Car — единственное число; over there указывает на расстояние."
+      },
+      {
+        "q": "___ is my colleague, Alex.",
+        "options": [
+          "Those",
+          "This",
+          "These"
+        ],
+        "correct": 1,
+        "explanation": "При представлении одного человека используется This is."
+      }
+    ]
+  },
+  "a1-05": {
+    "title": "A / An — неопределённый артикль",
+    "goal": "Использовать a/an перед исчисляемым существительным в единственном числе.",
+    "explanation": [
+      "A/an вводит один неконкретный предмет или предмет, упомянутый впервые. A ставится перед согласным звуком, an — перед гласным. Важен звук, а не буква: a university, an hour. Перед множественным числом и неисчисляемыми словами a/an не ставятся."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "a + consonant sound · an + vowel sound",
+        "examples": [
+          "She is an engineer. — Она инженер.",
+          "I need a new phone. — Мне нужен новый телефон."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "She is an engineer.",
+        "ru": "Она инженер."
+      },
+      {
+        "en": "I need a new phone.",
+        "ru": "Мне нужен новый телефон."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She is engineer.",
+        "right": "She is an engineer.",
+        "why": "Профессия в единственном числе обычно требует артикль."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "engineer",
+        "translation": "инженер",
+        "example": "My brother is an engineer."
+      },
+      {
+        "word": "hour",
+        "translation": "час",
+        "example": "It takes an hour."
+      }
+    ],
+    "practice": [
+      {
+        "q": "He bought ___ umbrella.",
+        "options": [
+          "a",
+          "an",
+          "the"
+        ],
+        "correct": 1,
+        "explanation": "Umbrella начинается с гласного звука."
+      },
+      {
+        "q": "My sister is ___ doctor.",
+        "options": [
+          "a",
+          "an",
+          "—"
+        ],
+        "correct": 0,
+        "explanation": "Doctor начинается с согласного звука."
+      },
+      {
+        "q": "Choose the correct phrase.",
+        "options": [
+          "an university",
+          "a university",
+          "a information"
+        ],
+        "correct": 1,
+        "explanation": "University начинается со звука /j/; information неисчисляемое."
+      }
+    ]
+  },
+  "a1-06": {
+    "title": "Plural nouns — множественное число",
+    "goal": "Образовывать множественное число регулярных и неправильных существительных.",
+    "explanation": [
+      "Обычно добавляется -s: book/books. После -s, -sh, -ch, -x часто добавляется -es: bus/buses. После согласной + y используется -ies: city/cities. Неправильные формы нужно запоминать: child/children, person/people, man/men."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "noun + -s · -es after s/sh/ch/x · consonant + y → -ies",
+        "examples": [
+          "Two companies sent offers. — Две компании прислали предложения.",
+          "There are three children in the room. — В комнате трое детей."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Two companies sent offers.",
+        "ru": "Две компании прислали предложения."
+      },
+      {
+        "en": "There are three children in the room.",
+        "ru": "В комнате трое детей."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "two childs",
+        "right": "two children",
+        "why": "Child имеет неправильную форму children."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "company",
+        "translation": "компания",
+        "example": "Two companies replied."
+      },
+      {
+        "word": "people",
+        "translation": "люди",
+        "example": "Many people work here."
+      }
+    ],
+    "practice": [
+      {
+        "q": "One city, two ___.",
+        "options": [
+          "citys",
+          "cities",
+          "cityes"
+        ],
+        "correct": 1,
+        "explanation": "Согласная + y меняется на -ies."
+      },
+      {
+        "q": "One bus, three ___.",
+        "options": [
+          "buses",
+          "buss",
+          "bus"
+        ],
+        "correct": 0,
+        "explanation": "После -s добавляется -es."
+      },
+      {
+        "q": "One child, two ___.",
+        "options": [
+          "childs",
+          "children",
+          "childes"
+        ],
+        "correct": 1,
+        "explanation": "Неправильная форма — children."
+      }
+    ]
+  },
+  "a1-07": {
+    "title": "Have got / Has got",
+    "goal": "Говорить о наличии, принадлежности и характеристиках.",
+    "explanation": [
+      "Have got используется с I/you/we/they, has got — с he/she/it. Вопрос строится переносом have/has перед подлежащим; отрицание — haven't got / hasn't got. Не используйте do/does вместе с have got."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "I/you/we/they have got · he/she/it has got · Have/Has + subject + got?",
+        "examples": [
+          "I've got a new laptop. — У меня новый ноутбук.",
+          "Has she got a passport? — У неё есть паспорт?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I've got a new laptop.",
+        "ru": "У меня новый ноутбук."
+      },
+      {
+        "en": "Has she got a passport?",
+        "ru": "У неё есть паспорт?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She have got a car.",
+        "right": "She has got a car.",
+        "why": "С she используется has."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "passport",
+        "translation": "паспорт",
+        "example": "Have you got your passport?"
+      },
+      {
+        "word": "enough",
+        "translation": "достаточно",
+        "example": "We haven't got enough time."
+      }
+    ],
+    "practice": [
+      {
+        "q": "My brother ___ got a car.",
+        "options": [
+          "have",
+          "has",
+          "is"
+        ],
+        "correct": 1,
+        "explanation": "My brother = he, поэтому has got."
+      },
+      {
+        "q": "___ you got any questions?",
+        "options": [
+          "Do",
+          "Have",
+          "Has"
+        ],
+        "correct": 1,
+        "explanation": "Вопрос начинается с Have."
+      },
+      {
+        "q": "They ___ got enough time.",
+        "options": [
+          "hasn't",
+          "haven't",
+          "isn't"
+        ],
+        "correct": 1,
+        "explanation": "С they используется haven't got."
+      }
+    ]
+  },
+  "a1-08": {
+    "title": "There is / There are",
+    "goal": "Сообщать, что предмет или несколько предметов находятся в определённом месте.",
+    "explanation": [
+      "There is используется с существительным в единственном числе и с неисчисляемым словом; there are — с множественным числом. В вопросе is/are ставится перед there. Для прошлого используются there was и there were."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "There is + singular/uncountable · There are + plural · Is/Are there ...?",
+        "examples": [
+          "There is a bank near the station. — Рядом со станцией есть банк.",
+          "There are three boxes on the floor. — На полу три коробки."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "There is a bank near the station.",
+        "ru": "Рядом со станцией есть банк."
+      },
+      {
+        "en": "There are three boxes on the floor.",
+        "ru": "На полу три коробки."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "There is two offices.",
+        "right": "There are two offices.",
+        "why": "Offices — множественное число."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "nearby",
+        "translation": "поблизости",
+        "example": "Is there a pharmacy nearby?"
+      },
+      {
+        "word": "box",
+        "translation": "коробка",
+        "example": "There are two boxes."
+      }
+    ],
+    "practice": [
+      {
+        "q": "There ___ a message for you.",
+        "options": [
+          "are",
+          "is",
+          "have"
+        ],
+        "correct": 1,
+        "explanation": "A message — единственное число."
+      },
+      {
+        "q": "There ___ many people outside.",
+        "options": [
+          "is",
+          "are",
+          "has"
+        ],
+        "correct": 1,
+        "explanation": "Many people — множественное число."
+      },
+      {
+        "q": "___ there a bus stop near here?",
+        "options": [
+          "Are",
+          "Do",
+          "Is"
+        ],
+        "correct": 2,
+        "explanation": "Bus stop — единственное число."
+      }
+    ]
+  },
+  "a1-09": {
+    "title": "Can / Can't",
+    "goal": "Выражать умение, возможность и разрешение.",
+    "explanation": [
+      "Can используется для способности, возможности и разрешения. После can ставится начальная форма глагола без to; форма одинакова для всех лиц. Отрицание — cannot/can't, вопрос начинается с Can."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "subject + can/can't + V1 · Can + subject + V1?",
+        "examples": [
+          "She can drive. — Она умеет водить.",
+          "Can I use your phone? — Можно воспользоваться твоим телефоном?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "She can drive.",
+        "ru": "Она умеет водить."
+      },
+      {
+        "en": "Can I use your phone?",
+        "ru": "Можно воспользоваться твоим телефоном?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She cans swim.",
+        "right": "She can swim.",
+        "why": "Can не получает окончания -s."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "permission",
+        "translation": "разрешение",
+        "example": "Can I ask a question?"
+      },
+      {
+        "word": "attend",
+        "translation": "присутствовать",
+        "example": "Can you attend the meeting?"
+      }
+    ],
+    "practice": [
+      {
+        "q": "My sister ___ speak English.",
+        "options": [
+          "cans",
+          "can",
+          "can to"
+        ],
+        "correct": 1,
+        "explanation": "После she используется can без окончания и без to."
+      },
+      {
+        "q": "___ I open the window?",
+        "options": [
+          "Do",
+          "Am",
+          "Can"
+        ],
+        "correct": 2,
+        "explanation": "Для разрешения используется Can I...?"
+      },
+      {
+        "q": "We ___ come today. We are busy.",
+        "options": [
+          "can't",
+          "don't can",
+          "can to"
+        ],
+        "correct": 0,
+        "explanation": "Отрицательная форма can — can't."
+      }
+    ]
+  },
+  "a1-10": {
+    "title": "Numbers — числа и количество",
+    "goal": "Читать числа, писать составные числительные и использовать числа в цене, возрасте и количестве.",
+    "explanation": [
+      "Различайте числа 13–19 и десятки: thirteen/thirty, fourteen/forty. Составные числа записываются через дефис: twenty-one. После точного числа hundred не получает -s: two hundred. Возраст выражается через to be: I am twenty-two."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "21–99: tens-hyphen-units · 100: one hundred · age: be + number + years old",
+        "examples": [
+          "The order costs forty-five pounds. — Заказ стоит сорок пять фунтов.",
+          "I am twenty-two years old. — Мне двадцать два года."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "The order costs forty-five pounds.",
+        "ru": "Заказ стоит сорок пять фунтов."
+      },
+      {
+        "en": "I am twenty-two years old.",
+        "ru": "Мне двадцать два года."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "fourty",
+        "right": "forty",
+        "why": "Forty пишется без u."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "forty",
+        "translation": "сорок",
+        "example": "forty-five pounds"
+      },
+      {
+        "word": "hundred",
+        "translation": "сто",
+        "example": "two hundred pages"
+      }
+    ],
+    "practice": [
+      {
+        "q": "How do you write 40?",
+        "options": [
+          "fourty",
+          "forty",
+          "fourteen"
+        ],
+        "correct": 1,
+        "explanation": "40 — forty; fourteen — 14."
+      },
+      {
+        "q": "What number is “sixty-three”?",
+        "options": [
+          "36",
+          "63",
+          "73"
+        ],
+        "correct": 1,
+        "explanation": "Sixty + three = 63."
+      },
+      {
+        "q": "Choose the correct phrase.",
+        "options": [
+          "two hundreds people",
+          "two hundred people",
+          "two hundred of people"
+        ],
+        "correct": 1,
+        "explanation": "После точного числа hundred не получает -s."
+      }
+    ]
+  },
+  "ling-04": {
+    "title": "Stative verbs — глаголы состояния",
+    "goal": "Отличать состояние от процесса и правильно выбирать Present Simple или Continuous.",
+    "explanation": [
+      "Глаголы состояния описывают знание, мнение, чувства, желания, владение или восприятие: know, believe, want, need, own, understand. Обычно они используются в Present Simple даже при значении настоящего момента. Некоторые глаголы меняют значение: think = считать, be thinking = обдумывать."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "state verb → Present Simple · action/process verb → Present Continuous",
+        "examples": [
+          "I know the answer. — Я знаю ответ.",
+          "I'm thinking about your offer. — Я обдумываю твоё предложение."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I know the answer.",
+        "ru": "Я знаю ответ."
+      },
+      {
+        "en": "I'm thinking about your offer.",
+        "ru": "Я обдумываю твоё предложение."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I am knowing him.",
+        "right": "I know him.",
+        "why": "Know описывает знание, а не процесс."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "believe",
+        "translation": "верить, считать",
+        "example": "I believe you."
+      },
+      {
+        "word": "own",
+        "translation": "владеть",
+        "example": "They own a house."
+      }
+    ],
+    "practice": [
+      {
+        "q": "I ___ what you mean.",
+        "options": [
+          "am understanding",
+          "understand",
+          "understanding"
+        ],
+        "correct": 1,
+        "explanation": "Understand обычно является глаголом состояния."
+      },
+      {
+        "q": "She ___ about changing jobs now.",
+        "options": [
+          "thinks",
+          "is thinking",
+          "think"
+        ],
+        "correct": 1,
+        "explanation": "Здесь think означает обдумывать, то есть процесс."
+      },
+      {
+        "q": "They ___ a large house.",
+        "options": [
+          "are owning",
+          "own",
+          "owns"
+        ],
+        "correct": 1,
+        "explanation": "Own в значении владения обычно Simple."
+      }
+    ]
+  },
+  "ling-05": {
+    "title": "Past Simple",
+    "goal": "Описывать завершённые действия в прошлом и строить утверждения, отрицания и вопросы.",
+    "explanation": [
+      "Past Simple используется для завершённых событий в прошлом: yesterday, last week, in 2022, two days ago. Правильные глаголы получают -ed; неправильные имеют отдельную вторую форму. В вопросах используется did + V1, в отрицаниях — didn't + V1."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "affirmative: V2/-ed · negative: didn't + V1 · question: Did + subject + V1?",
+        "examples": [
+          "I sent the documents yesterday. — Я отправил документы вчера.",
+          "Did she call you last night? — Она звонила тебе вчера вечером?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I sent the documents yesterday.",
+        "ru": "Я отправил документы вчера."
+      },
+      {
+        "en": "Did she call you last night?",
+        "ru": "Она звонила тебе вчера вечером?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Did you went there?",
+        "right": "Did you go there?",
+        "why": "После did используется начальная форма."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "yesterday",
+        "translation": "вчера",
+        "example": "I called yesterday."
+      },
+      {
+        "word": "ago",
+        "translation": "назад",
+        "example": "We met two years ago."
+      }
+    ],
+    "practice": [
+      {
+        "q": "We ___ the client yesterday.",
+        "options": [
+          "call",
+          "called",
+          "have called"
+        ],
+        "correct": 1,
+        "explanation": "Yesterday указывает на завершённое прошлое."
+      },
+      {
+        "q": "Did he ___ the email?",
+        "options": [
+          "sent",
+          "send",
+          "sends"
+        ],
+        "correct": 1,
+        "explanation": "После did ставится send."
+      },
+      {
+        "q": "They didn't ___ the order.",
+        "options": [
+          "received",
+          "receive",
+          "receives"
+        ],
+        "correct": 1,
+        "explanation": "После didn't нужна первая форма receive."
+      }
+    ]
+  },
+  "ling-06": {
+    "title": "Past Continuous",
+    "goal": "Описывать действие в процессе в конкретный момент прошлого и фоновое действие в истории.",
+    "explanation": [
+      "Past Continuous показывает процесс в прошлом: was/were + V-ing. С I/he/she/it используется was, с you/we/they — were. Часто Past Continuous описывает фон, а Past Simple — короткое событие: I was driving when you called."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "subject + was/were + V-ing · Was/Were + subject + V-ing?",
+        "examples": [
+          "I was cooking when the phone rang. — Я готовил, когда зазвонил телефон.",
+          "While she was studying, I was working. — Пока она училась, я работал."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I was cooking when the phone rang.",
+        "ru": "Я готовил, когда зазвонил телефон."
+      },
+      {
+        "en": "While she was studying, I was working.",
+        "ru": "Пока она училась, я работал."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "They was talking.",
+        "right": "They were talking.",
+        "why": "С they используется were."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "while",
+        "translation": "пока",
+        "example": "While I was reading, he called."
+      },
+      {
+        "word": "still",
+        "translation": "всё ещё",
+        "example": "They were still waiting."
+      }
+    ],
+    "practice": [
+      {
+        "q": "At nine yesterday, I ___ dinner.",
+        "options": [
+          "cooked",
+          "was cooking",
+          "am cooking"
+        ],
+        "correct": 1,
+        "explanation": "Действие было в процессе в конкретный момент прошлого."
+      },
+      {
+        "q": "They ___ talking when I arrived.",
+        "options": [
+          "was",
+          "were",
+          "are"
+        ],
+        "correct": 1,
+        "explanation": "С they используется were."
+      },
+      {
+        "q": "While he ___, the lights went out.",
+        "options": [
+          "was driving",
+          "drove",
+          "is driving"
+        ],
+        "correct": 0,
+        "explanation": "Длительный процесс — was driving."
+      }
+    ]
+  },
+  "ling-17": {
+    "title": "Have / Have got",
+    "goal": "Различать have для владения и have в выражениях о действиях.",
+    "explanation": [
+      "Have и have got могут выражать владение. Have без got также используется в устойчивых выражениях: have breakfast, have a shower, have a meeting. Вопросы и отрицания с такими действиями строятся через do/does/did."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "possession: have/has (got) · activity: have + noun, question with do/does/did",
+        "examples": [
+          "She has got two sisters. — У неё две сестры.",
+          "We have a meeting every Monday. — У нас встреча каждый понедельник."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "She has got two sisters.",
+        "ru": "У неё две сестры."
+      },
+      {
+        "en": "We have a meeting every Monday.",
+        "ru": "У нас встреча каждый понедельник."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Do you have got a car?",
+        "right": "Have you got a car? / Do you have a car?",
+        "why": "Выберите одну модель."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "have breakfast",
+        "translation": "завтракать",
+        "example": "I have breakfast at seven."
+      },
+      {
+        "word": "have a meeting",
+        "translation": "проводить встречу",
+        "example": "We have a meeting on Monday."
+      }
+    ],
+    "practice": [
+      {
+        "q": "My sister ___ got a new laptop.",
+        "options": [
+          "have",
+          "has",
+          "is"
+        ],
+        "correct": 1,
+        "explanation": "С she используется has got."
+      },
+      {
+        "q": "What time do you ___ lunch?",
+        "options": [
+          "have",
+          "has",
+          "having"
+        ],
+        "correct": 0,
+        "explanation": "После do используется have."
+      },
+      {
+        "q": "___ you have a good trip yesterday?",
+        "options": [
+          "Have",
+          "Did",
+          "Do"
+        ],
+        "correct": 1,
+        "explanation": "В Past Simple вопрос строится через did."
+      }
+    ]
+  },
+  "ling-20": {
+    "title": "Be going to — планы и прогнозы",
+    "goal": "Говорить о заранее принятых намерениях и прогнозах по видимым признакам.",
+    "explanation": [
+      "Be going to используется для плана, который существовал до момента речи, и для прогноза по очевидным признакам. Форма be меняется по подлежащему; после going to используется начальная форма глагола."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "am/is/are + going to + V1",
+        "examples": [
+          "I'm going to apply for the job. — Я собираюсь подать заявку на работу.",
+          "Look at the clouds. It's going to rain. — Посмотри на облака. Сейчас пойдёт дождь."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I'm going to apply for the job.",
+        "ru": "Я собираюсь подать заявку на работу."
+      },
+      {
+        "en": "Look at the clouds. It's going to rain.",
+        "ru": "Посмотри на облака. Сейчас пойдёт дождь."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I going to call you.",
+        "right": "I'm going to call you.",
+        "why": "Перед going to нужна форма to be."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "intend",
+        "translation": "намереваться",
+        "example": "I intend to finish the course."
+      },
+      {
+        "word": "apply",
+        "translation": "подавать заявку",
+        "example": "She is going to apply."
+      }
+    ],
+    "practice": [
+      {
+        "q": "They ___ going to move next month.",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "correct": 1,
+        "explanation": "С they используется are."
+      },
+      {
+        "q": "It ___ going to rain. Look at the sky.",
+        "options": [
+          "is",
+          "does",
+          "has"
+        ],
+        "correct": 0,
+        "explanation": "Прогноз по видимым признакам: is going to rain."
+      },
+      {
+        "q": "Are you going to ___ tonight?",
+        "options": [
+          "studies",
+          "studying",
+          "study"
+        ],
+        "correct": 2,
+        "explanation": "После going to нужен инфинитив без to."
+      }
+    ]
+  },
+  "ling-21": {
+    "title": "Will — решения, обещания и прогнозы",
+    "goal": "Использовать will для спонтанных решений, обещаний, предложений и прогнозов.",
+    "explanation": [
+      "Will часто употребляется, когда решение принимается сейчас. Также выражает обещание или готовность помочь и прогноз, основанный на мнении: I think it will be fine. После will используется V1; отрицание — won't."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "subject + will + V1 · won't + V1 · Will + subject + V1?",
+        "examples": [
+          "I'll send the file now. — Я сейчас отправлю файл.",
+          "I think you'll enjoy the course. — Думаю, тебе понравится курс."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I'll send the file now.",
+        "ru": "Я сейчас отправлю файл."
+      },
+      {
+        "en": "I think you'll enjoy the course.",
+        "ru": "Думаю, тебе понравится курс."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She wills come.",
+        "right": "She will come.",
+        "why": "После will не добавляется -s."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "promise",
+        "translation": "обещать",
+        "example": "I promise I'll call."
+      },
+      {
+        "word": "probably",
+        "translation": "вероятно",
+        "example": "It will probably snow."
+      }
+    ],
+    "practice": [
+      {
+        "q": "The phone is ringing. I ___ answer it.",
+        "options": [
+          "will",
+          "am will",
+          "will to"
+        ],
+        "correct": 0,
+        "explanation": "Решение принимается в момент речи."
+      },
+      {
+        "q": "She ___ be late. She left early.",
+        "options": [
+          "won't",
+          "doesn't will",
+          "isn't will"
+        ],
+        "correct": 0,
+        "explanation": "Отрицательная форма will — won't."
+      },
+      {
+        "q": "___ you help me with this box?",
+        "options": [
+          "Do",
+          "Will",
+          "Are"
+        ],
+        "correct": 1,
+        "explanation": "Вопрос о готовности помочь: Will you...?"
+      }
+    ]
+  },
+  "ling-22": {
+    "title": "Shall — предложения и совместные действия",
+    "goal": "Использовать shall в вопросах Shall I...? и Shall we...?",
+    "explanation": [
+      "В современном английском shall чаще всего используется в вопросах с I и we, когда мы предлагаем действие или спрашиваем, что сделать. После shall ставится глагол без to. Для обычного будущего чаще используется will."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "Shall I / Shall we + V1?",
+        "examples": [
+          "Shall we start the meeting? — Начнём встречу?",
+          "Shall I send you the address? — Отправить тебе адрес?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Shall we start the meeting?",
+        "ru": "Начнём встречу?"
+      },
+      {
+        "en": "Shall I send you the address?",
+        "ru": "Отправить тебе адрес?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Shall we to start?",
+        "right": "Shall we start?",
+        "why": "После shall ставится V1 без to."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "suggest",
+        "translation": "предлагать",
+        "example": "Shall we suggest another time?"
+      },
+      {
+        "word": "address",
+        "translation": "адрес",
+        "example": "Shall I send the address?"
+      }
+    ],
+    "practice": [
+      {
+        "q": "___ we begin?",
+        "options": [
+          "Shall",
+          "Are",
+          "Do"
+        ],
+        "correct": 0,
+        "explanation": "Shall we...? предлагает совместное действие."
+      },
+      {
+        "q": "Shall I ___ you with the bags?",
+        "options": [
+          "to help",
+          "help",
+          "helping"
+        ],
+        "correct": 1,
+        "explanation": "После shall используется начальная форма help."
+      },
+      {
+        "q": "Choose a natural offer.",
+        "options": [
+          "Shall I open the door?",
+          "Do I open the door?",
+          "Am I open the door?"
+        ],
+        "correct": 0,
+        "explanation": "Shall I...? — естественная формула предложения помощи."
+      }
+    ]
+  },
+  "ling-37": {
+    "title": "Can / Could / Would you...? — вежливые просьбы",
+    "goal": "Формулировать просьбы разной степени вежливости.",
+    "explanation": [
+      "Can you...? — нейтральная просьба; Could you...? звучит мягче и вежливее; Would you...? спрашивает о готовности. После модального глагола используется V1 без to. Конструкция Would you mind требует -ing."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "Can/Could/Would + subject + V1? · Would you mind + V-ing?",
+        "examples": [
+          "Could you send me the details? — Не могли бы вы отправить подробности?",
+          "Would you mind waiting a moment? — Вы не возражаете подождать минуту?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Could you send me the details?",
+        "ru": "Не могли бы вы отправить подробности?"
+      },
+      {
+        "en": "Would you mind waiting a moment?",
+        "ru": "Вы не возражаете подождать минуту?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Would you mind to wait?",
+        "right": "Would you mind waiting?",
+        "why": "После would you mind используется -ing."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "politely",
+        "translation": "вежливо",
+        "example": "Please ask politely."
+      },
+      {
+        "word": "a moment",
+        "translation": "минутка",
+        "example": "Could you wait a moment?"
+      }
+    ],
+    "practice": [
+      {
+        "q": "___ you send me the invoice, please?",
+        "options": [
+          "Could",
+          "Are",
+          "Do"
+        ],
+        "correct": 0,
+        "explanation": "Could you...? — вежливая просьба."
+      },
+      {
+        "q": "Would you mind ___ here?",
+        "options": [
+          "wait",
+          "to wait",
+          "waiting"
+        ],
+        "correct": 2,
+        "explanation": "После would you mind нужна форма -ing."
+      },
+      {
+        "q": "Choose the correct phrase.",
+        "options": [
+          "Can you to help?",
+          "Can you help?",
+          "Do you can help?"
+        ],
+        "correct": 1,
+        "explanation": "После can используется глагол без to."
+      }
+    ]
+  },
+  "ling-49": {
+    "title": "General questions — общие вопросы",
+    "goal": "Строить вопросы, на которые обычно отвечают yes или no.",
+    "explanation": [
+      "В английском вопросе вспомогательный или модальный глагол ставится перед подлежащим. С to be переносится am/is/are; с обычным глаголом в Present Simple нужен do/does, в Past Simple — did; с Perfect — have/has."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "Be + subject? · Do/Does/Did + subject + V1? · Can/Will + subject + V1?",
+        "examples": [
+          "Does your manager speak English? — Твой менеджер говорит по-английски?",
+          "Were you at the office yesterday? — Ты был вчера в офисе?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Does your manager speak English?",
+        "ru": "Твой менеджер говорит по-английски?"
+      },
+      {
+        "en": "Were you at the office yesterday?",
+        "ru": "Ты был вчера в офисе?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Does he works here?",
+        "right": "Does he work here?",
+        "why": "После does используется V1."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "manager",
+        "translation": "руководитель",
+        "example": "Does your manager work here?"
+      },
+      {
+        "word": "ready",
+        "translation": "готовый",
+        "example": "Are you ready?"
+      }
+    ],
+    "practice": [
+      {
+        "q": "___ your brother at home?",
+        "options": [
+          "Does",
+          "Is",
+          "Do"
+        ],
+        "correct": 1,
+        "explanation": "At home — местонахождение, используем to be."
+      },
+      {
+        "q": "___ they speak English?",
+        "options": [
+          "Are",
+          "Does",
+          "Do"
+        ],
+        "correct": 2,
+        "explanation": "Для смыслового глагола speak нужен do."
+      },
+      {
+        "q": "___ you see him yesterday?",
+        "options": [
+          "Did",
+          "Do",
+          "Were"
+        ],
+        "correct": 0,
+        "explanation": "Yesterday указывает на Past Simple, нужен did."
+      }
+    ]
+  },
+  "ling-50": {
+    "title": "Wh-questions — специальные вопросы",
+    "goal": "Задавать вопросы о месте, времени, причине, человеке и способе.",
+    "explanation": [
+      "Специальный вопрос начинается с who, what, where, when, why, which, whose или how. Далее используется порядок соответствующего времени: Where do you live? When did she arrive? Если who/what — подлежащее, вспомогательный глагол обычно не нужен: Who called?"
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "Wh-word + auxiliary + subject + V1? · Who/What + verb?",
+        "examples": [
+          "How long does the delivery take? — Сколько времени занимает доставка?",
+          "Who sent this email? — Кто отправил это письмо?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "How long does the delivery take?",
+        "ru": "Сколько времени занимает доставка?"
+      },
+      {
+        "en": "Who sent this email?",
+        "ru": "Кто отправил это письмо?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Where you live?",
+        "right": "Where do you live?",
+        "why": "С обычным глаголом в Present Simple нужен do."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "whose",
+        "translation": "чей",
+        "example": "Whose bag is this?"
+      },
+      {
+        "word": "how long",
+        "translation": "как долго",
+        "example": "How long does it take?"
+      }
+    ],
+    "practice": [
+      {
+        "q": "___ do you start work?",
+        "options": [
+          "When",
+          "Whose",
+          "Who"
+        ],
+        "correct": 0,
+        "explanation": "When задаёт вопрос о времени."
+      },
+      {
+        "q": "How often ___ she travel?",
+        "options": [
+          "is",
+          "does",
+          "do"
+        ],
+        "correct": 1,
+        "explanation": "С she используется does."
+      },
+      {
+        "q": "___ opened the door?",
+        "options": [
+          "Who did",
+          "Who",
+          "Who does"
+        ],
+        "correct": 1,
+        "explanation": "Who является подлежащим; вспомогательный глагол не нужен."
+      }
+    ]
+  },
+  "ling-51": {
+    "title": "Auxiliary verbs — вспомогательные глаголы",
+    "goal": "Понимать функции do, be и have в вопросах, отрицаниях и временах.",
+    "explanation": [
+      "Do/does/did помогают строить вопросы и отрицания с обычными глаголами в Simple. Be используется в Continuous и Passive, have/has — в Perfect. В кратком ответе повторяется вспомогательный глагол из вопроса."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "do/does/did + V1 · be + V-ing/V3 · have/has + V3",
+        "examples": [
+          "Are they waiting? — Они ждут?",
+          "Have you finished the report? — Ты закончил отчёт?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Are they waiting?",
+        "ru": "Они ждут?"
+      },
+      {
+        "en": "Have you finished the report?",
+        "ru": "Ты закончил отчёт?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Yes, I am. (на Do you work?)",
+        "right": "Yes, I do.",
+        "why": "В коротком ответе повторяется do из вопроса."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "auxiliary",
+        "translation": "вспомогательный",
+        "example": "Do is an auxiliary verb."
+      },
+      {
+        "word": "short answer",
+        "translation": "краткий ответ",
+        "example": "Yes, I do."
+      }
+    ],
+    "practice": [
+      {
+        "q": "___ you work here?",
+        "options": [
+          "Are",
+          "Do",
+          "Have"
+        ],
+        "correct": 1,
+        "explanation": "Present Simple с обычным глаголом использует do."
+      },
+      {
+        "q": "They ___ working now.",
+        "options": [
+          "do",
+          "are",
+          "have"
+        ],
+        "correct": 1,
+        "explanation": "Present Continuous требует be."
+      },
+      {
+        "q": "___ she finished the task?",
+        "options": [
+          "Has",
+          "Does",
+          "Is"
+        ],
+        "correct": 0,
+        "explanation": "Present Perfect использует have/has + V3."
+      }
+    ]
+  },
+  "ling-67": {
+    "title": "Countable and uncountable nouns",
+    "goal": "Различать исчисляемые и неисчисляемые существительные и правильно использовать слова количества.",
+    "explanation": [
+      "Исчисляемые предметы можно посчитать; с ними употребляются a/an, many, few, a few. Неисчисляемые слова обозначают вещество или абстрактное понятие: water, information, advice, furniture. С ними используются much, little, a little. A lot of подходит обоим типам."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "countable: many/a few · uncountable: much/a little · both: a lot of",
+        "examples": [
+          "We don't have much time. — У нас не так много времени.",
+          "Could you give me a piece of advice? — Не мог бы ты дать мне совет?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "We don't have much time.",
+        "ru": "У нас не так много времени."
+      },
+      {
+        "en": "Could you give me a piece of advice?",
+        "ru": "Не мог бы ты дать мне совет?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "many information",
+        "right": "much information",
+        "why": "Information — неисчисляемое существительное."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "advice",
+        "translation": "совет",
+        "example": "Thanks for your advice."
+      },
+      {
+        "word": "furniture",
+        "translation": "мебель",
+        "example": "We need some furniture."
+      }
+    ],
+    "practice": [
+      {
+        "q": "How ___ employees work here?",
+        "options": [
+          "much",
+          "many",
+          "little"
+        ],
+        "correct": 1,
+        "explanation": "Employees — исчисляемое множественное число."
+      },
+      {
+        "q": "We need more ___.",
+        "options": [
+          "informations",
+          "information",
+          "an information"
+        ],
+        "correct": 1,
+        "explanation": "Information неисчисляемое."
+      },
+      {
+        "q": "There isn't ___ milk left.",
+        "options": [
+          "many",
+          "much",
+          "few"
+        ],
+        "correct": 1,
+        "explanation": "Milk — неисчисляемое."
+      }
+    ]
+  },
+  "ling-69": {
+    "title": "A / An / The — основные случаи",
+    "goal": "Выбирать артикль по смыслу: первое упоминание, конкретный предмет или обобщение.",
+    "explanation": [
+      "A/an вводит один неконкретный предмет или предмет, упомянутый впервые. The используется, когда предмет уже известен или конкретен. Нулевой артикль часто используется при обобщении с множественным числом и неисчисляемыми словами: Dogs are friendly; Water is important."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "a/an = first or non-specific · the = specific/known · zero = general meaning",
+        "examples": [
+          "I bought a book. The book is interesting. — Я купил книгу. Эта книга интересная.",
+          "Water is important for life. — Вода важна для жизни."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I bought a book. The book is interesting.",
+        "ru": "Я купил книгу. Эта книга интересная."
+      },
+      {
+        "en": "Water is important for life.",
+        "ru": "Вода важна для жизни."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I bought book yesterday.",
+        "right": "I bought a book yesterday.",
+        "why": "Перед исчисляемым существительным в единственном числе нужен определитель."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "specific",
+        "translation": "конкретный",
+        "example": "I need a specific document."
+      },
+      {
+        "word": "in general",
+        "translation": "вообще",
+        "example": "In general, cars are useful."
+      }
+    ],
+    "practice": [
+      {
+        "q": "I saw ___ cat. ___ cat was black.",
+        "options": [
+          "a / The",
+          "the / A",
+          "— / The"
+        ],
+        "correct": 0,
+        "explanation": "Первое упоминание — a, повторное — the."
+      },
+      {
+        "q": "___ water is essential for life.",
+        "options": [
+          "A",
+          "The",
+          "—"
+        ],
+        "correct": 2,
+        "explanation": "Water в общем значении — нулевой артикль."
+      },
+      {
+        "q": "Please close ___ door.",
+        "options": [
+          "a",
+          "the",
+          "—"
+        ],
+        "correct": 1,
+        "explanation": "В ситуации обычно имеется в виду конкретная дверь."
+      }
+    ]
+  },
+  "ling-81": {
+    "title": "There is vs It is",
+    "goal": "Различать сообщение о наличии предмета и описание уже известного объекта или ситуации.",
+    "explanation": [
+      "There is/are сообщает о наличии объекта: There is a bank near here. It is относится к известному объекту или используется для погоды, времени и оценок: It is cold; It is five o'clock; The office is new. It is large."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "There is/are + noun = existence · It is + adjective/noun/time = description",
+        "examples": [
+          "There is a café downstairs. It is open until ten. — Внизу есть кафе. Оно открыто до десяти.",
+          "It is important to check the details. — Важно проверить детали."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "There is a café downstairs. It is open until ten.",
+        "ru": "Внизу есть кафе. Оно открыто до десяти."
+      },
+      {
+        "en": "It is important to check the details.",
+        "ru": "Важно проверить детали."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "There is cold today.",
+        "right": "It is cold today.",
+        "why": "Для погоды используется безличное it."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "downstairs",
+        "translation": "внизу",
+        "example": "There is a café downstairs."
+      },
+      {
+        "word": "important",
+        "translation": "важный",
+        "example": "It is important to practise."
+      }
+    ],
+    "practice": [
+      {
+        "q": "___ a supermarket near my office.",
+        "options": [
+          "It is",
+          "There is",
+          "There are"
+        ],
+        "correct": 1,
+        "explanation": "Сообщаем о наличии одного супермаркета."
+      },
+      {
+        "q": "___ is very cold today.",
+        "options": [
+          "There",
+          "It",
+          "They"
+        ],
+        "correct": 1,
+        "explanation": "Для описания погоды используется it."
+      },
+      {
+        "q": "There is a new app. ___ is easy to use.",
+        "options": [
+          "There",
+          "It",
+          "They"
+        ],
+        "correct": 1,
+        "explanation": "It заменяет уже упомянутое приложение."
+      }
+    ]
+  },
+  "ling-82": {
+    "title": "Some / Any",
+    "goal": "Выбирать some и any в утверждениях, вопросах и отрицаниях.",
+    "explanation": [
+      "Some обычно используется в утверждениях с множественным числом и неисчисляемыми словами. Any часто используется в отрицаниях и обычных вопросах. Some сохраняется в предложениях и просьбах: Would you like some tea?"
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "affirmative: some · negative/general question: any · offers/requests: some",
+        "examples": [
+          "I bought some apples. — Я купил яблоки.",
+          "Would you like some tea? — Хотите чаю?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I bought some apples.",
+        "ru": "Я купил яблоки."
+      },
+      {
+        "en": "Would you like some tea?",
+        "ru": "Хотите чаю?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I don't have some money.",
+        "right": "I don't have any money.",
+        "why": "В отрицании обычно используется any."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "ticket",
+        "translation": "билет",
+        "example": "Do you have any tickets?"
+      },
+      {
+        "word": "left",
+        "translation": "оставшийся",
+        "example": "There are some tickets left."
+      }
+    ],
+    "practice": [
+      {
+        "q": "There are ___ emails for you.",
+        "options": [
+          "some",
+          "any",
+          "much"
+        ],
+        "correct": 0,
+        "explanation": "В утвердительном предложении обычно some."
+      },
+      {
+        "q": "I don't have ___ cash.",
+        "options": [
+          "some",
+          "any",
+          "many"
+        ],
+        "correct": 1,
+        "explanation": "В отрицании используется any."
+      },
+      {
+        "q": "Would you like ___ coffee?",
+        "options": [
+          "any",
+          "some",
+          "many"
+        ],
+        "correct": 1,
+        "explanation": "В предложении/угощении обычно some."
+      }
+    ]
+  },
+  "ling-98": {
+    "title": "Good vs Well",
+    "goal": "Различать прилагательное good и наречие well.",
+    "explanation": [
+      "Good — прилагательное и описывает предмет или человека: a good idea, The result is good. Well чаще наречие и описывает, как выполняется действие: speak well, work well. В выражении feel well оно описывает самочувствие."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "good + noun/be · verb + well · feel well",
+        "examples": [
+          "You did a good job. — Ты хорошо справился с работой.",
+          "He speaks English well. — Он хорошо говорит по-английски."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "You did a good job.",
+        "ru": "Ты хорошо справился с работой."
+      },
+      {
+        "en": "He speaks English well.",
+        "ru": "Он хорошо говорит по-английски."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She speaks English good.",
+        "right": "She speaks English well.",
+        "why": "Well описывает действие speaks."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "well",
+        "translation": "хорошо; здоровый",
+        "example": "The team works well."
+      },
+      {
+        "word": "good at",
+        "translation": "хорош в чём-либо",
+        "example": "She's good at maths."
+      }
+    ],
+    "practice": [
+      {
+        "q": "She speaks English very ___.",
+        "options": [
+          "good",
+          "well",
+          "betterly"
+        ],
+        "correct": 1,
+        "explanation": "Well — наречие, описывающее действие."
+      },
+      {
+        "q": "That's a ___ idea.",
+        "options": [
+          "well",
+          "good",
+          "bestly"
+        ],
+        "correct": 1,
+        "explanation": "Перед существительным используется good."
+      },
+      {
+        "q": "I don't feel ___ today.",
+        "options": [
+          "well",
+          "goodly",
+          "goodly"
+        ],
+        "correct": 0,
+        "explanation": "Well употребляется для описания самочувствия."
+      }
+    ]
+  },
+  "ling-102": {
+    "title": "Comparatives — сравнительная степень",
+    "goal": "Сравнивать два объекта с помощью -er, more, less и as...as.",
+    "explanation": [
+      "Короткие прилагательные часто получают -er: fast/faster. Длинные используют more: more convenient. После сравнительной формы обычно используется than. Для равенства — as + adjective + as; для меньшей степени — less + adjective + than. Неправильные формы: good/better, bad/worse."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "short adjective + -er + than · more/less + adjective + than · as ... as",
+        "examples": [
+          "This route is shorter than the old one. — Этот маршрут короче прежнего.",
+          "This system is more convenient. — Эта система удобнее."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "This route is shorter than the old one.",
+        "ru": "Этот маршрут короче прежнего."
+      },
+      {
+        "en": "This system is more convenient.",
+        "ru": "Эта система удобнее."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "more cheaper",
+        "right": "cheaper",
+        "why": "Не используйте more вместе с окончанием -er."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "convenient",
+        "translation": "удобный",
+        "example": "This option is more convenient."
+      },
+      {
+        "word": "than",
+        "translation": "чем",
+        "example": "It's cheaper than that one."
+      }
+    ],
+    "practice": [
+      {
+        "q": "This task is ___ than the previous one.",
+        "options": [
+          "easy",
+          "easier",
+          "more easy"
+        ],
+        "correct": 1,
+        "explanation": "Easy меняет y на i и получает -er."
+      },
+      {
+        "q": "The train is ___ than the bus.",
+        "options": [
+          "faster",
+          "more fast",
+          "fastest"
+        ],
+        "correct": 0,
+        "explanation": "Fast — короткое прилагательное."
+      },
+      {
+        "q": "This phone is as expensive ___ that one.",
+        "options": [
+          "than",
+          "like",
+          "as"
+        ],
+        "correct": 2,
+        "explanation": "Конструкция равенства — as ... as."
+      }
+    ]
+  },
+  "ling-105": {
+    "title": "Superlatives — превосходная степень",
+    "goal": "Выделять один предмет как самый обладающий качеством в группе.",
+    "explanation": [
+      "Короткие прилагательные получают -est: the fastest. Длинные используют the most + adjective. Неправильные формы: good/the best, bad/the worst. Для указания группы часто используется in или of."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "the + adjective-est · the most + adjective · good → the best",
+        "examples": [
+          "This is the most important part of the report. — Это самая важная часть отчёта.",
+          "She is the youngest person in the team. — Она самый молодой человек в команде."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "This is the most important part of the report.",
+        "ru": "Это самая важная часть отчёта."
+      },
+      {
+        "en": "She is the youngest person in the team.",
+        "ru": "Она самый молодой человек в команде."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "the most fastest",
+        "right": "the fastest",
+        "why": "Нельзя одновременно использовать most и -est."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "among",
+        "translation": "среди",
+        "example": "It's the most popular among students."
+      },
+      {
+        "word": "youngest",
+        "translation": "самый молодой",
+        "example": "He is the youngest in the group."
+      }
+    ],
+    "practice": [
+      {
+        "q": "This is ___ building in the city.",
+        "options": [
+          "taller",
+          "the tallest",
+          "the most tall"
+        ],
+        "correct": 1,
+        "explanation": "Tall образует превосходную степень с -est."
+      },
+      {
+        "q": "It was ___ interesting film I've seen.",
+        "options": [
+          "the most",
+          "most",
+          "the more"
+        ],
+        "correct": 0,
+        "explanation": "С длинным прилагательным используется the most."
+      },
+      {
+        "q": "Good → ___.",
+        "options": [
+          "the goodest",
+          "the best",
+          "the better"
+        ],
+        "correct": 1,
+        "explanation": "Правильная форма — the best."
+      }
+    ]
+  },
+  "ling-106": {
+    "title": "Word order — порядок слов",
+    "goal": "Ставить подлежащее, глагол, дополнение и обстоятельства в естественном порядке.",
+    "explanation": [
+      "Базовый порядок английского утверждения — Subject + Verb + Object. Обстоятельства места и времени часто стоят после дополнения. Наречия частотности usually/often/never обычно стоят перед смысловым глаголом, но после to be."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "Subject + Verb + Object + Place + Time · frequency adverb before main verb, after be",
+        "examples": [
+          "Our team checks the documents every morning. — Наша команда проверяет документы каждое утро.",
+          "She is usually available after lunch. — Обычно она доступна после обеда."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Our team checks the documents every morning.",
+        "ru": "Наша команда проверяет документы каждое утро."
+      },
+      {
+        "en": "She is usually available after lunch.",
+        "ru": "Обычно она доступна после обеда."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I every day study English.",
+        "right": "I study English every day.",
+        "why": "Нейтральный порядок: подлежащее, глагол, дополнение, время."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "usually",
+        "translation": "обычно",
+        "example": "We usually meet on Mondays."
+      },
+      {
+        "word": "available",
+        "translation": "доступный",
+        "example": "The manager is available."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Choose the natural word order.",
+        "options": [
+          "The manager finished the report yesterday.",
+          "Finished the manager yesterday the report.",
+          "The report yesterday finished manager."
+        ],
+        "correct": 0,
+        "explanation": "Базовый порядок: подлежащее + глагол + дополнение + время."
+      },
+      {
+        "q": "I ___ drink coffee in the evening.",
+        "options": [
+          "usually",
+          "am usually",
+          "usually am"
+        ],
+        "correct": 0,
+        "explanation": "Usually стоит перед смысловым глаголом."
+      },
+      {
+        "q": "She is ___ late.",
+        "options": [
+          "never",
+          "late never",
+          "never is"
+        ],
+        "correct": 0,
+        "explanation": "С to be наречие обычно стоит после is."
+      }
+    ]
+  },
+  "ling-118": {
+    "title": "At / On / In — предлоги времени",
+    "goal": "Выбирать предлог для точного времени, дней, дат, месяцев и лет.",
+    "explanation": [
+      "At используется с точным временем и выражениями at noon/at night. On — с днями недели и датами. In — с месяцами, годами, сезонами и частями суток. Перед this, next, last и every в типичных выражениях предлог не нужен."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "at + time · on + day/date · in + month/year/season/part of day",
+        "examples": [
+          "The meeting starts at 10 a.m. on Monday. — Встреча начинается в 10 утра в понедельник.",
+          "I was born in August. — Я родился в августе."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "The meeting starts at 10 a.m. on Monday.",
+        "ru": "Встреча начинается в 10 утра в понедельник."
+      },
+      {
+        "en": "I was born in August.",
+        "ru": "Я родился в августе."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "in Monday",
+        "right": "on Monday",
+        "why": "С днями недели используется on."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "noon",
+        "translation": "полдень",
+        "example": "The meeting is at noon."
+      },
+      {
+        "word": "midnight",
+        "translation": "полночь",
+        "example": "The train arrives at midnight."
+      }
+    ],
+    "practice": [
+      {
+        "q": "The lesson starts ___ 9 o'clock.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "correct": 2,
+        "explanation": "Точное время — at."
+      },
+      {
+        "q": "My birthday is ___ August.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "correct": 0,
+        "explanation": "С месяцами используется in."
+      },
+      {
+        "q": "We have a meeting ___ Thursday.",
+        "options": [
+          "at",
+          "on",
+          "in"
+        ],
+        "correct": 1,
+        "explanation": "С днями недели используется on."
+      }
+    ]
+  },
+  "ling-119": {
+    "title": "In / At / On — предлоги места",
+    "goal": "Описывать расположение внутри пространства, на поверхности или в конкретной точке.",
+    "explanation": [
+      "In обозначает нахождение внутри пространства или области: in a room, in London. On часто показывает контакт с поверхностью или этаж: on the table, on the second floor. At указывает на точку или место деятельности: at the station, at work, at the entrance."
+    ],
+    "forms": [
+      {
+        "name": "Основная модель",
+        "pattern": "in = inside/area · on = surface/floor · at = point/place of activity",
+        "examples": [
+          "The documents are in the folder. — Документы находятся в папке.",
+          "I'll meet you at the entrance. — Я встречу тебя у входа."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "The documents are in the folder.",
+        "ru": "Документы находятся в папке."
+      },
+      {
+        "en": "I'll meet you at the entrance.",
+        "ru": "Я встречу тебя у входа."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The picture is in the wall.",
+        "right": "The picture is on the wall.",
+        "why": "Картина находится на поверхности стены."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "entrance",
+        "translation": "вход",
+        "example": "Wait at the entrance."
+      },
+      {
+        "word": "floor",
+        "translation": "этаж",
+        "example": "The office is on the third floor."
+      }
+    ],
+    "practice": [
+      {
+        "q": "The keys are ___ the table.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "correct": 1,
+        "explanation": "Ключи находятся на поверхности стола."
+      },
+      {
+        "q": "She lives ___ Berlin.",
+        "options": [
+          "at",
+          "on",
+          "in"
+        ],
+        "correct": 2,
+        "explanation": "С городами обычно используется in."
+      },
+      {
+        "q": "I'll wait for you ___ the station.",
+        "options": [
+          "at",
+          "in",
+          "on"
+        ],
+        "correct": 0,
+        "explanation": "Station как точка встречи — at the station."
+      }
+    ]
   }
 }
