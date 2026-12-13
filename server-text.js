@@ -1018,7 +1018,7 @@ const IOMA_ALLOWED_BUTTONS = {
   'btn-settings': 'Настройки'
 };
 
-const aiLimit=rateLimit({windowMs:60000,limit:12,keyGenerator:req=>req.userId,standardHeaders:'draft-8',legacyHeaders:false});
+const aiLimit=rateLimit({windowMs:60000,limit:12,keyGenerator:req=>req.userId,standardHeaders:'draft-8',legacyHeaders:false,handler:(req,res)=>res.status(429).json({ok:false,error:'assistant_rate_limit'})});
 function sameOrigin(req,res,next){
   const origin=req.get('origin');
   if(origin && origin!==getBaseUrl(req))return res.status(403).json({error:'origin_denied'});
@@ -1026,23 +1026,36 @@ function sameOrigin(req,res,next){
 }
 function azureConfig(){
   const key=process.env.AZURE_SPEECH_KEY,region=process.env.AZURE_SPEECH_REGION||'';
-  return process.env.ENABLE_AZURE_SPEECH==='true' && key && /^[a-z0-9]+$/.test(region)?{key,region}:null;
+  return process.env.ENABLE_AZURE_SPEECH!=='false' && key && /^[a-z0-9]+$/.test(region)?{key,region}:null;
 }
 function xmlEscape(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));}
 app.use(['/api/voice','/api/chat','/api/assistant/chat'],(req,res,next)=>{const start=Date.now();res.on('finish',()=>console.info('[ioma-api]',req.method,req.originalUrl.split('?')[0],res.statusCode,Date.now()-start+'ms'));next();});
-app.post('/api/voice/tts',requireSession,aiLimit,sameOrigin,async(req,res)=>{
+function openaiEnabled(){return process.env.ENABLE_OPENAI==='true'&&Boolean(process.env.OPENAI_API_KEY);}
+async function voiceResponse(req,res){
   const text=String(req.body?.text||'').trim();
-  if(!text||text.length>1200)return res.status(400).json({error:'invalid_text'});
+  if(!text||text.length>1200)return res.status(400).json({ok:false,error:'invalid_text'});
+  const lang=req.body?.lang==='en-US'?'en-US':'ru-RU';
   const cfg=azureConfig();
-  if(!cfg){console.warn('[azure-tts] disabled or missing key/region');return res.status(503).json({error:'azure_disabled'});}
-  const lang=req.body.lang==='en-US'?'en-US':'ru-RU';
-  const voice=lang==='en-US'?'en-US-GuyNeural':'ru-RU-DmitryNeural';
-  try{
-    const upstream=await fetch('https://'+cfg.region+'.tts.speech.microsoft.com/cognitiveservices/v1',{method:'POST',headers:{'Ocp-Apim-Subscription-Key':cfg.key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3'},body:'<speak version="1.0" xml:lang="'+lang+'"><voice name="'+voice+'">'+xmlEscape(text)+'</voice></speak>',signal:AbortSignal.timeout(15000)});
-    if(!upstream.ok){console.warn('[azure-tts]',upstream.status);return res.status(502).json({error:'tts_unavailable',upstreamStatus:upstream.status});}
-    res.type('audio/mpeg').send(Buffer.from(await upstream.arrayBuffer()));
-  }catch(e){console.warn('[azure-tts]',e.name,e.cause?.code||'request_failed');res.status(502).json({error:'tts_unavailable'});}
-});
+  const providers=[];
+  if(cfg)providers.push(['azure',async()=>fetch('https://'+cfg.region+'.tts.speech.microsoft.com/cognitiveservices/v1',{
+    method:'POST',headers:{'Ocp-Apim-Subscription-Key':cfg.key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3'},
+    body:'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="'+lang+'"><voice name="'+(lang==='en-US'?'en-US-GuyNeural':'ru-RU-DmitryNeural')+'">'+xmlEscape(text)+'</voice></speak>',signal:AbortSignal.timeout(15000)})]);
+  if(lang==='en-US'&&text.length<=500)providers.push(['kokoro',async()=>fetch('https://english-study-kokoro.onrender.com/v1/audio/speech',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:text,voice:'am_michael'}),signal:AbortSignal.timeout(45000)})]);
+  if(openaiEnabled())providers.push(['openai',async()=>fetch('https://api.openai.com/v1/audio/speech',{method:'POST',headers:{Authorization:'Bearer '+process.env.OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:process.env.OPENAI_TTS_MODEL||'gpt-4o-mini-tts',voice:'onyx',input:text,response_format:'mp3',instructions:lang==='ru-RU'?'Speak naturally in Russian, calmly and clearly, like a professional teacher. Pronounce English examples accurately.':'Speak in natural American English, clearly and at a comfortable learning pace.'}),signal:AbortSignal.timeout(25000)})]);
+  for(const [name,request] of providers){
+    try{
+      const upstream=await request();
+      if(!upstream.ok){console.warn('[ioma-tts]',name,upstream.status);continue;}
+      const data=Buffer.from(await upstream.arrayBuffer());
+      if(data.length<44||data.length>12*1024*1024){console.warn('[ioma-tts]',name,'invalid_audio_size');continue;}
+      console.info('[ioma-tts]',name,lang,'success');
+      return res.set('X-Voice-Provider',name).set('Cache-Control','no-store').type(name==='kokoro'?'audio/wav':'audio/mpeg').send(data);
+    }catch(e){console.warn('[ioma-tts]',name,e.name,e.cause?.code||'request_failed');}
+  }
+  return res.status(503).json({ok:false,error:'neural_voice_unavailable'});
+}
+const voiceLimit=rateLimit({windowMs:60000,limit:20,keyGenerator:req=>req.userId,standardHeaders:'draft-8',legacyHeaders:false,handler:(req,res)=>res.status(429).json({ok:false,error:'voice_rate_limit'})});
+app.post(['/api/voice/tts','/api/assistant/speech'],requireSession,voiceLimit,sameOrigin,voiceResponse);
 app.post('/api/voice/stt',requireSession,aiLimit,sameOrigin,express.raw({type:'audio/wav',limit:'2mb'}),async(req,res)=>{
   const cfg=azureConfig();if(!cfg){console.warn('[azure-stt] disabled or missing key/region');return res.status(503).json({error:'azure_disabled'});}
   const audio=req.body;
@@ -1054,16 +1067,7 @@ app.post('/api/voice/stt',requireSession,aiLimit,sameOrigin,express.raw({type:'a
     const data=await upstream.json();res.json({ok:true,text:data.RecognitionStatus==='Success'?String(data.DisplayText||'').slice(0,1000):''});
   }catch(e){console.warn('[azure-stt]',e.name,e.cause?.code||'request_failed');res.status(502).json({error:'stt_unavailable'});}
 });
-app.get('/api/voice/config',requireSession,(req,res)=>{res.set('Cache-Control','no-store').json({azure:!!azureConfig()});});
-app.post('/api/assistant/speech', requireSession, aiLimit, sameOrigin, async function(req,res) {
-  const text=String(req.body.text||'').trim();
-  if(!text || text.length>500 || /[А-Яа-яЁё]/.test(text)) return res.status(400).json({error:'unsupported_text'});
-  try {
-    const upstream=await fetch('https://english-study-kokoro.onrender.com/v1/audio/speech',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:text,voice:'am_michael'}),signal:AbortSignal.timeout(90000)});
-    if(!upstream.ok) return res.status(503).json({error:'speech_unavailable'});
-    res.set('Content-Type','audio/wav');res.set('Cache-Control','no-store');res.send(Buffer.from(await upstream.arrayBuffer()));
-  } catch(e){res.status(503).json({error:'speech_unavailable'});}
-});
+app.get('/api/voice/config',requireSession,(req,res)=>{res.set('Cache-Control','no-store').json({azure:!!azureConfig(),kokoro:true,openai:openaiEnabled(),ai:openaiEnabled()||process.env.ENABLE_GROQ==='true'||process.env.ENABLE_GEMINI==='true'});});
 app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigin, async function (req, res) {
   try {
 
@@ -1148,7 +1152,7 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
       ['Groq', process.env.ENABLE_GROQ === 'true' ? process.env.GROQ_API_KEY : '', 'https://api.groq.com/openai/v1/chat/completions', process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'],
       ['Gemini', process.env.ENABLE_GEMINI === 'true' ? process.env.GEMINI_API_KEY : '', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite']
     ];
-    let answer = null;
+    let answer = null, provider='local';
     for (const [name,key,url,model] of providers) {
       if (!key) continue;
       try {
@@ -1156,7 +1160,7 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
         if (!response.ok) {console.warn('[ioma-ai]',name,response.status);continue;}
         const result=await response.json();
         const candidate=JSON.parse(result.choices?.[0]?.message?.content || '{}');
-        if(typeof candidate.reply==='string' && candidate.reply.trim()){answer=candidate;console.info('[ioma-ai]',name,'success');break;}
+        if(typeof candidate.reply==='string' && candidate.reply.trim()){answer=candidate;provider=name;console.info('[ioma-ai]',name,'success');break;}
       } catch(e){console.warn('[ioma-ai]',name,e.name,e.cause?.code||'request_failed');}
     }
     if(!answer){
@@ -1175,6 +1179,7 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
     const canPoint = action.type === 'point' && availableIds.includes(targetId);
     res.json({
       ok: true,
+      provider: provider,
       reply: reply || 'Давай разберёмся вместе.',
       action: {
         type: canPoint ? 'point' : 'none',
@@ -1184,7 +1189,7 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
     });
   } catch (error) {
     console.error('[ioma-ai]', error && error.message ? error.message : 'unknown error');
-    res.status(502).json({ ok: false, error: 'assistant_unavailable' });
+    res.status(502).json({ ok: false, error: 'assistant_unavailable', reply:'Связь с AI временно недоступна. Попробуйте повторить вопрос.' });
   }
 });
 
