@@ -628,7 +628,7 @@
       await post('/api/auth/logout', {}).catch(function(){});
       state.profile = null; state.assessment = null; render();
     } else if (action === 'start-assessment') {
-      if(state.profile&&state.profile.level){state.assessmentPrompt=true;render();}else await startAssessment();
+      if(state.profile&&state.profile.level){state.view='home';state.assessmentPrompt=true;render();}else await startAssessment();
     } else if (action === 'confirm-next-assessment') {
       state.assessmentPrompt=false;await startAssessment();
     } else if (action === 'close-assessment-prompt') {
