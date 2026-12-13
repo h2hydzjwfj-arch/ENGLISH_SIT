@@ -235,5 +235,84 @@
         "explanation": "To sum up вводит заключение."
       }
     ]
+  },
+  "business-executive-briefing": {
+    "id": "business-executive-briefing",
+    "level": "C1",
+    "title": "Executive briefing and strategic updates",
+    "goal": "Deliver a concise executive update, qualify evidence and communicate risk with precision.",
+    "theory": [
+      "Для руководителей важны краткость и структура: headline first, затем evidence, implications и recommended action.",
+      "Разделяйте факт и интерпретацию: The data indicates…; This may suggest…; We cannot rule out…",
+      "Риски формулируйте точно: a material risk, a potential bottleneck, a mitigating measure, a contingency plan. В конце обозначьте решение, которое требуется от аудитории."
+    ],
+    "examples": [
+      {
+        "en": "The figures indicate a modest improvement in gross margin.",
+        "ru": "Показатели свидетельствуют об умеренном улучшении валовой маржи."
+      },
+      {
+        "en": "This may have implications for the delivery schedule.",
+        "ru": "Это может повлиять на график поставки."
+      },
+      {
+        "en": "Our recommendation is to proceed subject to a revised risk assessment.",
+        "ru": "Мы рекомендуем продолжить работу при условии пересмотра оценки рисков."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "material impact",
+        "translation": "существенное влияние",
+        "example": "The delay could have a material impact on costs."
+      },
+      {
+        "word": "mitigating measure",
+        "translation": "мера по снижению риска",
+        "example": "We have introduced a mitigating measure."
+      },
+      {
+        "word": "contingency plan",
+        "translation": "резервный план",
+        "example": "A contingency plan is in place."
+      },
+      {
+        "word": "projected margin",
+        "translation": "прогнозируемая маржа",
+        "example": "The projected margin remains stable."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Choose the most precise executive update.",
+        "options": [
+          "Everything is going great.",
+          "The data indicates a 4% increase, although the sample remains limited.",
+          "We think it is probably fine."
+        ],
+        "correctIndex": 1,
+        "explanation": "Фраза указывает на данные и одновременно оговаривает ограничение выборки."
+      },
+      {
+        "q": "Complete: The delay could have a ___ impact on operating costs.",
+        "options": [
+          "material",
+          "casual",
+          "eventual"
+        ],
+        "correctIndex": 0,
+        "explanation": "Material impact — существенное влияние."
+      },
+      {
+        "q": "Which phrase introduces a recommendation with a condition?",
+        "options": [
+          "We will do it anyway.",
+          "We recommend proceeding subject to approval.",
+          "It might be okay."
+        ],
+        "correctIndex": 1,
+        "explanation": "Subject to approval ясно обозначает условие для решения."
+      }
+    ]
   }
 }
