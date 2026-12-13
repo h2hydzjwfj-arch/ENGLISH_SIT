@@ -184,8 +184,8 @@
       content += '</div></section>';
     }
     if (detail.vocabulary && detail.vocabulary.length) {
-      content += '<section class="lesson-panel"><p class="eyebrow">ЛЕКСИКА К УРОКУ</p><table class="vocab-table"><thead><tr><th>Слово</th><th>Перевод</th><th>Пример</th></tr></thead><tbody>';
-      detail.vocabulary.forEach(function (v) { content += '<tr><td><strong>' + esc(v.word) + '</strong></td><td>' + esc(v.translation) + '</td><td>' + esc(v.example) + '</td></tr>'; });
+      content += '<section class="lesson-panel"><p class="eyebrow">ЛЕКСИКА К УРОКУ</p><table class="vocab-table"><thead><tr><th>Слово</th><th>Перевод</th><th>Пример</th><th></th></tr></thead><tbody>';
+      detail.vocabulary.forEach(function (v) { content += '<tr><td><strong>' + esc(v.word) + '</strong></td><td>' + esc(v.translation) + '</td><td>' + esc(v.example) + '</td><td><button class="quiet-button" data-action="save-lesson-word" data-word="' + esc(v.word) + '" data-translation="' + esc(v.translation) + '" data-example="' + esc(v.example) + '">В словарь</button></td></tr>'; });
       content += '</tbody></table></section>';
     }
     var practice = detail.practice || unit.exercises || [];
@@ -479,7 +479,7 @@
       assessmentState.selected = Number(button.getAttribute('data-index'));
       var currentQuestion = assessmentState.questions[assessmentState.index];
       assessmentState.answers[currentQuestion.id] = assessmentState.selected;
-      post('/api/assessment/' + encodeURIComponent(assessmentState.attemptId) + '/save', { answers:assessmentState.answers }).catch(function(){});
+      await post('/api/assessment/' + encodeURIComponent(assessmentState.attemptId) + '/save', { answers:assessmentState.answers }).catch(function(){});
       renderAssessment();
     } else if (action === 'assessment-prev') {
       if (state.assessment.index > 0) {
@@ -531,7 +531,17 @@
       state.readingAnswers = {}; state.readingFeedback = null; renderReading();
     } else if (action === 'reading-back') {
       state.activeReading = null; renderReading();
-    } else if (action === 'review-word') {
+    } else if (action === 'save-lesson-word') {
+      try {
+        await post('/api/vocabulary', {
+          word:button.getAttribute('data-word'),
+          translation:button.getAttribute('data-translation'),
+          example:button.getAttribute('data-example') || ''
+        });
+        button.textContent = 'Добавлено';
+        button.disabled = true;
+      } catch (_) { alert('Не удалось добавить слово в словарь.'); }
+ else if (action === 'review-word') {
       var wordId = button.getAttribute('data-id');
       var quality = Number(button.getAttribute('data-quality'));
       await post('/api/vocabulary/' + encodeURIComponent(wordId) + '/review', { quality:quality });
