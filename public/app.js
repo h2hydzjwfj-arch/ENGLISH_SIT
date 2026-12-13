@@ -276,6 +276,39 @@
   }
   function studyFocus(){try{return localStorage.getItem('english-study-focus')==='current'?'current':'foundation';}catch(e){return 'foundation';}}
   function recommendedLesson(units,mastered,level,focus){var levels=['A1','A2','B1','B2','C1','C2'];return units.find(x=>!x.locked&&!mastered.has(x.id)&&(focus==='foundation'||levels.indexOf(x.level)>=levels.indexOf(level)));}
+  function reviewDue(units,progress,now){
+    var byId=new Map((units||[]).map(u=>[u.id,u]));
+    var intervals=[1,3,7,14,30],time=Number(now)||Date.now();
+    return (progress||[]).filter(r=>r.status==='mastered'&&byId.has(r.lesson_id)&&!byId.get(r.lesson_id).locked).map(r=>{
+      var stamp=Date.parse(r.last_attempt_at||r.completed_at||''),attempt=Math.max(1,Number(r.attempts)||1);
+      var days=Number(r.last_score??r.best_score)<80?1:intervals[Math.min(intervals.length-1,attempt-1)];
+      return {unit:byId.get(r.lesson_id),days,due:Number.isFinite(stamp)?stamp+days*86400000:time};
+    }).filter(r=>r.due<=time).sort((a,b)=>a.due-b.due);
+  }
+  function reviewPanel(units,progress){
+    var due=reviewDue(units,progress,Date.now());if(!due.length)return '';
+    return '<section class="panel study-review"><div><p class="eyebrow">ЗАКРЕПЛЕНИЕ</p><h2>Повторение на сегодня · '+due.length+'</h2><p class="muted small">Сначала вспомните без подсказок, затем проверьте себя. Интервал зависит от предыдущих попыток и результата.</p></div><div class="study-review-list">'+due.slice(0,3).map(r=>'<button class="secondary-button" data-action="review-lesson" data-id="'+esc(r.unit.id)+'"><span>'+esc(r.unit.title)+'</span><span aria-hidden="true">→</span></button>').join('')+'</div></section>';
+  }
+  function learningScene(detail){
+    var m=detail.pedagogy||{},first=(detail.examples||[])[0],second=(detail.examples||[])[1];
+    var html='<section class="lesson-panel learning-scene"><p class="eyebrow">СНАЧАЛА СМЫСЛ</p><h2>Что мы хотим выразить?</h2>';
+    if(m.idea)html+='<p class="learning-idea">'+esc(m.idea)+'</p>';
+    if(m.scene)html+='<p>'+esc(m.scene)+'</p>';
+    if(m.parts?.length){
+      html+='<figure class="learning-diagram"><figcaption>'+esc(m.visual||'')+'</figcaption><div class="learning-parts">'+m.parts.map((part,i)=>'<div class="learning-part" data-part="'+(i%4)+'"><strong>'+esc(part.text)+'</strong><small>'+esc(part.label)+'</small></div>').join('')+'</div></figure>';
+    }
+    if(first){
+      html+='<div class="learning-dialog"><div class="learning-person" aria-hidden="true"><svg viewBox="0 0 44 52" width="44" height="52" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="22" cy="10" r="7"/><path d="M8 47v-9c0-9 6-15 14-15s14 6 14 15v9M15 47V36m14 11V36"/></svg></div><div class="learning-bubble"><strong>'+esc(first.en)+'</strong><p>'+esc(first.ru)+'</p><button type="button" class="quiet-button" data-action="pronounce" data-text="'+esc(first.en)+'">Прослушать фразу</button></div></div>';
+      if(second)html+='<div class="learning-dialog second"><div class="learning-person" aria-hidden="true"><svg viewBox="0 0 44 52" width="44" height="52" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="22" cy="10" r="7"/><path d="M8 47v-9c0-9 6-15 14-15s14 6 14 15v9M15 47V36m14 11V36"/></svg></div><div class="learning-bubble"><strong>'+esc(second.en)+'</strong><p>'+esc(second.ru)+'</p><button type="button" class="quiet-button" data-action="pronounce" data-text="'+esc(second.en)+'">Прослушать фразу</button></div></div>';
+      html+='<p class="small muted">Прочитайте примеры, произнесите их и попробуйте самостоятельно объяснить форму. Затем проверьте свою гипотезу.</p>';
+      if(first.note)html+='<details class="learning-discovery"><summary>Проверить наблюдение</summary><p>'+esc(first.note)+'</p></details>';
+    }else html+='<p>'+esc(detail.goal||'Начните с цели урока, затем переходите к объяснению.')+'</p>';
+    return html+'</section>';
+  }
+  function contrastPanel(detail){
+    var rows=detail.pedagogy?.contrast;if(!rows?.length)return '';
+    return '<section class="lesson-panel"><p class="eyebrow">СРАВНЕНИЕ</p><h2>Как меняется смысл</h2><div class="learning-contrast">'+rows.map(r=>'<div><strong>'+esc(r.en)+'</strong><p>'+esc(r.ru)+'</p><small>'+esc(r.note)+'</small></div>').join('')+'</div></section>';
+  }
   function renderHome(){
     var profile=state.profile||{},units=state.units||[],progress=state.progress||[],levels=['A1','A2','B1','B2','C1','C2'],level=profile.level||'A1';
     var mastered=new Set(progress.filter(x=>x.status==='mastered').map(x=>x.lesson_id)),done=units.filter(x=>mastered.has(x.id)).length;
@@ -286,6 +319,7 @@
     var content='<div class="study-home editorial-home"><section class="editorial-hero"><div class="editorial-hero-photo" aria-hidden="true"></div><div class="editorial-hero-copy"><p class="eyebrow">ENGLISH STUDY</p><p class="editorial-greeting">Добро пожаловать,</p><h1>'+esc(profile.first_name||'студент')+'!</h1><p class="editorial-intro">Ваш путь к уверенному английскому.<br>В своём темпе, шаг за шагом.</p>'+start+(!profile.level?'<button class="text-link" data-action="start-assessment">Определить уровень</button>':'')+'</div><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Big_Ben_from_the_Westminster_Bridge.jpg" target="_blank" rel="noopener noreferrer">Фото: Ryan Schwark / CC0</a></section>';
     if(state.resumeAssessment&&(!profile.level||state.resumeAssessment.targetLevel===({A1:'A2',A2:'B1',B1:'B2',B2:'C1'}[level])))content+='<div class="notice">Есть незавершённая диагностика. <button class="secondary-button" data-action="resume-assessment">Продолжить</button></div>';
     content+='<section class="panel editorial-progress"><div class="editorial-progress-main"><h2>Ваш прогресс</h2><div class="editorial-progress-detail"><div class="editorial-ring" role="img" aria-label="Освоено '+percent+'%" style="--progress:'+percent+'%"><span>'+percent+'%</span></div><div><p class="editorial-stat">'+esc(stage)+' · '+esc(names[stage])+'</p><p class="muted small">'+stageDone+' из '+stageUnits.length+' уроков этапа освоено</p><div class="bar"><span style="width:'+percent+'%"></span></div></div></div><p class="muted small">Вся программа: '+done+' из '+units.length+' уроков.</p></div><div class="editorial-next"><p class="eyebrow">'+(focus==='foundation'?'ГРАММАТИЧЕСКИЙ ФУНДАМЕНТ':'СЛЕДУЮЩИЙ УРОК')+'</p><h2>'+esc(next?.title||'Повторение программы')+'</h2><p class="muted">'+esc(next?.grammar||'Вернитесь к любой доступной теме.')+'</p>'+(next?'<button class="editorial-next-link" data-action="open-lesson" data-id="'+esc(next.id)+'">Открыть урок <span aria-hidden="true">→</span></button>':'')+'<p class="small muted">Уровень в профиле: '+esc(profile.level||'не определён')+'. Режим обучения не меняет уровень.</p><button class="text-link" data-action="study-focus" data-focus="'+(focus==='foundation'?'current':'foundation')+'">'+(focus==='foundation'?'Начать с текущего уровня':'Повторить грамматику с основ')+'</button></div></section>';
+    content+=reviewPanel(units,progress);
     content+='<section class="panel editorial-path"><div class="editorial-section-head"><div><h2>Ваша программа</h2><p class="muted">От первых слов до профессиональной коммуникации.</p></div><button class="text-link" data-action="nav" data-view="grammar">Вся программа →</button></div><div class="editorial-levels">'+levels.map(code=>{var list=units.filter(x=>x.level===code),n=list.filter(x=>mastered.has(x.id)).length,prior=levels.indexOf(code)<levels.indexOf(level);return '<button class="editorial-level'+(code===stage?' current':'')+'" data-action="course-level" data-level="'+code+'"><strong>'+code+'</strong><span>'+esc(names[code])+'</span><small>'+(prior?'Повторить':n+' / '+list.length)+'</small></button>';}).join('')+'</div></section></div>';
     root.innerHTML=shell(content);if(state.assessmentPrompt)renderAssessmentPrompt();
   }
@@ -311,7 +345,7 @@
     var detail = lesson.detail || {};
     var content = '<div class="lesson-header"><button class="quiet-button" data-action="nav" data-view="' + (lesson.module === 'business' ? 'business' : 'grammar') + '">← ' + (lesson.module === 'business' ? 'Английский для карьеры' : 'Все темы') + '</button><span class="level-label">' + esc(lesson.level) + '</span></div>';
     content += '<h1>' + esc(detail.title || unit.title) + '</h1>';
-    if (detail.goal) content += '<p class="lede">' + esc(detail.goal) + '</p>'; if(detail.source)content+='<p class="muted small">'+(detail.source.startsWith('Дополнительная')?'':'Материал для дополнительного чтения: ')+esc(detail.source)+'. Объяснения и задания English Study — авторские.</p>'; var lessonHead=content; if(detail.scenario)content+='<section class="lesson-panel business-case"><p class="eyebrow">WORKPLACE SCENARIO</p><h2>Рабочая ситуация</h2><p>'+esc(detail.scenario)+'</p></section>';
+    if (detail.goal) content += '<p class="lede">' + esc(detail.goal) + '</p>'; if(detail.source)content+='<p class="muted small">'+(detail.source.startsWith('Дополнительная')?'':'Материал для дополнительного чтения: ')+esc(detail.source)+'. Объяснения и задания English Study — авторские.</p>'; var lessonHead=content,sceneHtml=learningScene(detail); if(detail.scenario)content+='<section class="lesson-panel business-case"><p class="eyebrow">WORKPLACE SCENARIO</p><h2>Рабочая ситуация</h2><p>'+esc(detail.scenario)+'</p></section>';
     content += '<section class="lesson-panel"><p class="eyebrow">ОБЪЯСНЕНИЕ</p>';
     if (detail.explanation && detail.explanation.length) {
       detail.explanation.forEach(function (paragraph) { content += '<p>' + esc(paragraph) + '</p>'; });
@@ -320,19 +354,16 @@
       content += '<p class="muted small">Это краткая версия темы. Подробное авторское объяснение и расширенная практика будут добавляться последовательно.</p>';
     }
     content += '</section>';
-    if (detail.forms) {
-      content += '<section class="lesson-panel"><p class="eyebrow">ФОРМЫ И СТРУКТУРЫ</p>';
-      detail.forms.forEach(function (form) {
-        content += '<div class="rule-block"><h3>' + esc(form.name) + '</h3><div class="rule-pattern">' + esc(form.pattern) + '</div>';
-        (form.examples || []).forEach(function (example) { content += '<p>' + esc(example) + '</p>'; });
-        content += '</div>';
-      });
-      content += '</section>';
+    if (detail.forms?.length) {
+      content += '<section class="lesson-panel"><p class="eyebrow">ФОРМЫ И СТРУКТУРЫ</p><div class="learning-table-wrap"><table class="learning-table"><thead><tr><th>Когда / функция</th><th>Модель</th></tr></thead><tbody>';
+      detail.forms.forEach(form=>{content+='<tr><td>'+esc(form.name)+'</td><td><strong>'+esc(form.pattern)+'</strong>'+((form.examples||[]).map(example=>'<p>'+esc(example)+'</p>').join(''))+'</td></tr>';});
+      content+='</tbody></table></div></section>';
     }
+    content+=contrastPanel(detail);
     if (detail.examples) {
       content += '<section class="lesson-panel"><p class="eyebrow">ПРИМЕРЫ</p>';
       detail.examples.forEach(function (ex) {
-        content += '<div class="example"><div class="en">' + esc(ex.en) + '</div><div class="ru">' + esc(ex.ru) + '</div>' +
+        content += '<div class="example"><div class="learning-example-head"><div class="en">' + esc(ex.en) + '</div><button type="button" class="pronounce-button" data-action="pronounce" data-text="'+esc(ex.en)+'" aria-label="Прослушать пример">◖))</button></div><div class="ru">' + esc(ex.ru) + '</div>' +
           (ex.note ? '<div class="note">' + esc(ex.note) + '</div>' : '') + '</div>';
       });
       content += '</section>';
@@ -344,13 +375,16 @@
       });
       content += '</div></section>';
     }
-    var theoryHtml=content.slice(lessonHead.length); content=lessonHead;
+    var theoryHtml='';
     if (detail.vocabulary && detail.vocabulary.length) {
       content += '<section class="lesson-panel"><p class="eyebrow">ЛЕКСИКА К УРОКУ</p><table class="vocab-table"><thead><tr><th>Слово</th><th>Перевод</th><th>Пример</th><th></th></tr></thead><tbody>';
       detail.vocabulary.forEach(function (v) { content += '<tr><td><strong>' + esc(v.word) + '</strong> <button class="pronounce-button" type="button" data-action="pronounce" data-text="'+esc(v.word)+'" aria-label="Прослушать '+esc(v.word)+'" title="Прослушать произношение">◖))</button></td><td>' + esc(v.translation) + '</td><td>' + esc(v.example) + '</td><td><button class="quiet-button" data-action="save-lesson-word" data-word="' + esc(v.word) + '" data-translation="' + esc(v.translation) + '" data-example="' + esc(v.example) + '">В словарь</button></td></tr>'; });
       content += '</tbody></table></section>';
     }
+    theoryHtml=content.slice(lessonHead.length);content=lessonHead;
+    if(detail.pedagogy?.speaking?.length)content+='<section class="lesson-panel"><p class="eyebrow">ДИАЛОГ</p><h2>Ответьте вслух без готового текста</h2>'+detail.pedagogy.speaking.map(q=>'<div class="learning-dialog-prompt"><strong>'+esc(q)+'</strong><button type="button" class="quiet-button" data-action="pronounce" data-text="'+esc(q)+'">Прослушать вопрос</button></div>').join('')+'</section>';
     if(detail.writingTask)content+='<section class="lesson-panel business-writing"><p class="eyebrow">САМОСТОЯТЕЛЬНАЯ ПРАКТИКА</p><h2>Письмо и устная речь</h2><p>'+esc(detail.writingTask)+'</p><label for="business-draft">Ваш ответ на английском</label><textarea id="business-draft" rows="5" maxlength="4000" placeholder="Write your answer here…">'+esc((state.businessDrafts||{})[unit.id]||'')+'</textarea><details><summary>Сравнить с примером ответа</summary><p class="model-answer">'+esc(detail.modelAnswer||'')+'</p></details><p class="small muted">После письменного ответа произнесите его вслух, затем сравните с примером. Свободные ответы и речь не входят в автоматический балл.</p></section>';
+    if(!detail.writingTask)content+='<section class="lesson-panel"><p class="eyebrow">ПЕРЕНОС В РЕЧЬ</p><h2>Скажите своими словами</h2><p>Составьте три новых предложения по теме «'+esc(detail.title||unit.title)+'». Измените ситуацию, лицо или время только там, где это подходит по смыслу. Прочитайте вслух и сравните форму с примерами урока.</p><label for="business-draft">Ваши предложения</label><textarea id="business-draft" rows="4" maxlength="4000">'+esc((state.businessDrafts||{})[unit.id]||'')+'</textarea><p class="small muted">Самопроверка, без автоматической оценки свободной речи.</p></section>';
     var applicationHtml=content.slice(lessonHead.length); content=lessonHead;
     var practice = detail.practice || unit.exercises || [];
     content += '<section class="question-panel"><p class="eyebrow">ПРАКТИКА</p><h2>Проверьте, как вы поняли тему</h2>';
@@ -372,15 +406,17 @@
           (state.lessonFeedback.correct ? 'Верно. ' : 'Пока неверно. Правильный ответ: ' + esc(state.lessonFeedback.answer) + '. ') +
           esc(state.lessonFeedback.explanation) + '</div>';
         content += true
-          ? '<button class="primary-button" data-action="lesson-next">' + (state.lessonIndex + 1 >= practice.length ? 'Завершить урок' : 'Следующее задание') + '</button>'
+          ? '<button class="primary-button" data-action="lesson-next">' + (state.lessonIndex + 1 >= practice.length ? (state.lessonReview?'Завершить повторение':'Перейти к речи и письму') : 'Следующее задание') + '</button>'
           : '<button class="secondary-button" data-action="lesson-retry">Я понял, проверить ещё раз</button>';
       } else if(q.kind!=='cloze') {
         content += '<div class="button-row"><button class="primary-button" data-action="lesson-check" ' + (state.lessonSelected == null ? 'disabled' : '') + '>Проверить ответ</button></div>';
       }
     }
     content += '</section>';
-    var practiceHtml=content.slice(lessonHead.length),hasApplication=Boolean(applicationHtml),steps=hasApplication?['Разобраться','Применить','Проверить']:['Разобраться','Проверить'],phase=state.lessonPhase||0;phase=Math.max(0,Math.min(steps.length-1,phase));var stageContent=phase===0?theoryHtml:hasApplication&&phase===1?applicationHtml:practiceHtml;
-    content=lessonHead+'<div class="lesson-steps" aria-label="Этапы урока">'+steps.map((label,k)=>'<button type="button" data-action="lesson-phase" data-phase="'+k+'" '+(k>Math.max(phase,state.lessonMaxPhase||0)?'disabled':'')+' aria-current="'+(k===phase?'step':'false')+'"><span>'+ (k+1)+'</span>'+label+'</button>').join('')+'</div>'+stageContent+(phase<steps.length-1?'<div class="lesson-stage-footer"><button class="primary-button" data-action="lesson-phase" data-phase="'+(phase+1)+'">'+steps[phase+1]+' →</button></div>':'');
+    var practiceHtml=content.slice(lessonHead.length),steps=['Понять смысл','Разобрать правило','Потренироваться','Применить'],phase=Math.max(0,Math.min(3,state.lessonPhase||0)),stageContent=[sceneHtml,theoryHtml,practiceHtml,applicationHtml][phase];
+    var ready=practice.length>0&&practice.every((q,i)=>state.lessonAnswers?.[i]!=null);
+    var footer=phase<2?'<div class="lesson-stage-footer"><button class="primary-button" data-action="lesson-phase" data-phase="'+(phase+1)+'">'+steps[phase+1]+' →</button></div>':phase===3?'<div class="lesson-stage-footer"><button class="primary-button" data-action="lesson-finish" '+(!ready?'disabled':'')+'>Сохранить результат урока</button></div>':'';
+    content=lessonHead+(state.lessonReview?'<p class="notice">Повторение: попробуйте ответить без обращения к теории.</p>':'')+'<div class="lesson-steps" aria-label="Этапы урока">'+steps.map((label,k)=>'<button type="button" data-action="lesson-phase" data-phase="'+k+'" '+(k>Math.max(phase,state.lessonMaxPhase||0)||k===3&&!ready?'disabled':'')+' aria-current="'+(k===phase?'step':'false')+'"><span>'+ (k+1)+'</span>'+label+'</button>').join('')+'</div>'+stageContent+footer;
     root.innerHTML = shell('<div class="study-lesson">'+content+'</div>');
   }
   function renderAssessment() {
@@ -577,10 +613,10 @@
       alert('Не удалось сохранить результат. Попробуйте ещё раз.');
     }
   }
-  async function openLesson(id, business) {
+  async function openLesson(id, business, review) {
     try {
       state.lesson = await api((business?'/api/business/lesson/':'/api/lesson/') + encodeURIComponent(id));
-      state.lessonIndex = 0;state.lessonPhase=0;state.lessonMaxPhase=0;
+      state.lessonIndex = 0;state.lessonReview=!!review;state.lessonPhase=review?2:0;state.lessonMaxPhase=review?2:0;
       state.lessonSelected = null;
       state.lessonFeedback = null;
       state.lessonCorrect = 0;
@@ -603,11 +639,11 @@
     if(state.lesson!==lesson||state.view!=='lesson')return;
     var score = Number.isFinite(saved?.score)?saved.score:Math.round(state.lessonCorrect / total * 100);
     var nextLesson=null;
-    if(score>=80){var route=lesson.module==='business'?state.businessLessons:state.units;var at=route.findIndex(u=>u.id===lesson.unit.id);nextLesson=route.slice(at+1).find(u=>!u.locked&&(lesson.module==='business'?u.progress?.status!=='mastered':!(state.progress||[]).some(v=>v.lesson_id===u.id&&v.status==='mastered')))||null;}
+    if(score>=80&&!state.lessonReview){var route=lesson.module==='business'?state.businessLessons:state.units;var at=route.findIndex(u=>u.id===lesson.unit.id);nextLesson=route.slice(at+1).find(u=>!u.locked&&(lesson.module==='business'?u.progress?.status!=='mastered':!(state.progress||[]).some(v=>v.lesson_id===u.id&&v.status==='mastered')))||null;}
     root.innerHTML = shell('<section class="result-panel"><p class="eyebrow">УРОК ЗАВЕРШЁН</p><h1>' +
-      (score >= 80 ? 'Тема освоена.' : 'Нужно немного практики.') + '</h1><div class="result-score">' + score + '%</div>' +
+      (score >= 80 ? 'Проверка пройдена.' : 'Есть темы для закрепления.') + '</h1><div class="result-score">' + score + '%</div>' +
       '<p class="muted">Верных ответов: ' + state.lessonCorrect + ' из ' + total + '. ' +
-      (score >= 80 ? 'Результат сохранён в вашем профиле.' : 'Вернитесь к объяснению и закрепите тему ещё раз.') + '</p>' +
+      (score >= 80 ? 'Результат сохранён. Вернитесь к теме при следующем повторении.' : 'Вернитесь к объяснению и закрепите тему ещё раз.') + '</p>' +
       '<div class="mistake-list">' + practice.map(function(q,i){var k=Number(q.correctIndex != null?q.correctIndex:q.correct);return lessonAnswerCorrect(q,state.lessonAnswers[i])?'':'<p><strong>Задание '+(i+1)+'</strong>: '+esc(answerLabel(q,state.lessonAnswers[i]))+' → '+esc((q.options||[])[k])+'<br>'+esc(q.explanation||lesson.unit.grammar||'Повторите правило.')+'</p>';}).join('')+'</div>'+ '<div class="button-row">'+(nextLesson?'<button class="primary-button" data-action="'+(lesson.module==='business'?'open-business-lesson':'open-lesson')+'" data-id="'+esc(nextLesson.id)+'">Следующий урок →</button>':'<button class="primary-button" data-action="go-home">Вернуться к программе</button>')+'<button class="secondary-button" data-action="lesson-again" data-id="' + esc(lesson.unit.id) + '">Повторить урок</button></div></section>');
   }
 
@@ -650,7 +686,9 @@
     } else if(action==='close-account'){closeAccount();return;
     } else if(action==='study-focus'){try{localStorage.setItem('english-study-focus',button.dataset.focus==='current'?'current':'foundation');}catch(e){}renderHome();return;
     } else if(action==='course-level'){state.courseLevel=button.dataset.level;state.view='grammar';render();root.scrollTo(0,0);return;
-    } else if(action==='lesson-phase'){state.lessonPhase=Number(button.dataset.phase);state.lessonMaxPhase=Math.max(state.lessonMaxPhase||0,state.lessonPhase);renderLesson();root.scrollTo(0,0);return;
+    } else if(action==='review-lesson'){await openLesson(button.dataset.id,false,true);return;
+    } else if(action==='lesson-finish'){await finishLesson();return;
+    } else if(action==='lesson-phase'){var target=Number(button.dataset.phase);if(target===3&&!(state.lesson.detail?.practice||state.lesson.unit.exercises||[]).every((q,i)=>state.lessonAnswers[i]!=null))return;state.lessonPhase=target;state.lessonMaxPhase=Math.max(state.lessonMaxPhase||0,state.lessonPhase);renderLesson();root.scrollTo(0,0);return;
     } else if (action === 'nav') {
       var view = button.getAttribute('data-view');
       if (view === 'assessment') { if(state.profile&&state.profile.level){if(state.profile.level==='C1'){alert('Вы достигли верхнего уровня диагностики C1.');}else{state.view='home';state.assessmentPrompt=true;render();}}else await startAssessment(); return; }
@@ -688,7 +726,7 @@
     } else if (action === 'lesson-next') {
       var l = state.lesson;
       var practice2 = l.detail && l.detail.practice ? l.detail.practice : (l.unit.exercises || []);
-      if (state.lessonIndex + 1 >= practice2.length) await finishLesson();
+      if (state.lessonIndex + 1 >= practice2.length){if(state.lessonReview)await finishLesson();else{state.lessonPhase=3;state.lessonMaxPhase=3;renderLesson();root.scrollTo(0,0);}}
       else { state.lessonIndex++; restoreLessonFeedback(); renderLesson(); }
     } else if (action === 'resume-assessment') {
       var saved = state.resumeAssessment;
