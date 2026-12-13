@@ -31,7 +31,7 @@ async function isBusinessLessonUnlocked(userId, lessonId) {
   if (index === 0) return true;
   const rows = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(userId) + '&select=lesson_id,status');
   const mastered = new Set((Array.isArray(rows)?rows:[]).filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
-  return ids.slice(0,index).every(function(id){return mastered.has('business:'+id);});
+  return mastered.has('business:'+lessonId)||ids.slice(0,index).every(function(id){return mastered.has('business:'+id);});
 }
 const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -848,7 +848,7 @@ app.get('/api/business/lessons', requireSession, async function(req,res){
     const mastered=new Set(progress.filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
     const lessons=Object.keys(BUSINESS).map(function(id,index){
       const lesson=BUSINESS[id];
-      return {id:id,level:lesson.level,title:lesson.title,goal:lesson.goal,practiceCount:lesson.practice.length,locked:index>0&&!Object.keys(BUSINESS).slice(0,index).every(function(previous){return mastered.has('business:'+previous);}),progress:progress.find(function(row){return row.lesson_id==='business:'+id;})||null};
+      return {id:id,level:lesson.level,title:lesson.title,goal:lesson.goal,practiceCount:lesson.practice.length,locked:index>0&&!mastered.has('business:'+id)&&!Object.keys(BUSINESS).slice(0,index).every(function(previous){return mastered.has('business:'+previous);}),progress:progress.find(function(row){return row.lesson_id==='business:'+id;})||null};
     });
     res.json({ok:true,lessons:lessons});
   } catch(error){console.error('[business-list]',error.message);res.status(503).json({ok:false,error:'Не удалось загрузить Business English.'});}
@@ -873,9 +873,9 @@ app.post('/api/business/lesson/:id/complete', requireSession, async function(req
     const total=practice.length,correct=practice.filter((q,i)=>q.kind==='cloze'&&typeof answers[i]==='string'?normalize(answers[i])===normalize(q.options[Number(q.correctIndex??q.correct)]):answers[i]===Number(q.correctIndex??q.correct)).length;
     const score=Math.min(100,Math.round(correct/total*100));
     const lessonId='business:'+req.params.id;
-    const existing=await dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(req.userId)+'&lesson_id=eq.'+encodeURIComponent(lessonId)+'&select=attempts,best_score');
+    const existing=await dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(req.userId)+'&lesson_id=eq.'+encodeURIComponent(lessonId)+'&select=attempts,best_score,completed_at');
     const previous=Array.isArray(existing)&&existing[0]?existing[0]:{attempts:0,best_score:0};
-    await dbRequest('lesson_progress?on_conflict=user_id,lesson_id',{method:'POST',body:{user_id:req.userId,lesson_id:lessonId,level:lesson.level,status:Math.max(Number(previous.best_score)||0,score)>=80?'mastered':'practicing',last_score:score,best_score:Math.max(Number(previous.best_score)||0,score),attempts:(Number(previous.attempts)||0)+1,last_attempt_at:new Date().toISOString(),completed_at:score>=80?new Date().toISOString():null},prefer:'resolution=merge-duplicates,return=minimal'});
+    await dbRequest('lesson_progress?on_conflict=user_id,lesson_id',{method:'POST',body:{user_id:req.userId,lesson_id:lessonId,level:lesson.level,status:Math.max(Number(previous.best_score)||0,score)>=80?'mastered':'practicing',last_score:score,best_score:Math.max(Number(previous.best_score)||0,score),attempts:(Number(previous.attempts)||0)+1,last_attempt_at:new Date().toISOString(),completed_at:previous.completed_at||(score>=80?new Date().toISOString():null)},prefer:'resolution=merge-duplicates,return=minimal'});
     res.json({ok:true,score:score,status:Math.max(Number(previous.best_score)||0,score)>=80?'mastered':'practicing'});
   } catch(error){console.error('[business-complete]',error.message);res.status(503).json({ok:false,error:'Не удалось сохранить результат.'});}
 });
