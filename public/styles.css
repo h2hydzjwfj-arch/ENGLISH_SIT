@@ -749,6 +749,7 @@ hr { margin:22px 0;border:0;border-top:1px solid rgba(100,115,130,.15); }
 .ioma-avatar-slot {
   position:relative;
   width:150px;
+  height:390px;
   min-height:0;
 }
 .ioma-avatar-stage {
@@ -960,7 +961,7 @@ hr { margin:22px 0;border:0;border-top:1px solid rgba(100,115,130,.15); }
     gap:9px;
     padding:10px;
   }
-  .ioma-avatar-slot { width:92px; }
+  .ioma-avatar-slot { width:92px;height:260px; }
   .ioma-avatar-stage.is-floating { width:100px;height:280px; }
   .ioma-avatar-caption { font-size:9px;padding:5px; }
   .ioma-assistant-header { padding:12px 15px;min-height:68px; }
