@@ -1708,3 +1708,11 @@ h3,strong,b {font-weight:600}
  #ioma-free:not(.active){background:var(--glass-bg)!important;border-top:1px solid var(--glass-border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 }
 @media(min-width:801px) and (max-height:540px){body.ioma-docked .editorial-sidebar{gap:12px;overflow:auto}.editorial-sidebar .nav button{min-height:36px;padding:6px 10px}}
+
+/* Ensure the photograph never competes with the lesson entry text. */
+.editorial-hero-photo{z-index:0}
+.editorial-hero::before,.editorial-hero::after{z-index:1;pointer-events:none}
+.editorial-hero-copy{position:relative;z-index:2}
+.photo-credit{z-index:3}
+.editorial-sidebar .account-menu:not([open]):focus-within .account-popover{display:block}
+@media(min-width:801px) and (max-width:1050px){body.ioma-docked.ioma-chat-open .editorial-progress{grid-template-columns:1fr}.ioma-chat-open .editorial-next{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.ioma-chat-open .editorial-hero-copy{max-width:100%}.ioma-chat-open .editorial-hero-photo{opacity:.35}}
