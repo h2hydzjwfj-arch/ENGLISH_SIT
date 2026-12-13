@@ -1779,3 +1779,34 @@ h3,strong,b {font-weight:600}
 @media(min-width:801px) and (max-width:1100px){body.ioma-docked{--dock-width:180px}#ioma-free:not(.active){width:164px}#ioma-free:not(.active) .ioma-free-stage{height:clamp(150px,32dvh,280px)}#ioma-free:not(.active) .ioma-free-controls{top:auto;right:auto;position:relative;align-self:center}}
 @media(max-width:800px){#ioma-free.daily-greeting:not(.active) .ioma-free-bubble{display:none}#ioma-free.active .ioma-free-stage{height:148px} }
 @media(prefers-reduced-motion:reduce){#ioma-free .ioma-free-canvas{transition:none}}
+
+/* Ioma is a teacher's dialogue, not a chat application. */
+#ioma-guide[hidden],#ioma-guide [hidden]{display:none!important}
+#ioma-guide {position:fixed;z-index:800;width:calc(var(--dock-width) - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;gap:8px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;box-sizing:border-box}
+.ioma-guide-dialog {flex:none;min-width:0;padding:16px;border-radius:20px;border:1px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:var(--glass-shadow)}
+.ioma-guide-name{font-size:15px;font-weight:600;color:var(--accent-text);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ioma-guide-name span{font-size:11px;font-weight:400;color:var(--muted)}
+.ioma-guide-message{font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:30dvh;overflow:auto}
+.ioma-guide-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.ioma-guide-actions:empty{display:none}
+.ioma-guide-actions button{flex:1 1 115px;min-width:0;font-size:12px;line-height:1.3;padding:9px 10px;min-height:38px;white-space:normal}
+.ioma-guide-stage{position:relative;flex:none;height:clamp(220px,54dvh,520px);width:100%;cursor:grab;touch-action:none;outline-offset:-2px}
+.ioma-guide-stage.dragging{cursor:grabbing}
+.ioma-guide-model{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ioma-guide-model canvas,.ioma-guide-model model-viewer{display:block;width:100%;height:100%;object-fit:contain}
+.ioma-guide-ground{position:absolute;left:24%;right:24%;bottom:6%;height:5%;border-radius:50%;background:var(--avatar-ground,rgba(40,20,30,.12));filter:blur(10px)}
+.ioma-guide-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center}
+.ioma-rule-focus{outline:2px solid var(--accent);outline-offset:3px;scroll-margin-top:24px}
+@media(min-width:801px){
+ body.ioma-docked{--dock-width:clamp(260px,25vw,350px)}
+ body.ioma-docked.ioma-guide-left .workspace{margin-left:calc(var(--sidebar-width) + var(--dock-width));width:calc(100% - var(--sidebar-width) - var(--dock-width))}
+}
+@media(min-width:801px) and (max-width:1100px){body.ioma-docked{--dock-width:220px}.ioma-guide-dialog{padding:12px}.ioma-guide-stage{height:clamp(180px,44dvh,360px)}}
+@media(max-width:800px){
+ #ioma-guide{width:100%;max-height:40dvh;display:grid;grid-template-columns:minmax(0,1fr) 94px;gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--glass-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--glass-border);align-items:center}
+ .ioma-guide-dialog{padding:8px 10px;border:0;box-shadow:none;background:transparent;backdrop-filter:none}
+ .ioma-guide-name{margin-bottom:4px}.ioma-guide-message{font-size:13px;max-height:17dvh}
+ .ioma-guide-actions{margin-top:7px}.ioma-guide-actions button{min-height:36px;flex-basis:90px}
+ .ioma-guide-stage{height:142px;cursor:default;touch-action:auto}
+ body.ioma-docked #app{height:calc(100dvh - var(--dock-measured,160px))}
+}
