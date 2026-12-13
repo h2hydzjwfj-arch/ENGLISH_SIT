@@ -1023,8 +1023,7 @@ app.post('/api/assistant/speech', requireSession, async function(req,res) {
 });
 app.post('/api/assistant/chat', requireSession, async function (req, res) {
   try {
-    const apiKey = process.env.OPENAI_API_KEY || '';
-    if (!apiKey) return res.status(503).json({ ok: false, error: 'assistant_ai_not_configured' });
+
 
     const body = req.body || {};
     const message = String(body.message || '').trim().slice(0, 1000);
@@ -1101,50 +1100,31 @@ app.post('/api/assistant/chat', requireSession, async function (req, res) {
       newMessage: message
     });
 
-    const response = await fetch('https://api.openai.com/v1/responses', {
-      method: 'POST',
-      headers: {
-        'Authorization': 'Bearer ' + apiKey,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
-        instructions: instructions,
-        input: prompt,
-        max_output_tokens: 500,
-        text: {
-          format: {
-            type: 'json_schema',
-            name: 'ioma_assistant_reply',
-            strict: true,
-            schema: schema
-          }
-        }
-      }),
-      signal: AbortSignal.timeout(30000)
-    });
-
-    const raw = await response.text();
-    let result = {};
-    try { result = raw ? JSON.parse(raw) : {}; } catch (_) {}
-    if (!response.ok) {
-      console.error('[ioma-ai] OpenAI request failed:', response.status);
-      return res.status(502).json({ ok: false, error: 'assistant_provider_error' });
+    const providers = [
+      ['Groq', process.env.GROQ_API_KEY, 'https://api.groq.com/openai/v1/chat/completions', process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'],
+      ['Gemini', process.env.GEMINI_API_KEY, 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite']
+    ];
+    let answer = null;
+    for (const [name,key,url,model] of providers) {
+      if (!key) continue;
+      try {
+        const response = await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model,messages:[{role:'system',content:instructions+'\\nВерни только JSON: {"reply":"текст","action":{"type":"none","targetId":"","caption":""}}. Объясняй правило, приводи примеры и задавай один проверочный вопрос. Не раскрывай ответы текущей диагностики.'},{role:'user',content:prompt}],response_format:{type:'json_object'},max_tokens:700,temperature:0.4}),signal:AbortSignal.timeout(12000)});
+        if (!response.ok) {console.warn('[ioma-ai]',name,response.status);continue;}
+        const result=await response.json();
+        const candidate=JSON.parse(result.choices?.[0]?.message?.content || '{}');
+        if(typeof candidate.reply==='string' && candidate.reply.trim()){answer=candidate;console.info('[ioma-ai]',name,'success');break;}
+      } catch(e){console.warn('[ioma-ai]',name,'unavailable');}
     }
-
-    let outputText = String(result.output_text || '');
-    if (!outputText && Array.isArray(result.output)) {
-      result.output.forEach(function (item) {
-        (item.content || []).forEach(function (part) {
-          if (part.type === 'output_text' && part.text) outputText += part.text;
-        });
-      });
+    if(!answer){
+      const t=message.toLowerCase();
+      const rules=[
+        [/present simple|презент симпл|простое настоящее/i,'Present Simple описывает привычки, регулярные действия и факты. I go to school every day — я хожу в школу каждый день. He goes to school — с he/she/it добавляем -s. Вопрос: Do you go? Отрицание: I do not go. Попробуй: She ___ (work) every day.'],
+        [/present continuous|презент контин/i,'Present Continuous описывает действие, происходящее сейчас: am/is/are + глагол с -ing. I am reading now — я сейчас читаю. Попробуй: They ___ (play) now.'],
+        [/to be|ту би/i,'To be — быть. В настоящем времени: I am, he/she/it is, you/we/they are. I am a student — я студент. Попробуй: She ___ happy.']
+      ];
+      const rule=rules.find(([re])=>re.test(t));
+      answer={reply:rule?rule[1]:'Сейчас бесплатные нейросети недоступны. Учебные материалы и упражнения продолжают работать. Могу объяснить Present Simple, Present Continuous или to be без подключения к нейросети.',action:{type:'none',targetId:'',caption:''}};
     }
-
-    let answer;
-    try { answer = JSON.parse(outputText); }
-    catch (_) { return res.status(502).json({ ok: false, error: 'assistant_invalid_response' }); }
-
     const reply = String(answer.reply || '').trim().slice(0, 1200);
     const action = answer.action && typeof answer.action === 'object' ? answer.action : {};
     const targetId = String(action.targetId || '');
