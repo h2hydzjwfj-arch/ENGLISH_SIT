@@ -11344,5 +11344,1834 @@
     ],
     "writingTask": "Напишите 8 фраз о своём дне с устойчивыми сочетаниями.",
     "modelAnswer": "I get ready, take a train, do some research, have a meeting, make a decision, take notes, have lunch and go home."
+  },
+  "deep-past-perfect": {
+    "level": "B1",
+    "title": "Past Perfect: что произошло раньше другого события",
+    "source": "English Grammar in Use (5th ed.) · 15; Advanced Grammar in Use (3rd ed.) · 5",
+    "goal": "Выстраивать последовательность прошлых событий.",
+    "explanation": [
+      "Past Perfect — had + V3. Выбираем точку отсчёта в прошлом и смотрим назад: When I arrived, they had left. Сначала они ушли, затем я пришёл.",
+      "Past Simple обычно последовательно рассказывает события: I arrived and opened the door. Past Perfect особенно полезен, если порядок не совпадает с порядком рассказа или объясняется причина.",
+      "After/before уже могут указывать последовательность, поэтому Past Simple иногда достаточен. Не следует механически ставить had во всех предложениях о прошлом."
+    ],
+    "forms": [
+      {
+        "name": "Раньше прошлой точки",
+        "pattern": "had + V3",
+        "examples": []
+      },
+      {
+        "name": "Вопрос",
+        "pattern": "Had + subject + V3?",
+        "examples": []
+      },
+      {
+        "name": "Отрицание",
+        "pattern": "had not + V3",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The shop had closed before we arrived.",
+        "ru": "Магазин закрылся до нашего приезда."
+      },
+      {
+        "en": "I realised I had left my keys at home.",
+        "ru": "Я понял, что оставил ключи дома."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She had went home.",
+        "right": "She had gone home.",
+        "why": "Had + V3."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "realise",
+        "translation": "осознавать",
+        "example": "I realised my mistake."
+      },
+      {
+        "word": "previously",
+        "translation": "ранее",
+        "example": "It had previously been approved."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "When I arrived, she had ___. (leave)",
+        "options": [
+          "left"
+        ],
+        "correctIndex": 0,
+        "explanation": "Had + V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "I had never ___ it before that day. (see)",
+        "options": [
+          "seen"
+        ],
+        "correctIndex": 0,
+        "explanation": "V3 от see."
+      },
+      {
+        "kind": "cloze",
+        "q": "Had you ___ before the meeting? (eat)",
+        "options": [
+          "eaten"
+        ],
+        "correctIndex": 0,
+        "explanation": "Had + V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "The client called after we had ___ the file. (send)",
+        "options": [
+          "sent"
+        ],
+        "correctIndex": 0,
+        "explanation": "Send–sent–sent."
+      },
+      {
+        "q": "Какое действие раньше: I arrived, but he had left?",
+        "options": [
+          "Я прибыл",
+          "Оба одновременно",
+          "Он ушёл"
+        ],
+        "correctIndex": 2,
+        "explanation": "Had left предшествует arrived."
+      },
+      {
+        "q": "Выберите последовательный рассказ.",
+        "options": [
+          "I arrive yesterday and open.",
+          "I arrived and opened the door.",
+          "I had arrive and opened the door."
+        ],
+        "correctIndex": 1,
+        "explanation": "Past Simple для цепочки событий."
+      },
+      {
+        "kind": "listening",
+        "q": "Что произошло до приезда?",
+        "options": [
+          "Магазин закрылся",
+          "Магазин открылся",
+          "Началась встреча"
+        ],
+        "correctIndex": 0,
+        "explanation": "Had closed — раньше.",
+        "audioText": "The shop had already closed when we arrived."
+      }
+    ],
+    "writingTask": "Расскажите о трёх прошлых событиях, начав с последнего.",
+    "modelAnswer": "I arrived at the station at noon. The train had left ten minutes earlier. I realised I had read the wrong timetable."
+  },
+  "deep-past-perfect-cont": {
+    "level": "B2",
+    "title": "Past Perfect Continuous: длительность до прошлого момента",
+    "source": "English Grammar in Use (5th ed.) · 16; Advanced Grammar in Use (3rd ed.) · 7–8",
+    "goal": "Объяснять причину прошлого состояния и длительность.",
+    "explanation": [
+      "Had been + V-ing описывает процесс до прошлой точки отсчёта. We had been waiting for an hour when the bus came. Процесс мог прекратиться или продолжиться после этого момента.",
+      "Past Continuous показывает процесс в прошлом моменте; Past Perfect Continuous — его предшествующую длительность. Past Perfect Simple чаще выделяет завершённый результат или количество.",
+      "Глаголы состояния обычно требуют Past Perfect Simple: We had known him for years. Выбор зависит от смысла, а не только for."
+    ],
+    "forms": [
+      {
+        "name": "Длительность",
+        "pattern": "had been + V-ing",
+        "examples": []
+      },
+      {
+        "name": "Результат",
+        "pattern": "had + V3",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "She was tired because she had been working all day.",
+        "ru": "Она устала, потому что работала весь день."
+      },
+      {
+        "en": "We had completed three tasks by noon.",
+        "ru": "К полудню мы завершили три задачи."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I had been knew him for years.",
+        "right": "I had known him for years.",
+        "why": "Know обычно не в Continuous."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "exhausted",
+        "translation": "измотанный",
+        "example": "He was exhausted."
+      },
+      {
+        "word": "prior",
+        "translation": "предшествующий",
+        "example": "Prior to the meeting."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "They had been ___ for an hour. (wait)",
+        "options": [
+          "waiting"
+        ],
+        "correctIndex": 0,
+        "explanation": "Had been + V-ing."
+      },
+      {
+        "kind": "cloze",
+        "q": "She had ___ him for years. (know)",
+        "options": [
+          "known"
+        ],
+        "correctIndex": 0,
+        "explanation": "Stative verb."
+      },
+      {
+        "kind": "cloze",
+        "q": "We had been working ___ two hours.",
+        "options": [
+          "for"
+        ],
+        "correctIndex": 0,
+        "explanation": "For + период."
+      },
+      {
+        "kind": "cloze",
+        "q": "By noon we had ___ three reports. (write)",
+        "options": [
+          "written"
+        ],
+        "correctIndex": 0,
+        "explanation": "Количество завершённых результатов."
+      },
+      {
+        "q": "Что выделяет had been working?",
+        "options": [
+          "предшествующую длительность",
+          "будущий результат",
+          "нынешнюю привычку"
+        ],
+        "correctIndex": 0,
+        "explanation": "Perfect + Continuous."
+      },
+      {
+        "q": "В When she called, I was cooking фокус:",
+        "options": [
+          "на длительности до звонка",
+          "на результате завтра",
+          "на процессе в момент звонка"
+        ],
+        "correctIndex": 2,
+        "explanation": "Past Continuous."
+      },
+      {
+        "kind": "listening",
+        "q": "Почему человек устал?",
+        "options": [
+          "Только что приехал",
+          "Долго работал",
+          "Не начал работу"
+        ],
+        "correctIndex": 1,
+        "explanation": "Had been working all day.",
+        "audioText": "He was tired because he had been working all day."
+      }
+    ],
+    "writingTask": "Опишите состояние в прошлом и его причину; затем сравните три прошедшие формы.",
+    "modelAnswer": "I was tired because I had been travelling all night. At eight I was waiting at the station. By nine I had found a taxi."
+  },
+  "deep-future-choices": {
+    "level": "B1",
+    "title": "Будущее: will, going to, Present Continuous, расписание",
+    "source": "English Grammar in Use (5th ed.) · 19–25; Advanced Grammar in Use (3rd ed.) · 9–10",
+    "goal": "Выбирать форму по намерению, договорённости или расписанию.",
+    "explanation": [
+      "Will часто выражает решение в момент речи, обещание или прогноз по мнению: I'll answer it. Going to выражает ранее сформированное намерение или прогноз по видимым признакам.",
+      "Present Continuous используется для договорённости: I'm meeting her at six. Present Simple — для расписаний и некоторых официальных графиков: The train leaves at six.",
+      "Формы могут пересекаться. Не ищите единственно возможное время без контекста. В придаточных времени и реального условия обычно present form: I'll call when I arrive."
+    ],
+    "forms": [
+      {
+        "name": "Решение",
+        "pattern": "will + V1",
+        "examples": []
+      },
+      {
+        "name": "Намерение",
+        "pattern": "be going to + V1",
+        "examples": []
+      },
+      {
+        "name": "Договорённость",
+        "pattern": "be + V-ing",
+        "examples": []
+      },
+      {
+        "name": "Расписание",
+        "pattern": "Present Simple",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I've booked a table. We're meeting at seven.",
+        "ru": "Я забронировал столик. Мы встречаемся в семь."
+      },
+      {
+        "en": "Look at the clouds. It's going to rain.",
+        "ru": "Посмотри на облака. Сейчас пойдёт дождь."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I'll call when I will arrive.",
+        "right": "I'll call when I arrive.",
+        "why": "В придаточном времени present."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "arrangement",
+        "translation": "договорённость",
+        "example": "We have an arrangement."
+      },
+      {
+        "word": "timetable",
+        "translation": "расписание",
+        "example": "Check the timetable."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "The phone is ringing. I ___ answer it. (will, full)",
+        "options": [
+          "will"
+        ],
+        "correctIndex": 0,
+        "explanation": "Решение сейчас."
+      },
+      {
+        "kind": "cloze",
+        "q": "Look at those clouds. It is going ___ rain.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Going to + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "The train ___ at six tomorrow. (leave, расписание)",
+        "options": [
+          "leaves"
+        ],
+        "correctIndex": 0,
+        "explanation": "Present Simple."
+      },
+      {
+        "kind": "cloze",
+        "q": "I'll call when I ___. (arrive)",
+        "options": [
+          "arrive"
+        ],
+        "correctIndex": 0,
+        "explanation": "Придаточное времени."
+      },
+      {
+        "q": "У нас уже назначена встреча.",
+        "options": [
+          "We're meeting at seven.",
+          "We meet yesterday.",
+          "We had met tomorrow."
+        ],
+        "correctIndex": 0,
+        "explanation": "Present Continuous для договорённости."
+      },
+      {
+        "q": "Что выражает I'm going to learn French?",
+        "options": [
+          "завершённое прошлое",
+          "обязательное расписание",
+          "намерение"
+        ],
+        "correctIndex": 2,
+        "explanation": "Going to."
+      },
+      {
+        "kind": "listening",
+        "q": "Когда назначена встреча?",
+        "options": [
+          "В восемь",
+          "В семь",
+          "В шесть"
+        ],
+        "correctIndex": 1,
+        "explanation": "Meeting at seven.",
+        "audioText": "We've arranged everything. We're meeting at seven tomorrow."
+      }
+    ],
+    "writingTask": "Опишите завтрашний день: расписание, договорённость, намерение и обещание.",
+    "modelAnswer": "The train leaves at eight. I'm meeting a friend at ten. I'm going to study English in the afternoon. I'll call you when I get home."
+  },
+  "deep-future-continuous": {
+    "level": "B2",
+    "title": "Future Continuous: действие в будущий момент",
+    "source": "English Grammar in Use (5th ed.) · 24; Advanced Grammar in Use (3rd ed.) · 11",
+    "goal": "Говорить о будущем процессе и нейтрально уточнять планы.",
+    "explanation": [
+      "Will be + V-ing показывает процесс в определённый будущий момент: At ten tomorrow I'll be working. Начало и завершение могут быть не указаны.",
+      "Will you be using the car tomorrow? — нейтральный вопрос о планах, в отличие от Will you use the car? который иногда звучит как просьба или вопрос о решении.",
+      "Continuous также может описывать ожидаемое течение событий: We'll be travelling all morning. Состояния обычно выражаются Simple."
+    ],
+    "forms": [
+      {
+        "name": "Процесс",
+        "pattern": "will be + V-ing",
+        "examples": []
+      },
+      {
+        "name": "Вопрос",
+        "pattern": "Will + subject + be + V-ing?",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "At noon I'll be flying to Istanbul.",
+        "ru": "В полдень я буду лететь в Стамбул."
+      },
+      {
+        "en": "Will you be working tomorrow?",
+        "ru": "Ты завтра будешь работать?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I will working at noon.",
+        "right": "I will be working at noon.",
+        "why": "Нужен be."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "on the way",
+        "translation": "в пути",
+        "example": "I'll be on the way."
+      },
+      {
+        "word": "at this time",
+        "translation": "в это время",
+        "example": "At this time tomorrow."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "At nine I'll be ___. (work)",
+        "options": [
+          "working"
+        ],
+        "correctIndex": 0,
+        "explanation": "Will be + -ing."
+      },
+      {
+        "kind": "cloze",
+        "q": "Will you ___ using the car?",
+        "options": [
+          "be"
+        ],
+        "correctIndex": 0,
+        "explanation": "После will — be."
+      },
+      {
+        "kind": "cloze",
+        "q": "We won't be ___. (travel)",
+        "options": [
+          "travelling"
+        ],
+        "correctIndex": 0,
+        "explanation": "V-ing.",
+        "acceptedAnswers": [
+          "traveling"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "At noon tomorrow she ___ be flying.",
+        "options": [
+          "will"
+        ],
+        "correctIndex": 0,
+        "explanation": "Future Continuous."
+      },
+      {
+        "q": "Что описывает I'll be driving at five?",
+        "options": [
+          "процесс в будущий момент",
+          "завершение к пяти",
+          "привычку"
+        ],
+        "correctIndex": 0,
+        "explanation": "Future Continuous."
+      },
+      {
+        "q": "Нейтральный вопрос о плане:",
+        "options": [
+          "Do you used the room?",
+          "Were you use the room?",
+          "Will you be using the room?"
+        ],
+        "correctIndex": 2,
+        "explanation": "Will be + -ing."
+      },
+      {
+        "kind": "listening",
+        "q": "Что человек будет делать в полдень?",
+        "options": [
+          "Будет спать дома",
+          "Лететь в самолёте",
+          "Уже прилетит"
+        ],
+        "correctIndex": 1,
+        "explanation": "Will be flying.",
+        "audioText": "At noon tomorrow, I'll be flying to Istanbul."
+      }
+    ],
+    "writingTask": "Опишите три будущих момента и задайте два вопроса о планах.",
+    "modelAnswer": "At nine I'll be working. At noon I'll be having lunch. In the evening I'll be studying. Will you be using the car? Will you be travelling tomorrow?"
+  },
+  "deep-future-perfect": {
+    "level": "B2",
+    "title": "Future Perfect и Future Perfect Continuous",
+    "source": "English Grammar in Use (5th ed.) · 24; Advanced Grammar in Use (3rd ed.) · 11",
+    "goal": "Говорить о результате и накопленной длительности к будущей дате.",
+    "explanation": [
+      "Will have + V3 показывает завершение к будущей точке: By Friday we will have finished. By означает не позднее указанного срока.",
+      "Will have been + V-ing выделяет длительность процесса к будущей точке: By June I'll have been working here for a year. Не обязательно процесс закончится.",
+      "Future Continuous — процесс в момент, Future Perfect — результат к моменту, Future Perfect Continuous — накопленная длительность. С глаголами состояния чаще Simple Perfect."
+    ],
+    "forms": [
+      {
+        "name": "Результат",
+        "pattern": "will have + V3",
+        "examples": []
+      },
+      {
+        "name": "Длительность",
+        "pattern": "will have been + V-ing",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "By six I'll have sent the invoice.",
+        "ru": "К шести я отправлю счёт."
+      },
+      {
+        "en": "By May she'll have been studying for a year.",
+        "ru": "К маю она будет учиться уже год."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "By Friday we'll have finish.",
+        "right": "By Friday we'll have finished.",
+        "why": "Have + V3."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "by then",
+        "translation": "к тому моменту",
+        "example": "It will be ready by then."
+      },
+      {
+        "word": "duration",
+        "translation": "длительность",
+        "example": "The duration is six months."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "By Monday we'll have ___. (finish)",
+        "options": [
+          "finished"
+        ],
+        "correctIndex": 0,
+        "explanation": "V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "By June I'll have been ___ here for a year. (work)",
+        "options": [
+          "working"
+        ],
+        "correctIndex": 0,
+        "explanation": "Perfect Continuous."
+      },
+      {
+        "kind": "cloze",
+        "q": "We'll have ___ the files by noon. (send)",
+        "options": [
+          "sent"
+        ],
+        "correctIndex": 0,
+        "explanation": "V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "By then she will have ___ him for ten years. (know)",
+        "options": [
+          "known"
+        ],
+        "correctIndex": 0,
+        "explanation": "Stative verb."
+      },
+      {
+        "q": "Крайний срок:",
+        "options": [
+          "by Friday",
+          "until Friday",
+          "during Friday"
+        ],
+        "correctIndex": 0,
+        "explanation": "By + deadline."
+      },
+      {
+        "q": "Что выделяет will have been working?",
+        "options": [
+          "состояние вчера",
+          "одно завершённое событие",
+          "длительность к будущей точке"
+        ],
+        "correctIndex": 2,
+        "explanation": "Perfect Continuous."
+      },
+      {
+        "kind": "listening",
+        "q": "К какому сроку будет готов отчёт?",
+        "options": [
+          "В среду утром",
+          "К пятнице",
+          "После пятницы"
+        ],
+        "correctIndex": 1,
+        "explanation": "By Friday.",
+        "audioText": "By Friday, we'll have completed the report."
+      }
+    ],
+    "writingTask": "Составьте график проекта с тремя будущими точками: процесс, результат, длительность.",
+    "modelAnswer": "At noon we'll be reviewing the file. By Friday we'll have completed it. By June we'll have been working on the project for six months."
+  },
+  "deep-modals-ability": {
+    "level": "B1",
+    "title": "Can, could, be able to, manage to, be allowed to",
+    "source": "English Grammar in Use (5th ed.) · 26–27; Advanced Grammar in Use (3rd ed.) · 15",
+    "goal": "Различать способность, разрешение и успешный единичный результат.",
+    "explanation": [
+      "Can выражает нынешнюю способность или разрешение. Could — общую способность в прошлом, вежливую просьбу или возможность. Для конкретного успешного действия в прошлом часто was/were able to или managed to.",
+      "Be able to заменяет can там, где нужна другая форма: will be able to, have been able to. Be allowed to выражает разрешение и подходит для разных времён.",
+      "Couldn't возможно и для одного неудавшегося действия. Manage to подчёркивает, что удалось справиться, а не просто была способность."
+    ],
+    "forms": [
+      {
+        "name": "Способность",
+        "pattern": "can/could + V1",
+        "examples": []
+      },
+      {
+        "name": "Будущее",
+        "pattern": "will be able to + V1",
+        "examples": []
+      },
+      {
+        "name": "Успех",
+        "pattern": "managed to + V1",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I could swim when I was six.",
+        "ru": "Я умел плавать в шесть лет."
+      },
+      {
+        "en": "We managed to catch the last train.",
+        "ru": "Нам удалось успеть на последний поезд."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I will can help.",
+        "right": "I will be able to help.",
+        "why": "Два модальных глагола подряд нельзя."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "manage to",
+        "translation": "суметь",
+        "example": "I managed to finish."
+      },
+      {
+        "word": "permission",
+        "translation": "разрешение",
+        "example": "We need permission."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I will be able ___ help.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Be able to."
+      },
+      {
+        "kind": "cloze",
+        "q": "She could ___ when she was six. (swim)",
+        "options": [
+          "swim"
+        ],
+        "correctIndex": 0,
+        "explanation": "Modal + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "We managed ___ catch the train.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Manage to."
+      },
+      {
+        "kind": "cloze",
+        "q": "We weren't allowed ___ enter.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Allowed to."
+      },
+      {
+        "q": "Единичный успех:",
+        "options": [
+          "I managed to fix it.",
+          "I could to fix it.",
+          "I can fixed it."
+        ],
+        "correctIndex": 0,
+        "explanation": "Managed to."
+      },
+      {
+        "q": "Can you…? может выражать:",
+        "options": [
+          "только прошедшее",
+          "только существительное",
+          "просьбу или способность"
+        ],
+        "correctIndex": 2,
+        "explanation": "Контекст определяет функцию."
+      },
+      {
+        "kind": "listening",
+        "q": "Удалось ли успеть на поезд?",
+        "options": [
+          "Поезд отменили",
+          "Да",
+          "Нет"
+        ],
+        "correctIndex": 1,
+        "explanation": "Managed to catch.",
+        "audioText": "We managed to catch the last train."
+      }
+    ],
+    "writingTask": "Расскажите о навыке в детстве, нынешнем навыке, будущей возможности и одном успехе.",
+    "modelAnswer": "I could swim when I was six. I can drive now. I'll be able to speak more confidently. I managed to finish a difficult task yesterday."
+  },
+  "deep-modals-obligation": {
+    "level": "B1",
+    "title": "Must, have to, mustn't, don't have to, needn't",
+    "source": "English Grammar in Use (5th ed.) · 31–35; Advanced Grammar in Use (3rd ed.) · 18–20",
+    "goal": "Не путать запрет и отсутствие необходимости.",
+    "explanation": [
+      "Must и have to выражают необходимость. Must часто встречается в правилах, настойчивых требованиях и самонапоминаниях; have to подходит для внешней необходимости и имеет формы had to, will have to.",
+      "Mustn't означает запрет. Don't have to / don't need to / needn't означают, что действие необязательно. You mustn't pay и You don't have to pay имеют разные последствия.",
+      "Should/ought to дают совет или ожидаемую норму. Had better — конкретный настойчивый совет, часто с возможными неприятными последствиями. После had better — V1."
+    ],
+    "forms": [
+      {
+        "name": "Необходимость",
+        "pattern": "must + V1 / have to + V1",
+        "examples": []
+      },
+      {
+        "name": "Запрет",
+        "pattern": "must not + V1",
+        "examples": []
+      },
+      {
+        "name": "Необязательно",
+        "pattern": "don't have to / needn't + V1",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "You mustn't open this door.",
+        "ru": "Эту дверь нельзя открывать."
+      },
+      {
+        "en": "You don't have to come tomorrow.",
+        "ru": "Тебе не обязательно приходить завтра."
+      },
+      {
+        "en": "You'd better check the address.",
+        "ru": "Тебе лучше проверить адрес."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "You mustn't come if you don't want to. (необязательно)",
+        "right": "You don't have to come if you don't want to.",
+        "why": "Mustn't — запрет, а не свобода выбора."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "compulsory",
+        "translation": "обязательный",
+        "example": "Attendance is compulsory."
+      },
+      {
+        "word": "optional",
+        "translation": "необязательный",
+        "example": "It's optional."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Yesterday I ___ to work late.",
+        "options": [
+          "had"
+        ],
+        "correctIndex": 0,
+        "explanation": "Прошлая необходимость."
+      },
+      {
+        "kind": "cloze",
+        "q": "You must ___ smoke here. (запрет)",
+        "options": [
+          "not"
+        ],
+        "correctIndex": 0,
+        "explanation": "Must not."
+      },
+      {
+        "kind": "cloze",
+        "q": "You don't have ___ pay.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Have to."
+      },
+      {
+        "kind": "cloze",
+        "q": "You'd better ___ now. (leave)",
+        "options": [
+          "leave"
+        ],
+        "correctIndex": 0,
+        "explanation": "Had better + V1."
+      },
+      {
+        "q": "Необязательно приходить:",
+        "options": [
+          "You don't have to come.",
+          "You mustn't come.",
+          "You must come."
+        ],
+        "correctIndex": 0,
+        "explanation": "Отсутствие обязанности."
+      },
+      {
+        "q": "Should обычно выражает:",
+        "options": [
+          "строго обязательный запрет",
+          "прошедшую форму be",
+          "совет"
+        ],
+        "correctIndex": 2,
+        "explanation": "Should + V1."
+      },
+      {
+        "kind": "listening",
+        "q": "Обязательно ли платить?",
+        "options": [
+          "Платить запрещено",
+          "Нет",
+          "Да"
+        ],
+        "correctIndex": 1,
+        "explanation": "Don't have to pay.",
+        "audioText": "You don't have to pay today."
+      }
+    ],
+    "writingTask": "Напишите правила офиса, необязательные действия и советы.",
+    "modelAnswer": "You must show your ID. You mustn't share your password. You don't have to attend the optional meeting. You should check your email. You'd better leave before the traffic gets worse."
+  },
+  "deep-modal-perfect": {
+    "level": "B2",
+    "title": "Should have, needn't have, didn't need to, could have",
+    "source": "English Grammar in Use (5th ed.) · 27, 32–34; Advanced Grammar in Use (3rd ed.) · 19–20",
+    "goal": "Оценивать прошлые действия и различать необходимость от факта.",
+    "explanation": [
+      "Should have + V3 выражает ретроспективный совет или ожидание. You should have called — следовало позвонить. You shouldn't have called — не следовало.",
+      "Needn't have + V3 показывает, что действие произошло, но не было необходимо. Didn't need to выражает отсутствие необходимости; из одной этой формы не всегда известно, произошло ли действие.",
+      "Could have + V3 может описывать нереализованную возможность или предположение. Контекст отделяет You could have called! (упущенная возможность) от He could have called already (возможно, позвонил)."
+    ],
+    "forms": [
+      {
+        "name": "Ретроспективный совет",
+        "pattern": "should (not) have + V3",
+        "examples": []
+      },
+      {
+        "name": "Лишнее действие",
+        "pattern": "needn't have + V3",
+        "examples": []
+      },
+      {
+        "name": "Отсутствие необходимости",
+        "pattern": "didn't need to + V1",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We needn't have booked two rooms.",
+        "ru": "Зря мы забронировали два номера."
+      },
+      {
+        "en": "You should have checked the address.",
+        "ru": "Тебе следовало проверить адрес."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "We needn't have went.",
+        "right": "We needn't have gone.",
+        "why": "После have — V3."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "unnecessary",
+        "translation": "ненужный",
+        "example": "It was unnecessary."
+      },
+      {
+        "word": "in hindsight",
+        "translation": "задним числом",
+        "example": "In hindsight, I was wrong."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "You should have ___. (call)",
+        "options": [
+          "called"
+        ],
+        "correctIndex": 0,
+        "explanation": "Should have + V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "We needn't have ___. (pay)",
+        "options": [
+          "paid"
+        ],
+        "correctIndex": 0,
+        "explanation": "Действие было лишним."
+      },
+      {
+        "kind": "cloze",
+        "q": "I didn't need ___ go.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Need to."
+      },
+      {
+        "kind": "cloze",
+        "q": "You could have ___ earlier. (leave)",
+        "options": [
+          "left"
+        ],
+        "correctIndex": 0,
+        "explanation": "Could have + V3."
+      },
+      {
+        "q": "Needn't have paid означает:",
+        "options": [
+          "обязаны заплатить",
+          "заплатили зря",
+          "точно не платили"
+        ],
+        "correctIndex": 1,
+        "explanation": "Действие произошло, необходимость отсутствовала."
+      },
+      {
+        "q": "Didn't need to pay означает:",
+        "options": [
+          "не было необходимости",
+          "точно заплатили",
+          "заплатили с опозданием"
+        ],
+        "correctIndex": 0,
+        "explanation": "Сам факт оплаты не гарантирован."
+      },
+      {
+        "kind": "listening",
+        "q": "Что сделал человек зря?",
+        "options": [
+          "Прочитал книгу",
+          "Ушёл с работы",
+          "Купил билет"
+        ],
+        "correctIndex": 2,
+        "explanation": "Needn't have bought.",
+        "audioText": "I needn't have bought a ticket; entry was free."
+      }
+    ],
+    "writingTask": "Объясните три решения задним числом, избегая обвинительного тона.",
+    "modelAnswer": "We should have checked the date. We needn't have paid for extra storage. We could have asked for clarification earlier."
+  },
+  "deep-passive-forms": {
+    "level": "B2",
+    "title": "Пассив во всех основных формах: be done, being done, been done",
+    "source": "English Grammar in Use (5th ed.) · 42–44; Advanced Grammar in Use (3rd ed.) · 22–24",
+    "goal": "Менять фокус с исполнителя на объект, сохраняя время.",
+    "explanation": [
+      "Пассив строится be + V3. Время и аспект отражает be: is checked, was checked, is being checked, has been checked. Modal passive: must be checked.",
+      "Используйте пассив, если исполнитель неизвестен, неважен или объект — тема сообщения. By + agent добавляет исполнителя, если он существенен. With может обозначать инструмент.",
+      "Не каждый глагол допускает обычный пассив: непереходные arrive, happen не имеют прямого объекта. Не употребляйте be + V3 механически для всех прошедших событий."
+    ],
+    "forms": [
+      {
+        "name": "Simple passive",
+        "pattern": "am/is/are/was/were + V3",
+        "examples": []
+      },
+      {
+        "name": "Continuous passive",
+        "pattern": "be + being + V3",
+        "examples": []
+      },
+      {
+        "name": "Perfect passive",
+        "pattern": "have/has/had + been + V3",
+        "examples": []
+      },
+      {
+        "name": "Modal passive",
+        "pattern": "modal + be + V3",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The documents are being checked.",
+        "ru": "Документы сейчас проверяются."
+      },
+      {
+        "en": "The invoice has been paid.",
+        "ru": "Счёт уже оплачен."
+      },
+      {
+        "en": "The shipment must be insured.",
+        "ru": "Груз необходимо застраховать."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The train was arrived.",
+        "right": "The train arrived.",
+        "why": "Arrive непереходный."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "inspect",
+        "translation": "осматривать",
+        "example": "The goods are inspected."
+      },
+      {
+        "word": "approve",
+        "translation": "одобрять",
+        "example": "The quote has been approved."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "The invoice has been ___. (pay)",
+        "options": [
+          "paid"
+        ],
+        "correctIndex": 0,
+        "explanation": "Perfect Passive."
+      },
+      {
+        "kind": "cloze",
+        "q": "The goods are being ___. (check)",
+        "options": [
+          "checked"
+        ],
+        "correctIndex": 0,
+        "explanation": "Continuous Passive."
+      },
+      {
+        "kind": "cloze",
+        "q": "The file must ___ sent.",
+        "options": [
+          "be"
+        ],
+        "correctIndex": 0,
+        "explanation": "Modal + be + V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "The letter was ___ yesterday. (write)",
+        "options": [
+          "written"
+        ],
+        "correctIndex": 0,
+        "explanation": "Past Simple Passive."
+      },
+      {
+        "q": "Что не образует обычный пассив?",
+        "options": [
+          "send",
+          "arrive",
+          "check"
+        ],
+        "correctIndex": 1,
+        "explanation": "Arrive не имеет прямого объекта."
+      },
+      {
+        "q": "Фокус на результате:",
+        "options": [
+          "The documents have been received.",
+          "The documents have receive.",
+          "The documents are receive."
+        ],
+        "correctIndex": 0,
+        "explanation": "Perfect Passive."
+      },
+      {
+        "kind": "listening",
+        "q": "Что сейчас происходит с документами?",
+        "options": [
+          "Их уже потеряли",
+          "Их завтра отправят",
+          "Их проверяют"
+        ],
+        "correctIndex": 2,
+        "explanation": "Are being checked.",
+        "audioText": "The documents are being checked now."
+      }
+    ],
+    "writingTask": "Перепишите четыре рабочих предложения в пассиве: проверяют, проверили, проверят, нужно проверить.",
+    "modelAnswer": "The documents are being checked. They have been checked. They will be checked tomorrow. They must be checked before dispatch."
+  },
+  "deep-reporting-passive": {
+    "level": "C1",
+    "title": "It is said that / is believed to / is supposed to",
+    "source": "English Grammar in Use (5th ed.) · 45; Advanced Grammar in Use (3rd ed.) · 25",
+    "goal": "Отделять сообщения и предположения от подтверждённых фактов.",
+    "explanation": [
+      "Reporting passive позволяет передать чужое сообщение без конкретного источника в подлежащем: It is believed that the delay was temporary. Это грамматическая форма, а не гарантия достоверности.",
+      "Subject + is said/believed + to-infinitive переносит фокус на объект сообщения. To have + V3 описывает предшествующее действие: He is believed to have left.",
+      "Be supposed to может передавать ожидание, правило или общепринятое мнение. The train is supposed to arrive at six — ожидается по плану; You are supposed to wear a badge — правило."
+    ],
+    "forms": [
+      {
+        "name": "Безличная форма",
+        "pattern": "It + be + reporting V3 + that-clause",
+        "examples": []
+      },
+      {
+        "name": "Личная форма",
+        "pattern": "subject + be + reporting V3 + to + V1",
+        "examples": []
+      },
+      {
+        "name": "Предшествование",
+        "pattern": "to have + V3",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The company is believed to have changed its plans.",
+        "ru": "Полагают, что компания изменила планы."
+      },
+      {
+        "en": "It is reported that the road has reopened.",
+        "ru": "Сообщается, что дорогу открыли."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "He is said that he left.",
+        "right": "He is said to have left.",
+        "why": "Личная форма требует инфинитива."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "allegedly",
+        "translation": "предположительно, по утверждениям",
+        "example": "It allegedly happened yesterday."
+      },
+      {
+        "word": "reportedly",
+        "translation": "как сообщается",
+        "example": "The road reportedly reopened."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "It is ___ that the deal is complete. (believe)",
+        "options": [
+          "believed"
+        ],
+        "correctIndex": 0,
+        "explanation": "Reporting passive."
+      },
+      {
+        "kind": "cloze",
+        "q": "He is said ___ be abroad.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "To-infinitive."
+      },
+      {
+        "kind": "cloze",
+        "q": "She is believed to have ___. (leave)",
+        "options": [
+          "left"
+        ],
+        "correctIndex": 0,
+        "explanation": "Предшествование."
+      },
+      {
+        "kind": "cloze",
+        "q": "You're supposed ___ wear a badge.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Be supposed to."
+      },
+      {
+        "q": "Что означает reportedly?",
+        "options": [
+          "по сообщениям",
+          "доказано безусловно",
+          "никогда"
+        ],
+        "correctIndex": 0,
+        "explanation": "Указание на источник сообщения."
+      },
+      {
+        "q": "Выберите личную форму.",
+        "options": [
+          "He is thought that abroad.",
+          "He thought to is abroad.",
+          "He is thought to be abroad."
+        ],
+        "correctIndex": 2,
+        "explanation": "Subject + reporting passive + infinitive."
+      },
+      {
+        "kind": "listening",
+        "q": "Насколько достоверно событие в формулировке?",
+        "options": [
+          "Оно отрицается",
+          "О нём сообщается, факт отдельно не проверен",
+          "Говорящий доказал его"
+        ],
+        "correctIndex": 1,
+        "explanation": "It is reported — сообщение.",
+        "audioText": "It is reported that the port has reopened."
+      }
+    ],
+    "writingTask": "Перепишите три новости в осторожном нейтральном стиле и укажите, что требует проверки.",
+    "modelAnswer": "It is reported that the port has reopened. The supplier is believed to have changed its schedule. The goods are supposed to arrive on Monday, but we need confirmation."
+  },
+  "deep-relative-detail": {
+    "level": "B2",
+    "title": "Whose, whom, where, which: расширенные относительные конструкции",
+    "source": "English Grammar in Use (5th ed.) · 92–97; Advanced Grammar in Use (3rd ed.) · 53–57",
+    "goal": "Различать принадлежность, место, предлог и дополнительный комментарий.",
+    "explanation": [
+      "Whose обозначает принадлежность: a client whose order was delayed. Where относится к месту и часто заменяет in/at which. Whom — формальная объектная форма для людей.",
+      "Предлог можно вынести перед whom/which в формальном стиле: the person to whom I spoke. В разговоре естественнее the person I spoke to. После вынесенного предлога нельзя that.",
+      "Неограничительное придаточное выделяется запятыми и не допускает that или пропуска относительного слова. Which после запятой может комментировать всю предшествующую мысль."
+    ],
+    "forms": [
+      {
+        "name": "Принадлежность",
+        "pattern": "noun + whose + noun + clause",
+        "examples": []
+      },
+      {
+        "name": "Место",
+        "pattern": "place + where + clause",
+        "examples": []
+      },
+      {
+        "name": "Формальный предлог",
+        "pattern": "preposition + whom/which",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The client whose order was delayed called again.",
+        "ru": "Клиент, чей заказ задержался, снова позвонил."
+      },
+      {
+        "en": "We missed the train, which was frustrating.",
+        "ru": "Мы опоздали на поезд, что было неприятно."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The office, that opened yesterday, is busy.",
+        "right": "The office, which opened yesterday, is busy.",
+        "why": "That не используется в non-defining clause."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "whose",
+        "translation": "чей",
+        "example": "Whose order?"
+      },
+      {
+        "word": "premises",
+        "translation": "помещение компании",
+        "example": "On the premises."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "The client ___ order was delayed called.",
+        "options": [
+          "whose"
+        ],
+        "correctIndex": 0,
+        "explanation": "Принадлежность."
+      },
+      {
+        "kind": "cloze",
+        "q": "The city ___ I live is busy. (where/whose)",
+        "options": [
+          "where"
+        ],
+        "correctIndex": 0,
+        "explanation": "Место."
+      },
+      {
+        "kind": "cloze",
+        "q": "The person to ___ I spoke was helpful.",
+        "options": [
+          "whom"
+        ],
+        "correctIndex": 0,
+        "explanation": "Предлог + whom."
+      },
+      {
+        "kind": "cloze",
+        "q": "He refused, ___ surprised me.",
+        "options": [
+          "which"
+        ],
+        "correctIndex": 0,
+        "explanation": "Комментарий ко всей мысли."
+      },
+      {
+        "q": "Где можно опустить that?",
+        "options": [
+          "The person that called",
+          "The train, which arrived",
+          "The file that I sent"
+        ],
+        "correctIndex": 2,
+        "explanation": "That как объект."
+      },
+      {
+        "q": "В формальной фразе с предлогом:",
+        "options": [
+          "the office in who we work",
+          "the office in which we work",
+          "the office in that we work"
+        ],
+        "correctIndex": 1,
+        "explanation": "Preposition + which."
+      },
+      {
+        "kind": "listening",
+        "q": "Кто позвонил?",
+        "options": [
+          "Клиент, чей заказ задержался",
+          "Водитель нового автобуса",
+          "Поставщик, которого не знают"
+        ],
+        "correctIndex": 0,
+        "explanation": "Whose order.",
+        "audioText": "The client whose order was delayed called again."
+      }
+    ],
+    "writingTask": "Объедините пять пар простых предложений, используя whose, where, which, whom и нулевой относительный объект.",
+    "modelAnswer": "The client whose order was delayed called. This is the office where I work. The quote I sent is valid. The person to whom I spoke was helpful. The train was cancelled, which caused a delay."
+  },
+  "deep-preposition-complements": {
+    "level": "B1",
+    "title": "Глагол, существительное и прилагательное с предлогом",
+    "source": "English Grammar in Use (5th ed.) · 129–136; Advanced Grammar in Use (3rd ed.) · 92–93",
+    "goal": "Учить управление целыми сочетаниями, а не переводить предлоги дословно.",
+    "explanation": [
+      "Некоторые сочетания фиксированы: depend on, listen to, wait for, apologise for, agree with someone / agree on a plan. Не выводите предлог только из русского перевода.",
+      "Прилагательные: interested in, responsible for, good at, afraid of, familiar with. Существительные: reason for, solution to, increase in, effect on. Учите выражение вместе с примером.",
+      "После предлога используется noun/pronoun или -ing. Discuss, enter, contact часто имеют прямой объект без лишнего предлога: discuss the issue, contact the client."
+    ],
+    "forms": [
+      {
+        "name": "Глагол",
+        "pattern": "depend on / wait for / listen to",
+        "examples": []
+      },
+      {
+        "name": "Прилагательное",
+        "pattern": "responsible for / interested in",
+        "examples": []
+      },
+      {
+        "name": "Существительное",
+        "pattern": "solution to / reason for",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I'm responsible for checking the files.",
+        "ru": "Я отвечаю за проверку файлов."
+      },
+      {
+        "en": "We discussed the issue.",
+        "ru": "Мы обсудили вопрос."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "We discussed about the price.",
+        "right": "We discussed the price.",
+        "why": "Discuss принимает прямое дополнение."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "depend on",
+        "translation": "зависеть от",
+        "example": "It depends on the weather."
+      },
+      {
+        "word": "responsible for",
+        "translation": "ответственный за",
+        "example": "I'm responsible for this."
+      },
+      {
+        "word": "solution to",
+        "translation": "решение проблемы",
+        "example": "A solution to the issue."
+      },
+      {
+        "word": "apply for",
+        "translation": "подавать заявку на",
+        "example": "Apply for a job."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Listen ___ the recording.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Listen to."
+      },
+      {
+        "kind": "cloze",
+        "q": "I'm interested ___ learning English.",
+        "options": [
+          "in"
+        ],
+        "correctIndex": 0,
+        "explanation": "Interested in."
+      },
+      {
+        "kind": "cloze",
+        "q": "We are waiting ___ a reply.",
+        "options": [
+          "for"
+        ],
+        "correctIndex": 0,
+        "explanation": "Wait for."
+      },
+      {
+        "kind": "cloze",
+        "q": "It depends ___ the price.",
+        "options": [
+          "on"
+        ],
+        "correctIndex": 0,
+        "explanation": "Depend on."
+      },
+      {
+        "kind": "cloze",
+        "q": "A solution ___ the problem.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Solution to."
+      },
+      {
+        "q": "Выберите правильное:",
+        "options": [
+          "Discuss about the issue.",
+          "Discuss on the issue.",
+          "Discuss the issue."
+        ],
+        "correctIndex": 2,
+        "explanation": "Discuss + direct object."
+      },
+      {
+        "kind": "listening",
+        "q": "За что отвечает человек?",
+        "options": [
+          "За ремонт машины",
+          "За проверку документов",
+          "За приготовление ужина"
+        ],
+        "correctIndex": 1,
+        "explanation": "Responsible for checking.",
+        "audioText": "I'm responsible for checking the documents."
+      }
+    ],
+    "writingTask": "Составьте десять коротких сочетаний с предлогом и пять полных предложений.",
+    "modelAnswer": "depend on; wait for; listen to; apply for; agree with; interested in; good at; responsible for; reason for; solution to. I depend on the schedule. I wait for a reply. I'm interested in English. I'm responsible for delivery. We need a solution to the problem."
+  },
+  "deep-time-preposition-contrast": {
+    "level": "B1",
+    "title": "On time / in time, at the end / in the end, by / until",
+    "source": "English Grammar in Use (5th ed.) · 119–122",
+    "goal": "Различать похожие временные выражения.",
+    "explanation": [
+      "On time — в назначенное время, без опоздания. In time — достаточно рано для конкретной цели, до того как станет поздно. The train arrived on time; we got there in time to catch it.",
+      "At the end (of) — в конце конкретного периода или объекта. In the end — в итоге, после развития событий. At the end of the day we left; in the end we agreed.",
+      "By — срок завершения, until — продолжение до границы. During + noun, while + clause, for + duration. Сравните by the time + clause."
+    ],
+    "forms": [
+      {
+        "name": "Пунктуальность",
+        "pattern": "on time",
+        "examples": []
+      },
+      {
+        "name": "Успеть",
+        "pattern": "in time (to + V1)",
+        "examples": []
+      },
+      {
+        "name": "Итог",
+        "pattern": "in the end",
+        "examples": []
+      },
+      {
+        "name": "Срок",
+        "pattern": "by + time / until + time",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We arrived just in time to catch the train.",
+        "ru": "Мы приехали как раз вовремя, чтобы успеть на поезд."
+      },
+      {
+        "en": "In the end, they accepted the offer.",
+        "ru": "В итоге они приняли предложение."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "In the end of the meeting we left.",
+        "right": "At the end of the meeting we left.",
+        "why": "At the end of + конкретный период."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "punctual",
+        "translation": "пунктуальный",
+        "example": "She's punctual."
+      },
+      {
+        "word": "eventually",
+        "translation": "в итоге",
+        "example": "We eventually agreed."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "The train arrived ___ time. (по расписанию)",
+        "options": [
+          "on"
+        ],
+        "correctIndex": 0,
+        "explanation": "On time."
+      },
+      {
+        "kind": "cloze",
+        "q": "We arrived ___ time to catch it.",
+        "options": [
+          "in"
+        ],
+        "correctIndex": 0,
+        "explanation": "In time to do."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ the end of the meeting, we left.",
+        "options": [
+          "at"
+        ],
+        "correctIndex": 0,
+        "explanation": "At the end of."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ the end, we agreed.",
+        "options": [
+          "in"
+        ],
+        "correctIndex": 0,
+        "explanation": "In the end — в итоге."
+      },
+      {
+        "kind": "cloze",
+        "q": "Finish it ___ six. (крайний срок)",
+        "options": [
+          "by"
+        ],
+        "correctIndex": 0,
+        "explanation": "By."
+      },
+      {
+        "kind": "cloze",
+        "q": "Stay here ___ six. (продолжительность)",
+        "options": [
+          "until"
+        ],
+        "correctIndex": 0,
+        "explanation": "Until."
+      },
+      {
+        "kind": "listening",
+        "q": "Успели ли на поезд?",
+        "options": [
+          "Нет",
+          "Поезд отменён",
+          "Да, едва успели"
+        ],
+        "correctIndex": 2,
+        "explanation": "Just in time.",
+        "audioText": "We arrived just in time to catch the train."
+      }
+    ],
+    "writingTask": "Опишите день с six time expressions, объясняя разницу в смысле.",
+    "modelAnswer": "I arrived on time. My friend came in time for the meeting. At the end of the meeting we discussed the quote. In the end we agreed. I'll send the file by five and stay here until six."
+  },
+  "deep-adjective-order": {
+    "level": "B1",
+    "title": "Прилагательные: -ed/-ing, порядок, linking verbs",
+    "source": "English Grammar in Use (5th ed.) · 98–101; Advanced Grammar in Use (3rd ed.) · 66, 69–71",
+    "goal": "Описывать чувства, свойства и признаки без ошибок.",
+    "explanation": [
+      "-ing adjective описывает источник впечатления: interesting, tiring, confusing. -ed adjective часто описывает состояние того, кто испытывает чувство: interested, tired, confused.",
+      "Прилагательные перед noun обычно следуют от оценки к размеру, возрасту, форме, цвету, происхождению, материалу и назначению. Это тенденция, а не требование перечислять всё сразу.",
+      "После look, seem, sound, feel, taste, smell в значении связки обычно adjective: It sounds good. Если глагол означает конкретное действие, adverb может описывать его способ."
+    ],
+    "forms": [
+      {
+        "name": "Источник чувства",
+        "pattern": "-ing adjective + noun",
+        "examples": []
+      },
+      {
+        "name": "Состояние",
+        "pattern": "be/feel + -ed adjective",
+        "examples": []
+      },
+      {
+        "name": "Связка",
+        "pattern": "look/seem/sound + adjective",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The explanation was confusing, so I felt confused.",
+        "ru": "Объяснение запутало меня, поэтому я был в замешательстве."
+      },
+      {
+        "en": "It's a beautiful old wooden house.",
+        "ru": "Это красивый старый деревянный дом."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I am boring in class. (мне скучно)",
+        "right": "I am bored in class.",
+        "why": "Bored описывает состояние человека."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "confused",
+        "translation": "сбитый с толку",
+        "example": "I'm confused."
+      },
+      {
+        "word": "confusing",
+        "translation": "запутанный",
+        "example": "It's confusing."
+      },
+      {
+        "word": "wooden",
+        "translation": "деревянный",
+        "example": "A wooden table."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I feel ___. (bored/boring)",
+        "options": [
+          "bored"
+        ],
+        "correctIndex": 0,
+        "explanation": "Состояние."
+      },
+      {
+        "kind": "cloze",
+        "q": "The lesson is ___. (interesting/interested)",
+        "options": [
+          "interesting"
+        ],
+        "correctIndex": 0,
+        "explanation": "Источник впечатления."
+      },
+      {
+        "kind": "cloze",
+        "q": "The plan sounds ___. (good/well)",
+        "options": [
+          "good"
+        ],
+        "correctIndex": 0,
+        "explanation": "Linking verb."
+      },
+      {
+        "kind": "cloze",
+        "q": "The flowers smell ___. (nice/nicely)",
+        "options": [
+          "nice"
+        ],
+        "correctIndex": 0,
+        "explanation": "Связка."
+      },
+      {
+        "q": "Естественный порядок:",
+        "options": [
+          "a wooden old beautiful house",
+          "an old wooden beautiful house",
+          "a beautiful old wooden house"
+        ],
+        "correctIndex": 2,
+        "explanation": "Оценка → возраст → материал."
+      },
+      {
+        "q": "He looked at me ___.",
+        "options": [
+          "care",
+          "carefully",
+          "careful"
+        ],
+        "correctIndex": 1,
+        "explanation": "Здесь looked at — действие."
+      },
+      {
+        "kind": "listening",
+        "q": "Как человек оценивает объяснение?",
+        "options": [
+          "Оно запутанное",
+          "Оно прекрасное",
+          "Оно слишком короткое"
+        ],
+        "correctIndex": 0,
+        "explanation": "Confusing.",
+        "audioText": "The explanation was confusing, and I felt confused."
+      }
+    ],
+    "writingTask": "Опишите фильм, комнату, вкус блюда и своё впечатление, используя четыре пары прилагательных.",
+    "modelAnswer": "The film was exciting and I was excited. The room is small but comfortable. The soup tastes good. The explanation was confusing, so I felt confused."
   }
 }
