@@ -942,7 +942,7 @@ app.get('/api/curriculum', requireSession, async function (req, res) {
     const level = String(req.query.level || (profile && profile.level) || 'A1').toUpperCase();
     if (!STUDY_ROUTE[level]) return res.status(404).json({ ok: false, error: 'level_not_found' });
     const units = await curriculumUnits();
-    const progressRows = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(req.userId) + '&select=lesson_id,status,best_score,attempts');
+    const progressRows = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(req.userId) + '&select=lesson_id,status,best_score,attempts,last_score,last_attempt_at,completed_at');
     const mastered = new Set((Array.isArray(progressRows)?progressRows:[]).filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
     units.forEach(unit=>{unit.locked=!courseAccess(units,mastered,profile?.level,unit.id);});
     res.json({ ok: true, level: level, units: units, progress: Array.isArray(progressRows) ? progressRows : [] });
