@@ -1414,3 +1414,39 @@ body.ioma-docked {--dock-width:224px}
   -webkit-backdrop-filter: blur(16px);
   border-radius: 50px;
 }
+
+/* Avatar viewport and zoom controls; keep the study area free of overlays. */
+@media(min-width:801px){
+  body.ioma-docked {--dock-width:clamp(264px,26vw,360px)}
+  #ioma-free,#ioma-free.active {width:calc(clamp(264px,26vw,360px) - 24px);max-height:calc(100dvh - 88px);overflow-y:auto;scrollbar-width:thin}
+  #ioma-free .ioma-free-stage {width:100%;height:450px;flex-shrink:0}
+  #ioma-free.folded .ioma-free-stage {height:180px}
+  #ioma-free.active .ioma-free-stage {height:min(450px,46dvh)}
+}
+#ioma-free .ioma-free-canvas {width:100%;height:100%!important}
+.ioma-zoom {pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:6px;align-self:center;width:min(200px,100%);padding:4px 8px;border-radius:50px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ioma-zoom button {border:0;background:transparent;color:var(--ink);font-size:20px;line-height:1;width:28px;height:28px;flex:none}
+.ioma-zoom input {width:100%;min-width:0;accent-color:var(--accent);cursor:pointer}
+#ioma-free.folded .ioma-zoom {display:none}
+.ioma-subtitle-status {font-size:11px;color:var(--muted);text-align:center;pointer-events:none}
+.ioma-subtitle-status:empty,.ioma-ai-source:empty {display:none}
+@media(max-height:680px) and (min-width:801px){#ioma-free .ioma-free-stage{height:min(450px,56dvh)}#ioma-free.folded .ioma-free-stage{height:124px}}
+@media(max-width:800px){#ioma-free,#ioma-free.active{grid-template-columns:116px minmax(0,1fr);max-height:48dvh}#ioma-free .ioma-free-stage{height:144px;grid-row:1/8}#ioma-free.folded .ioma-free-stage{height:80px}.ioma-zoom,.ioma-subtitle-status{grid-column:2;justify-self:start}.ioma-zoom{padding:0 4px}.ioma-subtitle-status{text-align:left}#ioma-free .ioma-free-bubble{grid-row:auto}}
+.birthday-field {position:relative;display:flex;align-items:center;gap:8px;min-width:0}
+:root[data-theme] .field .birthday-input,.field .birthday-input {min-width:0;flex:1;min-height:48px;padding-right:12px;background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:12px;color:var(--ink);cursor:pointer}
+.birthday-input::-webkit-calendar-picker-indicator {display:none}
+.birthday-open {width:48px;height:48px;display:grid;place-items:center;background:var(--glass-bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;flex:none}
+.birthday-hint {margin:0}
+.birthday-calendar {position:absolute;top:calc(100% + 8px);left:0;width:min(340px,100%);z-index:100;max-width:100%;padding:12px;background:var(--page);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.14);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--ink)}
+.birthday-calendar-head {display:grid;grid-template-columns:28px minmax(0,1fr) 76px 28px;gap:4px;align-items:center;margin-bottom:12px}
+:root[data-theme] .birthday-calendar-head input,:root[data-theme] .birthday-calendar-head select,.birthday-calendar-head input,.birthday-calendar-head select {width:100%;min-width:0;min-height:34px;padding:3px 5px;font-size:13px;border-radius:8px}
+.birthday-calendar button {border:0;background:transparent;color:var(--ink);border-radius:8px;min-height:32px}
+.birthday-calendar button:hover:not(:disabled) {background:var(--accent-soft)}
+.birthday-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.birthday-days .weekday {font-size:11px;color:var(--muted);padding:4px 0}
+.birthday-days button {font-variant-numeric:tabular-nums}
+.birthday-days button[aria-pressed=true] {background:var(--accent);color:#fff}
+.birthday-days button:disabled {opacity:.3;cursor:not-allowed}
+.birthday-calendar-foot {display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-top:8px}
+.birthday-calendar-foot button {color:var(--accent-text);font-size:12px}
+.field:has(.birthday-calendar) {position:relative;z-index:3}
