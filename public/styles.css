@@ -1760,3 +1760,22 @@ h3,strong,b {font-weight:600}
 .study-lesson .lesson-steps button {justify-content:flex-start;line-height:1.3;min-width:0}
 .study-lesson .lesson-steps button span {flex:none}
 @media(max-width:600px){.study-lesson .lesson-steps {grid-template-columns:repeat(2,minmax(0,1fr))}.learning-contrast {grid-template-columns:1fr}.learning-diagram {padding:12px}.learning-part {flex-basis:80px}.learning-table td:first-child{width:28%}.learning-dialog-prompt {align-items:flex-start}.learning-dialog-prompt button{max-width:100px;white-space:normal}}
+
+/* Adaptive tutor: reserved rail, no overlay of learning content. */
+:root:not([data-theme=dark]) :is(.panel,.card,.lesson-panel,.question-panel,.result-panel,.auth-panel,.stat,.business-course-card){background:rgba(255,255,255,.65)!important;border:1px solid rgba(255,255,255,.8)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 8px 32px rgba(0,0,0,.04)!important}
+:root[data-theme=dark] :is(.panel,.card,.lesson-panel,.question-panel,.result-panel,.auth-panel,.stat,.business-course-card){background:rgba(30,30,30,.6)!important;border:1px solid rgba(255,255,255,.1)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.birthday-input[type=date]{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--glass-bg);color:var(--ink);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color-scheme:light}
+:root[data-theme=dark] .birthday-input[type=date]{color-scheme:dark}
+.tutor-daily h2{font-size:18px;line-height:1.5;font-weight:500}
+.tutor-daily details{margin:12px 0}
+.tutor-daily summary{cursor:pointer;color:var(--accent-text)}
+.tutor-daily li{margin:6px 0}
+#ioma-free .ioma-free-canvas model-viewer{width:100%;height:100%;display:block;background:transparent;pointer-events:none;object-fit:contain}
+#ioma-free .ioma-free-canvas{transition:transform .35s ease;transform-origin:center}
+#ioma-free.mic-on .ioma-free-canvas{transform:scale(1.1)}
+#ioma-free .ioma-free-stage{overflow:hidden}
+#ioma-free.daily-greeting:not(.active) .ioma-free-bubble{display:block;font-size:13px;line-height:1.45;max-height:110px;overflow:auto;white-space:normal}
+@media(min-width:1101px){body.ioma-docked,body.ioma-docked.ioma-chat-open{--dock-width:clamp(260px,24vw,330px)}#ioma-free:not(.active),#ioma-free.active{width:calc(clamp(260px,24vw,330px) - 20px);max-height:calc(100dvh - 60px);overflow-y:auto}#ioma-free:not(.active) .ioma-free-stage,#ioma-free.active .ioma-free-stage{height:min(450px,calc(100dvh - 240px));min-height:160px;width:100%}#ioma-free:not(.active) .ioma-free-controls{position:relative;top:auto;right:auto;align-self:center}}
+@media(min-width:801px) and (max-width:1100px){body.ioma-docked{--dock-width:180px}#ioma-free:not(.active){width:164px}#ioma-free:not(.active) .ioma-free-stage{height:clamp(150px,32dvh,280px)}#ioma-free:not(.active) .ioma-free-controls{top:auto;right:auto;position:relative;align-self:center}}
+@media(max-width:800px){#ioma-free.daily-greeting:not(.active) .ioma-free-bubble{display:none}#ioma-free.active .ioma-free-stage{height:148px} }
+@media(prefers-reduced-motion:reduce){#ioma-free .ioma-free-canvas{transition:none}}
