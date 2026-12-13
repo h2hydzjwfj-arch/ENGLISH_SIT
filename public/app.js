@@ -63,8 +63,8 @@
     if (registering) {
       form = '<form id="register-form">' +
         '<div class="field"><label for="auth-username">Логин</label><input id="auth-username" name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]+" autocomplete="username" required></div>' +
-        '<div class="field"><label for="auth-password">Пароль</label><input id="auth-password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
-        '<div class="field"><label for="auth-confirm">Повторите пароль</label><input id="auth-confirm" name="confirmPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
+        '<div class="field"><label for="auth-password">Пароль</label><div class="password-input-wrap"><input id="auth-password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required><button class="password-toggle" type="button" data-action="toggle-password" data-target="auth-password" aria-label="Показать пароль" aria-pressed="false" title="Показать пароль"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>' +
+        '<div class="field"><label for="auth-confirm">Повторите пароль</label><div class="password-input-wrap"><input id="auth-confirm" name="confirmPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required><button class="password-toggle" type="button" data-action="toggle-password" data-target="auth-confirm" aria-label="Показать пароль" aria-pressed="false" title="Показать пароль"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>' +
         '<div id="auth-error"></div><button class="primary-button" type="submit">Создать аккаунт</button>' +
         '<p class="small muted">Логин — латинские буквы и цифры. Пароль — не менее 10 символов.</p>' +
         '</form><p class="small muted">Уже зарегистрированы? <button class="text-link" type="button" data-action="auth-mode" data-mode="login">Войти</button></p>';
@@ -76,14 +76,14 @@
         '<p class="small muted"><button class="text-link" type="button" data-action="auth-mode" data-mode="login">Вернуться ко входу</button></p>';
     } else if (resetting) {
       form = '<form id="reset-password-form">' +
-        '<div class="field"><label for="new-reset-password">Новый пароль</label><input id="new-reset-password" name="newPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
-        '<div class="field"><label for="confirm-reset-password">Повторите пароль</label><input id="confirm-reset-password" name="confirmPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
+        '<div class="field"><label for="new-reset-password">Новый пароль</label><div class="password-input-wrap"><input id="new-reset-password" name="newPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required><button class="password-toggle" type="button" data-action="toggle-password" data-target="new-reset-password" aria-label="Показать пароль" aria-pressed="false" title="Показать пароль"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>' +
+        '<div class="field"><label for="confirm-reset-password">Повторите пароль</label><div class="password-input-wrap"><input id="confirm-reset-password" name="confirmPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required><button class="password-toggle" type="button" data-action="toggle-password" data-target="confirm-reset-password" aria-label="Показать пароль" aria-pressed="false" title="Показать пароль"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>' +
         '<div id="auth-error"></div><button class="primary-button" type="submit">Сохранить новый пароль</button>' +
         '</form>';
     } else {
       form = '<form id="login-form">' +
         '<div class="field"><label for="auth-username">Логин</label><input id="auth-username" name="username" autocomplete="username" required></div>' +
-        '<div class="field"><label for="auth-password">Пароль</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required></div>' +
+        '<div class="field"><label for="auth-password">Пароль</label><div class="password-input-wrap"><input id="auth-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-action="toggle-password" data-target="auth-password" aria-label="Показать пароль" aria-pressed="false" title="Показать пароль"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>' +
         '<div id="auth-error"></div><button class="primary-button" type="submit">Войти</button>' +
         '</form><p class="small muted">Впервые здесь? <button class="text-link" type="button" data-action="auth-mode" data-mode="register">Зарегистрироваться</button></p>' +
         (cfg.telegramBotReady ? '<p class="small muted"><button class="text-link" type="button" data-action="auth-mode" data-mode="forgot">Забыли пароль?</button></p>' : '');
@@ -132,9 +132,9 @@
         '<div id="settings-profile-error"></div><button class="primary-button" type="submit">Сохранить изменения</button>' +
       '</form></section>' +
       '<section class="panel"><h2>Пароль</h2><form id="settings-password-form">' +
-        '<div class="field"><label for="currentPassword">Текущий пароль</label><input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required></div>' +
-        '<div class="field"><label for="newPassword">Новый пароль</label><input id="newPassword" name="newPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
-        '<div class="field"><label for="confirmNewPassword">Повторите новый пароль</label><input id="confirmNewPassword" name="confirmNewPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
+        '<div class="field"><label for="currentPassword">Текущий пароль</label><div class="password-input-wrap"><input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-action="toggle-password" data-target="currentPassword" aria-label="Показать пароль" aria-pressed="false" title="Показать пароль"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>' +
+        '<div class="field"><label for="newPassword">Новый пароль</label><div class="password-input-wrap"><input id="newPassword" name="newPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required><button class="password-toggle" type="button" data-action="toggle-password" data-target="newPassword" aria-label="Показать пароль" aria-pressed="false" title="Показать пароль"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>' +
+        '<div class="field"><label for="confirmNewPassword">Повторите новый пароль</label><div class="password-input-wrap"><input id="confirmNewPassword" name="confirmNewPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required><button class="password-toggle" type="button" data-action="toggle-password" data-target="confirmNewPassword" aria-label="Показать пароль" aria-pressed="false" title="Показать пароль"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>' +
         '<div id="settings-password-error"></div><button class="primary-button" type="submit">Изменить пароль</button>' +
       '</form></section>' +
       '<section class="panel"><h2>Telegram</h2>' + telegram + telegramAction + '</section>';
@@ -490,6 +490,18 @@
     var button = event.target.closest('[data-action]');
     if (!button) return;
     var action = button.getAttribute('data-action');
+    if (action === 'toggle-password') {
+      event.preventDefault();
+      var target = document.getElementById(button.getAttribute('data-target'));
+      if (!target) return;
+      var visible = target.type === 'password';
+      target.type = visible ? 'text' : 'password';
+      button.setAttribute('aria-label', visible ? 'Скрыть пароль' : 'Показать пароль');
+      button.setAttribute('aria-pressed', visible ? 'true' : 'false');
+      button.setAttribute('title', visible ? 'Скрыть пароль' : 'Показать пароль');
+      target.focus();
+      return;
+    }
     if (action === 'auth-mode') {
       var mode = button.getAttribute('data-mode');
       state.authMode = mode === 'register' || mode === 'forgot' ? mode : 'login';
