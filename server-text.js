@@ -1012,6 +1012,15 @@ const IOMA_ALLOWED_BUTTONS = {
   'btn-settings': 'Настройки'
 };
 
+app.post('/api/assistant/speech', requireSession, async function(req,res) {
+  const text=String(req.body.text||'').trim();
+  if(!text || text.length>500 || /[А-Яа-яЁё]/.test(text)) return res.status(400).json({error:'unsupported_text'});
+  try {
+    const upstream=await fetch('https://english-study-kokoro.onrender.com/v1/audio/speech',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:text,voice:'am_michael'}),signal:AbortSignal.timeout(90000)});
+    if(!upstream.ok) return res.status(503).json({error:'speech_unavailable'});
+    res.set('Content-Type','audio/wav');res.set('Cache-Control','no-store');res.send(Buffer.from(await upstream.arrayBuffer()));
+  } catch(e){res.status(503).json({error:'speech_unavailable'});}
+});
 app.post('/api/assistant/chat', requireSession, async function (req, res) {
   try {
     const apiKey = process.env.OPENAI_API_KEY || '';
