@@ -390,6 +390,7 @@
     var action = button.getAttribute('data-action');
     if (action === 'nav') {
       var view = button.getAttribute('data-view');
+      if (view === 'assessment') { await startAssessment(); return; }
       state.view = view;
       if (view === 'vocabulary') {
         try { state.vocabulary = (await api('/api/vocabulary')).items || []; } catch (_) { state.vocabulary = []; }

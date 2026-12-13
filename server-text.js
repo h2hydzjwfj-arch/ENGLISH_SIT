@@ -170,7 +170,8 @@ app.get('/auth/telegram/start', function (req, res) {
 });
 app.get('/auth/telegram/callback', async function (req, res) {
   try {
-    if (!TELEGRAM_READY || !requireDatabase(res)) return;
+    if (!TELEGRAM_READY) return res.status(503).send('Telegram Login is not configured.');
+    if (!requireDatabase(res)) return;
     const flow = verifyObject(req.cookies && req.cookies.telegram_flow);
     res.clearCookie('telegram_flow', cookieOptions(0));
     if (!flow || !safeEqual(flow.state, req.query.state || '') || !req.query.code) {
