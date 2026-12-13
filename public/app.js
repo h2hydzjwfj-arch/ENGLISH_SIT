@@ -2,7 +2,7 @@
   'use strict';
   var root = document.getElementById('app');
   var state = {
-    config: null, profile: null, view: 'home', authMode: 'login',
+    config: null, profile: null, view: 'home', authMode: 'login', resetToken: null, authNotice: '',
     units: [], progress: [], lesson: null, lessonIndex: 0,
     lessonSelected: null, lessonFeedback: null, lessonCorrect: 0,
     assessment: null, assessmentResult: null,
@@ -57,23 +57,43 @@
   function renderLogin() {
     var cfg = state.config || {};
     var registering = state.authMode === 'register';
-    var form = registering
-      ? '<form id="register-form">' +
-          '<div class="field"><label for="auth-username">Логин</label><input id="auth-username" name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]+" autocomplete="username" required></div>' +
-          '<div class="field"><label for="auth-password">Пароль</label><input id="auth-password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
-          '<div class="field"><label for="auth-confirm">Повторите пароль</label><input id="auth-confirm" name="confirmPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
-          '<div id="auth-error"></div><button class="primary-button" type="submit">Создать аккаунт</button>' +
-          '<p class="small muted">Логин — латинские буквы и цифры. Пароль — не менее 10 символов.</p>' +
-        '</form><p class="small muted">Уже зарегистрированы? <button class="text-link" type="button" data-action="auth-mode" data-mode="login">Войти</button></p>'
-      : '<form id="login-form">' +
-          '<div class="field"><label for="auth-username">Логин</label><input id="auth-username" name="username" autocomplete="username" required></div>' +
-          '<div class="field"><label for="auth-password">Пароль</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required></div>' +
-          '<div id="auth-error"></div><button class="primary-button" type="submit">Войти</button>' +
-        '</form><p class="small muted">Впервые здесь? <button class="text-link" type="button" data-action="auth-mode" data-mode="register">Зарегистрироваться</button></p>';
+    var forgot = state.authMode === 'forgot';
+    var resetting = state.authMode === 'reset';
+    var form;
+    if (registering) {
+      form = '<form id="register-form">' +
+        '<div class="field"><label for="auth-username">Логин</label><input id="auth-username" name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]+" autocomplete="username" required></div>' +
+        '<div class="field"><label for="auth-password">Пароль</label><input id="auth-password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
+        '<div class="field"><label for="auth-confirm">Повторите пароль</label><input id="auth-confirm" name="confirmPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
+        '<div id="auth-error"></div><button class="primary-button" type="submit">Создать аккаунт</button>' +
+        '<p class="small muted">Логин — латинские буквы и цифры. Пароль — не менее 10 символов.</p>' +
+        '</form><p class="small muted">Уже зарегистрированы? <button class="text-link" type="button" data-action="auth-mode" data-mode="login">Войти</button></p>';
+    } else if (forgot) {
+      form = '<form id="forgot-password-form">' +
+        '<div class="field"><label for="reset-username">Логин</label><input id="reset-username" name="username" autocomplete="username" required></div>' +
+        '<div id="auth-error"></div><button class="primary-button" type="submit">Отправить ссылку в Telegram</button>' +
+        '</form><p class="small muted">Ссылка придёт в Telegram, привязанный к аккаунту.</p>' +
+        '<p class="small muted"><button class="text-link" type="button" data-action="auth-mode" data-mode="login">Вернуться ко входу</button></p>';
+    } else if (resetting) {
+      form = '<form id="reset-password-form">' +
+        '<div class="field"><label for="new-reset-password">Новый пароль</label><input id="new-reset-password" name="newPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
+        '<div class="field"><label for="confirm-reset-password">Повторите пароль</label><input id="confirm-reset-password" name="confirmPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
+        '<div id="auth-error"></div><button class="primary-button" type="submit">Сохранить новый пароль</button>' +
+        '</form>';
+    } else {
+      form = '<form id="login-form">' +
+        '<div class="field"><label for="auth-username">Логин</label><input id="auth-username" name="username" autocomplete="username" required></div>' +
+        '<div class="field"><label for="auth-password">Пароль</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required></div>' +
+        '<div id="auth-error"></div><button class="primary-button" type="submit">Войти</button>' +
+        '</form><p class="small muted">Впервые здесь? <button class="text-link" type="button" data-action="auth-mode" data-mode="register">Зарегистрироваться</button></p>' +
+        (cfg.telegramBotReady ? '<p class="small muted"><button class="text-link" type="button" data-action="auth-mode" data-mode="forgot">Забыли пароль?</button></p>' : '');
+    }
+    var heading = registering ? 'Создать аккаунт' : forgot ? 'Восстановить пароль' : resetting ? 'Новый пароль' : 'Войти в аккаунт';
+    var lede = registering ? 'Начните обучение и сохраняйте свой прогресс.' : forgot ? 'Получите одноразовую ссылку в привязанный Telegram.' : resetting ? 'Ссылка действует 15 минут и используется один раз.' : 'Продолжите обучение с того места, где остановились.';
+    var notice = state.authNotice ? message(state.authNotice, 'good') : '';
+    state.authNotice = '';
     root.innerHTML = '<main class="auth-page page"><section class="auth-panel">' +
-      '<p class="eyebrow">ENGLISH STUDY</p>' +
-      '<h1>' + (registering ? 'Создать аккаунт' : 'Войти в аккаунт') + '</h1>' +
-      '<p class="lede">' + (registering ? 'Начните обучение и сохраняйте свой прогресс.' : 'Продолжите обучение с того места, где остановились.') + '</p>' +
+      '<p class="eyebrow">ENGLISH STUDY</p><h1>' + heading + '</h1><p class="lede">' + lede + '</p>' + notice +
       (cfg.authReady ? form : message('Авторизация временно недоступна. Попробуйте позже.', '')) +
       '</section></main>';
   }
@@ -391,6 +411,13 @@
     try {
       state.config = await api('/api/config');
     } catch (_) { state.config = {}; }
+    var resetToken = new URLSearchParams(window.location.search).get('reset');
+    if (resetToken) {
+      state.resetToken = resetToken;
+      state.authMode = 'reset';
+      renderLogin();
+      return;
+    }
     try {
       var me = await api('/api/me');
       state.profile = me.profile;
@@ -464,7 +491,8 @@
     if (!button) return;
     var action = button.getAttribute('data-action');
     if (action === 'auth-mode') {
-      state.authMode = button.getAttribute('data-mode') === 'register' ? 'register' : 'login';
+      var mode = button.getAttribute('data-mode');
+      state.authMode = mode === 'register' || mode === 'forgot' ? mode : 'login';
       renderLogin();
     } else if (action === 'nav') {
       var view = button.getAttribute('data-view');
@@ -614,6 +642,36 @@
         render();
       } catch (error) {
         if (box) box.innerHTML = message(error.message || 'Не удалось выполнить запрос.', 'bad');
+      }
+    } else if (event.target.id === 'forgot-password-form') {
+      event.preventDefault();
+      var forgotForm = event.target;
+      var forgotBox = document.getElementById('auth-error');
+      try {
+        var resetResult = await post('/api/auth/password-reset/request', { username:forgotForm.username.value.trim() });
+        if (forgotBox) forgotBox.innerHTML = message(resetResult.message || 'Если аккаунт существует и Telegram привязан, инструкция отправлена.', 'good');
+      } catch (error) {
+        if (forgotBox) forgotBox.innerHTML = message(error.message || 'Не удалось отправить ссылку.', 'bad');
+      }
+    } else if (event.target.id === 'reset-password-form') {
+      event.preventDefault();
+      var resetForm = event.target;
+      var resetBox = document.getElementById('auth-error');
+      if (resetForm.newPassword.value !== resetForm.confirmPassword.value) {
+        if (resetBox) resetBox.innerHTML = message('Пароли не совпадают.', 'bad');
+        return;
+      }
+      try {
+        await post('/api/auth/password-reset/complete', {
+          token:state.resetToken, newPassword:resetForm.newPassword.value
+        });
+        state.resetToken = null;
+        state.authMode = 'login';
+        state.authNotice = 'Пароль изменён. Теперь войдите с новым паролем.';
+        window.history.replaceState({}, '', window.location.pathname);
+        renderLogin();
+      } catch (error) {
+        if (resetBox) resetBox.innerHTML = message(error.message || 'Ссылка недействительна или срок её действия истёк.', 'bad');
       }
     } else if (event.target.id === 'profile-form' || event.target.id === 'settings-profile-form') {
       event.preventDefault();
