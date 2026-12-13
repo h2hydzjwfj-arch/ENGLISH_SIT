@@ -179,30 +179,7 @@
       '</section></main>';
   }
   function localToday(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-  function birthdayField(id,value){return '<div class="birthday-field"><input id="'+id+'" name="birthDate" class="birthday-input" type="date" min="1900-01-01" max="'+localToday()+'" required value="'+esc(value||'')+'"><button type="button" class="birthday-open" data-birthday="'+id+'" aria-label="Открыть календарь даты рождения" title="Выбрать дату"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></button></div><p class="small muted birthday-hint">Можно выбрать дату в календаре или ввести её с клавиатуры.</p>';}
-  var openBirthday=null;
-  function closeBirthday(){if(openBirthday){openBirthday.dialog.remove();openBirthday.button?.setAttribute('aria-expanded','false');openBirthday=null;}}
-  function showBirthday(input,button){
-    closeBirthday();var today=localToday(),current=input.value?input.value.split('-'):today.split('-');
-    var year=Number(current[0]),month=Number(current[1])-1;
-    var months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-    var dialog=document.createElement('div');dialog.className='birthday-calendar';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-label','Выбор даты рождения');
-    input.closest('.birthday-field').append(dialog);openBirthday={dialog,button};button?.setAttribute('aria-expanded','true');
-    function draw(){
-      var first=(new Date(year,month,1).getDay()+6)%7,days=new Date(year,month+1,0).getDate();
-      dialog.innerHTML='<div class="birthday-calendar-head"><button type="button" data-step="-1" aria-label="Предыдущий месяц">‹</button><select aria-label="Месяц">'+months.map((m,k)=>'<option value="'+k+'" '+(k===month?'selected':'')+'>'+m+'</option>').join('')+'</select><input type="number" aria-label="Год рождения" min="1900" max="'+today.slice(0,4)+'" value="'+year+'"><button type="button" data-step="1" aria-label="Следующий месяц">›</button></div><div class="birthday-days">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<span class="weekday">'+x+'</span>').join('')+Array.from({length:first},()=>'<span></span>').join('')+Array.from({length:days},(_,k)=>{var day=k+1,v=year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');return '<button type="button" data-date="'+v+'" '+(v>today?'disabled':'')+' aria-pressed="'+(v===input.value)+'">'+day+'</button>';}).join('')+'</div><div class="birthday-calendar-foot"><span>Введите нужный год сразу</span><button type="button" data-close>Закрыть</button></div>';
-      var y=dialog.querySelector('input'),m=dialog.querySelector('select');
-      y.onchange=()=>{var val=Number(y.value);if(!Number.isInteger(val))val=year;year=Math.max(1900,Math.min(Number(today.slice(0,4)),val));draw();};
-      y.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();y.blur();}};
-      m.onchange=()=>{month=Number(m.value);draw();};
-      dialog.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{var d=new Date(year,month+Number(b.dataset.step),1);if(d.getFullYear()<1900||d.getFullYear()>Number(today.slice(0,4)))return;year=d.getFullYear();month=d.getMonth();draw();});
-      dialog.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{input.value=b.dataset.date;input.dispatchEvent(new Event('change',{bubbles:true}));closeBirthday();button?.focus();});
-      dialog.querySelector('[data-close]').onclick=()=>{closeBirthday();button?.focus();};
-    }
-    draw();dialog.querySelector('input').focus();dialog.querySelector('input').select();
-  }
-  document.addEventListener('click',function(e){var button=e.target.closest('[data-birthday]'),input=e.target.closest('.birthday-input');if(button||input){e.preventDefault();var field=input||document.getElementById(button.dataset.birthday),trigger=button||field.parentElement.querySelector('[data-birthday]');if(openBirthday&&openBirthday.dialog.parentElement===field.parentElement){closeBirthday();return;}showBirthday(field,trigger);return;}if(openBirthday&&!openBirthday.dialog.contains(e.target))closeBirthday();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openBirthday){var button=openBirthday.button;closeBirthday();button?.focus();}});
+  function birthdayField(id,value){return '<input id="'+id+'" name="birthDate" class="birthday-input" type="date" min="1900-01-01" max="'+localToday()+'" required value="'+esc(value||'')+'"><p class="small muted">Выберите дату в календаре устройства или введите её с клавиатуры.</p>';}
   function renderProfileForm() {
     var p = state.profile || {};
     root.innerHTML = '<main class="auth-page page"><section class="auth-panel">' +
@@ -276,18 +253,20 @@
   }
   function studyFocus(){try{return localStorage.getItem('english-study-focus')==='current'?'current':'foundation';}catch(e){return 'foundation';}}
   function recommendedLesson(units,mastered,level,focus){var levels=['A1','A2','B1','B2','C1','C2'];return units.find(x=>!x.locked&&!mastered.has(x.id)&&(focus==='foundation'||levels.indexOf(x.level)>=levels.indexOf(level)));}
-  function reviewDue(units,progress,now){
-    var byId=new Map((units||[]).map(u=>[u.id,u]));
-    var intervals=[1,3,7,14,30],time=Number(now)||Date.now();
-    return (progress||[]).filter(r=>r.status==='mastered'&&byId.has(r.lesson_id)&&!byId.get(r.lesson_id).locked).map(r=>{
-      var stamp=Date.parse(r.last_attempt_at||r.completed_at||''),attempt=Math.max(1,Number(r.attempts)||1);
-      var days=Number(r.last_score??r.best_score)<80?1:intervals[Math.min(intervals.length-1,attempt-1)];
-      return {unit:byId.get(r.lesson_id),days,due:Number.isFinite(stamp)?stamp+days*86400000:time};
-    }).filter(r=>r.due<=time).sort((a,b)=>a.due-b.due);
+  function tutorPlan(units){
+    var data=state.tutor||{},accessible=new Map((units||[]).filter(u=>!u.locked).map(u=>[u.id,u]));
+    var draft=(data.unfinished||[]).find(x=>accessible.has(x.lesson_id));
+    var due=(data.due||[]).filter(x=>accessible.has(x.lesson_id));
+    var mastered=new Set((state.progress||[]).filter(x=>x.status==='mastered').map(x=>x.lesson_id));
+    var next=recommendedLesson(units,mastered,state.profile?.level||'A1',studyFocus());
+    var unit=accessible.get(draft?.lesson_id)||accessible.get(due[0]?.lesson_id)||next;
+    return {unit,draft,due,review:!draft&&!!due.length||draft?.mode==='review'};
   }
   function reviewPanel(units,progress){
-    var due=reviewDue(units,progress,Date.now());if(!due.length)return '';
-    return '<section class="panel study-review"><div><p class="eyebrow">ЗАКРЕПЛЕНИЕ</p><h2>Повторение на сегодня · '+due.length+'</h2><p class="muted small">Сначала вспомните без подсказок, затем проверьте себя. Интервал зависит от предыдущих попыток и результата.</p></div><div class="study-review-list">'+due.slice(0,3).map(r=>'<button class="secondary-button" data-action="review-lesson" data-id="'+esc(r.unit.id)+'"><span>'+esc(r.unit.title)+'</span><span aria-hidden="true">→</span></button>').join('')+'</div></section>';
+    var plan=tutorPlan(units),data=state.tutor;if(!data)return '<p class="small muted">Расписание Ioma пока недоступно.</p>';
+    var name=state.profile?.first_name||'ученик',u=plan.unit;
+    var msg=u?(plan.draft?'Привет, '+name+'! Мы остановились на теме «'+u.title+'». Продолжим?':plan.review?'Привет, '+name+'! Сегодня повторим «'+u.title+'». Готов проверить себя?':'Привет, '+name+'! Следующая тема — «'+u.title+'». Ты готов к короткой проверке?'):'Привет, '+name+'! Выбери тему для повторения.';
+    return '<section class="panel study-review tutor-daily"><p class="eyebrow">IOMA · ЕЖЕДНЕВНЫЙ ПЛАН</p><h2>'+esc(msg)+'</h2>'+(u?'<div class="button-row"><button class="primary-button" data-action="tutor-yes">Да, '+(plan.draft?'продолжить':'проверить')+'</button><button class="secondary-button" data-action="tutor-no">Нет, объясни тему</button></div>':'')+'<p class="muted small">Цель: C1–C2 · Повторений на сегодня: '+plan.due.length+'</p>'+((data.weakTopics||[]).length?'<details><summary>Слабые темы ('+data.weakTopics.length+')</summary><ul>'+data.weakTopics.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')+((data.mistakes||[]).length?'<details><summary>Последние ошибки ('+data.mistakes.length+')</summary><ul>'+data.mistakes.slice(0,10).map(x=>'<li>'+esc(x.topic)+' · '+esc(({written_form:'письменная форма',recognition:'выбор ответа',listening:'аудирование'})[x.error_type]||x.error_type)+' · '+esc(new Date(x.created_at).toLocaleDateString('ru-RU'))+'</li>').join('')+'</ul></details>':'')+'<div class="study-review-list">'+plan.due.slice(0,3).map(x=>'<button class="secondary-button" data-action="review-lesson" data-id="'+esc(x.lesson_id)+'">'+esc(x.title)+' →</button>').join('')+'</div></section>';
   }
   function learningScene(detail){
     var m=detail.pedagogy||{},first=(detail.examples||[])[0],second=(detail.examples||[])[1];
@@ -401,7 +380,8 @@
         content += '<button type="button" class="option-button ' + (state.lessonSelected === index ? 'selected' : '') + '" data-action="lesson-option" data-index="' + index + '" '+(state.lessonFeedback?'disabled':'')+'>' + esc(option) + '</button>';
       });
       content += '</div>'; }
-      if (state.lessonFeedback) {
+      if(state.lessonFeedback&&state.lessonHint){content+='<div class="feedback incorrect"><strong>Попробуй исправить самостоятельно.</strong><p>'+esc(q.kind==='listening'?'Прослушай фразу ещё раз и обрати внимание на ключевые слова.':q.kind==='cloze'?'Определи подлежащее, тип конструкции и нужную форму. Прочитай предложение целиком.':'Сравни варианты по смыслу и грамматической структуре. Почему другие варианты не подходят?')+'</p><label for="tutor-retry">Твоя вторая попытка (не меняет исходный балл)</label><input id="tutor-retry" autocomplete="off" maxlength="120"><button class="secondary-button" data-action="tutor-reveal">Сравнить с правильным ответом</button></div>';}
+      else if (state.lessonFeedback) {
         content += '<div class="feedback ' + (state.lessonFeedback.correct ? 'correct' : 'incorrect') + '">' +
           (state.lessonFeedback.correct ? 'Верно. ' : 'Пока неверно. Правильный ответ: ' + esc(state.lessonFeedback.answer) + '. ') +
           esc(state.lessonFeedback.explanation) + '</div>';
@@ -552,6 +532,7 @@
     state.assessmentResult = results[1].latest ? results[1].latest.result : null;
     state.history = results[2].history || [];
     state.recommendations = results[3].recommendations || []; state.businessLessons=results[4].lessons||[];
+    state.tutor=await api('/api/tutor/dashboard').catch(()=>null);
     var current = await api('/api/assessment/current').catch(function () { return { current:null }; });
     var pending = current.current || null;
     var completedAt = results[1].latest && results[1].latest.completed_at
@@ -615,12 +596,12 @@
   }
   async function openLesson(id, business, review) {
     try {
-      state.lesson = await api((business?'/api/business/lesson/':'/api/lesson/') + encodeURIComponent(id));
-      state.lessonIndex = 0;state.lessonReview=!!review;state.lessonPhase=review?2:0;state.lessonMaxPhase=review?2:0;
-      state.lessonSelected = null;
-      state.lessonFeedback = null;
-      state.lessonCorrect = 0;
-      state.lessonAnswers = {};
+      var loaded=await api((business?'/api/business/lesson/':'/api/lesson/') + encodeURIComponent(id));
+      var attempt=business?null:await post('/api/tutor/start',{lessonId:id,review:!!review});
+      if(attempt){loaded.detail={...loaded.detail,practice:attempt.indices.map(i=>loaded.detail.practice[i])};loaded.adaptive=attempt;}
+      state.lesson=loaded;state.lessonReview=!!review;state.lessonAnswers={};state.lessonIndex=0;state.lessonSelected=null;state.lessonFeedback=null;state.lessonCorrect=0;state.lessonHint=false;state.lessonSavingAnswer=false;
+      if(attempt){attempt.indices.forEach((orig,i)=>{if(attempt.answers[orig]!=null)state.lessonAnswers[i]=attempt.answers[orig].answer;});state.lessonCorrect=loaded.detail.practice.filter((q,i)=>lessonAnswerCorrect(q,state.lessonAnswers[i])).length;var first=loaded.detail.practice.findIndex((q,i)=>state.lessonAnswers[i]==null);state.lessonIndex=first<0?loaded.detail.practice.length-1:first;}
+      state.lessonPhase=review||Object.keys(state.lessonAnswers).length?2:0;state.lessonMaxPhase=state.lessonPhase;restoreLessonFeedback();
       state.view = 'lesson';
       render();
       root.scrollTo(0,0); window.scrollTo(0,0);
@@ -633,7 +614,7 @@
     var practice = lesson.detail && lesson.detail.practice ? lesson.detail.practice : (lesson.unit.exercises || []);
     var total = practice.length || 1;
     try {
-      var saved=await post((lesson.module === 'business' ? '/api/business/lesson/' : '/api/lesson/') + encodeURIComponent(lesson.unit.id) + '/complete', { answers:state.lessonAnswers });
+      var saved=lesson.adaptive?await post('/api/tutor/finish',{attemptId:lesson.adaptive.attemptId}):await post((lesson.module === 'business' ? '/api/business/lesson/' : '/api/lesson/') + encodeURIComponent(lesson.unit.id) + '/complete', { answers:state.lessonAnswers });
       await loadData();
     } catch (e) { alert('Не удалось сохранить результат. Повторите попытку.'); return; } finally {state.lessonSaving=false;}
     if(state.lesson!==lesson||state.view!=='lesson')return;
@@ -642,13 +623,24 @@
     if(score>=80&&!state.lessonReview){var route=lesson.module==='business'?state.businessLessons:state.units;var at=route.findIndex(u=>u.id===lesson.unit.id);nextLesson=route.slice(at+1).find(u=>!u.locked&&(lesson.module==='business'?u.progress?.status!=='mastered':!(state.progress||[]).some(v=>v.lesson_id===u.id&&v.status==='mastered')))||null;}
     root.innerHTML = shell('<section class="result-panel"><p class="eyebrow">УРОК ЗАВЕРШЁН</p><h1>' +
       (score >= 80 ? 'Проверка пройдена.' : 'Есть темы для закрепления.') + '</h1><div class="result-score">' + score + '%</div>' +
-      '<p class="muted">Верных ответов: ' + state.lessonCorrect + ' из ' + total + '. ' +
+      (saved?.intervalDays?'<p class="small muted">Следующее повторение через '+saved.intervalDays+' дн. · Ease '+saved.easeFactor+'</p>':'')+'<p class="muted">Верных ответов: ' + state.lessonCorrect + ' из ' + total + '. ' +
       (score >= 80 ? 'Результат сохранён. Вернитесь к теме при следующем повторении.' : 'Вернитесь к объяснению и закрепите тему ещё раз.') + '</p>' +
       '<div class="mistake-list">' + practice.map(function(q,i){var k=Number(q.correctIndex != null?q.correctIndex:q.correct);return lessonAnswerCorrect(q,state.lessonAnswers[i])?'':'<p><strong>Задание '+(i+1)+'</strong>: '+esc(answerLabel(q,state.lessonAnswers[i]))+' → '+esc((q.options||[])[k])+'<br>'+esc(q.explanation||lesson.unit.grammar||'Повторите правило.')+'</p>';}).join('')+'</div>'+ '<div class="button-row">'+(nextLesson?'<button class="primary-button" data-action="'+(lesson.module==='business'?'open-business-lesson':'open-lesson')+'" data-id="'+esc(nextLesson.id)+'">Следующий урок →</button>':'<button class="primary-button" data-action="go-home">Вернуться к программе</button>')+'<button class="secondary-button" data-action="lesson-again" data-id="' + esc(lesson.unit.id) + '">Повторить урок</button></div></section>');
   }
 
-  function restoreLessonFeedback(){var q=state.lesson?.detail?.practice?.[state.lessonIndex]||state.lesson?.unit?.exercises?.[state.lessonIndex],v=state.lessonAnswers[state.lessonIndex];state.lessonSelected=v??null;state.lessonFeedback=q&&v!=null?{correct:lessonAnswerCorrect(q,v),answer:(q.options||[])[Number(q.correctIndex??q.correct)],explanation:q.explanation||state.lesson.unit.grammar||'Сравните ответ с правилом.'}:null;}
-  function checkLessonAnswer(value){var lesson=state.lesson,practice=lesson.detail?.practice||lesson.unit.exercises||[],q=practice[state.lessonIndex];if(!q||state.lessonFeedback||value==null||state.lessonAnswers[state.lessonIndex]!=null)return;state.lessonSelected=value;state.lessonAnswers[state.lessonIndex]=value;state.lessonCorrect=practice.filter(function(item,i){return lessonAnswerCorrect(item,state.lessonAnswers[i]);}).length;state.lessonFeedback={correct:lessonAnswerCorrect(q,value),answer:q.options[Number(q.correctIndex??q.correct)],explanation:q.explanation||lesson.unit.grammar||'Сравните ответ с правилом.'};renderLesson();}
+  function restoreLessonFeedback(){state.lessonHint=false;var q=state.lesson?.detail?.practice?.[state.lessonIndex]||state.lesson?.unit?.exercises?.[state.lessonIndex],v=state.lessonAnswers[state.lessonIndex];state.lessonSelected=v??null;state.lessonFeedback=q&&v!=null?{correct:lessonAnswerCorrect(q,v),answer:(q.options||[])[Number(q.correctIndex??q.correct)],explanation:q.explanation||state.lesson.unit.grammar||'Сравните ответ с правилом.'}:null;}
+  async function checkLessonAnswer(value){
+    var lesson=state.lesson,practice=lesson.detail?.practice||lesson.unit.exercises||[],index=state.lessonIndex,q=practice[index];
+    if(!q||state.lessonFeedback||value==null||state.lessonSavingAnswer||state.lessonAnswers[index]!=null)return;
+    state.lessonSavingAnswer=true;var correct=lessonAnswerCorrect(q,value);
+    try{if(lesson.adaptive){var saved=await post('/api/tutor/answer',{attemptId:lesson.adaptive.attemptId,index:lesson.adaptive.indices[index],answer:value});value=saved.answer;correct=saved.correct;}}
+    catch(e){if(state.lesson===lesson)alert('Ответ не сохранён. Повторите попытку.');return;}
+    finally{state.lessonSavingAnswer=false;}
+    if(state.lesson!==lesson||state.view!=='lesson'||state.lessonIndex!==index)return;
+    state.lessonSelected=value;state.lessonAnswers[index]=value;state.lessonCorrect=practice.filter((item,i)=>lessonAnswerCorrect(item,state.lessonAnswers[i])).length;
+    state.lessonFeedback={correct,answer:q.options[Number(q.correctIndex??q.correct)],explanation:q.explanation||lesson.unit.grammar||'Сравните ответ с правилом.'};
+    state.lessonHint=!correct;renderLesson();
+  }
   function playLessonText(t,button){if(!t)return;var status=button.parentElement.querySelector('.audio-status');if(!status){status=document.createElement('span');status.className='small muted audio-status';status.setAttribute('role','status');button.parentElement.append(status);}if(!window.EnglishStudySpeech){status.textContent='Модуль озвучивания не загрузился. Обновите страницу.';return;}window.EnglishStudySpeech.speakText(t,'en-US',{alive:()=>button.isConnected,onStatus:(phase,provider)=>{status.textContent=phase==='loading'?'Готовлю аудио…':phase==='playing'?'Воспроизведение · '+provider:phase==='fallback'?'Нейроголос недоступен — голос браузера':phase==='error'?'Не удалось озвучить':'Можно прослушать повторно.';}});}
   document.addEventListener('input',function(e){if(e.target.id==='business-draft'&&state.lesson){state.businessDrafts=state.businessDrafts||{};state.businessDrafts[state.lesson.unit.id]=e.target.value;}});
   document.addEventListener('submit',function(e){if(e.target.id==='cloze-form'){e.preventDefault();var v=e.target.elements.answer.value.trim();if(v)checkLessonAnswer(v);}},true);
@@ -686,6 +678,9 @@
     } else if(action==='close-account'){closeAccount();return;
     } else if(action==='study-focus'){try{localStorage.setItem('english-study-focus',button.dataset.focus==='current'?'current':'foundation');}catch(e){}renderHome();return;
     } else if(action==='course-level'){state.courseLevel=button.dataset.level;state.view='grammar';render();root.scrollTo(0,0);return;
+    } else if(action==='tutor-reveal'){state.lessonHint=false;renderLesson();return;
+    } else if(action==='tutor-yes'){var plan=tutorPlan(state.units);if(plan.unit)await openLesson(plan.unit.id,false,plan.draft?plan.draft.mode==='review':true);return;
+    } else if(action==='tutor-no'){var plan=tutorPlan(state.units);if(plan.unit){await openLesson(plan.unit.id,false,false);window.IomaTutor?.explain?.('Объясни тему «'+plan.unit.title+'» другими словами, с новым примером и одним вопросом.');}return;
     } else if(action==='review-lesson'){await openLesson(button.dataset.id,false,true);return;
     } else if(action==='lesson-finish'){await finishLesson();return;
     } else if(action==='lesson-phase'){var target=Number(button.dataset.phase);if(target===3&&!(state.lesson.detail?.practice||state.lesson.unit.exercises||[]).every((q,i)=>state.lessonAnswers[i]!=null))return;state.lessonPhase=target;state.lessonMaxPhase=Math.max(state.lessonMaxPhase||0,state.lessonPhase);renderLesson();root.scrollTo(0,0);return;
@@ -939,6 +934,7 @@
   // Публичный контекст для виртуального помощника ioma.
   // Передаём только текущий раздел, CEFR-уровень и видимые действия интерфейса.
   window.EnglishStudyAssistant = {
+    dailyGreeting:function(){if(state.view!=='home'||!state.profile||!state.tutor)return null;var plan=tutorPlan(state.units);if(!plan.unit)return null;return {key:plan.unit.id+':'+(plan.draft?.id||plan.review)+':'+new Date().toISOString().slice(0,10),text:'Привет, '+(state.profile.first_name||'ученик')+'! '+(plan.draft?'Мы остановились на теме «'+plan.unit.title+'». Продолжим?':plan.review?'Сегодня повторим «'+plan.unit.title+'». Готов?':'Начнём с темы «'+plan.unit.title+'»?'),topic:plan.unit.title};},
     getContext: function () {
       var buttons = Array.prototype.slice.call(document.querySelectorAll('button[id^="btn-"][data-action], a[id^="btn-"][data-action]'))
         .filter(function (el) {
