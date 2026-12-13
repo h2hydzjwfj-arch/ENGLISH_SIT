@@ -96,6 +96,9 @@
     var telegram = p.telegram_id
       ? '<p class="small muted">Telegram привязан' + (p.telegram_username ? ' · @' + esc(p.telegram_username) : '') + '</p>'
       : '<p class="small muted">Telegram не привязан. Его можно подключить для восстановления доступа.</p>';
+    var telegramAction = state.config && state.config.telegramReady
+      ? '<div class="button-row"><a class="text-link" href="/auth/telegram/link">' + (p.telegram_id ? 'Перепривязать Telegram' : 'Привязать Telegram') + '</a></div>'
+      : '<p class="small muted">Привязка Telegram временно недоступна.</p>';
     var linkedNotice = new URLSearchParams(window.location.search).get('telegram') === 'linked'
       ? message('Telegram успешно привязан.', 'good') : '';
     var content = '<section class="section-head"><div><p class="eyebrow">АККАУНТ</p><h1>Настройки</h1><p>Личные данные и безопасность.</p></div></section>' +
@@ -114,9 +117,7 @@
         '<div class="field"><label for="confirmNewPassword">Повторите новый пароль</label><input id="confirmNewPassword" name="confirmNewPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
         '<div id="settings-password-error"></div><button class="primary-button" type="submit">Изменить пароль</button>' +
       '</form></section>' +
-      '<section class="panel"><h2>Telegram</h2>' + telegram +
-        '<div class="button-row"><a class="text-link" href="/auth/telegram/link">Привязать Telegram</a></div>' +
-      '</section>';
+      '<section class="panel"><h2>Telegram</h2>' + telegram + telegramAction + '</section>';
     root.innerHTML = shell(content);
   }
   function renderHome() {
