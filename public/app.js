@@ -213,8 +213,7 @@
           '<div class="field"><label for="settingsLastName">Фамилия</label><input id="settingsLastName" name="lastName" autocomplete="family-name" required value="' + esc(p.last_name || '') + '"></div>' +
         '</div>' +
         '<div class="field"><label for="settingsBirthDate">Дата рождения</label><input id="settingsBirthDate" name="birthDate" type="date" required value="' + esc(p.date_of_birth || '') + '"></div>' +
-        '<div id="settings-profile-error"></div><button class="primary-button" type="submit">Сохранить изменения</button>' +
-      '<div class="field"><label for="learningGoal">Ваша цель обучения</label><select id="learningGoal" name="learningGoal">'+goalOptions+'</select><p class="small muted">Цель влияет на рекомендации и подбор практики.</p></div>' +
+        '<div class="field"><label for="learningGoal">Ваша цель обучения</label><select id="learningGoal" name="learningGoal">'+goalOptions+'</select><p class="small muted">Цель влияет на рекомендации и подбор практики.</p></div>' +
         '<div id="settings-goal-error"></div><button class="primary-button" type="submit">Сохранить изменения</button>' +
       '</form></section>' +
       '<section class="panel"><h2>Пароль</h2><form id="settings-password-form">' +
@@ -378,21 +377,14 @@
     root.innerHTML = shell(content);
   }
   function renderResults(result) {
-    var names = { A1:'Начальный', A2:'Элементарный', B1:'Средний', B2:'Выше среднего', C1:'Продвинутый' };
-    var content = '<section class="result-panel"><p class="eyebrow">РЕЗУЛЬТАТ ДИАГНОСТИКИ</p><div class="result-level">ВАШ ПРЕДВАРИТЕЛЬНЫЙ УРОВЕНЬ</div>' +
-      '<div class="result-score">' + esc(result.level) + '</div><h2>' + esc(names[result.level] || '') + '</h2>' +
-      '<p class="muted">Общий результат: ' + esc(result.overall) + '%. Это стартовая оценка учебного уровня, а не официальный экзаменационный сертификат.</p>' +
-      '<div class="stats-grid"><div class="stat"><strong>' + esc(result.correctAnswers) + '/' + esc(result.totalQuestions) + '</strong><span>верных ответов</span></div>' +
-      '<div class="stat"><strong>' + esc(result.skillScores.grammar) + '%</strong><span>грамматика</span></div>' +
-      '<div class="stat"><strong>' + esc(result.skillScores.vocabulary) + '%</strong><span>лексика</span></div></div>' +
-      '<p class="eyebrow">ПРОФИЛЬ НАВЫКОВ</p>' +
-      skillRow('Грамматика', result.skillScores.grammar) + skillRow('Лексика', result.skillScores.vocabulary) + skillRow('Чтение', result.skillScores.reading) +
-      '<hr><p class="eyebrow">ТЕМЫ ДЛЯ ПРОРАБОТКИ</p>' +
-      (result.weakTopics && result.weakTopics.length
-        ? '<ul class="weak-list">' + result.weakTopics.map(function (topic) { return '<li>' + esc(topic) + '</li>'; }).join('') + '</ul>'
-        : '<p class="muted">Вы уверенно справились с выбранными темами. Следующий шаг — расширять программу.</p>') +
-      '<div class="button-row"><button class="primary-button" data-action="go-home">Открыть мою программу</button></div></section>';
-    root.innerHTML = shell(content);
+    var names={A1:'Начальный',A2:'Элементарный',B1:'Средний',B2:'Выше среднего',C1:'Продвинутый',C2:'Свободное владение'};
+    var labels={grammar:'Грамматика',vocabulary:'Лексика',reading:'Чтение',listening:'Аудирование'};
+    var scores=result.skillScores||{};
+    var strong=(result.strongSkills||Object.keys(scores).sort(function(a,b){return scores[b]-scores[a];}).slice(0,1)).map(function(k){return labels[k]||k;});
+    var weak=(result.weakSkills||Object.keys(scores).sort(function(a,b){return scores[a]-scores[b];}).slice(0,1)).map(function(k){return labels[k]||k;});
+    var rows=Object.keys(labels).map(function(k){return scores[k]==null?'':skillRow(labels[k],scores[k]);}).join('');
+    var content='<section class="result-panel"><p class="eyebrow">ОТЧЁТ ДИАГНОСТИКИ</p><div class="result-level">ПОДТВЕРЖДЁННЫЙ УРОВЕНЬ</div><div class="result-score">'+esc(result.level)+'</div><h2>'+esc(names[result.level]||'')+'</h2><p class="muted">Вы набрали <strong>'+esc(result.overall)+'%</strong> · '+esc(result.correctAnswers)+' из '+esc(result.totalQuestions)+' правильных ответов.</p><div class="stats-grid"><div class="stat"><strong>'+esc(result.overall)+'%</strong><span>общий результат</span></div><div class="stat"><strong>'+esc(strong.join(', ')||'—')+'</strong><span>сильная сторона</span></div><div class="stat"><strong>'+esc(weak.join(', ')||'—')+'</strong><span>зона роста</span></div></div><p class="eyebrow">ПРОФИЛЬ НАВЫКОВ</p>'+rows+'<hr><p><strong>Сильные стороны:</strong> '+esc(strong.join(', ')||'—')+'.</p><p><strong>Нужно подтянуть:</strong> '+esc(weak.join(', ')||'—')+'.</p><p class="eyebrow">ТЕМЫ ДЛЯ ПРОРАБОТКИ</p>'+(result.weakTopics&&result.weakTopics.length?'<ul class="weak-list">'+result.weakTopics.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>':'<p class="muted">Вы уверенно справились с выбранными темами. Продолжайте расширять программу.</p>')+'<div class="button-row"><button class="primary-button" data-action="go-home">Открыть мою программу</button></div><p class="small muted">Диагностика — учебная оценка CEFR, а не официальный сертификат.</p></section>';
+    root.innerHTML=shell(content);
   }
   function renderVocabulary() {
     var items = state.vocabulary || [];
