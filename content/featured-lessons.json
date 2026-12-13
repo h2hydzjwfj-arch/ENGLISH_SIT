@@ -9285,5 +9285,2064 @@
     ],
     "writingTask": "Переформулируйте три рабочих фразы, меняя смысловой акцент.",
     "modelAnswer": "It was the missing address that caused the delay. What we need is written confirmation. It was yesterday that we received the reply."
+  },
+  "deep-sentence": {
+    "level": "A1",
+    "title": "Как устроено английское предложение: кто, что делает, что и где",
+    "source": "Essential Grammar in Use · 94–97; English Grammar in Use (5th ed.) · 109–110",
+    "goal": "Научиться собирать предложения, а не переводить русские слова по одному.",
+    "explanation": [
+      "Подлежащее (subject) отвечает на вопрос, о ком или о чём речь. Сказуемое (verb) показывает действие или состояние. Дополнение (object) обозначает объект действия. В нейтральном утверждении порядок обычно S + V + O: I read books. В русском падежи помогают понять роли, а в английском порядок слов имеет особое значение.",
+      "Не у всех глаголов есть дополнение. I sleep — полноценное предложение. She is tired содержит связку be и характеристику, а не объект действия. She works at home содержит обстоятельство места, а не дополнение.",
+      "Место и время обычно идут после объекта: I study English at home every evening. Чтобы превратить утверждение в вопрос или отрицание, сначала определите глагол: be, обычный глагол или вспомогательный. Не вставляйте am только потому, что предложение начинается с I.",
+      "Собирайте фразу по шагам: кто → действие/состояние → объект при необходимости → место → время. Затем прочитайте её целиком и проверьте, есть ли глагол."
+    ],
+    "forms": [
+      {
+        "name": "Действие",
+        "pattern": "Subject + verb (+ object)",
+        "examples": []
+      },
+      {
+        "name": "Состояние",
+        "pattern": "Subject + be + complement",
+        "examples": []
+      },
+      {
+        "name": "Расширение",
+        "pattern": "S + V + O + place + time",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I read articles at home.",
+        "ru": "Я читаю статьи дома.",
+        "note": "I — кто; read — действие; articles — объект; at home — место."
+      },
+      {
+        "en": "My friend is tired.",
+        "ru": "Мой друг устал.",
+        "note": "Is связывает подлежащее с состоянием."
+      },
+      {
+        "en": "The train arrived.",
+        "ru": "Поезд прибыл.",
+        "note": "Дополнение не требуется."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I at home every day study.",
+        "right": "I study at home every day.",
+        "why": "Глагол следует за подлежащим, обстоятельства — обычно после него."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "subject",
+        "translation": "подлежащее",
+        "example": "The subject is I."
+      },
+      {
+        "word": "verb",
+        "translation": "глагол",
+        "example": "Read is a verb."
+      },
+      {
+        "word": "object",
+        "translation": "дополнение",
+        "example": "Books is the object here."
+      },
+      {
+        "word": "sentence",
+        "translation": "предложение",
+        "example": "Write a sentence."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Соберите предложение из I / English / study.",
+        "options": [
+          "I study English"
+        ],
+        "correctIndex": 0,
+        "explanation": "S + V + O."
+      },
+      {
+        "kind": "cloze",
+        "q": "Соберите: at home / she / works.",
+        "options": [
+          "She works at home"
+        ],
+        "correctIndex": 0,
+        "explanation": "Место после глагола."
+      },
+      {
+        "kind": "cloze",
+        "q": "Переведите «Я дома». Используйте полную форму be.",
+        "options": [
+          "I am at home"
+        ],
+        "correctIndex": 0,
+        "explanation": "Нужна связка am.",
+        "acceptedAnswers": [
+          "I'm at home"
+        ]
+      },
+      {
+        "q": "Укажите подлежащее: My friend reads books.",
+        "options": [
+          "books",
+          "My friend",
+          "reads"
+        ],
+        "correctIndex": 1,
+        "explanation": "My friend — кто читает."
+      },
+      {
+        "q": "Где нет дополнения?",
+        "options": [
+          "I sleep.",
+          "I read books.",
+          "I drink water."
+        ],
+        "correctIndex": 0,
+        "explanation": "Sleep не требует объекта."
+      },
+      {
+        "kind": "cloze",
+        "q": "Переведите «Я читаю книги каждый день».",
+        "options": [
+          "I read books every day"
+        ],
+        "correctIndex": 0,
+        "explanation": "S + V + O + time.",
+        "acceptedAnswers": [
+          "Every day I read books"
+        ]
+      },
+      {
+        "kind": "listening",
+        "q": "Что человек делает дома?",
+        "options": [
+          "Готовит",
+          "Изучает английский",
+          "Работает"
+        ],
+        "correctIndex": 1,
+        "explanation": "Study English at home.",
+        "audioText": "I study English at home every evening."
+      }
+    ],
+    "writingTask": "Напишите 6 фраз: три действия, два состояния, одну фразу без объекта. Подчеркните мысленно подлежащее и глагол.",
+    "modelAnswer": "I work in an office. I read books. I drink tea. I am tired. My room is quiet. I sleep."
+  },
+  "deep-word-classes": {
+    "level": "A1",
+    "title": "Части речи: noun, verb, adjective, adverb",
+    "source": "Essential Grammar in Use · 86–87, 94–95; English Grammar in Use (5th ed.) · 98–101",
+    "goal": "Отличать название предмета, действие, признак и способ действия.",
+    "explanation": [
+      "Noun — существительное (book, work, idea); verb — глагол (read, work, think); adjective — прилагательное (new, useful); adverb — наречие (slowly, often). Одно написание может иметь несколько ролей: work is hard / I work hard.",
+      "Прилагательное обычно стоит перед существительным или после глагола-связки: a quiet room / The room is quiet. Наречие уточняет действие, степень или частоту: speak quietly, very quiet, often speak.",
+      "В английском многие прилагательные не меняются по числу. A new book, new books. Для глагола выбор окончания зависит от грамматической формы, а не русского рода."
+    ],
+    "forms": [
+      {
+        "name": "Признак предмета",
+        "pattern": "adjective + noun",
+        "examples": []
+      },
+      {
+        "name": "Признак состояния",
+        "pattern": "be + adjective",
+        "examples": []
+      },
+      {
+        "name": "Способ действия",
+        "pattern": "verb + adverb",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "She speaks slowly.",
+        "ru": "Она говорит медленно.",
+        "note": "Slowly описывает speak."
+      },
+      {
+        "en": "It is a useful book.",
+        "ru": "Это полезная книга.",
+        "note": "Useful описывает book."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She speaks slow in this exercise.",
+        "right": "She speaks slowly.",
+        "why": "Для нейтрального описания способа речи используем slowly."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "noun",
+        "translation": "существительное",
+        "example": "Book is a noun."
+      },
+      {
+        "word": "adjective",
+        "translation": "прилагательное",
+        "example": "Useful is an adjective."
+      },
+      {
+        "word": "adverb",
+        "translation": "наречие",
+        "example": "Slowly is an adverb."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "She is ___. (happy/happily)",
+        "options": [
+          "happy"
+        ],
+        "correctIndex": 0,
+        "explanation": "После be — характеристика."
+      },
+      {
+        "kind": "cloze",
+        "q": "He speaks ___. (clear/clearly)",
+        "options": [
+          "clearly"
+        ],
+        "correctIndex": 0,
+        "explanation": "Наречие описывает speaks."
+      },
+      {
+        "kind": "cloze",
+        "q": "Назовите глагол: They read books.",
+        "options": [
+          "read"
+        ],
+        "correctIndex": 0,
+        "explanation": "Read обозначает действие."
+      },
+      {
+        "q": "Укажите прилагательное: a new idea.",
+        "options": [
+          "new",
+          "idea",
+          "a"
+        ],
+        "correctIndex": 0,
+        "explanation": "New описывает idea."
+      },
+      {
+        "q": "Как сказать «новые машины»?",
+        "options": [
+          "news cars",
+          "new car are",
+          "new cars"
+        ],
+        "correctIndex": 2,
+        "explanation": "Прилагательное не получает -s."
+      },
+      {
+        "q": "Какова роль work в I work?",
+        "options": [
+          "прилагательное",
+          "глагол",
+          "артикль"
+        ],
+        "correctIndex": 1,
+        "explanation": "Work обозначает действие."
+      },
+      {
+        "kind": "listening",
+        "q": "Как говорит человек?",
+        "options": [
+          "Медленно и чётко",
+          "Громко",
+          "Быстро"
+        ],
+        "correctIndex": 0,
+        "explanation": "Slowly and clearly.",
+        "audioText": "Please speak slowly and clearly."
+      }
+    ],
+    "writingTask": "Составьте четыре пары: предмет + признак, действие + способ.",
+    "modelAnswer": "a quiet room; the room is quiet; a clear message; speak clearly; a careful driver; drive carefully; a new plan; work efficiently."
+  },
+  "deep-verb-engine": {
+    "level": "A1",
+    "title": "Be, do, have: механизм английской грамматики",
+    "source": "Essential Grammar in Use · 24, 41–44; English Grammar in Use (5th ed.) · 51",
+    "goal": "Различать смысловые и вспомогательные глаголы.",
+    "explanation": [
+      "Be, do и have бывают смысловыми и вспомогательными. I am ready — be описывает состояние; I am working — be помогает образовать Continuous. I do my homework — do означает делать; Do you work? — do лишь строит вопрос.",
+      "Have как смысловой глагол обозначает владение или действие: I have a phone. В Perfect он вспомогательный: I have finished. После вспомогательного do употребляется начальная форма, после have в Perfect — V3.",
+      "Алгоритм: найдите смысловой глагол, затем выберите нужную конструкцию. Если в утверждении уже есть be или модальный глагол, для обычного вопроса переносим его перед подлежащим; если обычный Simple — добавляем do/does/did."
+    ],
+    "forms": [
+      {
+        "name": "Simple",
+        "pattern": "do/does/did + V1",
+        "examples": []
+      },
+      {
+        "name": "Continuous",
+        "pattern": "be + V-ing",
+        "examples": []
+      },
+      {
+        "name": "Perfect",
+        "pattern": "have + V3",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Do you have a car?",
+        "ru": "У тебя есть машина?",
+        "note": "Do вспомогательный, have смысловой."
+      },
+      {
+        "en": "Are you working?",
+        "ru": "Ты сейчас работаешь?",
+        "note": "Are перед you."
+      },
+      {
+        "en": "Have you finished?",
+        "ru": "Ты закончил?",
+        "note": "Have образует Perfect."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Do you are ready?",
+        "right": "Are you ready?",
+        "why": "Для be не нужен do."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "main verb",
+        "translation": "смысловой глагол",
+        "example": "Work is the main verb."
+      },
+      {
+        "word": "auxiliary",
+        "translation": "вспомогательный глагол",
+        "example": "Do is an auxiliary here."
+      },
+      {
+        "word": "base form",
+        "translation": "начальная форма",
+        "example": "Use the base form."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "___ you busy?",
+        "options": [
+          "are"
+        ],
+        "correctIndex": 0,
+        "explanation": "Состояние → be."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ you work here?",
+        "options": [
+          "do"
+        ],
+        "correctIndex": 0,
+        "explanation": "Обычный глагол → do."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ she finished?",
+        "options": [
+          "has"
+        ],
+        "correctIndex": 0,
+        "explanation": "Perfect → has."
+      },
+      {
+        "kind": "cloze",
+        "q": "He ___ working now.",
+        "options": [
+          "is"
+        ],
+        "correctIndex": 0,
+        "explanation": "Continuous → be."
+      },
+      {
+        "kind": "cloze",
+        "q": "Does she ___ here? (work)",
+        "options": [
+          "work"
+        ],
+        "correctIndex": 0,
+        "explanation": "После does — V1."
+      },
+      {
+        "q": "В I have a car have —",
+        "options": [
+          "вспомогательный Perfect",
+          "наречие",
+          "смысловой глагол"
+        ],
+        "correctIndex": 2,
+        "explanation": "Значение владения."
+      },
+      {
+        "kind": "listening",
+        "q": "Что спрашивают?",
+        "options": [
+          "Устал ли он",
+          "Закончил ли человек работу",
+          "Работает ли он каждый день"
+        ],
+        "correctIndex": 1,
+        "explanation": "Have you finished?",
+        "audioText": "Have you finished your work yet?"
+      }
+    ],
+    "writingTask": "Напишите три утверждения и превратите каждое в вопрос и отрицание: be, work, have finished.",
+    "modelAnswer": "I am ready. Am I ready? I am not ready. I work here. Do I work here? I don't work here. I have finished. Have I finished? I haven't finished."
+  },
+  "deep-verb-forms": {
+    "level": "A1",
+    "title": "V1, V2, V3, -ing: пять форм глагола",
+    "source": "Essential Grammar in Use · 25, приложения 2–5; English Grammar in Use (5th ed.) · приложения 1, 5, 6",
+    "goal": "Понимать обозначения форм и выбирать нужную.",
+    "explanation": [
+      "V1 — базовая форма: go, write, work. V2 — прошедшая: went, wrote, worked. V3 — past participle: gone, written, worked. V2 и V3 у правильных глаголов обычно совпадают, у неправильных могут различаться.",
+      "Есть также форма -s для he/she/it в Present Simple и форма -ing. Формы выбираются не по русскому окончанию: did + V1, have + V3, be + -ing для Continuous, be + V3 для Passive.",
+      "Правописание: study → studies/studied; make → making; stop → stopped/stopping; lie → lying. Удвоение зависит от ударения и структуры слова. Учите неправильные глаголы тройками и в предложениях."
+    ],
+    "forms": [
+      {
+        "name": "Неправильный",
+        "pattern": "write — wrote — written — writing — writes",
+        "examples": []
+      },
+      {
+        "name": "Правильный",
+        "pattern": "work — worked — worked — working — works",
+        "examples": []
+      },
+      {
+        "name": "После вспомогательных",
+        "pattern": "did + V1; have + V3; be + V-ing",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I wrote a message yesterday.",
+        "ru": "Я написал сообщение вчера."
+      },
+      {
+        "en": "I've written a message.",
+        "ru": "Я уже написал сообщение."
+      },
+      {
+        "en": "Did you write it?",
+        "ru": "Ты написал это?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have wrote it.",
+        "right": "I have written it.",
+        "why": "После have в Perfect нужна V3."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "write / wrote / written",
+        "translation": "писать",
+        "example": "I've written it."
+      },
+      {
+        "word": "take / took / taken",
+        "translation": "брать",
+        "example": "She took a taxi."
+      },
+      {
+        "word": "see / saw / seen",
+        "translation": "видеть",
+        "example": "I've seen it."
+      },
+      {
+        "word": "go / went / gone",
+        "translation": "идти",
+        "example": "He's gone home."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "V2 от write",
+        "options": [
+          "wrote"
+        ],
+        "correctIndex": 0,
+        "explanation": "Неправильный глагол."
+      },
+      {
+        "kind": "cloze",
+        "q": "V3 от take",
+        "options": [
+          "taken"
+        ],
+        "correctIndex": 0,
+        "explanation": "Take–took–taken."
+      },
+      {
+        "kind": "cloze",
+        "q": "-ing от make",
+        "options": [
+          "making"
+        ],
+        "correctIndex": 0,
+        "explanation": "Убираем немую e."
+      },
+      {
+        "kind": "cloze",
+        "q": "После did: ___ (go)",
+        "options": [
+          "go"
+        ],
+        "correctIndex": 0,
+        "explanation": "Did + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "He ___ English every day. (study)",
+        "options": [
+          "studies"
+        ],
+        "correctIndex": 0,
+        "explanation": "Согласная + y → ies."
+      },
+      {
+        "kind": "cloze",
+        "q": "V2 от stop",
+        "options": [
+          "stopped"
+        ],
+        "correctIndex": 0,
+        "explanation": "Удваиваем p."
+      },
+      {
+        "kind": "listening",
+        "q": "Что человек уже сделал?",
+        "options": [
+          "Читает письмо",
+          "Пишет завтра",
+          "Написал письмо"
+        ],
+        "correctIndex": 2,
+        "explanation": "Have written — готовый результат.",
+        "audioText": "I've written the email already."
+      }
+    ],
+    "writingTask": "Составьте по три формы для go, see, take, speak, give, make, work и study; используйте пять из них в предложениях.",
+    "modelAnswer": "go–went–gone; see–saw–seen; take–took–taken; speak–spoke–spoken; give–gave–given; make–made–made; work–worked–worked; study–studied–studied. I went home. I've seen it. She took a taxi. We made a plan. I studied yesterday."
+  },
+  "deep-negation": {
+    "level": "A1",
+    "title": "Отрицание: not, don't, doesn't, didn't",
+    "source": "Essential Grammar in Use · 7, 13, 44",
+    "goal": "Строить отрицания без смешения be и do.",
+    "explanation": [
+      "У be и модальных глаголов not ставится после глагола: I am not ready; I cannot swim. В обычном Present Simple добавьте do not/does not, в Past Simple — did not.",
+      "Doesn't и didn't уже выражают лицо или время; смысловой глагол возвращается к V1. She doesn't work, not doesn't works. Did not go, not did not went.",
+      "Don't и doesn't — разговорные сокращения do not и does not; didn't — did not. В Perfect отрицание после have/has: I haven't finished. Выбирайте вспомогательный глагол по конструкции."
+    ],
+    "forms": [
+      {
+        "name": "Be",
+        "pattern": "subject + be + not",
+        "examples": []
+      },
+      {
+        "name": "Simple",
+        "pattern": "subject + do/does/did + not + V1",
+        "examples": []
+      },
+      {
+        "name": "Perfect",
+        "pattern": "subject + have/has + not + V3",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I'm not hungry.",
+        "ru": "Я не голоден."
+      },
+      {
+        "en": "He doesn't know.",
+        "ru": "Он не знает."
+      },
+      {
+        "en": "They didn't call.",
+        "ru": "Они не позвонили."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She doesn't knows.",
+        "right": "She doesn't know.",
+        "why": "После doesn't используется V1."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "not yet",
+        "translation": "ещё нет",
+        "example": "I haven't finished yet."
+      },
+      {
+        "word": "never",
+        "translation": "никогда",
+        "example": "I never smoke."
+      },
+      {
+        "word": "no longer",
+        "translation": "больше не",
+        "example": "I no longer live there."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "She ___ not ready.",
+        "options": [
+          "is"
+        ],
+        "correctIndex": 0,
+        "explanation": "Be + not."
+      },
+      {
+        "kind": "cloze",
+        "q": "He ___ not drive. (Present Simple, full)",
+        "options": [
+          "does"
+        ],
+        "correctIndex": 0,
+        "explanation": "He → does."
+      },
+      {
+        "kind": "cloze",
+        "q": "We ___ not go yesterday. (full)",
+        "options": [
+          "did"
+        ],
+        "correctIndex": 0,
+        "explanation": "Past Simple."
+      },
+      {
+        "kind": "cloze",
+        "q": "They don't ___ here. (live)",
+        "options": [
+          "live"
+        ],
+        "correctIndex": 0,
+        "explanation": "Don't + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ not finished. (Perfect)",
+        "options": [
+          "have"
+        ],
+        "correctIndex": 0,
+        "explanation": "Have + not + V3."
+      },
+      {
+        "q": "Выберите отрицание действия.",
+        "options": [
+          "I am not work on Sundays.",
+          "I not work Sundays.",
+          "I don't work on Sundays."
+        ],
+        "correctIndex": 2,
+        "explanation": "Do not + work."
+      },
+      {
+        "kind": "listening",
+        "q": "Человек работает по воскресеньям?",
+        "options": [
+          "Неизвестно",
+          "Нет",
+          "Да"
+        ],
+        "correctIndex": 1,
+        "explanation": "Don't work.",
+        "audioText": "I don't work on Sundays."
+      }
+    ],
+    "writingTask": "Возьмите шесть утверждений из предыдущих уроков и сделайте отрицания.",
+    "modelAnswer": "I am not late. She isn't busy. We don't work here. He doesn't drive. They didn't call. I haven't finished."
+  },
+  "deep-subject-questions": {
+    "level": "A2",
+    "title": "Who called? Кто совершил действие и над кем?",
+    "source": "Essential Grammar in Use · 46–48; English Grammar in Use (5th ed.) · 49",
+    "goal": "Различать вопросы к подлежащему и дополнению.",
+    "explanation": [
+      "Who called you? спрашивает о подлежащем: неизвестно, кто звонил. Поэтому дополнительный do/did не требуется. Who did you call? спрашивает о дополнении: известно, что ты звонил, но неизвестно кому.",
+      "What caused the problem? — неизвестна причина-подлежащее. What did the problem cause? — неизвестно следствие-дополнение. При subject question в Simple сохраняется обычное согласование.",
+      "Предлог в нейтральной разговорной речи часто остаётся в конце: Who are you talking to? Формальное To whom are you speaking? возможно, но не обязательное."
+    ],
+    "forms": [
+      {
+        "name": "К подлежащему",
+        "pattern": "who/what + verb (+ object)?",
+        "examples": []
+      },
+      {
+        "name": "К дополнению",
+        "pattern": "who/what + auxiliary + subject + V1?",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Who sent the file?",
+        "ru": "Кто отправил файл?"
+      },
+      {
+        "en": "Who did you send the file to?",
+        "ru": "Кому ты отправил файл?"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Who did call you? (нейтральный вопрос)",
+        "right": "Who called you?",
+        "why": "Who — подлежащее, дополнительный did не нужен."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "cause",
+        "translation": "вызывать",
+        "example": "What caused it?"
+      },
+      {
+        "word": "receive",
+        "translation": "получать",
+        "example": "Who received it?"
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Who ___ the door yesterday? (open)",
+        "options": [
+          "opened"
+        ],
+        "correctIndex": 0,
+        "explanation": "Who — подлежащее."
+      },
+      {
+        "kind": "cloze",
+        "q": "Who did you ___ yesterday? (meet)",
+        "options": [
+          "meet"
+        ],
+        "correctIndex": 0,
+        "explanation": "Did + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "What ___ the problem? (cause, past)",
+        "options": [
+          "caused"
+        ],
+        "correctIndex": 0,
+        "explanation": "What — подлежащее."
+      },
+      {
+        "q": "Вопрос к дополнению:",
+        "options": [
+          "Who arrived?",
+          "Who did you call?",
+          "Who called you?"
+        ],
+        "correctIndex": 1,
+        "explanation": "You — известное подлежащее."
+      },
+      {
+        "kind": "cloze",
+        "q": "Who are you talking ___?",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Talk to somebody."
+      },
+      {
+        "q": "Что спрашивают Who paid?",
+        "options": [
+          "кому заплатили",
+          "когда заплатили",
+          "кто заплатил"
+        ],
+        "correctIndex": 2,
+        "explanation": "Who — субъект."
+      },
+      {
+        "kind": "listening",
+        "q": "Что хочет узнать собеседник?",
+        "options": [
+          "Когда отправили файл",
+          "Кто отправил файл",
+          "Куда отправили файл"
+        ],
+        "correctIndex": 1,
+        "explanation": "Who sent the file?",
+        "audioText": "Who sent the file yesterday?"
+      }
+    ],
+    "writingTask": "Напишите три пары вопросов к подлежащему и дополнению.",
+    "modelAnswer": "Who called you? Who did you call? Who helped Mia? Who did Mia help? What caused the delay? What did the delay cause?"
+  },
+  "deep-short-answers": {
+    "level": "A2",
+    "title": "Краткие ответы и сокращения: Yes, I do / No, I haven't",
+    "source": "Essential Grammar in Use · 41–44, приложение 4; English Grammar in Use (5th ed.) · 51",
+    "goal": "Реагировать естественно и понимать сокращённую речь.",
+    "explanation": [
+      "В коротком ответе повторяется вспомогательный глагол вопроса: Do you…? Yes, I do. Is she…? Yes, she is. Have they…? No, they haven't. Не повторяйте смысловой глагол без необходимости.",
+      "Утвердительные краткие ответы обычно не сокращают: Yes, I am, не Yes, I'm. Отрицательные сокращают: No, I'm not. She's может означать she is или she has; she'd — she had или she would. Следующая форма помогает понять значение.",
+      "Really? Did you? Are you? как ответ могут выражать интерес или удивление. So do I / Neither do I используются для совпадения положительного или отрицательного опыта."
+    ],
+    "forms": [
+      {
+        "name": "Ответ",
+        "pattern": "Yes/No + pronoun + auxiliary (+ not)",
+        "examples": []
+      },
+      {
+        "name": "Реакция",
+        "pattern": "auxiliary + pronoun?",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Can you drive? — Yes, I can.",
+        "ru": "Умеешь водить? — Да."
+      },
+      {
+        "en": "She's finished.",
+        "ru": "Она закончила.",
+        "note": "She's = she has перед finished в данном контексте."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Do you work? — Yes, I am.",
+        "right": "Do you work? — Yes, I do.",
+        "why": "Ответ повторяет do."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "really",
+        "translation": "правда?",
+        "example": "Really? Did you?"
+      },
+      {
+        "word": "sure",
+        "translation": "конечно",
+        "example": "Sure, I can."
+      },
+      {
+        "word": "neither",
+        "translation": "тоже нет",
+        "example": "Neither do I."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Are you ready? — Yes, I ___.",
+        "options": [
+          "am"
+        ],
+        "correctIndex": 0,
+        "explanation": "Be."
+      },
+      {
+        "kind": "cloze",
+        "q": "Does she work here? — Yes, she ___.",
+        "options": [
+          "does"
+        ],
+        "correctIndex": 0,
+        "explanation": "Does."
+      },
+      {
+        "kind": "cloze",
+        "q": "Have they arrived? — No, they ___.",
+        "options": [
+          "haven't"
+        ],
+        "correctIndex": 0,
+        "explanation": "Have not.",
+        "acceptedAnswers": [
+          "have not"
+        ]
+      },
+      {
+        "kind": "cloze",
+        "q": "Did you call? — Yes, I ___.",
+        "options": [
+          "did"
+        ],
+        "correctIndex": 0,
+        "explanation": "Did."
+      },
+      {
+        "q": "She'd left before noon. She'd = ",
+        "options": [
+          "she did",
+          "she had",
+          "she would"
+        ],
+        "correctIndex": 1,
+        "explanation": "Left — V3 в Past Perfect."
+      },
+      {
+        "q": "Выберите естественный краткий ответ.",
+        "options": [
+          "Yes, I am.",
+          "Yes, I'm.",
+          "Yes, I be."
+        ],
+        "correctIndex": 0,
+        "explanation": "Утвердительный краткий ответ не сокращается."
+      },
+      {
+        "kind": "listening",
+        "q": "Согласен ли собеседник с отрицанием?",
+        "options": [
+          "Нет, водит",
+          "Не ответил",
+          "Да, тоже не водит"
+        ],
+        "correctIndex": 2,
+        "explanation": "Neither do I.",
+        "audioText": "I don't drive. Neither do I."
+      }
+    ],
+    "writingTask": "Запишите мини-диалог из шести вопросов с краткими ответами.",
+    "modelAnswer": "Are you busy? No, I'm not. Do you work here? Yes, I do. Did you call? Yes, I did. Can you help? Yes, I can. Have you finished? No, I haven't. Will you come? Yes, I will."
+  },
+  "deep-imperative": {
+    "level": "A2",
+    "title": "Повелительное наклонение: do, don't, let's",
+    "source": "Essential Grammar in Use · 35–36",
+    "goal": "Давать инструкции и предложения без грубости.",
+    "explanation": [
+      "Imperative начинается с базового глагола, подлежащее you обычно не называется: Open the window. Отрицание — Don't + V1, включая Don't be late.",
+      "Let's + V1 — предложение совместного действия; Let's not + V1 — предложение не делать. Let me + V1 — позвольте мне. Would you like…? и Could you…? мягче прямой команды.",
+      "Please смягчает инструкцию, но тон зависит от ситуации. В рабочей переписке Could you please confirm…? часто естественнее Confirm now."
+    ],
+    "forms": [
+      {
+        "name": "Команда",
+        "pattern": "V1 + object",
+        "examples": []
+      },
+      {
+        "name": "Запрет",
+        "pattern": "Don't + V1",
+        "examples": []
+      },
+      {
+        "name": "Предложение",
+        "pattern": "Let's (not) + V1",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Don't forget your passport.",
+        "ru": "Не забудь паспорт."
+      },
+      {
+        "en": "Let's take a break.",
+        "ru": "Давай сделаем перерыв."
+      },
+      {
+        "en": "Let me check.",
+        "ru": "Позволь мне проверить."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Let's to go.",
+        "right": "Let's go.",
+        "why": "После let's — V1."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "check",
+        "translation": "проверять",
+        "example": "Please check it."
+      },
+      {
+        "word": "wait",
+        "translation": "ждать",
+        "example": "Wait here."
+      },
+      {
+        "word": "break",
+        "translation": "перерыв",
+        "example": "Let's take a break."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "___ the door. (open)",
+        "options": [
+          "open"
+        ],
+        "correctIndex": 0,
+        "explanation": "Начальная форма."
+      },
+      {
+        "kind": "cloze",
+        "q": "Don't ___ late. (be)",
+        "options": [
+          "be"
+        ],
+        "correctIndex": 0,
+        "explanation": "Don't be."
+      },
+      {
+        "kind": "cloze",
+        "q": "Let's ___ a break. (take)",
+        "options": [
+          "take"
+        ],
+        "correctIndex": 0,
+        "explanation": "Let's + V1."
+      },
+      {
+        "q": "Выберите вежливую просьбу.",
+        "options": [
+          "Confirm now immediately!",
+          "You confirm!",
+          "Could you please confirm the date?"
+        ],
+        "correctIndex": 2,
+        "explanation": "Модальный вопрос смягчает просьбу."
+      },
+      {
+        "kind": "cloze",
+        "q": "Let me ___ it. (check)",
+        "options": [
+          "check"
+        ],
+        "correctIndex": 0,
+        "explanation": "Let + object + V1."
+      },
+      {
+        "kind": "cloze",
+        "q": "Let's ___ go there. (не пойдём)",
+        "options": [
+          "not"
+        ],
+        "correctIndex": 0,
+        "explanation": "Let's not + V1."
+      },
+      {
+        "kind": "listening",
+        "q": "Что предлагает собеседник?",
+        "options": [
+          "Уйти навсегда",
+          "Позвонить",
+          "Сделать перерыв"
+        ],
+        "correctIndex": 2,
+        "explanation": "Let's take a break.",
+        "audioText": "Let's take a short break and then continue."
+      }
+    ],
+    "writingTask": "Напишите четыре инструкции и превратите две в вежливые просьбы.",
+    "modelAnswer": "Check the address. Don't share the password. Let's review the plan. Let me help. Could you check the address? Could you review the plan?"
+  },
+  "deep-both-either": {
+    "level": "A2",
+    "title": "All, every, each, both, either, neither",
+    "source": "Essential Grammar in Use · 81–83; English Grammar in Use (5th ed.) · 88–91",
+    "goal": "Различать целую группу, отдельного участника и выбор из двух.",
+    "explanation": [
+      "All + plural noun обозначает всю группу: all students. Every + singular noun — каждый как часть группы; each выделяет отдельного участника. Each of + plural noun/pronoun обычно требует singular verb.",
+      "Both — оба, either — любой из двух, neither — ни один из двух. Both of the files are ready. Either of the routes is acceptable. Neither of the routes is suitable (в разговорной речи встречается plural verb).",
+      "All of употребляется перед личными местоимениями: all of us. Most people — большинство людей вообще, most of the people — большинство конкретных людей."
+    ],
+    "forms": [
+      {
+        "name": "Группа",
+        "pattern": "all/most + plural noun",
+        "examples": []
+      },
+      {
+        "name": "Каждый",
+        "pattern": "every/each + singular noun",
+        "examples": []
+      },
+      {
+        "name": "Два",
+        "pattern": "both / either / neither (of)",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Every student needs a notebook.",
+        "ru": "Каждому ученику нужна тетрадь."
+      },
+      {
+        "en": "Both options are available.",
+        "ru": "Оба варианта доступны."
+      },
+      {
+        "en": "Neither option works.",
+        "ru": "Ни один вариант не подходит."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Every students are ready.",
+        "right": "Every student is ready.",
+        "why": "Every + singular noun + singular verb."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "option",
+        "translation": "вариант",
+        "example": "Both options work."
+      },
+      {
+        "word": "whole",
+        "translation": "целый",
+        "example": "The whole day."
+      },
+      {
+        "word": "each",
+        "translation": "каждый отдельно",
+        "example": "Each person receives a copy."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Every ___ is ready. (student)",
+        "options": [
+          "student"
+        ],
+        "correctIndex": 0,
+        "explanation": "Every + singular."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ options are good. (оба)",
+        "options": [
+          "both"
+        ],
+        "correctIndex": 0,
+        "explanation": "Both + plural."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ option is acceptable. (ни один из двух)",
+        "options": [
+          "neither"
+        ],
+        "correctIndex": 0,
+        "explanation": "Neither + singular."
+      },
+      {
+        "kind": "cloze",
+        "q": "Each of us ___ a copy. (have)",
+        "options": [
+          "has"
+        ],
+        "correctIndex": 0,
+        "explanation": "Each — singular."
+      },
+      {
+        "q": "Большинство конкретных клиентов:",
+        "options": [
+          "most of the clients",
+          "most the clients",
+          "every clients"
+        ],
+        "correctIndex": 0,
+        "explanation": "Most of + definite group."
+      },
+      {
+        "q": "Любой из двух:",
+        "options": [
+          "all",
+          "every",
+          "either"
+        ],
+        "correctIndex": 2,
+        "explanation": "Either относится к двум."
+      },
+      {
+        "kind": "listening",
+        "q": "Сколько вариантов подходит?",
+        "options": [
+          "Только один",
+          "Оба",
+          "Ни один"
+        ],
+        "correctIndex": 1,
+        "explanation": "Both options.",
+        "audioText": "Both options are available at the same price."
+      }
+    ],
+    "writingTask": "Сравните три предложения о группе и три о двух вариантах.",
+    "modelAnswer": "All students are ready. Every student has a book. Each of us can help. Both routes work. Either route is possible. Neither route is free."
+  },
+  "deep-one-ones": {
+    "level": "A2",
+    "title": "One / ones, another, other, the other",
+    "source": "Essential Grammar in Use · 76; English Grammar in Use (5th ed.) · 83, 89–91; Advanced Grammar in Use (3rd ed.) · 61",
+    "goal": "Не повторять существительные и различать оставшиеся варианты.",
+    "explanation": [
+      "One заменяет исчисляемое существительное в единственном числе, ones — во множественном: the blue one, the cheaper ones. С неисчисляемыми существительными такой замены обычно нет.",
+      "Another + singular noun означает ещё один или другой: another cup. Other + plural/uncountable noun: other people, other information. The other — оставшийся из известного набора: one is red, the other is blue.",
+      "Others употребляется самостоятельно для других людей/предметов; the others — оставшиеся конкретные. Не добавляйте noun после самостоятельного others."
+    ],
+    "forms": [
+      {
+        "name": "Замена",
+        "pattern": "adjective + one/ones",
+        "examples": []
+      },
+      {
+        "name": "Ещё один",
+        "pattern": "another + singular noun",
+        "examples": []
+      },
+      {
+        "name": "Остальные",
+        "pattern": "other + noun / others",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Can I try the smaller one?",
+        "ru": "Могу я примерить тот, что меньше?"
+      },
+      {
+        "en": "One is cheap; the other is fast.",
+        "ru": "Один дешёвый, другой быстрый."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Another people called.",
+        "right": "Other people called.",
+        "why": "Another обычно с singular noun."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "another",
+        "translation": "ещё один",
+        "example": "Another day."
+      },
+      {
+        "word": "remaining",
+        "translation": "оставшийся",
+        "example": "The remaining items."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Which shirt? The blue ___.",
+        "options": [
+          "one"
+        ],
+        "correctIndex": 0,
+        "explanation": "Заменяет shirt."
+      },
+      {
+        "kind": "cloze",
+        "q": "Which shoes? The black ___.",
+        "options": [
+          "ones"
+        ],
+        "correctIndex": 0,
+        "explanation": "Заменяет shoes."
+      },
+      {
+        "kind": "cloze",
+        "q": "I'd like ___ cup of tea.",
+        "options": [
+          "another"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ещё одна чашка."
+      },
+      {
+        "kind": "cloze",
+        "q": "Two bags: one is red and the ___ is green.",
+        "options": [
+          "other"
+        ],
+        "correctIndex": 0,
+        "explanation": "The other — оставшаяся."
+      },
+      {
+        "q": "___ people may disagree.",
+        "options": [
+          "Other",
+          "Another",
+          "Others people"
+        ],
+        "correctIndex": 0,
+        "explanation": "Other + plural noun."
+      },
+      {
+        "kind": "cloze",
+        "q": "Some stayed; the ___ left. (остальные)",
+        "options": [
+          "others"
+        ],
+        "correctIndex": 0,
+        "explanation": "The others — самостоятельная форма."
+      },
+      {
+        "kind": "listening",
+        "q": "Какой предмет выбрали?",
+        "options": [
+          "Красный",
+          "Более дешёвый",
+          "Самый большой"
+        ],
+        "correctIndex": 1,
+        "explanation": "The cheaper one.",
+        "audioText": "I'll take the cheaper one, please."
+      }
+    ],
+    "writingTask": "Опишите выбор между двумя товарами и ещё тремя вариантами.",
+    "modelAnswer": "One is too expensive; the other is too small. Show me another one. The other models are on display, but I prefer the cheaper ones."
+  },
+  "deep-comparisons": {
+    "level": "A2",
+    "title": "As…as, not as…as, much better, less expensive",
+    "source": "Essential Grammar in Use · 88–93; English Grammar in Use (5th ed.) · 105–108",
+    "goal": "Сравнивать предметы и степень отличия.",
+    "explanation": [
+      "As + adjective/adverb + as означает равенство: as fast as. Not as…as — меньшая степень. More/less + adjective позволяет сравнивать направление различия.",
+      "Much, far, a lot усиливают сравнительную степень: much better. A bit/slightly ослабляют: slightly cheaper. Very не используется непосредственно перед comparative: very better неверно.",
+      "The + comparative, the + comparative выражает зависимость: The sooner we start, the better. Для превосходной степени обычно the + superlative; после one of — plural noun."
+    ],
+    "forms": [
+      {
+        "name": "Равенство",
+        "pattern": "as + adjective + as",
+        "examples": []
+      },
+      {
+        "name": "Степень",
+        "pattern": "much/slightly + comparative",
+        "examples": []
+      },
+      {
+        "name": "Зависимость",
+        "pattern": "the + comparative, the + comparative",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "This route is not as fast as air freight.",
+        "ru": "Этот маршрут не так быстр, как авиа."
+      },
+      {
+        "en": "The price is slightly lower.",
+        "ru": "Цена немного ниже."
+      },
+      {
+        "en": "The earlier, the better.",
+        "ru": "Чем раньше, тем лучше."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "This is very cheaper.",
+        "right": "This is much cheaper.",
+        "why": "Comparative усиливается much, а не very."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "slightly",
+        "translation": "слегка",
+        "example": "Slightly cheaper."
+      },
+      {
+        "word": "far",
+        "translation": "намного",
+        "example": "Far better."
+      },
+      {
+        "word": "equally",
+        "translation": "в равной степени",
+        "example": "Equally important."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "As fast ___ the train.",
+        "options": [
+          "as"
+        ],
+        "correctIndex": 0,
+        "explanation": "As…as."
+      },
+      {
+        "kind": "cloze",
+        "q": "Much ___ (good)",
+        "options": [
+          "better"
+        ],
+        "correctIndex": 0,
+        "explanation": "Неправильная сравнительная форма."
+      },
+      {
+        "kind": "cloze",
+        "q": "The sooner, the ___. (good)",
+        "options": [
+          "better"
+        ],
+        "correctIndex": 0,
+        "explanation": "The + comparative."
+      },
+      {
+        "kind": "cloze",
+        "q": "One of the best ___. (option)",
+        "options": [
+          "options"
+        ],
+        "correctIndex": 0,
+        "explanation": "One of + plural."
+      },
+      {
+        "q": "Немного дороже:",
+        "options": [
+          "slightly more expensive",
+          "very more expensive",
+          "most expensive than"
+        ],
+        "correctIndex": 0,
+        "explanation": "Slightly + comparative."
+      },
+      {
+        "q": "Not as cheap as значит:",
+        "options": [
+          "дешевле, чем",
+          "точно одинаково",
+          "дороже, чем"
+        ],
+        "correctIndex": 2,
+        "explanation": "Меньшая степень дешевизны."
+      },
+      {
+        "kind": "listening",
+        "q": "Как изменилась цена?",
+        "options": [
+          "Не изменилась",
+          "Немного снизилась",
+          "Сильно выросла"
+        ],
+        "correctIndex": 1,
+        "explanation": "Slightly lower.",
+        "audioText": "The new price is slightly lower than the previous one."
+      }
+    ],
+    "writingTask": "Сравните два города, два вида транспорта и два способа обучения.",
+    "modelAnswer": "Air freight is much faster than sea freight. The train is not as expensive as a flight. Studying daily is more effective for me. The more I practise, the better I speak."
+  },
+  "deep-degree": {
+    "level": "A2",
+    "title": "Too, enough, so, such, very",
+    "source": "Essential Grammar in Use · 92–93; English Grammar in Use (5th ed.) · 102–104",
+    "goal": "Выражать достаточность, избыток и интенсивность.",
+    "explanation": [
+      "Too означает чрезмерность относительно цели: too heavy to carry. Very просто усиливает признак: very heavy. Enough после adjective/adverb, но перед noun: warm enough, enough money.",
+      "So + adjective/adverb, such + noun phrase: so difficult, such a difficult task. С исчисляемым singular noun нужен a/an. So many/much/few/little — особые количественные сочетания.",
+      "So…that / such…that выражает следствие. Too…to и enough…to показывают, возможно ли действие: too late to call, early enough to call."
+    ],
+    "forms": [
+      {
+        "name": "Избыток",
+        "pattern": "too + adjective + to + V1",
+        "examples": []
+      },
+      {
+        "name": "Достаточность",
+        "pattern": "adjective + enough / enough + noun",
+        "examples": []
+      },
+      {
+        "name": "Интенсивность",
+        "pattern": "so + adjective / such + (a/an) + noun phrase",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The box is too heavy to lift.",
+        "ru": "Коробка слишком тяжёлая, чтобы поднять."
+      },
+      {
+        "en": "We have enough time.",
+        "ru": "У нас достаточно времени."
+      },
+      {
+        "en": "It was such a long day.",
+        "ru": "Это был такой долгий день."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "We have time enough for this. (нейтрально)",
+        "right": "We have enough time for this.",
+        "why": "Enough перед noun."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "sufficient",
+        "translation": "достаточный",
+        "example": "Sufficient time."
+      },
+      {
+        "word": "heavy",
+        "translation": "тяжёлый",
+        "example": "Too heavy."
+      },
+      {
+        "word": "intense",
+        "translation": "интенсивный",
+        "example": "An intense discussion."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "It's too late ___ call.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Too…to."
+      },
+      {
+        "kind": "cloze",
+        "q": "The room is warm ___.",
+        "options": [
+          "enough"
+        ],
+        "correctIndex": 0,
+        "explanation": "Adjective + enough."
+      },
+      {
+        "kind": "cloze",
+        "q": "We have ___ money.",
+        "options": [
+          "enough"
+        ],
+        "correctIndex": 0,
+        "explanation": "Enough + noun."
+      },
+      {
+        "kind": "cloze",
+        "q": "It was ___ a difficult task.",
+        "options": [
+          "such"
+        ],
+        "correctIndex": 0,
+        "explanation": "Such + noun phrase."
+      },
+      {
+        "kind": "cloze",
+        "q": "She spoke ___ quickly that I missed it.",
+        "options": [
+          "so"
+        ],
+        "correctIndex": 0,
+        "explanation": "So + adverb."
+      },
+      {
+        "q": "Too expensive означает:",
+        "options": [
+          "достаточно дешёвый",
+          "дороже, чем допустимо",
+          "просто дорогой"
+        ],
+        "correctIndex": 1,
+        "explanation": "Too подразумевает избыток."
+      },
+      {
+        "kind": "listening",
+        "q": "Почему человек не может поднять коробку?",
+        "options": [
+          "Она слишком тяжёлая",
+          "Она пустая",
+          "Она закрыта"
+        ],
+        "correctIndex": 0,
+        "explanation": "Too heavy to lift.",
+        "audioText": "The box is too heavy for me to lift."
+      }
+    ],
+    "writingTask": "Опишите пять ситуаций, используя too, enough, so, such и very.",
+    "modelAnswer": "It's too late to call. We have enough time tomorrow. The instructions are clear enough. It was such a busy day. I was so tired that I went home."
+  },
+  "deep-frequency": {
+    "level": "A2",
+    "title": "Always, usually, still, already, yet: место наречий",
+    "source": "Essential Grammar in Use · 95–96; English Grammar in Use (5th ed.) · 110–112",
+    "goal": "Выражать частоту и состояние процесса без русского порядка слов.",
+    "explanation": [
+      "Наречия частоты обычно стоят перед смысловым глаголом: I often travel; после be: She is always ready; после первого вспомогательного: We have never seen it.",
+      "Still показывает продолжающуюся ситуацию, already — более раннее завершение, yet — ожидаемое событие (обычно в вопросе или отрицании, часто в конце). No longer и not…any more указывают, что состояние прекратилось.",
+      "Always + Continuous может выражать повторяющееся поведение с эмоциональной оценкой: He's always interrupting. Нейтральная привычка обычно Simple."
+    ],
+    "forms": [
+      {
+        "name": "Частота",
+        "pattern": "frequency adverb + lexical verb / be + adverb",
+        "examples": []
+      },
+      {
+        "name": "Perfect",
+        "pattern": "have + already/never + V3",
+        "examples": []
+      },
+      {
+        "name": "Ожидание",
+        "pattern": "haven't + V3 + yet",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I usually get up early.",
+        "ru": "Я обычно встаю рано."
+      },
+      {
+        "en": "She's still waiting.",
+        "ru": "Она всё ещё ждёт."
+      },
+      {
+        "en": "We haven't paid yet.",
+        "ru": "Мы ещё не оплатили."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I go usually to work early.",
+        "right": "I usually go to work early.",
+        "why": "В нейтральном порядке usually перед go."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "still",
+        "translation": "всё ещё",
+        "example": "Still waiting."
+      },
+      {
+        "word": "already",
+        "translation": "уже",
+        "example": "Already paid."
+      },
+      {
+        "word": "yet",
+        "translation": "ещё/уже",
+        "example": "Not yet."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "She is ___ busy. (всегда)",
+        "options": [
+          "always"
+        ],
+        "correctIndex": 0,
+        "explanation": "После be."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ go by train. (обычно)",
+        "options": [
+          "usually"
+        ],
+        "correctIndex": 0,
+        "explanation": "Перед go."
+      },
+      {
+        "kind": "cloze",
+        "q": "We haven't finished ___.",
+        "options": [
+          "yet"
+        ],
+        "correctIndex": 0,
+        "explanation": "Yet в конце отрицания."
+      },
+      {
+        "kind": "cloze",
+        "q": "He has ___ left. (уже)",
+        "options": [
+          "already"
+        ],
+        "correctIndex": 0,
+        "explanation": "Между have и V3."
+      },
+      {
+        "kind": "cloze",
+        "q": "She's ___ waiting. (всё ещё)",
+        "options": [
+          "still"
+        ],
+        "correctIndex": 0,
+        "explanation": "Still — продолжается."
+      },
+      {
+        "q": "I ___ live there. (больше не)",
+        "options": [
+          "already not",
+          "no longer",
+          "yet"
+        ],
+        "correctIndex": 1,
+        "explanation": "No longer перед смысловым глаголом."
+      },
+      {
+        "kind": "listening",
+        "q": "Закончил ли человек?",
+        "options": [
+          "Ещё нет",
+          "Да",
+          "Никогда не начинал"
+        ],
+        "correctIndex": 0,
+        "explanation": "Not yet.",
+        "audioText": "I haven't finished the report yet, but I'm still working on it."
+      }
+    ],
+    "writingTask": "Расскажите о типичном дне и текущих незавершённых делах.",
+    "modelAnswer": "I usually start work early. I often take the train. I'm still learning English. I've already read one article, but I haven't finished the lesson yet."
+  },
+  "deep-preposition-motion": {
+    "level": "A2",
+    "title": "Движение: to, into, onto, through, across, past",
+    "source": "Essential Grammar in Use · 108–110; English Grammar in Use (5th ed.) · 126",
+    "goal": "Отличать направление от местоположения.",
+    "explanation": [
+      "To показывает направление к месту, at/in — положение. Go to the office, arrive at the office, arrive in London. Home часто выступает наречием направления без to: go home.",
+      "Into показывает движение внутрь, in — положение внутри; onto — движение на поверхность, on — положение. В разговоре in/on могут выражать направление после ряда глаголов, но into/onto подчёркивают его.",
+      "Through — сквозь внутреннее пространство, across — поперёк поверхности или пространства, past — мимо. Along — вдоль. Выбор зависит от траектории."
+    ],
+    "forms": [
+      {
+        "name": "Направление",
+        "pattern": "go to + place / go home",
+        "examples": []
+      },
+      {
+        "name": "Внутрь",
+        "pattern": "move into + space",
+        "examples": []
+      },
+      {
+        "name": "Через",
+        "pattern": "through + interior / across + surface",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We walked across the bridge.",
+        "ru": "Мы прошли по мосту на другую сторону."
+      },
+      {
+        "en": "The train went through a tunnel.",
+        "ru": "Поезд прошёл через тоннель."
+      },
+      {
+        "en": "She arrived in London.",
+        "ru": "Она прибыла в Лондон."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I went to home.",
+        "right": "I went home.",
+        "why": "Home в этой конструкции без to."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "through",
+        "translation": "через, сквозь",
+        "example": "Through the tunnel."
+      },
+      {
+        "word": "across",
+        "translation": "через поперёк",
+        "example": "Across the street."
+      },
+      {
+        "word": "along",
+        "translation": "вдоль",
+        "example": "Along the river."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Go ___ the station.",
+        "options": [
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Направление."
+      },
+      {
+        "kind": "cloze",
+        "q": "She went ___ the room. (внутрь)",
+        "options": [
+          "into"
+        ],
+        "correctIndex": 0,
+        "explanation": "Движение внутрь."
+      },
+      {
+        "kind": "cloze",
+        "q": "We arrived ___ London.",
+        "options": [
+          "in"
+        ],
+        "correctIndex": 0,
+        "explanation": "Arrive in + city."
+      },
+      {
+        "kind": "cloze",
+        "q": "He walked ___ the street to the other side.",
+        "options": [
+          "across"
+        ],
+        "correctIndex": 0,
+        "explanation": "Пересечение."
+      },
+      {
+        "kind": "cloze",
+        "q": "The train went ___ the tunnel.",
+        "options": [
+          "through"
+        ],
+        "correctIndex": 0,
+        "explanation": "Сквозь."
+      },
+      {
+        "q": "Выберите правильную фразу.",
+        "options": [
+          "go at home",
+          "go home",
+          "go to home"
+        ],
+        "correctIndex": 1,
+        "explanation": "Home без to."
+      },
+      {
+        "kind": "listening",
+        "q": "Где прошёл поезд?",
+        "options": [
+          "Через тоннель",
+          "Вдоль пляжа",
+          "Мимо вокзала"
+        ],
+        "correctIndex": 0,
+        "explanation": "Through the tunnel.",
+        "audioText": "The train went through the tunnel."
+      }
+    ],
+    "writingTask": "Опишите путь от дома до работы, используя пять предлогов движения.",
+    "modelAnswer": "I leave home, walk along the street, go across the bridge, walk past a cafe and go into the station."
+  },
+  "deep-do-make-get": {
+    "level": "A2",
+    "title": "Do, make, get, take, have, go: частые сочетания",
+    "source": "Essential Grammar in Use · 56–59",
+    "goal": "Учить глаголы вместе с естественными сочетаниями.",
+    "explanation": [
+      "Do часто связан с деятельностью: do homework, do research, do business. Make часто обозначает создание или результат: make a decision, make a mistake, make a plan. Это тенденция, а не универсальное правило.",
+      "Get имеет значения получить, стать, добраться: get a message, get tired, get home. Take — взять, занять время, выбрать транспорт: take a taxi, take a break, take two hours.",
+      "Have образует сочетания have lunch, have a meeting; go — go shopping, go for a walk, go on holiday. Сохраняйте сочетания целиком в словарь."
+    ],
+    "forms": [
+      {
+        "name": "Деятельность",
+        "pattern": "do + homework/research/business",
+        "examples": []
+      },
+      {
+        "name": "Результат",
+        "pattern": "make + decision/mistake/plan",
+        "examples": []
+      },
+      {
+        "name": "Изменение",
+        "pattern": "get + adjective",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We need to make a decision.",
+        "ru": "Нам нужно принять решение."
+      },
+      {
+        "en": "It takes two hours to get there.",
+        "ru": "Дорога туда занимает два часа."
+      },
+      {
+        "en": "Let's have lunch.",
+        "ru": "Давай пообедаем."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Do a decision.",
+        "right": "Make a decision.",
+        "why": "Устойчивое сочетание make a decision."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "make progress",
+        "translation": "добиваться прогресса",
+        "example": "I'm making progress."
+      },
+      {
+        "word": "take notes",
+        "translation": "делать заметки",
+        "example": "Take notes."
+      },
+      {
+        "word": "get ready",
+        "translation": "готовиться",
+        "example": "Get ready."
+      },
+      {
+        "word": "do research",
+        "translation": "исследовать",
+        "example": "We do research."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "___ a decision. (do/make)",
+        "options": [
+          "make"
+        ],
+        "correctIndex": 0,
+        "explanation": "Make a decision."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ homework. (do/make)",
+        "options": [
+          "do"
+        ],
+        "correctIndex": 0,
+        "explanation": "Do homework."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ a taxi. (take/make)",
+        "options": [
+          "take"
+        ],
+        "correctIndex": 0,
+        "explanation": "Take a taxi."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ lunch. (have/do)",
+        "options": [
+          "have"
+        ],
+        "correctIndex": 0,
+        "explanation": "Have lunch."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ shopping. (go/make)",
+        "options": [
+          "go"
+        ],
+        "correctIndex": 0,
+        "explanation": "Go shopping."
+      },
+      {
+        "q": "Get tired означает:",
+        "options": [
+          "быть всегда усталым",
+          "получить письмо",
+          "уставать"
+        ],
+        "correctIndex": 2,
+        "explanation": "Get + adjective — изменение состояния."
+      },
+      {
+        "kind": "listening",
+        "q": "Что решили сделать?",
+        "options": [
+          "Пойти по магазинам",
+          "Принять решение после встречи",
+          "Поехать на такси сейчас"
+        ],
+        "correctIndex": 1,
+        "explanation": "Make a decision after the meeting.",
+        "audioText": "We'll make a decision after the meeting."
+      }
+    ],
+    "writingTask": "Напишите 8 фраз о своём дне с устойчивыми сочетаниями.",
+    "modelAnswer": "I get ready, take a train, do some research, have a meeting, make a decision, take notes, have lunch and go home."
   }
 }
