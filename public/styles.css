@@ -1810,3 +1810,25 @@ h3,strong,b {font-weight:600}
  .ioma-guide-stage{height:142px;cursor:default;touch-action:auto}
  body.ioma-docked #app{height:calc(100dvh - var(--dock-measured,160px))}
 }
+
+/* Center the teacher and keep every dialogue control reachable. */
+#ioma-guide {pointer-events:auto;align-items:stretch}
+#ioma-guide .ioma-guide-dialog {width:100%;box-sizing:border-box;position:relative;z-index:2}
+#ioma-guide .ioma-guide-actions {position:relative;z-index:3;pointer-events:auto}
+#ioma-guide .ioma-guide-actions button {cursor:pointer;pointer-events:auto;min-height:44px}
+#ioma-guide .ioma-guide-actions button:disabled {cursor:wait;opacity:.65}
+#ioma-guide .ioma-guide-actions button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#ioma-guide .ioma-guide-stage {align-self:center;margin:0 auto;max-width:100%}
+#ioma-guide .ioma-guide-model {left:0;right:0;width:100%;margin:0 auto}
+.study-lesson .options .option-button:disabled {opacity:1;cursor:default}
+.study-lesson .cloze-form input[readonly] {opacity:1}
+@media(min-width:801px){
+ #ioma-guide{gap:12px;max-height:calc(100dvh - 32px);justify-content:flex-start}
+ #ioma-guide .ioma-guide-stage{height:clamp(180px,49dvh,520px)}
+ #ioma-guide .ioma-guide-message{max-height:26dvh}
+}
+@media(min-width:801px) and (max-height:650px){
+ #ioma-guide .ioma-guide-stage{height:clamp(120px,38dvh,290px)}
+ #ioma-guide .ioma-guide-message{max-height:22dvh}
+}
+@media(max-width:800px){#ioma-guide .ioma-guide-stage{width:100%;height:142px}#ioma-guide .ioma-guide-actions button{min-height:40px}}
