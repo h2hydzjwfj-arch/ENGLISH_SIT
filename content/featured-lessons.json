@@ -2925,5 +2925,2136 @@
         "explanation": "Station как точка встречи — at the station."
       }
     ]
+  },
+  "step-a1-sounds": {
+    "level": "A1",
+    "title": "Буквы и звуки: первое знакомство",
+    "goal": "Научиться представляться по буквам и различать написание и звучание.",
+    "explanation": [
+      "Английский алфавит состоит из 26 букв. Название буквы не всегда совпадает со звуком в слове: A /eɪ/ называется так, но в cat звучит /æ/.",
+      "Для передачи имени по телефону произносите названия букв. Для чтения слова ищите его произношение, а не складывайте названия букв. В словаре транскрипция записана между косыми чертами.",
+      "Тренируйте контрастные звуки: ship /ʃɪp/ и sheep /ʃiːp/ отличаются гласным. Не пытайтесь передать все английские звуки русскими буквами."
+    ],
+    "forms": [
+      {
+        "name": "Алфавит по группам",
+        "pattern": "A B C D E F G · H I J K L M N · O P Q R S T U · V W X Y Z",
+        "examples": [
+          "A /eɪ/, E /iː/, I /aɪ/, O /oʊ/, U /juː/"
+        ]
+      },
+      {
+        "name": "Уточнение написания",
+        "pattern": "How do you spell …?",
+        "examples": [
+          "How do you spell your surname?"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "My name is Eva. E-V-A.",
+        "ru": "Меня зовут Ева. E-V-A."
+      },
+      {
+        "en": "Could you spell that, please?",
+        "ru": "Не могли бы вы произнести это по буквам?"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "letter",
+        "translation": "буква",
+        "example": "There are five letters in this word."
+      },
+      {
+        "word": "spell",
+        "translation": "произносить по буквам",
+        "example": "Please spell your name."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Что произносят при spelling?",
+        "options": [
+          "Названия букв",
+          "Перевод слова",
+          "Только гласные"
+        ],
+        "correctIndex": 0,
+        "explanation": "Spelling передаёт последовательность букв."
+      },
+      {
+        "q": "Как называется буква E?",
+        "options": [
+          "/eɪ/",
+          "/iː/",
+          "/aɪ/"
+        ],
+        "correctIndex": 1,
+        "explanation": "E имеет название /iː/."
+      },
+      {
+        "q": "Какое слово означает «овца»?",
+        "options": [
+          "ship",
+          "sheep",
+          "shop"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sheep имеет долгий /iː/."
+      },
+      {
+        "q": "Какое имя произнесено по буквам?",
+        "options": [
+          "Amy",
+          "Anna",
+          "Eva"
+        ],
+        "correctIndex": 0,
+        "explanation": "A-M-Y соответствует Amy.",
+        "kind": "listening",
+        "audioText": "My name is Amy. A, M, Y."
+      },
+      {
+        "q": "Вы не расслышали фамилию. Что сказать?",
+        "options": [
+          "Could you spell that, please?",
+          "How old are you?",
+          "See you tomorrow."
+        ],
+        "correctIndex": 0,
+        "explanation": "Spell that — произнести по буквам."
+      }
+    ],
+    "writingTask": "Произнесите своё имя и фамилию по буквам. Запишите фразу для уточнения чужого имени.",
+    "modelAnswer": "My name is Alex. A-L-E-X. Could you spell your surname, please?"
+  },
+  "step-a1-reading": {
+    "level": "A1",
+    "title": "Как читать слова и ставить ударение",
+    "goal": "Понимать распространённые буквосочетания и пользоваться транскрипцией.",
+    "explanation": [
+      "Сочетание sh обычно обозначает /ʃ/, ch часто /tʃ/, а th может звучать /θ/ в think или /ð/ в this. Исключения проверяйте в словаре.",
+      "В коротких закрытых слогах часто встречаются краткие гласные: sit, bed, cat. В словах с конечной немой e гласная нередко меняется: sit/site, cap/cape. Это тенденция, а не универсальное правило.",
+      "Знак ˈ перед слогом указывает основное ударение. Безударная гласная часто ослабляется до /ə/: about /əˈbaʊt/. Слушайте слово целиком."
+    ],
+    "forms": [
+      {
+        "name": "Сочетания",
+        "pattern": "sh /ʃ/ · ch /tʃ/ · th /θ/ или /ð/",
+        "examples": []
+      },
+      {
+        "name": "Ударение",
+        "pattern": "ˈ перед ударным слогом",
+        "examples": [
+          "about /əˈbaʊt/"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "This is my chair.",
+        "ru": "Это мой стул."
+      },
+      {
+        "en": "I think the shop is open.",
+        "ru": "Думаю, магазин открыт."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "chair",
+        "translation": "стул",
+        "example": "Please take a chair."
+      },
+      {
+        "word": "about",
+        "translation": "о, около",
+        "example": "Tell me about your day."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Какое сочетание обычно даёт /ʃ/?",
+        "options": [
+          "sh",
+          "th",
+          "ph"
+        ],
+        "correctIndex": 0,
+        "explanation": "В shop sh передаёт /ʃ/."
+      },
+      {
+        "q": "Где th звучит звонко /ð/?",
+        "options": [
+          "think",
+          "this",
+          "thin"
+        ],
+        "correctIndex": 1,
+        "explanation": "В this используется звонкий звук."
+      },
+      {
+        "q": "Что обозначает ˈ в транскрипции?",
+        "options": [
+          "Долготу",
+          "Ударение",
+          "Паузу"
+        ],
+        "correctIndex": 1,
+        "explanation": "Знак ставится перед ударным слогом."
+      },
+      {
+        "q": "Какое слово услышали?",
+        "options": [
+          "chair",
+          "share",
+          "care"
+        ],
+        "correctIndex": 0,
+        "explanation": "Chair начинается с /tʃ/.",
+        "kind": "listening",
+        "audioText": "Please take a chair."
+      },
+      {
+        "q": "Какое утверждение верно?",
+        "options": [
+          "Правила чтения не имеют исключений",
+          "Произношение проверяют по словарю",
+          "Название буквы всегда равно звуку"
+        ],
+        "correctIndex": 1,
+        "explanation": "Орфография английского не полностью фонетическая."
+      }
+    ],
+    "writingTask": "Вслух прочитайте chair, share, think, this, cap, cape. Сравните пары.",
+    "modelAnswer": "chair /tʃer/ · share /ʃer/ · think /θɪŋk/ · this /ðɪs/ · cap /kæp/ · cape /keɪp/"
+  },
+  "step-a1-introduction": {
+    "level": "A1",
+    "title": "Знакомство и первые просьбы",
+    "goal": "Представиться, узнать имя собеседника и попросить повторить.",
+    "explanation": [
+      "Приветствие Hello подходит почти везде. Hi звучит менее формально. После знакомства можно сказать Nice to meet you.",
+      "Для имени используйте My name is… или I'm… . Вопрос What's your name? имеет порядок вопросительное слово + is + подлежащее.",
+      "Просьбу можно построить с please. Repeat that, please — повторите; более мягкая форма Could you repeat that, please?"
+    ],
+    "forms": [
+      {
+        "name": "Представление",
+        "pattern": "My name is + имя",
+        "examples": []
+      },
+      {
+        "name": "Просьба",
+        "pattern": "Could you + глагол + please?",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I'm Nina. Nice to meet you.",
+        "ru": "Я Нина. Приятно познакомиться."
+      },
+      {
+        "en": "Could you repeat that, please?",
+        "ru": "Не могли бы вы повторить?"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "meet",
+        "translation": "знакомиться, встречать",
+        "example": "Nice to meet you."
+      },
+      {
+        "word": "repeat",
+        "translation": "повторять",
+        "example": "Please repeat that."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Вы впервые встречаете коллегу. Что сказать?",
+        "options": [
+          "Nice to meet you.",
+          "Good night.",
+          "Never mind."
+        ],
+        "correctIndex": 0,
+        "explanation": "Nice to meet you — стандартная фраза знакомства."
+      },
+      {
+        "q": "My name ___ Alex.",
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
+        "correctIndex": 1,
+        "explanation": "Name — существительное единственного числа."
+      },
+      {
+        "q": "Как вежливо попросить повторить?",
+        "options": [
+          "Could you repeat that, please?",
+          "You repeat now.",
+          "Repeat you?"
+        ],
+        "correctIndex": 0,
+        "explanation": "Could you + глагол — вежливая просьба."
+      },
+      {
+        "q": "Как зовут собеседницу?",
+        "options": [
+          "Nina",
+          "Mia",
+          "Eva"
+        ],
+        "correctIndex": 1,
+        "explanation": "Она представилась как Mia.",
+        "kind": "listening",
+        "audioText": "Hi, I'm Mia. Nice to meet you."
+      },
+      {
+        "q": "Как спросить имя?",
+        "options": [
+          "What your name?",
+          "What's your name?",
+          "How your name?"
+        ],
+        "correctIndex": 1,
+        "explanation": "Нужен глагол is."
+      }
+    ],
+    "writingTask": "Составьте диалог из четырёх реплик знакомства.",
+    "modelAnswer": "Hello, I'm Alex.\nHi, I'm Mia. Nice to meet you.\nNice to meet you too.\nCould you repeat your name, please?"
+  },
+  "step-a2-narrative": {
+    "level": "A2",
+    "title": "Рассказываем о событиях",
+    "goal": "Связать события прошлого в короткий последовательный рассказ.",
+    "explanation": [
+      "Past Simple описывает завершённые события: We arrived at nine. Past Continuous задаёт фон: It was raining when we arrived.",
+      "First, then, after that и finally помогают слушателю понять порядок событий. Не перегружайте рассказ длинными предложениями.",
+      "When часто вводит событие, которое произошло во время процесса; while подчёркивает длительность или одновременность."
+    ],
+    "forms": [
+      {
+        "name": "Событие",
+        "pattern": "subject + V2",
+        "examples": []
+      },
+      {
+        "name": "Фон",
+        "pattern": "was/were + V-ing",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I was waiting when the bus arrived.",
+        "ru": "Я ждал, когда приехал автобус."
+      },
+      {
+        "en": "First we checked the address. Then we called the office.",
+        "ru": "Сначала мы проверили адрес. Потом позвонили в офис."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "arrive",
+        "translation": "прибывать",
+        "example": "We arrived early."
+      },
+      {
+        "word": "delay",
+        "translation": "задержка",
+        "example": "There was a short delay."
+      }
+    ],
+    "practice": [
+      {
+        "q": "While I ___, the phone rang.",
+        "options": [
+          "was working",
+          "worked tomorrow",
+          "am work"
+        ],
+        "correctIndex": 0,
+        "explanation": "Фоновый процесс в прошлом — was working."
+      },
+      {
+        "q": "Как обозначить последний этап?",
+        "options": [
+          "finally",
+          "yesterday",
+          "because"
+        ],
+        "correctIndex": 0,
+        "explanation": "Finally завершает последовательность."
+      },
+      {
+        "q": "Yesterday we ___ at six.",
+        "options": [
+          "arrive",
+          "arrived",
+          "arriving"
+        ],
+        "correctIndex": 1,
+        "explanation": "Завершённое действие требует Past Simple."
+      },
+      {
+        "q": "Что произошло во время ожидания?",
+        "options": [
+          "Начался дождь",
+          "Поезд ушёл",
+          "Офис закрылся"
+        ],
+        "correctIndex": 0,
+        "explanation": "It started to rain.",
+        "kind": "listening",
+        "audioText": "I was waiting for a taxi when it started to rain."
+      },
+      {
+        "q": "Выберите верную фразу.",
+        "options": [
+          "While she was reading, I cooked.",
+          "While she reading, I cooked.",
+          "While she is read, I cooked."
+        ],
+        "correctIndex": 0,
+        "explanation": "While + was reading описывает фон."
+      }
+    ],
+    "writingTask": "Расскажите о вчерашнем дне в пяти предложениях.",
+    "modelAnswer": "Yesterday I left home at eight. While I was walking to the station, it started to rain. I took a bus. Then I met a colleague. Finally, I arrived at work."
+  },
+  "step-a2-modals": {
+    "level": "A2",
+    "title": "Обязанности, советы и вероятность",
+    "goal": "Различать must, have to, should, may и might.",
+    "explanation": [
+      "Must и have to обозначают необходимость; have to удобно для внешних правил и обстоятельств. Mustn't означает запрет, а don't have to — отсутствие необходимости.",
+      "Should выражает совет, а may/might — возможность. После модального глагола ставится начальная форма без to, кроме конструкций have to и ought to.",
+      "В прошлом обязанность обычно выражается had to, в будущем — will have to."
+    ],
+    "forms": [
+      {
+        "name": "Совет",
+        "pattern": "should + base verb",
+        "examples": []
+      },
+      {
+        "name": "Запрет / необязательно",
+        "pattern": "mustn't / don't have to",
+        "examples": []
+      },
+      {
+        "name": "Вероятность",
+        "pattern": "may / might + base verb",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "You should check the address.",
+        "ru": "Тебе стоит проверить адрес."
+      },
+      {
+        "en": "You don't have to come early.",
+        "ru": "Тебе необязательно приходить рано."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "necessary",
+        "translation": "необходимый",
+        "example": "It is not necessary."
+      },
+      {
+        "word": "possible",
+        "translation": "возможный",
+        "example": "A delay is possible."
+      }
+    ],
+    "practice": [
+      {
+        "q": "You ___ smoke here. It is forbidden.",
+        "options": [
+          "mustn't",
+          "don't have to",
+          "might"
+        ],
+        "correctIndex": 0,
+        "explanation": "Mustn't означает запрет."
+      },
+      {
+        "q": "It's optional. You ___ attend.",
+        "options": [
+          "must",
+          "don't have to",
+          "mustn't"
+        ],
+        "correctIndex": 1,
+        "explanation": "Отсутствие обязанности — don't have to."
+      },
+      {
+        "q": "You look tired. You ___ rest.",
+        "options": [
+          "should",
+          "mustn't",
+          "may not"
+        ],
+        "correctIndex": 0,
+        "explanation": "Should — совет."
+      },
+      {
+        "q": "Что говорит сотрудник?",
+        "options": [
+          "Встреча отменена",
+          "Встреча обязательна",
+          "Посещение необязательно"
+        ],
+        "correctIndex": 2,
+        "explanation": "You don't have to attend.",
+        "kind": "listening",
+        "audioText": "You don't have to attend the meeting if you're busy."
+      },
+      {
+        "q": "Yesterday I ___ wait.",
+        "options": [
+          "must to",
+          "had to",
+          "have must"
+        ],
+        "correctIndex": 1,
+        "explanation": "Для необходимости в прошлом используется had to."
+      }
+    ],
+    "writingTask": "Дайте три совета новому сотруднику и назовите одно обязательное правило.",
+    "modelAnswer": "You should ask questions. You should check your email. You should take notes. You have to arrive on time."
+  },
+  "step-b1-perfect": {
+    "level": "B1",
+    "title": "Present Perfect: результат и опыт",
+    "goal": "Различать завершённое прошлое и ситуацию, важную сейчас.",
+    "explanation": [
+      "Present Perfect строится с have/has и третьей формой глагола. Он связывает прошлое с настоящим: результат, опыт или период, который ещё продолжается.",
+      "Past Simple отвечает на вопрос о завершённом моменте в прошлом. Если есть yesterday, last week или точная прошедшая дата, обычно выбираем Past Simple.",
+      "Already означает «уже», yet — «ещё» в отрицаниях или «уже» в вопросах, ever — «когда-либо»."
+    ],
+    "forms": [
+      {
+        "name": "Результат",
+        "pattern": "have/has + V3",
+        "examples": []
+      },
+      {
+        "name": "Завершённое время",
+        "pattern": "V2 / did + base verb",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I have sent the document.",
+        "ru": "Я отправил документ (он уже отправлен)."
+      },
+      {
+        "en": "I sent the document yesterday.",
+        "ru": "Я отправил документ вчера."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "already",
+        "translation": "уже",
+        "example": "I've already paid."
+      },
+      {
+        "word": "yet",
+        "translation": "ещё, уже",
+        "example": "Have you replied yet?"
+      }
+    ],
+    "practice": [
+      {
+        "q": "I ___ the report yesterday.",
+        "options": [
+          "sent",
+          "have sent",
+          "send"
+        ],
+        "correctIndex": 0,
+        "explanation": "Yesterday указывает на завершённое время."
+      },
+      {
+        "q": "She ___ already replied.",
+        "options": [
+          "has",
+          "have",
+          "did"
+        ],
+        "correctIndex": 0,
+        "explanation": "She + has + V3."
+      },
+      {
+        "q": "Have you ever ___ abroad?",
+        "options": [
+          "work",
+          "worked",
+          "working"
+        ],
+        "correctIndex": 1,
+        "explanation": "Нужна третья форма worked."
+      },
+      {
+        "q": "Каков статус документа?",
+        "options": [
+          "Его отправят завтра",
+          "Его уже отправили",
+          "Его потеряли"
+        ],
+        "correctIndex": 1,
+        "explanation": "Have already sent означает готовый результат.",
+        "kind": "listening",
+        "audioText": "We've already sent the documents, but we haven't received confirmation yet."
+      },
+      {
+        "q": "We haven't received a reply ___.",
+        "options": [
+          "yesterday",
+          "yet",
+          "last year"
+        ],
+        "correctIndex": 1,
+        "explanation": "Yet подходит к отрицательному Present Perfect."
+      }
+    ],
+    "writingTask": "Напишите короткое сообщение о двух выполненных задачах и одной незавершённой.",
+    "modelAnswer": "I've checked the order and sent the invoice. I haven't received confirmation yet."
+  },
+  "step-b1-perfect-cont": {
+    "level": "B1",
+    "title": "Длительность: Present Perfect Continuous",
+    "goal": "Объяснять, как долго продолжается действие.",
+    "explanation": [
+      "Have/has been + -ing подчёркивает процесс, начавшийся раньше и продолжающийся сейчас или недавно завершившийся с видимым результатом.",
+      "For обозначает длительность, since — начальную точку. Например for two hours, since Monday.",
+      "С глаголами состояния (know, own, believe) обычно выбираем Present Perfect Simple: I've known her for years."
+    ],
+    "forms": [
+      {
+        "name": "Процесс",
+        "pattern": "have/has been + V-ing",
+        "examples": []
+      },
+      {
+        "name": "Длительность",
+        "pattern": "for + период / since + начало",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "We've been waiting for an hour.",
+        "ru": "Мы ждём уже час."
+      },
+      {
+        "en": "I've known him since 2020.",
+        "ru": "Я знаю его с 2020 года."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "since",
+        "translation": "с какого-то момента",
+        "example": "Since Monday."
+      },
+      {
+        "word": "for",
+        "translation": "в течение",
+        "example": "For three weeks."
+      }
+    ],
+    "practice": [
+      {
+        "q": "We've been working ___ three hours.",
+        "options": [
+          "since",
+          "for",
+          "during"
+        ],
+        "correctIndex": 1,
+        "explanation": "For + период."
+      },
+      {
+        "q": "I've known her ___ 2019.",
+        "options": [
+          "for",
+          "since",
+          "at"
+        ],
+        "correctIndex": 1,
+        "explanation": "Since + начальная дата."
+      },
+      {
+        "q": "She has been ___ all morning.",
+        "options": [
+          "work",
+          "worked",
+          "working"
+        ],
+        "correctIndex": 2,
+        "explanation": "После been — -ing."
+      },
+      {
+        "q": "Сколько времени ждут?",
+        "options": [
+          "Два часа",
+          "Два дня",
+          "С понедельника"
+        ],
+        "correctIndex": 0,
+        "explanation": "For two hours означает два часа.",
+        "kind": "listening",
+        "audioText": "We've been waiting for two hours."
+      },
+      {
+        "q": "Выберите естественную фразу.",
+        "options": [
+          "I've known him for years.",
+          "I've been knowing him for years.",
+          "I know him since years."
+        ],
+        "correctIndex": 0,
+        "explanation": "Know обычно не используется в Continuous."
+      }
+    ],
+    "writingTask": "Опишите два процесса, которые продолжаются сейчас.",
+    "modelAnswer": "I've been learning English for six months. I've been working on a report since Monday."
+  },
+  "step-b1-passive": {
+    "level": "B1",
+    "title": "Пассивный залог: фокус на действии",
+    "goal": "Сообщать о статусе, не называя исполнителя, когда это неважно.",
+    "explanation": [
+      "Пассив строится как be + V3. Время выражает форма be: is checked, was checked, will be checked, has been checked.",
+      "Выбирайте пассив, если важнее объект или результат, чем исполнитель. By вводит исполнителя только при необходимости.",
+      "Пассив не образуется от непереходных глаголов без объекта: The parcel arrived, не was arrived."
+    ],
+    "forms": [
+      {
+        "name": "Настоящее",
+        "pattern": "am/is/are + V3",
+        "examples": []
+      },
+      {
+        "name": "Прошлое",
+        "pattern": "was/were + V3",
+        "examples": []
+      },
+      {
+        "name": "Будущее",
+        "pattern": "will be + V3",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The invoice was paid yesterday.",
+        "ru": "Счёт оплатили вчера."
+      },
+      {
+        "en": "The goods will be inspected tomorrow.",
+        "ru": "Товар проверят завтра."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "inspect",
+        "translation": "проверять",
+        "example": "The goods were inspected."
+      },
+      {
+        "word": "approve",
+        "translation": "одобрять",
+        "example": "The request was approved."
+      }
+    ],
+    "practice": [
+      {
+        "q": "The order ___ shipped yesterday.",
+        "options": [
+          "was",
+          "is",
+          "has"
+        ],
+        "correctIndex": 0,
+        "explanation": "Past Simple passive: was + V3."
+      },
+      {
+        "q": "The documents will ___ checked.",
+        "options": [
+          "be",
+          "been",
+          "being"
+        ],
+        "correctIndex": 0,
+        "explanation": "Will be + V3."
+      },
+      {
+        "q": "The parcel ___.",
+        "options": [
+          "was arrived",
+          "arrived",
+          "was arrive"
+        ],
+        "correctIndex": 1,
+        "explanation": "Arrive не имеет прямого объекта."
+      },
+      {
+        "q": "Когда проверят товар?",
+        "options": [
+          "Сегодня",
+          "Завтра",
+          "Вчера"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tomorrow — завтра.",
+        "kind": "listening",
+        "audioText": "The goods will be inspected tomorrow."
+      },
+      {
+        "q": "The report has ___ approved.",
+        "options": [
+          "be",
+          "been",
+          "being"
+        ],
+        "correctIndex": 1,
+        "explanation": "Present Perfect passive: has been + V3."
+      }
+    ],
+    "writingTask": "Перепишите три рабочих статуса в пассивном залоге.",
+    "modelAnswer": "The order was confirmed. The invoice has been sent. The cargo will be inspected tomorrow."
+  },
+  "step-b1-condition": {
+    "level": "B1",
+    "title": "Условия и последствия",
+    "goal": "Различать факты, реальные условия и гипотетические ситуации.",
+    "explanation": [
+      "Zero conditional: if + Present Simple, Present Simple — закономерность. First conditional: if + Present Simple, will + глагол — возможное будущее.",
+      "Second conditional: if + Past Simple, would + глагол — воображаемая или маловероятная ситуация сейчас или в будущем.",
+      "В обычном первом условном предложении не ставьте will в придаточной части с if. Were часто используется в гипотетическом If I were you."
+    ],
+    "forms": [
+      {
+        "name": "Реальное условие",
+        "pattern": "If + present, will + V",
+        "examples": []
+      },
+      {
+        "name": "Гипотеза",
+        "pattern": "If + past, would + V",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "If we receive the details, we'll quote today.",
+        "ru": "Если получим данные, сегодня дадим цену."
+      },
+      {
+        "en": "If I had more time, I'd study every day.",
+        "ru": "Если бы у меня было больше времени, я бы учился каждый день."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "condition",
+        "translation": "условие",
+        "example": "Under one condition."
+      },
+      {
+        "word": "unless",
+        "translation": "если не",
+        "example": "Unless we receive approval, we cannot proceed."
+      }
+    ],
+    "practice": [
+      {
+        "q": "If it rains, we ___ stay inside.",
+        "options": [
+          "will",
+          "would have",
+          "are"
+        ],
+        "correctIndex": 0,
+        "explanation": "First conditional — will в результате."
+      },
+      {
+        "q": "If I ___ you, I'd ask.",
+        "options": [
+          "were",
+          "will be",
+          "am tomorrow"
+        ],
+        "correctIndex": 0,
+        "explanation": "If I were you — гипотетический совет."
+      },
+      {
+        "q": "If water freezes, it ___ solid.",
+        "options": [
+          "becomes",
+          "will became",
+          "would becoming"
+        ],
+        "correctIndex": 0,
+        "explanation": "Закономерность — Present Simple."
+      },
+      {
+        "q": "При каком условии отправят предложение?",
+        "options": [
+          "Получат данные",
+          "Получат оплату",
+          "Законный выходной"
+        ],
+        "correctIndex": 0,
+        "explanation": "If we receive the details.",
+        "kind": "listening",
+        "audioText": "If we receive the details this morning, we'll send the quotation by five."
+      },
+      {
+        "q": "If I had enough money, I ___ travel.",
+        "options": [
+          "would",
+          "will",
+          "have"
+        ],
+        "correctIndex": 0,
+        "explanation": "Second conditional: would + глагол."
+      }
+    ],
+    "writingTask": "Напишите два реальных условия и одно воображаемое.",
+    "modelAnswer": "If I finish early, I'll study. If we get approval, we'll proceed. If I had more free time, I'd travel."
+  },
+  "step-b1-relative": {
+    "level": "B1",
+    "title": "Связываем мысли: who, which, that",
+    "goal": "Объединять сведения о людях, предметах и местах.",
+    "explanation": [
+      "Относительное придаточное уточняет существительное: the person who called. Who относится к людям, which — к предметам, that может заменять оба в ограничительных придаточных.",
+      "Если местоимение служит дополнением, его часто можно опустить: the report (that) I sent. Если оно подлежащее, опускать нельзя.",
+      "Неограничительное придаточное добавляет необязательное пояснение и выделяется запятыми; that в нём не используется."
+    ],
+    "forms": [
+      {
+        "name": "Человек",
+        "pattern": "noun + who + verb",
+        "examples": []
+      },
+      {
+        "name": "Предмет",
+        "pattern": "noun + which/that + clause",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The client who called is waiting.",
+        "ru": "Клиент, который звонил, ждёт."
+      },
+      {
+        "en": "The report, which was sent yesterday, is attached.",
+        "ru": "Отчёт, отправленный вчера, приложен."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "attach",
+        "translation": "прикреплять",
+        "example": "Please attach the file."
+      },
+      {
+        "word": "contact",
+        "translation": "связываться",
+        "example": "Contact the person who called."
+      }
+    ],
+    "practice": [
+      {
+        "q": "The man ___ called is here.",
+        "options": [
+          "who",
+          "where",
+          "what"
+        ],
+        "correctIndex": 0,
+        "explanation": "Who относится к человеку."
+      },
+      {
+        "q": "The file ___ I sent is correct.",
+        "options": [
+          "where",
+          "that",
+          "who"
+        ],
+        "correctIndex": 1,
+        "explanation": "That может быть дополнением."
+      },
+      {
+        "q": "Our office, ___ opened in May, is busy.",
+        "options": [
+          "that",
+          "which",
+          "where"
+        ],
+        "correctIndex": 1,
+        "explanation": "После запятой используем which, не that."
+      },
+      {
+        "q": "Кто ждёт?",
+        "options": [
+          "Клиент, который звонил",
+          "Новый сотрудник",
+          "Водитель"
+        ],
+        "correctIndex": 0,
+        "explanation": "The client who called.",
+        "kind": "listening",
+        "audioText": "The client who called yesterday is waiting for a reply."
+      },
+      {
+        "q": "Где можно опустить that?",
+        "options": [
+          "The person that called",
+          "The file that I sent",
+          "That arrived today"
+        ],
+        "correctIndex": 1,
+        "explanation": "That является дополнением I sent."
+      }
+    ],
+    "writingTask": "Соедините пять коротких мыслей в три предложения с who и which.",
+    "modelAnswer": "The supplier who sent the offer is based in China. The file I received is incomplete. The office, which opened last year, is growing."
+  },
+  "step-b1-gerund": {
+    "level": "B1",
+    "title": "Инфинитив или герундий",
+    "goal": "Выбирать -ing или to + глагол и понимать изменение смысла.",
+    "explanation": [
+      "Enjoy, avoid, finish, consider обычно требуют -ing. Decide, hope, plan, want обычно требуют to + глагол.",
+      "После предлогов используйте -ing: interested in learning. После модальных глаголов — начальная форма без to.",
+      "Remember to do — не забыть выполнить действие; remember doing — помнить уже совершённое действие. Stop doing — прекратить действие; stop to do — остановиться ради другой цели."
+    ],
+    "forms": [
+      {
+        "name": "Герундий",
+        "pattern": "enjoy/avoid/finish + V-ing",
+        "examples": []
+      },
+      {
+        "name": "Инфинитив",
+        "pattern": "want/decide/plan + to + V",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "I enjoy learning languages.",
+        "ru": "Мне нравится изучать языки."
+      },
+      {
+        "en": "Remember to send the invoice.",
+        "ru": "Не забудь отправить счёт."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "avoid",
+        "translation": "избегать",
+        "example": "Avoid making assumptions."
+      },
+      {
+        "word": "consider",
+        "translation": "рассматривать",
+        "example": "Consider changing the plan."
+      }
+    ],
+    "practice": [
+      {
+        "q": "I enjoy ___ English.",
+        "options": [
+          "learning",
+          "to learn",
+          "learn"
+        ],
+        "correctIndex": 0,
+        "explanation": "Enjoy + -ing."
+      },
+      {
+        "q": "We decided ___ early.",
+        "options": [
+          "leave",
+          "leaving",
+          "to leave"
+        ],
+        "correctIndex": 2,
+        "explanation": "Decide + to."
+      },
+      {
+        "q": "I'm interested in ___.",
+        "options": [
+          "learn",
+          "learning",
+          "to learn"
+        ],
+        "correctIndex": 1,
+        "explanation": "После предлога in — -ing."
+      },
+      {
+        "q": "Что просит собеседник?",
+        "options": [
+          "Вспомнить прошлое",
+          "Не забыть отправить файл",
+          "Перестать писать"
+        ],
+        "correctIndex": 1,
+        "explanation": "Remember to send — не забыть сделать.",
+        "kind": "listening",
+        "audioText": "Remember to send the file before lunch."
+      },
+      {
+        "q": "He stopped ___ a call: он остановился, чтобы позвонить.",
+        "options": [
+          "making",
+          "to make",
+          "make"
+        ],
+        "correctIndex": 1,
+        "explanation": "Stop to do — остановиться ради цели."
+      }
+    ],
+    "writingTask": "Напишите две вещи, которые любите делать, и две, которые планируете.",
+    "modelAnswer": "I enjoy reading and learning languages. I plan to travel and hope to improve my English."
+  },
+  "step-b1-reported": {
+    "level": "B1",
+    "title": "Косвенная речь и передача информации",
+    "goal": "Пересказывать чужие слова и вопросы без искажения смысла.",
+    "explanation": [
+      "В косвенной речи при глаголе сообщения в прошлом часто происходит сдвиг: am → was, will → would, have done → had done. Если утверждение всё ещё актуально, сдвиг не всегда обязателен.",
+      "Say обычно не требует дополнения человека; tell требует: tell me. В косвенном вопросе порядок слов утвердительный: He asked where I lived.",
+      "Местоимения и слова времени меняются по ситуации: tomorrow может стать the next day."
+    ],
+    "forms": [
+      {
+        "name": "Утверждение",
+        "pattern": "said (that) + clause",
+        "examples": []
+      },
+      {
+        "name": "Вопрос",
+        "pattern": "asked + if/wh-word + subject + verb",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "She said she was busy.",
+        "ru": "Она сказала, что занята."
+      },
+      {
+        "en": "He asked whether the order was ready.",
+        "ru": "Он спросил, готов ли заказ."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "confirm",
+        "translation": "подтверждать",
+        "example": "She confirmed the deadline."
+      },
+      {
+        "word": "whether",
+        "translation": "ли",
+        "example": "He asked whether we could help."
+      }
+    ],
+    "practice": [
+      {
+        "q": "He ___ me that he was late.",
+        "options": [
+          "said",
+          "told",
+          "spoke"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tell + человек."
+      },
+      {
+        "q": "She asked where I ___.",
+        "options": [
+          "live",
+          "did lived",
+          "lived"
+        ],
+        "correctIndex": 2,
+        "explanation": "Косвенный вопрос с прошедшим контекстом."
+      },
+      {
+        "q": "He said he ___ call the next day.",
+        "options": [
+          "would",
+          "will to",
+          "had"
+        ],
+        "correctIndex": 0,
+        "explanation": "Will → would."
+      },
+      {
+        "q": "Что попросила менеджер?",
+        "options": [
+          "Подтвердить сроки",
+          "Отменить встречу",
+          "Заплатить заранее"
+        ],
+        "correctIndex": 0,
+        "explanation": "She asked us to confirm the deadline.",
+        "kind": "listening",
+        "audioText": "The manager asked us to confirm the deadline."
+      },
+      {
+        "q": "Выберите верный косвенный вопрос.",
+        "options": [
+          "He asked where was I.",
+          "He asked where I was.",
+          "He asked where did I be."
+        ],
+        "correctIndex": 1,
+        "explanation": "Порядок слов утверждения."
+      }
+    ],
+    "writingTask": "Перескажите сообщение: 'I will call tomorrow. Is the invoice ready?'",
+    "modelAnswer": "He said he would call the next day and asked whether the invoice was ready."
+  },
+  "step-b2-counterfactual": {
+    "level": "B2",
+    "title": "Нереализованные условия и сожаления",
+    "goal": "Обсуждать причины, последствия и альтернативы в прошлом.",
+    "explanation": [
+      "Third conditional: If + had + V3, would have + V3. Он описывает нереализованное условие и предполагаемый результат в прошлом.",
+      "Mixed conditional связывает прошлое условие с настоящим результатом: If we had booked earlier, we would have more options now.",
+      "Wish + Past Perfect выражает сожаление о прошлом. Should have + V3 — ретроспективная оценка действия."
+    ],
+    "forms": [
+      {
+        "name": "Прошлое условие",
+        "pattern": "If + had + V3, would have + V3",
+        "examples": []
+      },
+      {
+        "name": "Сожаление",
+        "pattern": "wish + had + V3",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "If we had checked the address, we would have avoided the delay.",
+        "ru": "Если бы мы проверили адрес, задержки можно было бы избежать."
+      },
+      {
+        "en": "I wish I had asked sooner.",
+        "ru": "Жаль, что я не спросил раньше."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "avoid",
+        "translation": "избегать",
+        "example": "We could have avoided the issue."
+      },
+      {
+        "word": "regret",
+        "translation": "сожалеть",
+        "example": "I regret missing the deadline."
+      }
+    ],
+    "practice": [
+      {
+        "q": "If we had left earlier, we ___ arrived on time.",
+        "options": [
+          "would have",
+          "will have",
+          "would"
+        ],
+        "correctIndex": 0,
+        "explanation": "Third conditional — would have + V3."
+      },
+      {
+        "q": "I wish I ___ the contract.",
+        "options": [
+          "had read",
+          "read tomorrow",
+          "would reading"
+        ],
+        "correctIndex": 0,
+        "explanation": "Wish + Past Perfect — сожаление."
+      },
+      {
+        "q": "We should have ___ sooner.",
+        "options": [
+          "called",
+          "call",
+          "calling"
+        ],
+        "correctIndex": 0,
+        "explanation": "Should have + V3."
+      },
+      {
+        "q": "Почему задержались?",
+        "options": [
+          "Не проверили адрес",
+          "Позвонили заранее",
+          "Уже приехали"
+        ],
+        "correctIndex": 0,
+        "explanation": "Условное предложение подразумевает, что адрес не проверили.",
+        "kind": "listening",
+        "audioText": "If we had checked the address, we would have avoided the delay."
+      },
+      {
+        "q": "If I had studied more, I ___ more confident now.",
+        "options": [
+          "would be",
+          "would have been yesterday",
+          "will have"
+        ],
+        "correctIndex": 0,
+        "explanation": "Mixed conditional — результат сейчас."
+      }
+    ],
+    "writingTask": "Опишите ошибку и альтернативный результат, не обвиняя коллег.",
+    "modelAnswer": "If we had confirmed the date earlier, we would have avoided the misunderstanding. We should have asked for written confirmation."
+  },
+  "step-b2-aspect": {
+    "level": "B2",
+    "title": "Сложная хронология: Perfect и Future",
+    "goal": "Точно описывать предшествование, длительность и сроки.",
+    "explanation": [
+      "Past Perfect показывает событие до другого момента в прошлом. Past Perfect Continuous подчёркивает длительность до этого момента.",
+      "Future Perfect обозначает завершение к будущему сроку. Future Continuous показывает действие в процессе в определённый будущий момент.",
+      "By — не позднее срока; until — продолжается вплоть до срока. Выбирайте время по смыслу, а не только по маркеру."
+    ],
+    "forms": [
+      {
+        "name": "До момента в прошлом",
+        "pattern": "had + V3",
+        "examples": []
+      },
+      {
+        "name": "К сроку в будущем",
+        "pattern": "will have + V3",
+        "examples": []
+      },
+      {
+        "name": "В процессе в будущем",
+        "pattern": "will be + V-ing",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "By Friday, we will have completed the review.",
+        "ru": "К пятнице мы завершим проверку."
+      },
+      {
+        "en": "They had been waiting for an hour when the call arrived.",
+        "ru": "Они ждали час, когда поступил звонок."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "deadline",
+        "translation": "крайний срок",
+        "example": "The deadline is Friday."
+      },
+      {
+        "word": "review",
+        "translation": "проверка",
+        "example": "Complete the review."
+      }
+    ],
+    "practice": [
+      {
+        "q": "By Monday, we ___ finished.",
+        "options": [
+          "will have",
+          "will be",
+          "had tomorrow"
+        ],
+        "correctIndex": 0,
+        "explanation": "Future Perfect."
+      },
+      {
+        "q": "She ___ left before I arrived.",
+        "options": [
+          "had",
+          "has",
+          "will"
+        ],
+        "correctIndex": 0,
+        "explanation": "Past Perfect."
+      },
+      {
+        "q": "At noon tomorrow, we will be ___.",
+        "options": [
+          "meeting",
+          "met",
+          "meet"
+        ],
+        "correctIndex": 0,
+        "explanation": "Future Continuous."
+      },
+      {
+        "q": "К какому сроку завершат?",
+        "options": [
+          "К пятнице",
+          "После пятницы",
+          "В субботу"
+        ],
+        "correctIndex": 0,
+        "explanation": "By Friday.",
+        "kind": "listening",
+        "audioText": "By Friday, we will have completed the review."
+      },
+      {
+        "q": "We worked ___ six.",
+        "options": [
+          "until",
+          "by",
+          "since tomorrow"
+        ],
+        "correctIndex": 0,
+        "explanation": "Until обозначает длительность до шести."
+      }
+    ],
+    "writingTask": "Опишите график проекта: что было раньше и что будет готово к сроку.",
+    "modelAnswer": "The team had collected the data before the meeting. By Friday, we will have finished the report. At noon tomorrow, we will be reviewing the draft."
+  },
+  "step-b2-register": {
+    "level": "B2",
+    "title": "Формальный и разговорный английский",
+    "goal": "Подбирать тон письма и разговора под адресата.",
+    "explanation": [
+      "Регистр зависит от отношений, канала и цели. В деловой переписке ясность важнее длинных сложных слов. Could you…? звучит мягче прямой команды.",
+      "В формальном сообщении сначала обозначьте цель, затем необходимые сведения и конкретный следующий шаг. Не используйте разговорные сокращения, если контекст требует официальности.",
+      "Формальность не означает холодность: благодарность, точные сроки и нейтральные формулировки помогают сотрудничеству."
+    ],
+    "forms": [
+      {
+        "name": "Просьба",
+        "pattern": "Could you please + V?",
+        "examples": []
+      },
+      {
+        "name": "Цель",
+        "pattern": "I am writing to + V",
+        "examples": []
+      },
+      {
+        "name": "Срок",
+        "pattern": "by + deadline",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Could you please confirm receipt?",
+        "ru": "Не могли бы вы подтвердить получение?"
+      },
+      {
+        "en": "I'm writing to request an update.",
+        "ru": "Пишу, чтобы запросить обновление информации."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "receipt",
+        "translation": "получение",
+        "example": "Confirm receipt."
+      },
+      {
+        "word": "update",
+        "translation": "актуальная информация",
+        "example": "Could you send an update?"
+      }
+    ],
+    "practice": [
+      {
+        "q": "Выберите нейтральную просьбу.",
+        "options": [
+          "Send it now!",
+          "Could you please send the file?",
+          "You owe me a file."
+        ],
+        "correctIndex": 1,
+        "explanation": "Could you please — вежливая просьба."
+      },
+      {
+        "q": "I am writing ___ request an update.",
+        "options": [
+          "for",
+          "to",
+          "at"
+        ],
+        "correctIndex": 1,
+        "explanation": "To + глагол обозначает цель."
+      },
+      {
+        "q": "Please reply ___ Thursday.",
+        "options": [
+          "by",
+          "since",
+          "during"
+        ],
+        "correctIndex": 0,
+        "explanation": "By — крайний срок."
+      },
+      {
+        "q": "Что запрашивают?",
+        "options": [
+          "Подтверждение получения",
+          "Скидку",
+          "Новый пароль"
+        ],
+        "correctIndex": 0,
+        "explanation": "Confirm receipt.",
+        "kind": "listening",
+        "audioText": "Could you please confirm receipt of the attached document?"
+      },
+      {
+        "q": "Как лучше закончить письмо?",
+        "options": [
+          "Thanks for your help. Kind regards, Alex",
+          "Do it. Bye.",
+          "Whatever."
+        ],
+        "correctIndex": 0,
+        "explanation": "Уместные благодарность и подпись."
+      }
+    ],
+    "writingTask": "Напишите письмо с запросом статуса без агрессивного тона.",
+    "modelAnswer": "Dear Ms Lee,\nI am writing to request an update on the order. Could you please confirm the current status by Thursday?\nThank you for your help.\nKind regards,\nAlex"
+  },
+  "step-b2-discussion": {
+    "level": "B2",
+    "title": "Аргументация и обсуждение решений",
+    "goal": "Сравнивать варианты, признавать ограничения и обосновывать мнение.",
+    "explanation": [
+      "Отделяйте тезис от доказательства: I recommend X because… . Уточняйте, на каких данных основана рекомендация.",
+      "However вводит противопоставление; although соединяет уступку с основным тезисом; therefore показывает логическое следствие.",
+      "Уточняйте неопределённость: based on the available information, appears to, may. Не превращайте предположение в факт."
+    ],
+    "forms": [
+      {
+        "name": "Аргумент",
+        "pattern": "I recommend … because …",
+        "examples": []
+      },
+      {
+        "name": "Уступка",
+        "pattern": "Although + clause, main clause",
+        "examples": []
+      },
+      {
+        "name": "Следствие",
+        "pattern": "Therefore, + clause",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Although option A is cheaper, option B is more reliable.",
+        "ru": "Хотя вариант А дешевле, вариант Б надёжнее."
+      },
+      {
+        "en": "Based on the available data, demand may increase.",
+        "ru": "Судя по имеющимся данным, спрос может вырасти."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "reliable",
+        "translation": "надёжный",
+        "example": "A reliable supplier."
+      },
+      {
+        "word": "evidence",
+        "translation": "доказательства",
+        "example": "The evidence is limited."
+      }
+    ],
+    "practice": [
+      {
+        "q": "___ the price is higher, the service is more reliable.",
+        "options": [
+          "Although",
+          "Therefore",
+          "Because of"
+        ],
+        "correctIndex": 0,
+        "explanation": "Although + полноценное предложение."
+      },
+      {
+        "q": "The evidence is incomplete. ___, we need more data.",
+        "options": [
+          "Therefore",
+          "Despite",
+          "Unless"
+        ],
+        "correctIndex": 0,
+        "explanation": "Therefore показывает следствие."
+      },
+      {
+        "q": "Как выразить неопределённость?",
+        "options": [
+          "Demand will certainly double.",
+          "Demand may increase.",
+          "Demand is guaranteed."
+        ],
+        "correctIndex": 1,
+        "explanation": "May обозначает возможность."
+      },
+      {
+        "q": "Какой вариант рекомендуют?",
+        "options": [
+          "A",
+          "B",
+          "Ни один"
+        ],
+        "correctIndex": 1,
+        "explanation": "Рекомендуют B из-за надёжности.",
+        "kind": "listening",
+        "audioText": "Although option A is cheaper, I recommend option B because it is more reliable."
+      },
+      {
+        "q": "Выберите аргумент с причиной.",
+        "options": [
+          "I recommend B because it meets the deadline.",
+          "B is best, obviously.",
+          "I don't care."
+        ],
+        "correctIndex": 0,
+        "explanation": "Конкретная причина улучшает аргумент."
+      }
+    ],
+    "writingTask": "Сравните два рабочих варианта, дайте рекомендацию и оговорку.",
+    "modelAnswer": "Option A costs less, while option B is faster. I recommend B because the deadline is critical. However, the final decision depends on the budget."
+  },
+  "step-c1-nuance": {
+    "level": "C1",
+    "title": "Точность, оговорки и степень уверенности",
+    "goal": "Формулировать выводы без чрезмерной категоричности.",
+    "explanation": [
+      "Hedging — осознанное смягчение утверждения при ограниченных доказательствах. Appears to, suggests that, is likely to отражают разную степень уверенности.",
+      "Distinguish evidence from inference: The figures show X описывает наблюдение; This may indicate Y — интерпретацию. Не используйте uncertainty ради уклонения от ясного ответа.",
+      "Concessive clauses помогают сохранить сложность аргумента: While X is encouraging, Y remains uncertain."
+    ],
+    "forms": [
+      {
+        "name": "Вывод",
+        "pattern": "The evidence suggests that + clause",
+        "examples": []
+      },
+      {
+        "name": "Оговорка",
+        "pattern": "While + clause, main clause",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "The figures suggest that demand is recovering.",
+        "ru": "Цифры позволяют предположить, что спрос восстанавливается."
+      },
+      {
+        "en": "We cannot rule out further delays.",
+        "ru": "Мы не можем исключить дальнейшие задержки."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "tentative",
+        "translation": "предварительный",
+        "example": "A tentative conclusion."
+      },
+      {
+        "word": "rule out",
+        "translation": "исключать",
+        "example": "We cannot rule out this risk."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Как осторожно сформулировать вывод?",
+        "options": [
+          "The data proves everything.",
+          "The data suggests a possible improvement.",
+          "There is no uncertainty."
+        ],
+        "correctIndex": 1,
+        "explanation": "Suggests a possible improvement отражает ограниченность данных."
+      },
+      {
+        "q": "We cannot rule ___ a delay.",
+        "options": [
+          "out",
+          "off",
+          "up"
+        ],
+        "correctIndex": 0,
+        "explanation": "Rule out — исключать."
+      },
+      {
+        "q": "___ the results are encouraging, more data is needed.",
+        "options": [
+          "While",
+          "Therefore",
+          "Unless"
+        ],
+        "correctIndex": 0,
+        "explanation": "While вводит уступку."
+      },
+      {
+        "q": "Что известно о выводах?",
+        "options": [
+          "Окончательны",
+          "Предварительны",
+          "Опровергнуты"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tentative означает предварительный.",
+        "kind": "listening",
+        "audioText": "These findings are tentative because the sample is small."
+      },
+      {
+        "q": "Как разделить факт и интерпретацию?",
+        "options": [
+          "Sales rose 4%; this may reflect seasonal demand.",
+          "Sales rose because everyone likes us.",
+          "Sales will always rise."
+        ],
+        "correctIndex": 0,
+        "explanation": "Вторая часть обозначена как гипотеза."
+      }
+    ],
+    "writingTask": "Составьте короткий аналитический вывод с фактом, оговоркой и рекомендацией.",
+    "modelAnswer": "Sales rose by 4% in the latest period. While the figures are encouraging, the sample remains limited. We recommend reviewing the next reporting cycle before changing the forecast."
+  },
+  "step-c1-synthesis": {
+    "level": "C1",
+    "title": "Синтез источников и профессиональное резюме",
+    "goal": "Обобщать разные мнения, сохраняя смысл и указание источника.",
+    "explanation": [
+      "Синтез отличается от пересказа: группируйте сведения по вопросу, а не по порядку источников. Сначала главная мысль, затем согласие, различия и ограничения.",
+      "Reporting verbs передают позицию: argues, acknowledges, disputes, cautions. Выбирайте их по смыслу, не приписывайте источнику более сильное утверждение.",
+      "Отделяйте цитату от парафраза и собственного вывода. Не копируйте формулировку целиком при пересказе."
+    ],
+    "forms": [
+      {
+        "name": "Сопоставление",
+        "pattern": "Both sources agree that …",
+        "examples": []
+      },
+      {
+        "name": "Различие",
+        "pattern": "Whereas X, Y …",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Both reports identify costs as a concern, but differ on the cause.",
+        "ru": "Оба отчёта указывают на затраты, но расходятся в оценке причины."
+      },
+      {
+        "en": "The author cautions against drawing early conclusions.",
+        "ru": "Автор предостерегает от преждевременных выводов."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "acknowledge",
+        "translation": "признавать",
+        "example": "The report acknowledges uncertainty."
+      },
+      {
+        "word": "whereas",
+        "translation": "тогда как",
+        "example": "A is stable, whereas B is rising."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Что делает синтез?",
+        "options": [
+          "Копирует оба текста",
+          "Объединяет идеи по вопросу",
+          "Игнорирует различия"
+        ],
+        "correctIndex": 1,
+        "explanation": "Синтез организует информацию тематически."
+      },
+      {
+        "q": "The author cautions ___ early conclusions.",
+        "options": [
+          "against",
+          "for",
+          "at"
+        ],
+        "correctIndex": 0,
+        "explanation": "Caution against + -ing/noun."
+      },
+      {
+        "q": "A supports the plan, ___ B questions it.",
+        "options": [
+          "whereas",
+          "because of",
+          "despite of"
+        ],
+        "correctIndex": 0,
+        "explanation": "Whereas сопоставляет позиции."
+      },
+      {
+        "q": "В чём источники согласны?",
+        "options": [
+          "В причинах",
+          "В том, что затраты важны",
+          "В точных цифрах"
+        ],
+        "correctIndex": 1,
+        "explanation": "Both identify costs as a concern.",
+        "kind": "listening",
+        "audioText": "Both reports identify costs as a concern, but they disagree about the main cause."
+      },
+      {
+        "q": "Как передать чужое мнение?",
+        "options": [
+          "The author argues that costs may rise.",
+          "Costs will definitely rise.",
+          "I know the author is wrong."
+        ],
+        "correctIndex": 0,
+        "explanation": "Reporting verb сохраняет принадлежность тезиса."
+      }
+    ],
+    "writingTask": "Обобщите позиции двух источников: A считает срок главным риском, B — стоимость. Оба рекомендуют резервный план.",
+    "modelAnswer": "Both sources recommend a contingency plan. However, their priorities differ: A emphasises scheduling risk, whereas B focuses on cost exposure."
+  },
+  "step-c1-translation": {
+    "level": "C1",
+    "title": "Перевод профессионального текста",
+    "goal": "Передавать смысл, терминологию, тон и ограничения оригинала.",
+    "explanation": [
+      "Перевод начинается с цели и адресата. Определите предметную область, значение терминов и связь предложений. Буквальное совпадение слов не гарантирует совпадение смысла.",
+      "Ведите глоссарий. В логистике lead time — срок выполнения или поставки по контексту; chargeable weight — расчётный вес; quotation — ценовое предложение. Не смешивайте срок доставки и срок производства.",
+      "После черновика проверяйте числа, даты, отрицания, условия и модальность. May не равно must, subject to не равно guaranteed."
+    ],
+    "forms": [
+      {
+        "name": "Условие",
+        "pattern": "subject to approval — при условии одобрения",
+        "examples": []
+      },
+      {
+        "name": "Возможность",
+        "pattern": "may be delayed — возможна задержка",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Delivery is subject to customs clearance.",
+        "ru": "Доставка зависит от прохождения таможенного оформления."
+      },
+      {
+        "en": "The rate may change if the dimensions are revised.",
+        "ru": "Ставка может измениться при уточнении габаритов."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "quotation",
+        "translation": "ценовое предложение",
+        "example": "Request a quotation."
+      },
+      {
+        "word": "chargeable weight",
+        "translation": "расчётный вес",
+        "example": "Confirm the chargeable weight."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Subject to approval означает:",
+        "options": [
+          "гарантировано",
+          "при условии одобрения",
+          "без одобрения"
+        ],
+        "correctIndex": 1,
+        "explanation": "Subject to вводит условие."
+      },
+      {
+        "q": "May be delayed означает:",
+        "options": [
+          "обязательно задержится",
+          "может задержаться",
+          "уже доставлен"
+        ],
+        "correctIndex": 1,
+        "explanation": "May выражает возможность."
+      },
+      {
+        "q": "Chargeable weight в логистике:",
+        "options": [
+          "расчётный вес",
+          "чистая прибыль",
+          "номер договора"
+        ],
+        "correctIndex": 0,
+        "explanation": "Термин относится к расчёту тарифа."
+      },
+      {
+        "q": "Что может измениться?",
+        "options": [
+          "Ставка",
+          "Имя клиента",
+          "Дата рождения"
+        ],
+        "correctIndex": 0,
+        "explanation": "The rate may change.",
+        "kind": "listening",
+        "audioText": "The rate may change if the dimensions are revised."
+      },
+      {
+        "q": "Что нужно проверить после перевода?",
+        "options": [
+          "Только длину текста",
+          "Числа, условия, терминологию",
+          "Только шрифт"
+        ],
+        "correctIndex": 1,
+        "explanation": "Смысловые детали особенно важны."
+      }
+    ],
+    "writingTask": "Переведите: The quotation is valid until Friday, subject to confirmation of the packed dimensions. The rate may change if the chargeable weight is revised.",
+    "modelAnswer": "Ценовое предложение действительно до пятницы при условии подтверждения габаритов груза в упаковке. Ставка может измениться при уточнении расчётного веса."
+  },
+  "step-c2-editorial": {
+    "level": "C2",
+    "title": "Редактирование и смысловые оттенки",
+    "goal": "Устранять двусмысленность, избыточность и несоответствие регистра.",
+    "explanation": [
+      "В сложном тексте проверяйте, к чему относятся местоимения, обстоятельства и ограничения. Неясное only может изменить смысл: Only we approved the plan / We approved only the plan.",
+      "Предпочитайте точные слова вместо канцелярских оборотов. At this point in time часто можно заменить now. Однако терминологию договора нельзя упрощать ценой юридического смысла.",
+      "Редактирование выполняйте в два прохода: сначала логика, факты и структура, затем стиль и пунктуация. Не удаляйте значимые оговорки."
+    ],
+    "forms": [
+      {
+        "name": "Ограничение",
+        "pattern": "only непосредственно перед ограничиваемым элементом",
+        "examples": []
+      },
+      {
+        "name": "Ясность",
+        "pattern": "одна основная мысль на предложение",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "Only the manager approved the plan.",
+        "ru": "План одобрил только менеджер."
+      },
+      {
+        "en": "The manager approved only the plan.",
+        "ru": "Менеджер одобрил только план."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "ambiguity",
+        "translation": "двусмысленность",
+        "example": "Remove ambiguity."
+      },
+      {
+        "word": "concision",
+        "translation": "краткость",
+        "example": "Edit for concision."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Only Alex approved the plan означает:",
+        "options": [
+          "Алекс одобрил только план",
+          "Только Алекс одобрил план",
+          "План не одобрили"
+        ],
+        "correctIndex": 1,
+        "explanation": "Only ограничивает Alex."
+      },
+      {
+        "q": "Как сократить at this point in time без изменения смысла?",
+        "options": [
+          "now",
+          "never",
+          "previously"
+        ],
+        "correctIndex": 0,
+        "explanation": "Now — сейчас."
+      },
+      {
+        "q": "Что проверяют первым при редактировании?",
+        "options": [
+          "Цвет шрифта",
+          "Смысл и факты",
+          "Количество сложных слов"
+        ],
+        "correctIndex": 1,
+        "explanation": "Смысловая проверка предшествует стилистической."
+      },
+      {
+        "q": "Что было одобрено?",
+        "options": [
+          "Только бюджет",
+          "Всё",
+          "Только график"
+        ],
+        "correctIndex": 0,
+        "explanation": "Only the budget.",
+        "kind": "listening",
+        "audioText": "The committee approved only the budget."
+      },
+      {
+        "q": "Как отредактировать неопределённый риск?",
+        "options": [
+          "Удалить оговорку",
+          "Сохранить степень уверенности",
+          "Заменить may на must"
+        ],
+        "correctIndex": 1,
+        "explanation": "Редактура не должна усиливать исходное утверждение."
+      }
+    ],
+    "writingTask": "Отредактируйте: At this point in time, it is our opinion that the delivery may possibly be delayed, subject to the situation at the port.",
+    "modelAnswer": "We believe delivery may be delayed, depending on conditions at the port."
+  },
+  "step-c2-mediation": {
+    "level": "C2",
+    "title": "Международная коммуникация и медиация",
+    "goal": "Передавать сложную информацию разным аудиториям и разрешать недопонимание.",
+    "explanation": [
+      "Медиация — помощь другим в понимании информации, а не только перевод слов. Сохраняйте ключевые условия, адаптируйте терминологию и проверяйте понимание.",
+      "В переговорах различайте позицию, интерес и ограничение. Переформулируйте нейтрально: My understanding is that…; Is that correct?",
+      "Если источник неоднозначен, не догадайтесь вместо автора. Уточните, что имеется в виду, и отметьте непроверенные сведения."
+    ],
+    "forms": [
+      {
+        "name": "Переформулирование",
+        "pattern": "My understanding is that … Is that correct?",
+        "examples": []
+      },
+      {
+        "name": "Уточнение",
+        "pattern": "Could you clarify whether …?",
+        "examples": []
+      }
+    ],
+    "examples": [
+      {
+        "en": "My understanding is that the deadline is firm, but the price is negotiable.",
+        "ru": "Я понимаю, что срок фиксирован, а цена обсуждаема."
+      },
+      {
+        "en": "Could you clarify whether the quotation includes insurance?",
+        "ru": "Уточните, пожалуйста, включает ли предложение страхование."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "clarify",
+        "translation": "уточнять",
+        "example": "Could you clarify the terms?"
+      },
+      {
+        "word": "negotiable",
+        "translation": "подлежащий обсуждению",
+        "example": "The price is negotiable."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Как нейтрально проверить понимание?",
+        "options": [
+          "You obviously mean this.",
+          "My understanding is that… Is that correct?",
+          "You are wrong."
+        ],
+        "correctIndex": 1,
+        "explanation": "Фраза приглашает подтвердить интерпретацию."
+      },
+      {
+        "q": "Что делать при неоднозначном условии?",
+        "options": [
+          "Додумать смысл",
+          "Уточнить условие",
+          "Убрать условие"
+        ],
+        "correctIndex": 1,
+        "explanation": "Уточнение защищает смысл."
+      },
+      {
+        "q": "Could you clarify ___ insurance is included?",
+        "options": [
+          "whether",
+          "because",
+          "despite"
+        ],
+        "correctIndex": 0,
+        "explanation": "Whether вводит косвенный вопрос."
+      },
+      {
+        "q": "Что фиксировано?",
+        "options": [
+          "Цена",
+          "Срок",
+          "Оба параметра"
+        ],
+        "correctIndex": 1,
+        "explanation": "The deadline is firm.",
+        "kind": "listening",
+        "audioText": "The deadline is firm, but the price is negotiable."
+      },
+      {
+        "q": "Какая медиация полезна?",
+        "options": [
+          "Упростить текст, сохранив ограничения",
+          "Удалить все условия",
+          "Добавить собственные обещания"
+        ],
+        "correctIndex": 0,
+        "explanation": "Адаптация не должна менять смысл."
+      }
+    ],
+    "writingTask": "Переформулируйте для клиента сообщение поставщика: срок фиксирован, упаковка требует уточнения, окончательная цена зависит от объёма.",
+    "modelAnswer": "The supplier has confirmed the deadline. However, the packing details still need clarification, and the final price depends on the shipment volume."
   }
 }
