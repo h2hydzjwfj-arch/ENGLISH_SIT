@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    branch: text-first-foundation
+    branch: main
     buildCommand: npm install
     startCommand: npm start
     autoDeploy: false
