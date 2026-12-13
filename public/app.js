@@ -190,6 +190,7 @@
           '<div class="field"><label for="lastName">Фамилия</label><input id="lastName" name="lastName" autocomplete="family-name" required value="' + esc(p.last_name || '') + '"></div>' +
         '</div>' +
         '<div class="field"><label for="birthDate">Дата рождения</label><input id="birthDate" name="birthDate" type="date" required value="' + esc(p.date_of_birth || '') + '"></div>' +
+        '<div class="field"><label for="learningGoal">Ваша цель обучения</label><select id="learningGoal" name="learningGoal" required><option value="general">Общий английский</option><option value="interview">Подготовка к собеседованию</option><option value="relocation">Релокация и повседневная жизнь</option><option value="workplace">Переписка и общение с коллегами</option><option value="exam">Сдача экзамена</option></select></div>' +
         '<div id="form-error"></div><button class="primary-button" type="submit">Сохранить профиль</button>' +
       '</form></section></main>';
   }
@@ -835,7 +836,8 @@
       var data = {
         firstName:form.firstName.value.trim(),
         lastName:form.lastName.value.trim(),
-        birthDate:form.birthDate.value
+        birthDate:form.birthDate.value,
+        learningGoal:form.learningGoal ? form.learningGoal.value : undefined
       };
       var errorBox = document.getElementById('form-error');
       try {
@@ -845,6 +847,7 @@
           await loadData().catch(function(){});
           state.view = 'home';
         } else {
+          await loadData().catch(function(){});
           state.view = 'settings';
         }
         render();
