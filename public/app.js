@@ -4,7 +4,7 @@
   var state = {
     config: null, profile: null, view: 'home', authMode: 'login', resetToken: null, authNotice: '',
     units: [], progress: [], lesson: null, lessonIndex: 0,
-    lessonSelected: null, lessonFeedback: null, lessonCorrect: 0,
+    lessonSelected: null, lessonFeedback: null, lessonCorrect: 0, lessonAnswers: {},
     assessment: null, assessmentResult: null,
     reading: [], activeReading: null, readingAnswers: {}, readingFeedback: null,
     resumeAssessment: null,
@@ -36,6 +36,66 @@
   }
   function message(text, type) {
     return '<div class="notice ' + (type || '') + '">' + esc(text) + '</div>';
+  }
+
+  var wordTranslations = {
+    a:"один; неопределённый артикль", about:"о; около", after:"после", again:"снова", all:"все", always:"всегда", am:"есть (с I)", an:"неопределённый артикль", and:"и", any:"любой", are:"есть (с you/we/they)", at:"в; у; на", back:"назад; спина", be:"быть", because:"потому что", before:"до; перед", but:"но", by:"у; посредством", can:"мочь; уметь", could:"мог бы", day:"день", did:"делал", do:"делать", does:"делает", each:"каждый", every:"каждый", for:"для; в течение", from:"из; от", get:"получать", go:"идти; ехать", good:"хороший", have:"иметь", has:"имеет", he:"он", her:"её; ей", here:"здесь", him:"его; ему", his:"его", how:"как", i:"я", if:"если", in:"в; внутри", into:"внутрь", is:"есть", it:"это; оно", its:"его; её", just:"просто; только что", know:"знать", like:"нравиться; как", make:"делать; создавать", many:"много", may:"можно; возможно", me:"меня; мне", more:"больше", much:"много", must:"должен", my:"мой", near:"рядом", never:"никогда", new:"новый", no:"нет; никакой", not:"не", now:"сейчас", of:"из; родительный падеж", off:"выключенный", on:"на; включённый", one:"один", only:"только", or:"или", other:"другой", our:"наш", people:"люди", please:"пожалуйста", right:"правильный; правый", same:"тот же", she:"она", should:"следует; должен", so:"так; поэтому", some:"несколько", than:"чем", that:"тот; что", the:"определённый артикль", their:"их", them:"их; им", then:"затем; тогда", there:"там", these:"эти", they:"они", thing:"вещь", think:"думать", this:"этот; это", those:"те", time:"время", to:"к; в; частица инфинитива", too:"тоже; слишком", up:"вверх", us:"нас; нам", use:"использовать", very:"очень", was:"был; была; было", we:"мы", were:"были", what:"что; какой", when:"когда", where:"где; куда", which:"который", who:"кто", why:"почему", will:"будет", with:"с; вместе с", without:"без", would:"бы", yes:"да", you:"ты; вы", your:"твой; ваш",
+    apple:"яблоко", book:"книга", car:"машина", city:"город", class:"урок; класс", coffee:"кофе", company:"компания", country:"страна", family:"семья", friend:"друг", house:"дом", job:"работа", language:"язык", lesson:"урок", name:"имя", school:"школа", student:"студент", teacher:"учитель", today:"сегодня", tomorrow:"завтра", week:"неделя", work:"работа; работать", world:"мир", write:"писать", read:"читать", speak:"говорить", listen:"слушать", learn:"учить; изучать", study:"изучать; учиться", understand:"понимать", want:"хотеть", need:"нужно; нуждаться", live:"жить", look:"смотреть; выглядеть", see:"видеть", come:"приходить", take:"брать", give:"давать", find:"находить", feel:"чувствовать", ask:"спрашивать", answer:"ответ; отвечать", question:"вопрос", word:"слово", sentence:"предложение", example:"пример", rule:"правило", correct:"правильный", wrong:"неправильный", easy:"лёгкий", difficult:"трудный", important:"важный", different:"разный", first:"первый", last:"последний", next:"следующий", previous:"предыдущий", small:"маленький", large:"большой", long:"длинный", short:"короткий", old:"старый", young:"молодой", happy:"счастливый", busy:"занятый", free:"свободный; бесплатный", early:"рано; ранний", late:"поздно; поздний", morning:"утро", evening:"вечер", night:"ночь", water:"вода", food:"еда", money:"деньги", shop:"магазин", buy:"покупать", travel:"путешествовать", train:"поезд", flight:"рейс; полёт", airport:"аэропорт", hotel:"отель", street:"улица", beautiful:"красивый", fast:"быстрый; быстро", slow:"медленный; медленно", often:"часто", sometimes:"иногда", usually:"обычно", already:"уже", yet:"уже; ещё", still:"всё ещё", although:"хотя", while:"пока; в то время как", during:"во время", since:"с; поскольку", until:"до тех пор пока", under:"под", over:"над; через", around:"вокруг; около", inside:"внутри", another:"ещё один; другой", enough:"достаточно", few:"мало; несколько", little:"мало; маленький", both:"оба", either:"любой из двух", neither:"ни один из двух", everything:"всё", something:"что-то", nothing:"ничего", someone:"кто-то", everyone:"все", anyone:"кто-нибудь", interesting:"интересный", possible:"возможный", available:"доступный", experience:"опыт", information:"информация", practice:"практика; практиковаться", progress:"прогресс", result:"результат", level:"уровень", meaning:"значение", translation:"перевод", pronunciation:"произношение", grammar:"грамматика", vocabulary:"лексика", reading:"чтение"
+  };
+  function translateWord(raw) {
+    var key = String(raw || '').toLowerCase().replace(/^['-]+|['-]+$/g, '');
+    var dynamic = [];
+    if (state.lesson && state.lesson.detail && state.lesson.detail.vocabulary) dynamic = dynamic.concat(state.lesson.detail.vocabulary);
+    if (state.activeReading && state.activeReading.vocabulary) dynamic = dynamic.concat(state.activeReading.vocabulary);
+    if (state.vocabulary) dynamic = dynamic.concat(state.vocabulary);
+    var found = dynamic.find(function (item) { return String(item.word || '').toLowerCase() === key; });
+    return found ? (found.translation || '') : (wordTranslations[key] || '');
+  }
+  function installWordTranslator() {
+    var tooltip = document.createElement('div');
+    tooltip.className = 'word-tooltip';
+    tooltip.id = 'word-tooltip';
+    tooltip.setAttribute('role', 'status');
+    document.body.appendChild(tooltip);
+    var timer = null, lastWord = '';
+    function wordAt(x, y) {
+      var range = document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : null;
+      if (!range && document.caretPositionFromPoint) {
+        var pos = document.caretPositionFromPoint(x, y);
+        if (pos) { range = document.createRange(); range.setStart(pos.offsetNode, pos.offset); range.collapse(true); }
+      }
+      if (!range || !range.startContainer || range.startContainer.nodeType !== 3) return '';
+      var node = range.startContainer;
+      if (node.parentElement && node.parentElement.closest('button,a,input,textarea,select,code,.word-tooltip')) return '';
+      var text = node.textContent || '', offset = range.startOffset, re = new RegExp("[A-Za-z][A-Za-z'-]*", "g"), match;
+      while ((match = re.exec(text))) if (offset >= match.index && offset <= match.index + match[0].length) return match[0];
+      return '';
+    }
+    function show(x, y, word) {
+      var translation = translateWord(word);
+      if (!translation) { tooltip.classList.remove('visible'); lastWord = ''; return; }
+      lastWord = word.toLowerCase();
+      tooltip.innerHTML = '<strong>' + esc(word) + '</strong><span>' + esc(translation) + '</span>';
+      tooltip.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - 245)) + 'px';
+      tooltip.style.top = Math.max(8, Math.min(y + 18, window.innerHeight - 78)) + 'px';
+      tooltip.classList.add('visible');
+    }
+    document.addEventListener('pointermove', function (event) {
+      if (event.pointerType === 'touch') return;
+      var word = wordAt(event.clientX, event.clientY);
+      if (!word) { window.clearTimeout(timer); tooltip.classList.remove('visible'); lastWord = ''; return; }
+      if (word.toLowerCase() === lastWord) return;
+      window.clearTimeout(timer);
+      var x = event.clientX, y = event.clientY;
+      timer = window.setTimeout(function () { show(x, y, word); }, 420);
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (event.pointerType !== 'touch') return;
+      var word = wordAt(event.clientX, event.clientY);
+      if (word) show(event.clientX, event.clientY, word);
+      else tooltip.classList.remove('visible');
+    });
+    document.addEventListener('pointerleave', function () { tooltip.classList.remove('visible'); }, true);
   }
   function navButton(view, label) {
     return '<button type="button" data-action="nav" data-view="' + view + '" ' +
@@ -255,6 +315,7 @@
       var q = practice[state.lessonIndex];
       content += '<div class="question-count"><span>Задание ' + (state.lessonIndex + 1) + ' из ' + practice.length + '</span><span>' + Math.round((state.lessonIndex / practice.length) * 100) + '%</span></div>';
       content += '<div class="progress-line"><span style="width:' + Math.round((state.lessonIndex / practice.length) * 100) + '%"></span></div>';
+      if (state.lessonIndex > 0) content += '<button class="quiet-button question-back" data-action="lesson-prev" type="button">← Назад к предыдущему вопросу</button>';
       content += '<div class="question-text">' + esc(q.q || q.prompt || '') + '</div><div class="options">';
       (q.options || []).forEach(function (option, index) {
         content += '<button type="button" class="option-button ' + (state.lessonSelected === index ? 'selected' : '') + '" data-action="lesson-option" data-index="' + index + '">' + esc(option) + '</button>';
@@ -288,9 +349,7 @@
     (q.options || []).forEach(function (option, index) {
       content += '<button type="button" class="option-button ' + (a.selected === index ? 'selected' : '') + '" data-action="assessment-option" data-index="' + index + '">' + esc(option) + '</button>';
     });
-    content += '</div><div class="button-row"><button class="secondary-button" data-action="assessment-prev" ' + (a.index === 0 ? 'disabled' : '') + '>Назад</button>' +
-      '<button class="primary-button" data-action="assessment-next" ' + (a.selected == null ? 'disabled' : '') + '>' +
-      (a.index === a.questions.length - 1 ? 'Завершить диагностику' : 'Следующий вопрос') + '</button></div>' +
+    content += '</div><div class="button-row"><button class="secondary-button" data-action="assessment-prev" ' + (a.index === 0 ? 'disabled' : '') + '>← Назад</button></div>' +
       '<p class="small muted">Ответы будут оценены после завершения. Во время теста правильные варианты не показываются.</p></div>';
     root.innerHTML = shell(content);
   }
@@ -464,6 +523,7 @@
       state.lessonSelected = null;
       state.lessonFeedback = null;
       state.lessonCorrect = 0;
+      state.lessonAnswers = {};
       state.view = 'lesson';
       render();
       window.scrollTo(0,0);
@@ -525,9 +585,25 @@
     } else if (action === 'open-lesson') {
       await openLesson(button.getAttribute('data-id'));
     } else if (action === 'lesson-option') {
-      state.lessonSelected = Number(button.getAttribute('data-index'));
-      state.lessonFeedback = null;
+      var lessonNow = state.lesson;
+      var practiceNow = lessonNow.detail && lessonNow.detail.practice ? lessonNow.detail.practice : (lessonNow.unit.exercises || []);
+      var questionNow = practiceNow[state.lessonIndex];
+      if (!questionNow) return;
+      var picked = Number(button.getAttribute('data-index'));
+      var oldPicked = state.lessonAnswers[state.lessonIndex];
+      var correctNow = Number(questionNow.correctIndex != null ? questionNow.correctIndex : questionNow.correct);
+      if (oldPicked != null && oldPicked === correctNow) state.lessonCorrect = Math.max(0, state.lessonCorrect - 1);
+      state.lessonAnswers[state.lessonIndex] = picked;
+      if (picked === correctNow) state.lessonCorrect++;
+      state.lessonSelected = picked;
+      state.lessonFeedback = { correct:picked === correctNow, answer:(questionNow.options || [])[correctNow], explanation:questionNow.explanation || (lessonNow.unit.grammar || 'Сравните ответ с правилом урока.') };
+      var answeredIndex = state.lessonIndex;
       renderLesson();
+      window.setTimeout(function () {
+        if (!state.lesson || state.view !== 'lesson' || state.lessonIndex !== answeredIndex) return;
+        if (answeredIndex + 1 >= practiceNow.length) finishLesson();
+        else { state.lessonIndex++; state.lessonSelected = state.lessonAnswers[state.lessonIndex] == null ? null : state.lessonAnswers[state.lessonIndex]; state.lessonFeedback = null; renderLesson(); }
+      }, 650);
     } else if (action === 'lesson-check') {
       var lesson = state.lesson;
       var practice = lesson.detail && lesson.detail.practice ? lesson.detail.practice : (lesson.unit.exercises || []);
@@ -545,6 +621,8 @@
       renderLesson();
     } else if (action === 'lesson-retry') {
       state.lessonSelected = null; state.lessonFeedback = null; renderLesson();
+    } else if (action === 'lesson-prev') {
+      if (state.lessonIndex > 0) { state.lessonIndex--; state.lessonSelected = state.lessonAnswers[state.lessonIndex] == null ? null : state.lessonAnswers[state.lessonIndex]; state.lessonFeedback = null; renderLesson(); }
     } else if (action === 'lesson-next') {
       var l = state.lesson;
       var practice2 = l.detail && l.detail.practice ? l.detail.practice : (l.unit.exercises || []);
@@ -563,6 +641,10 @@
       var currentQuestion = assessmentState.questions[assessmentState.index];
       assessmentState.answers[currentQuestion.id] = assessmentState.selected;
       await post('/api/assessment/' + encodeURIComponent(assessmentState.attemptId) + '/save', { answers:assessmentState.answers }).catch(function(){});
+      if (assessmentState.index + 1 >= assessmentState.questions.length) { await submitAssessment(); return; }
+      assessmentState.index++;
+      var followingQuestion = assessmentState.questions[assessmentState.index];
+      assessmentState.selected = assessmentState.answers[followingQuestion.id] == null ? null : Number(assessmentState.answers[followingQuestion.id]);
       renderAssessment();
     } else if (action === 'assessment-prev') {
       if (state.assessment.index > 0) {
@@ -741,5 +823,6 @@
     }
   });
 
+  installWordTranslator();
   init();
 })();
