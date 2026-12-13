@@ -839,7 +839,7 @@
         birthDate:form.birthDate.value,
         learningGoal:form.learningGoal ? form.learningGoal.value : undefined
       };
-      var errorBox = document.getElementById('form-error');
+      var errorBox = document.getElementById(event.target.id === 'profile-form' ? 'form-error' : 'settings-goal-error');
       try {
         var saved = await post('/api/profile', data);
         state.profile = saved.profile;
@@ -854,14 +854,6 @@
       } catch (error) {
         if (errorBox) errorBox.innerHTML = message(error.message || 'Не удалось сохранить профиль.', 'bad');
       }
-    } else if (event.target.id === 'settings-profile-form') {
-      event.preventDefault();
-      var goalForm=event.target;
-      try {
-        var savedGoal=await post('/api/profile',{firstName:goalForm.firstName.value.trim(),lastName:goalForm.lastName.value.trim(),birthDate:goalForm.birthDate.value,learningGoal:goalForm.learningGoal.value});
-        state.profile=savedGoal.profile;await loadData();renderSettings();
-        var note=document.getElementById('settings-goal-error');if(note)note.innerHTML=message('Цель обучения сохранена. Рекомендации обновлены.','good');
-      } catch(error){var goalError=document.getElementById('settings-goal-error');if(goalError)goalError.innerHTML=message(error.message||'Не удалось сохранить настройки.','bad');}
     } else if (event.target.id === 'settings-password-form') {
       event.preventDefault();
       var passwordForm = event.target;
