@@ -488,7 +488,8 @@
     var completedAt = results[1].latest && results[1].latest.completed_at
       ? new Date(results[1].latest.completed_at).getTime() : 0;
     var pendingAt = pending && pending.startedAt ? new Date(pending.startedAt).getTime() : 0;
-    state.resumeAssessment = pending && (!completedAt || pendingAt > completedAt) ? pending : null;
+    // Once a diagnosis has produced a level, do not surface an older or duplicate unfinished attempt on the dashboard.
+    state.resumeAssessment = !state.assessmentResult && !(state.profile && state.profile.last_assessment_at) && pending && (!completedAt || pendingAt > completedAt) ? pending : null;
   }
   async function init() {
     applyTheme(getTheme());
