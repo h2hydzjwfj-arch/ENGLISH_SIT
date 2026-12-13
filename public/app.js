@@ -25,7 +25,7 @@
     return fetch(url, opts).then(function (response) {
       return response.json().catch(function () { return {}; }).then(function (data) {
         if (!response.ok || data.ok === false) {
-          var error = new Error(data.error || 'request_failed');
+          var error = new Error(data.error || 'request_failed'); if(response.status>=500)console.error('[api]',url,response.status,error.message);
           error.status = response.status;
           throw error;
         }
@@ -576,13 +576,15 @@
   }
   async function finishLesson() {
     var lesson = state.lesson;
-    if (!lesson) return;
+    if (!lesson||state.lessonSaving) return;
+    state.lessonSaving=true;
     var practice = lesson.detail && lesson.detail.practice ? lesson.detail.practice : (lesson.unit.exercises || []);
     var total = practice.length || 1;
     try {
       var saved=await post((lesson.module === 'business' ? '/api/business/lesson/' : '/api/lesson/') + encodeURIComponent(lesson.unit.id) + '/complete', { answers:state.lessonAnswers });
       await loadData();
-    } catch (e) { alert('Не удалось сохранить результат. Повторите попытку.'); return; }
+    } catch (e) { alert('Не удалось сохранить результат. Повторите попытку.'); return; } finally {state.lessonSaving=false;}
+    if(state.lesson!==lesson||state.view!=='lesson')return;
     var score = Number.isFinite(saved?.score)?saved.score:Math.round(state.lessonCorrect / total * 100);
     root.innerHTML = shell('<section class="result-panel"><p class="eyebrow">УРОК ЗАВЕРШЁН</p><h1>' +
       (score >= 80 ? 'Тема освоена.' : 'Нужно немного практики.') + '</h1><div class="result-score">' + score + '%</div>' +
@@ -591,7 +593,8 @@
       '<div class="mistake-list">' + practice.map(function(q,i){var k=Number(q.correctIndex != null?q.correctIndex:q.correct);return lessonAnswerCorrect(q,state.lessonAnswers[i])?'':'<p><strong>Задание '+(i+1)+'</strong>: '+esc(answerLabel(q,state.lessonAnswers[i]))+' → '+esc((q.options||[])[k])+'<br>'+esc(q.explanation||lesson.unit.grammar||'Повторите правило.')+'</p>';}).join('')+'</div>'+ '<div class="button-row"><button class="primary-button" data-action="go-home">Вернуться к программе</button><button class="secondary-button" data-action="lesson-again" data-id="' + esc(lesson.unit.id) + '">Повторить урок</button></div></section>');
   }
 
-  function checkLessonAnswer(value){var lesson=state.lesson,practice=lesson.detail?.practice||lesson.unit.exercises||[],q=practice[state.lessonIndex];if(!q||state.lessonFeedback||value==null)return;state.lessonSelected=value;state.lessonAnswers[state.lessonIndex]=value;state.lessonCorrect=practice.filter(function(item,i){return lessonAnswerCorrect(item,state.lessonAnswers[i]);}).length;state.lessonFeedback={correct:lessonAnswerCorrect(q,value),answer:q.options[Number(q.correctIndex??q.correct)],explanation:q.explanation||lesson.unit.grammar||'Сравните ответ с правилом.'};renderLesson();}
+  function restoreLessonFeedback(){var q=state.lesson?.detail?.practice?.[state.lessonIndex]||state.lesson?.unit?.exercises?.[state.lessonIndex],v=state.lessonAnswers[state.lessonIndex];state.lessonSelected=v??null;state.lessonFeedback=q&&v!=null?{correct:lessonAnswerCorrect(q,v),answer:(q.options||[])[Number(q.correctIndex??q.correct)],explanation:q.explanation||state.lesson.unit.grammar||'Сравните ответ с правилом.'}:null;}
+  function checkLessonAnswer(value){var lesson=state.lesson,practice=lesson.detail?.practice||lesson.unit.exercises||[],q=practice[state.lessonIndex];if(!q||state.lessonFeedback||value==null||state.lessonAnswers[state.lessonIndex]!=null)return;state.lessonSelected=value;state.lessonAnswers[state.lessonIndex]=value;state.lessonCorrect=practice.filter(function(item,i){return lessonAnswerCorrect(item,state.lessonAnswers[i]);}).length;state.lessonFeedback={correct:lessonAnswerCorrect(q,value),answer:q.options[Number(q.correctIndex??q.correct)],explanation:q.explanation||lesson.unit.grammar||'Сравните ответ с правилом.'};renderLesson();}
   function playLessonText(t,button){if(!t)return;var status=button.parentElement.querySelector('.audio-status');if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){if(status)status.textContent='Озвучивание недоступно в этом браузере.';else alert('Озвучивание недоступно в этом браузере.');return;}window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;u.onstart=function(){if(status)status.textContent='Воспроизведение…';};u.onend=function(){if(status)status.textContent='Можно прослушать повторно.';};u.onerror=function(e){if(e.error==='interrupted'||e.error==='canceled')return;console.warn('[lesson audio]',e.error);if(status)status.textContent='Не удалось озвучить: '+e.error;};window.speechSynthesis.speak(u);}
   document.addEventListener('input',function(e){if(e.target.id==='business-draft'&&state.lesson){state.businessDrafts=state.businessDrafts||{};state.businessDrafts[state.lesson.unit.id]=e.target.value;}});
   document.addEventListener('submit',function(e){if(e.target.id==='cloze-form'){e.preventDefault();var v=e.target.elements.answer.value.trim();if(v)checkLessonAnswer(v);}},true);
@@ -629,13 +632,14 @@
       var view = button.getAttribute('data-view');
       if (view === 'assessment') { if(state.profile&&state.profile.level){if(state.profile.level==='C1'){alert('Вы достигли верхнего уровня диагностики C1.');}else{state.view='home';state.assessmentPrompt=true;render();}}else await startAssessment(); return; }
       state.view = view;
+      if(view==='business'){try{state.businessLessons=(await api('/api/business/lessons')).lessons||[];}catch(e){console.warn('[business list]',e.status,e.message);}}
       if (view === 'vocabulary') {
         try { state.vocabulary = (await api('/api/vocabulary')).items || []; } catch (_) { state.vocabulary = []; }
       }
       if (view === 'reading') {
         try { state.reading = (await api('/api/reading')).passages || []; } catch (_) { state.reading = []; }
       }
-      render();
+      render(); root.scrollTo(0,0);
     } else if (action === 'logout') {
       await post('/api/auth/logout', {}).catch(function(){});
       state.profile = null; state.assessment = null; render();
@@ -656,12 +660,12 @@
     } else if (action === 'lesson-retry') {
       state.lessonSelected = null; state.lessonFeedback = null; renderLesson();
     } else if (action === 'lesson-prev') {
-      if (state.lessonIndex > 0) { state.lessonIndex--; state.lessonSelected = state.lessonAnswers[state.lessonIndex] == null ? null : state.lessonAnswers[state.lessonIndex]; state.lessonFeedback = null; renderLesson(); }
+      if (state.lessonIndex > 0) { state.lessonIndex--; restoreLessonFeedback(); renderLesson(); }
     } else if (action === 'lesson-next') {
       var l = state.lesson;
       var practice2 = l.detail && l.detail.practice ? l.detail.practice : (l.unit.exercises || []);
       if (state.lessonIndex + 1 >= practice2.length) await finishLesson();
-      else { state.lessonIndex++; state.lessonSelected = state.lessonAnswers[state.lessonIndex]??null; state.lessonFeedback = null; renderLesson(); }
+      else { state.lessonIndex++; restoreLessonFeedback(); renderLesson(); }
     } else if (action === 'resume-assessment') {
       var saved = state.resumeAssessment;
       if (!saved) return;
