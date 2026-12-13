@@ -541,7 +541,7 @@
         button.textContent = 'Добавлено';
         button.disabled = true;
       } catch (_) { alert('Не удалось добавить слово в словарь.'); }
- else if (action === 'review-word') {
+    } else if (action === 'review-word') {
       var wordId = button.getAttribute('data-id');
       var quality = Number(button.getAttribute('data-quality'));
       await post('/api/vocabulary/' + encodeURIComponent(wordId) + '/review', { quality:quality });
