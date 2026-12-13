@@ -25,6 +25,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STATES = {
     idle: 'Idle',
+    active: 'Listen',
+    moving: 'Run',
     attentive: 'Listen',
     thinking: 'Shrug',
     speaking: 'Talk',
@@ -68,14 +70,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     if (!mixer || !actions[name] || reduceMotion) return false;
     if (activeName === name && !once) return true;
     var next = actions[name];
-    if (activeAction && activeAction !== next) activeAction.fadeOut(0.2);
+    if (activeAction && activeAction !== next) activeAction.stop();
     next.enabled = true;
     next.reset();
-    next.setEffectiveTimeScale(1);
+    next.setEffectiveTimeScale(name === 'Idle' ? 0.65 : 1);
     next.setEffectiveWeight(1);
     next.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, once ? 1 : Infinity);
     next.clampWhenFinished = !!once;
-    next.fadeIn(0.2);
+    next.stopFading();
     next.play();
     activeAction = next;
     activeName = name;
@@ -141,7 +143,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
           camera.updateProjectionMatrix();
           mixer = new THREE.AnimationMixer(model);
           (gltf.animations || []).forEach(function (clip) {
-            actions[clip.name] = mixer.clipAction(clip);
+            // Preserve bind-pose scale: malformed scale animation can stretch skinned limbs.
+            var safe = clip.clone();
+            safe.tracks = safe.tracks.filter(function(track) { return !/\.scale$/.test(track.name); });
+            actions[clip.name] = mixer.clipAction(safe);
           });
           mixer.addEventListener('finished', function (event) {
             if (event.action === activeAction) {
