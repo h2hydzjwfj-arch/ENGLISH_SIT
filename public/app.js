@@ -275,10 +275,11 @@
       content += '<section class="level-block"><h3>' + level + ' · ' + groups[level].length + ' тем</h3><div class="unit-list">';
       groups[level].forEach(function (unit) {
         var progress = progressMap[unit.id];
-        var status = progress && progress.status === 'mastered' ? 'Освоено' : progress ? 'В процессе' : 'Не начато';
-        content += '<button class="unit-row" data-action="open-lesson" data-id="' + esc(unit.id) + '">' +
+        var locked = Boolean(unit.locked);
+        var status = locked ? 'Закрыто' : progress && progress.status === 'mastered' ? 'Освоено' : progress ? 'В процессе' : 'Не начато';
+        content += '<button class="unit-row" data-action="open-lesson" data-id="' + esc(unit.id) + '" ' + (locked ? 'disabled aria-disabled="true"' : '') + '>' +
           '<span><strong>' + esc(unit.title) + '</strong><span class="meta">' + esc((unit.grammar || '').slice(0,135)) + '</span></span>' +
-          '<span class="status ' + (progress && progress.status === 'mastered' ? 'mastered' : '') + '">' + status + ' →</span></button>';
+          '<span class="status ' + (progress && progress.status === 'mastered' ? 'mastered' : '') + '">' + status + (locked ? ' · Сначала предыдущая тема' : ' →') + '</span></button>';
       });
       content += '</div></section>';
     });
@@ -289,7 +290,7 @@
     if (!lesson) return;
     var unit = lesson.unit || {};
     var detail = lesson.detail || {};
-    var content = '<div class="lesson-header"><button class="quiet-button" data-action="nav" data-view="grammar">← Все темы</button><span class="level-label">' + esc(lesson.level) + '</span></div>';
+    var content = '<div class="lesson-header"><button class="quiet-button" data-action="nav" data-view="' + (lesson.module === 'business' ? 'business' : 'grammar') + '">← ' + (lesson.module === 'business' ? 'Business English' : 'Все темы') + '</button><span class="level-label">' + esc(lesson.level) + '</span></div>';
     content += '<h1>' + esc(detail.title || unit.title) + '</h1>';
     if (detail.goal) content += '<p class="lede">' + esc(detail.goal) + '</p>';
     content += '<section class="lesson-panel"><p class="eyebrow">ОБЪЯСНЕНИЕ</p>';
@@ -362,11 +363,12 @@
     if (!a) return;
     var q = a.questions[a.index];
     var percent = Math.round((a.index / a.questions.length) * 100);
-    var category = { grammar:'Грамматика', vocabulary:'Лексика', reading:'Чтение' }[q.category] || 'Проверка';
+    var category = { grammar:'Грамматика', vocabulary:'Лексика', reading:'Чтение', listening:'Аудирование' }[q.category] || 'Проверка';
     var content = '<div class="lesson-header"><div><p class="eyebrow">ВХОДНАЯ ДИАГНОСТИКА</p><h1>Определение уровня</h1></div><span class="level-label">' + esc(category) + '</span></div>';
     content += '<div class="question-panel"><div class="question-count"><span>Вопрос ' + (a.index + 1) + ' из ' + a.questions.length + '</span><span>' + percent + '%</span></div>';
     content += '<div class="progress-line"><span style="width:' + percent + '%"></span></div>';
     if (q.passage) content += '<div class="passage"><strong>' + esc(q.passageTitle || 'Текст для чтения') + '</strong><br><br>' + esc(q.passage) + '</div><hr>';
+    if(q.audioText) content += '<div class="audio-task"><p class="small muted">Прослушайте фрагмент и ответьте по содержанию.</p><button class="secondary-button" type="button" data-action="play-audio">▶ Прослушать аудио</button></div>';
     content += '<div class="question-text">' + esc(q.prompt || '') + '</div><div class="options">';
     (q.options || []).forEach(function (option, index) {
       content += '<button type="button" class="option-button ' + (a.selected === index ? 'selected' : '') + '" data-action="assessment-option" data-index="' + index + '">' + esc(option) + '</button>';
@@ -461,6 +463,13 @@
     }
     root.innerHTML = shell(content);
   }
+  function renderBusiness() {
+    var lessons=state.businessLessons||[];
+    var content='<section class="section-head"><div><p class="eyebrow">ПРОФЕССИОНАЛЬНАЯ КОММУНИКАЦИЯ</p><h1>Business English</h1><p>Практика делового английского на реальных рабочих сценариях. Уровни B1–C1.</p></div></section><section class="panel"><p class="eyebrow">ПОСЛЕДОВАТЕЛЬНЫЙ МАРШРУТ</p><div class="unit-list">';
+    lessons.forEach(function(item){var p=item.progress||{};var status=item.locked?'Закрыто':p.status==='mastered'?'Освоено':p.status==='practicing'?'В процессе':'Не начато';content+='<button class="unit-row" '+(item.locked?'disabled aria-disabled="true"':'data-action="open-business-lesson" data-id="'+esc(item.id)+'"')+'><span><strong>'+esc(item.title)+'</strong><span class="meta">'+esc(item.level)+' · '+esc(item.goal)+'</span></span><span class="status '+(p.status==='mastered'?'mastered':'')+'">'+status+(item.locked?' · Завершите предыдущий урок':' →')+'</span></button>';});
+    if(!lessons.length)content+='<p class="muted">Не удалось загрузить программу. Обновите страницу.</p>';
+    root.innerHTML=shell(content+'</div></section>');
+  }
   function render() {
     if (!state.profile) return renderLogin();
     if (!state.profile.profile_completed) return renderProfileForm();
@@ -471,6 +480,7 @@
     if (state.view === 'lesson') return renderLesson();
     if (state.view === 'vocabulary') return renderVocabulary();
     if (state.view === 'reading') return renderReading();
+    if (state.view === 'business') return renderBusiness();
     return renderHome();
   }
 
@@ -567,7 +577,7 @@
     var practice = lesson.detail && lesson.detail.practice ? lesson.detail.practice : (lesson.unit.exercises || []);
     var total = practice.length || 1;
     try {
-      await post('/api/lesson/' + encodeURIComponent(lesson.unit.id) + '/complete', { correct:state.lessonCorrect, total:total });
+      await post((lesson.module === 'business' ? '/api/business/lesson/' : '/api/lesson/') + encodeURIComponent(lesson.unit.id) + '/complete', { correct:state.lessonCorrect, total:total });
       await loadData();
     } catch (_) {}
     var score = Math.round(state.lessonCorrect / total * 100);
