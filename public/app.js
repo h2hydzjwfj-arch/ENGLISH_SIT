@@ -246,7 +246,8 @@
     var p=state.profile||{},score=p.skill_scores||{},level=p.level||'A1',units=state.units||[],progress=state.progress||[];
     var names={A1:'Начальный',A2:'Элементарный',B1:'Средний',B2:'Выше среднего',C1:'Продвинутый',C2:'Свободное владение'};
     var completed=progress.filter(function(x){return x.status==='mastered';}).length;
-    var selected=units.find(function(x){return x.level===level&&!x.locked;})||units.find(function(x){return !x.locked;});
+    var masteredIds=new Set(progress.filter(function(x){return x.status==='mastered';}).map(function(x){return x.lesson_id;}));
+    var selected=units.find(function(x){return x.level===level&&!x.locked&&!masteredIds.has(x.id);})||units.find(function(x){return !x.locked&&!masteredIds.has(x.id);})||units.find(function(x){return !x.locked;});
     var goalNames={general:'Общий английский',interview:'Собеседование',relocation:'Релокация',workplace:'Общение на работе',exam:'Экзамен'};
     var recs=state.recommendations||[];
     var recHtml=recs.length?recs.map(function(r){var action=r.kind==='business'?'open-business-lesson':'open-lesson';return '<div class="recommendation-row"><div><strong>'+esc(r.title)+'</strong><p class="muted small">'+esc(r.description)+'</p></div>'+(r.lessonId?'<button class="secondary-button" data-action="'+action+'" data-id="'+esc(r.lessonId)+'">Начать →</button>':'<span class="level-label">'+esc(r.level||level)+'</span>')+'</div>';}).join(''):'<p class="muted">После диагностики появятся персональные рекомендации.</p>';
