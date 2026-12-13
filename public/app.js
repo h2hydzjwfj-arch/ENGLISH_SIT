@@ -11,6 +11,402 @@
     vocabulary: [], history: [], recommendations: [], businessLessons: [], assessmentPrompt: false
   };
 
+  const LOCAL_BUSINESS_LESSONS = [
+  {
+    "id": "biz_1",
+    "title": "Деловые письма (Business Emails)",
+    "level": "B1",
+    "goal": "Научиться писать вежливые и профессиональные письма коллегам и клиентам.",
+    "explanation": [
+      "Деловые письма должны быть вежливыми, краткими и понятными.",
+      "Для просьб используйте Could you please или Would you mind.",
+      "Для начала письма подойдут Dear Mr Smith или Hello John — выбор зависит от степени формальности.",
+      "Для завершения используйте Best regards или Kind regards.",
+      "Избегайте слишком прямых приказов и разговорных сокращений."
+    ],
+    "forms": [
+      {
+        "name": "Polite Request",
+        "pattern": "Could you please + verb",
+        "examples": [
+          "Could you please send me the updated price list?",
+          "Could you please confirm the delivery date?"
+        ]
+      },
+      {
+        "name": "Asking for Information",
+        "pattern": "I would like to know + question clause",
+        "examples": [
+          "I would like to know if the goods are ready.",
+          "I would like to know when we can expect the shipment."
+        ]
+      },
+      {
+        "name": "Attaching a File",
+        "pattern": "Please find attached + noun",
+        "examples": [
+          "Please find attached our commercial offer.",
+          "Please find attached the shipping documents."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Send me the invoice.",
+        "right": "Could you please send me the invoice?",
+        "why": "Повелительная форма звучит слишком резко в деловой переписке."
+      },
+      {
+        "wrong": "I want your price.",
+        "right": "Could you please provide your quotation?",
+        "why": "I want звучит требовательно. Provide your quotation — более профессиональная формулировка."
+      },
+      {
+        "wrong": "I wait your answer.",
+        "right": "I look forward to your reply.",
+        "why": "В английском нельзя использовать wait без предлога for. В деловой переписке есть более естественная формула."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "attachment",
+        "translation": "вложение",
+        "example": "Please find the invoice in the attachment."
+      },
+      {
+        "word": "quotation",
+        "translation": "коммерческое предложение, ценовое предложение",
+        "example": "We have prepared a quotation for your shipment."
+      },
+      {
+        "word": "inquiry",
+        "translation": "запрос",
+        "example": "Thank you for your inquiry about our services."
+      },
+      {
+        "word": "confirmation",
+        "translation": "подтверждение",
+        "example": "We are waiting for your confirmation."
+      },
+      {
+        "word": "deadline",
+        "translation": "крайний срок",
+        "example": "Could you please confirm the deadline?"
+      }
+    ],
+    "practice": [
+      {
+        "q": "Выберите наиболее вежливую просьбу:",
+        "options": [
+          "Send me the documents.",
+          "Could you please send me the documents?",
+          "You must send the documents."
+        ],
+        "correctIndex": 1,
+        "explanation": "Could you please — стандартная вежливая конструкция для деловых просьб."
+      },
+      {
+        "q": "Как правильно сообщить, что вы прикрепили файл?",
+        "options": [
+          "Please find attached the invoice.",
+          "Please see attach invoice.",
+          "I attached you invoice."
+        ],
+        "correctIndex": 0,
+        "explanation": "Please find attached — распространённая формула для указания на вложение."
+      },
+      {
+        "q": "Выберите правильное завершение письма:",
+        "options": [
+          "I wait your answer.",
+          "I look forward to your reply.",
+          "I waiting your reply."
+        ],
+        "correctIndex": 1,
+        "explanation": "I look forward to your reply — грамматически правильная и профессиональная формулировка."
+      },
+      {
+        "q": "Как запросить информацию о дате доставки?",
+        "options": [
+          "Tell me delivery date.",
+          "I want delivery date.",
+          "Could you please confirm the delivery date?"
+        ],
+        "correctIndex": 2,
+        "explanation": "Could you please confirm — вежливый способ запросить подтверждение информации."
+      }
+    ]
+  },
+  {
+    "id": "biz_2",
+    "title": "Деловые переговоры (Business Negotiations)",
+    "level": "B2",
+    "goal": "Научиться обсуждать цены, условия сотрудничества, сроки и находить взаимовыгодные решения.",
+    "explanation": [
+      "Во время переговоров важно выражать позицию уверенно, но дипломатично.",
+      "Вместо категоричного отказа используйте конструкцию I'm afraid that...",
+      "Для предложения альтернативы используйте We could consider...",
+      "Чтобы обсудить компромисс, применяйте If you could..., we would be willing to...",
+      "Необходимо различать согласие, частичное согласие и несогласие.",
+      "В профессиональных переговорах важно аргументировать свою позицию, а не просто настаивать на ней."
+    ],
+    "forms": [
+      {
+        "name": "Making a Counteroffer",
+        "pattern": "Would you be able to + verb ... if ...?",
+        "examples": [
+          "Would you be able to offer a lower rate if we increased the shipment volume?",
+          "Would you be able to reduce the price if we signed a long-term contract?"
+        ]
+      },
+      {
+        "name": "Diplomatic Disagreement",
+        "pattern": "I'm afraid that + clause",
+        "examples": [
+          "I'm afraid that this price is beyond our budget.",
+          "I'm afraid that we cannot accept these delivery terms."
+        ]
+      },
+      {
+        "name": "Finding a Compromise",
+        "pattern": "If you could + verb, we would be willing to + verb",
+        "examples": [
+          "If you could reduce the handling fee, we would be willing to proceed.",
+          "If you could guarantee the delivery date, we would be willing to sign the agreement."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Your price is too expensive.",
+        "right": "Your quotation is higher than our expected budget.",
+        "why": "Формулировка right звучит дипломатичнее и не обесценивает предложение партнёра."
+      },
+      {
+        "wrong": "We don't agree with you.",
+        "right": "I'm afraid we see this differently.",
+        "why": "Второй вариант позволяет выразить несогласие без излишней конфронтации."
+      },
+      {
+        "wrong": "Give us a discount and we will buy.",
+        "right": "Would you consider offering a discount if we placed a larger order?",
+        "why": "Второй вариант превращает требование в предложение с понятным встречным условием."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "counteroffer",
+        "translation": "встречное предложение",
+        "example": "We would like to make a counteroffer based on the proposed terms."
+      },
+      {
+        "word": "terms and conditions",
+        "translation": "условия договора",
+        "example": "We need to review the terms and conditions before signing."
+      },
+      {
+        "word": "concession",
+        "translation": "уступка",
+        "example": "We are prepared to make a small concession on the delivery schedule."
+      },
+      {
+        "word": "mutually beneficial",
+        "translation": "взаимовыгодный",
+        "example": "We hope to reach a mutually beneficial agreement."
+      },
+      {
+        "word": "negotiate",
+        "translation": "вести переговоры",
+        "example": "We are ready to negotiate the final price."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Как дипломатично сообщить партнёру, что цена выше бюджета?",
+        "options": [
+          "Your price is terrible.",
+          "I'm afraid this price is beyond our budget.",
+          "Make it cheaper."
+        ],
+        "correctIndex": 1,
+        "explanation": "I'm afraid that... позволяет мягко сообщить о проблеме."
+      },
+      {
+        "q": "Выберите правильную конструкцию для встречного предложения:",
+        "options": [
+          "Would you be able to reduce the rate if we increased the volume?",
+          "You reduce rate, we increase volume.",
+          "If you reduced rate, we will increased volume."
+        ],
+        "correctIndex": 0,
+        "explanation": "Would you be able to... if... — корректная и вежливая конструкция для переговоров."
+      },
+      {
+        "q": "Как сказать «взаимовыгодное соглашение»?",
+        "options": [
+          "Mutually expensive agreement",
+          "Mutually beneficial agreement",
+          "Mutually difficult agreement"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mutually beneficial означает «взаимовыгодный»."
+      },
+      {
+        "q": "Как корректно выразить несогласие?",
+        "options": [
+          "You are wrong.",
+          "We don't care about your offer.",
+          "I'm afraid we see this differently."
+        ],
+        "correctIndex": 2,
+        "explanation": "I'm afraid we see this differently — профессиональный способ обозначить иную позицию."
+      }
+    ]
+  },
+  {
+    "id": "biz_3",
+    "title": "Собеседование на английском (Job Interview)",
+    "level": "B2",
+    "goal": "Научиться уверенно рассказывать о своём опыте, навыках, достижениях и отвечать на типичные вопросы работодателя.",
+    "explanation": [
+      "На собеседовании важно отвечать структурированно и приводить конкретные примеры.",
+      "Для рассказа о предыдущем опыте используйте Past Simple, а для описания текущих обязанностей — Present Simple или Present Perfect.",
+      "Метод STAR помогает строить ответы: Situation — ситуация, Task — задача, Action — действия, Result — результат.",
+      "Не ограничивайтесь общими словами вроде I'm hardworking. Подкрепляйте качества реальными примерами.",
+      "При описании достижений используйте активные глаголы: managed, coordinated, improved, achieved.",
+      "Если вы не поняли вопрос, попросите интервьюера повторить или уточнить его."
+    ],
+    "forms": [
+      {
+        "name": "Describing Experience",
+        "pattern": "I have experience in + noun / verb-ing",
+        "examples": [
+          "I have experience in international logistics.",
+          "I have experience in coordinating shipments from China."
+        ]
+      },
+      {
+        "name": "Describing Achievements",
+        "pattern": "I managed to + verb",
+        "examples": [
+          "I managed to improve the customer response time.",
+          "I managed to secure a new client through direct negotiations."
+        ]
+      },
+      {
+        "name": "Explaining Career Motivation",
+        "pattern": "I'm interested in this position because + clause",
+        "examples": [
+          "I'm interested in this position because it offers opportunities for professional growth.",
+          "I'm interested in this role because I enjoy working with international clients."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I am working here since two years.",
+        "right": "I have been working here for two years.",
+        "why": "Для действия, начавшегося в прошлом и продолжающегося сейчас, используется Present Perfect Continuous. For указывает продолжительность."
+      },
+      {
+        "wrong": "I very like this job.",
+        "right": "I really enjoy this job.",
+        "why": "В английском нельзя ставить very перед like. Really enjoy звучит естественнее в профессиональном контексте."
+      },
+      {
+        "wrong": "My responsibility was work with clients.",
+        "right": "My responsibilities included working with clients.",
+        "why": "После included используется форма глагола с окончанием -ing. Responsibilities во множественном числе естественно описывает круг обязанностей."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "responsibilities",
+        "translation": "обязанности",
+        "example": "My main responsibilities included managing customer accounts."
+      },
+      {
+        "word": "achievement",
+        "translation": "достижение",
+        "example": "One of my main achievements was securing a long-term client."
+      },
+      {
+        "word": "strengths",
+        "translation": "сильные стороны",
+        "example": "One of my key strengths is problem-solving."
+      },
+      {
+        "word": "professional development",
+        "translation": "профессиональное развитие",
+        "example": "I'm looking for opportunities for professional development."
+      },
+      {
+        "word": "handle",
+        "translation": "заниматься, справляться с",
+        "example": "I can handle several customer requests at the same time."
+      },
+      {
+        "word": "coordinate",
+        "translation": "координировать",
+        "example": "I coordinate shipments and communicate with suppliers."
+      }
+    ],
+    "practice": [
+      {
+        "q": "Как правильно сказать «У меня есть опыт в международной логистике»?",
+        "options": [
+          "I have experience in international logistics.",
+          "I have an experience on international logistics.",
+          "I am experience in international logistics."
+        ],
+        "correctIndex": 0,
+        "explanation": "Experience в значении профессионального опыта обычно неисчисляемое существительное и используется без артикля."
+      },
+      {
+        "q": "Как правильно описать достижение?",
+        "options": [
+          "I managed improve customer service.",
+          "I managed to improve customer service.",
+          "I managed improving customer service."
+        ],
+        "correctIndex": 1,
+        "explanation": "После managed используется инфинитив с to."
+      },
+      {
+        "q": "Какой ответ лучше всего описывает сильную сторону кандидата?",
+        "options": [
+          "I am good person.",
+          "I work very good.",
+          "One of my key strengths is problem-solving."
+        ],
+        "correctIndex": 2,
+        "explanation": "Третий вариант грамматически корректен и звучит профессионально."
+      },
+      {
+        "q": "Как правильно попросить повторить вопрос?",
+        "options": [
+          "What?",
+          "Could you please repeat the question?",
+          "Say again."
+        ],
+        "correctIndex": 1,
+        "explanation": "Could you please repeat the question? — вежливая и естественная просьба на собеседовании."
+      },
+      {
+        "q": "Какой метод помогает структурировать ответ о рабочем опыте?",
+        "options": [
+          "STAR: Situation, Task, Action, Result",
+          "FAST: Feelings, Answer, Story, Time",
+          "WORK: Words, Opinion, Reason, Knowledge"
+        ],
+        "correctIndex": 0,
+        "explanation": "Метод STAR помогает дать последовательный ответ с конкретным результатом."
+      }
+    ]
+  }
+];
+  state.businessLessons = [...LOCAL_BUSINESS_LESSONS];
+
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
       return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char];
@@ -622,9 +1018,6 @@
       if (view === 'reading') {
         try { state.reading = (await api('/api/reading')).passages || []; } catch (_) { state.reading = []; }
       }
-      if (view === 'business') {
-        try { state.businessLessons = (await api('/api/business/lessons')).lessons || []; } catch (_) { state.businessLessons = []; }
-      }
       render();
     } else if (action === 'logout') {
       await post('/api/auth/logout', {}).catch(function(){});
@@ -636,8 +1029,20 @@
     } else if (action === 'close-assessment-prompt') {
       state.assessmentPrompt=false;render();
     } else if (action === 'open-business-lesson') {
-      try { state.lesson=await api('/api/business/lesson/'+encodeURIComponent(button.getAttribute('data-id')));state.lesson.module='business';state.lessonIndex=0;state.lessonSelected=null;state.lessonFeedback=null;state.lessonCorrect=0;state.lessonAnswers={};state.view='lesson';render();window.scrollTo(0,0); }
-      catch(error){alert(error.message==='lesson_locked'?'Сначала завершите предыдущий Business-урок с результатом не ниже 80%.':'Не удалось открыть урок.');}
+      var businessLessonId = button.getAttribute('data-id');
+      var businessLesson = LOCAL_BUSINESS_LESSONS.find(function (item) { return item.id === businessLessonId; });
+      if (!businessLesson) { alert('Урок не найден.'); return; }
+      if (businessLesson.locked) { alert('Сначала завершите предыдущий Business-урок с результатом не ниже 80%.'); return; }
+      state.lesson = { unit:businessLesson, detail:businessLesson, level:businessLesson.level, module:'business' };
+      state.lesson.module = 'business';
+      state.lessonIndex = 0;
+      state.lessonSelected = null;
+      state.lessonFeedback = null;
+      state.lessonCorrect = 0;
+      state.lessonAnswers = {};
+      state.view = 'lesson';
+      render();
+      window.scrollTo(0,0);
     } else if (action === 'open-lesson') {
       await openLesson(button.getAttribute('data-id'));
     } else if (action === 'lesson-option') {
