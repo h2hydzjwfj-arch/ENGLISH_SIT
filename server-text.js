@@ -8,6 +8,7 @@ const ASSESSMENT = require('./content/assessment-bank.json');
 const READING = require('./content/reading-bank.json');
 const FEATURED = require('./content/featured-lessons.json');
 const BUSINESS = require('./content/business-lessons.json');
+const tutorPrompt = require('./ai-tutor-prompt');
 function nextCefrLevel(level) { const order = ['A1','A2','B1','B2','C1']; const index = order.indexOf(String(level || '').toUpperCase()); return index >= 0 && index < order.length - 1 ? order[index + 1] : null; }
 // Published route contains only lessons with material and graded practice.
 const STUDY_ROUTE={
@@ -951,6 +952,73 @@ app.get('/api/curriculum', requireSession, async function (req, res) {
     res.status(503).json({ ok: false, error: 'Не удалось загрузить программу.' });
   }
 });
+
+const tutorId = v => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||''));
+const userFilter = uid => 'user_id=eq.'+encodeURIComponent(uid);
+async function tutorContext(uid){
+ const [profile,srs,drafts,mistakes]=await Promise.all([
+  getProfile(uid),dbRequest('tutor_srs?'+userFilter(uid)+'&select=*&order=due_at.asc'),
+  dbRequest('tutor_attempts?'+userFilter(uid)+'&finished_at=is.null&select=id,lesson_id,mode,updated_at&order=updated_at.desc&limit=30'),
+  dbRequest('tutor_mistakes?'+userFilter(uid)+'&select=lesson_id,topic,error_type,question_index,created_at&order=created_at.desc&limit=40')
+ ]);
+ const title=id=>FEATURED[id]?.title||id;
+ const valid=(srs||[]).filter(x=>FEATURED[x.lesson_id]);
+ const weakTopics=[...new Set([...valid.filter(x=>x.last_quality<4).map(x=>title(x.lesson_id)),...(profile?.weak_topics||[])])].slice(0,12);
+ const due=valid.filter(x=>Date.parse(x.due_at)<=Date.now()).map(x=>({...x,title:title(x.lesson_id)}));
+ const unfinished=(drafts||[]).filter(x=>FEATURED[x.lesson_id]).map(x=>({...x,title:title(x.lesson_id)}));
+ return {level:profile?.level||'A1',goal:profile?.learning_goal||'general',target:'C1–C2',weakTopics,due,unfinished,mistakes:(mistakes||[]),srs:valid};
+}
+app.get('/api/tutor/dashboard',requireSession,async(req,res)=>{
+ try{res.set('Cache-Control','no-store').json({ok:true,...await tutorContext(req.userId)});}catch(e){console.error('[tutor-dashboard]',e.message);res.status(503).json({ok:false,error:'tutor_data_unavailable'});}
+});
+async function getTutorAttempt(uid,id){
+ if(!tutorId(id))return null;
+ const rows=await dbRequest('tutor_attempts?'+userFilter(uid)+'&id=eq.'+id+'&select=*');
+ return rows?.[0]||null;
+}
+function reviewIndices(practice,mistakes,seed){
+ const wrong=[...new Set((mistakes||[]).map(x=>x.question_index))].filter(i=>Number.isInteger(i)&&practice[i]);
+ const n=practice.length,offset=Math.abs(seed||0)%Math.max(n,1);
+ const rest=Array.from({length:n},(_,i)=>(i+offset)%n).sort((a,b)=>Number(practice[b].kind==='cloze')-Number(practice[a].kind==='cloze'));
+ return [...new Set([...wrong,...rest])].slice(0,3);
+}
+app.post('/api/tutor/start',requireSession,sameOrigin,async(req,res)=>{
+ try{
+  const id=String(req.body.lessonId||''),mode=req.body.review===true?'review':'full',detail=FEATURED[id];
+  if(!detail)return res.status(404).json({ok:false,error:'lesson_not_found'});
+  if(!await isCurriculumLessonUnlocked(req.userId,id))return res.status(423).json({ok:false,error:'lesson_locked'});
+  const filter='tutor_attempts?'+userFilter(req.userId)+'&lesson_id=eq.'+encodeURIComponent(id)+'&mode=eq.'+mode+'&finished_at=is.null&select=*';
+  let a=(await dbRequest(filter))?.[0];
+  if(!a){
+   const wrong=mode==='review'?await dbRequest('tutor_mistakes?'+userFilter(req.userId)+'&lesson_id=eq.'+encodeURIComponent(id)+'&select=question_index&order=created_at.desc&limit=30'):[];
+   const indices=mode==='review'?reviewIndices(detail.practice,wrong,Math.floor(Date.now()/86400000)):detail.practice.map((_,i)=>i);
+   try{a=(await dbRequest('tutor_attempts',{method:'POST',body:{user_id:req.userId,lesson_id:id,mode,question_indices:indices},prefer:'return=representation'}))?.[0];}
+   catch(e){a=(await dbRequest(filter))?.[0];if(!a)throw e;}
+  }
+  if(!a||!a.question_indices.every(i=>detail.practice[i]))return res.status(409).json({ok:false,error:'lesson_changed'});
+  res.json({ok:true,attemptId:a.id,indices:a.question_indices,answers:a.answers||{},mode:a.mode});
+ }catch(e){console.error('[tutor-start]',e.message);res.status(503).json({ok:false,error:'tutor_start_failed'});}
+});
+app.post('/api/tutor/answer',requireSession,sameOrigin,async(req,res)=>{
+ try{
+  const a=await getTutorAttempt(req.userId,req.body.attemptId),i=Number(req.body.index),v=req.body.answer;
+  const d=a&&FEATURED[a.lesson_id],q=d?.practice?.[i];
+  if(!a||a.finished_at||!Number.isInteger(i)||!a.question_indices.includes(i)||!q||!validGrammarAnswer(q,v))return res.status(400).json({ok:false,error:'invalid_answer'});
+  const correct=correctGrammarAnswer(q,v),type=q.kind==='listening'?'listening':q.kind==='cloze'?'written_form':'recognition';
+  const saved=await dbRequest('rpc/tutor_answer',{method:'POST',body:{p_user:req.userId,p_attempt:a.id,p_index:i,p_answer:v,p_correct:correct,p_topic:d.title,p_type:type,p_question:String(q.q||q.prompt||''),p_expected:String(q.options[q.correctIndex??q.correct])}});
+  res.json({ok:true,...saved});
+ }catch(e){console.error('[tutor-answer]',e.message);res.status(503).json({ok:false,error:'answer_not_saved'});}
+});
+app.post('/api/tutor/finish',requireSession,sameOrigin,async(req,res)=>{
+ try{
+  const a=await getTutorAttempt(req.userId,req.body.attemptId),u=a&&findUnit(a.lesson_id);
+  if(!u)return res.status(404).json({ok:false,error:'attempt_not_found'});
+  if(!a.question_indices.every(i=>a.answers?.[i]!=null))return res.status(400).json({ok:false,error:'incomplete_answers'});
+  const result=await dbRequest('rpc/tutor_finish',{method:'POST',body:{p_user:req.userId,p_attempt:a.id,p_level:u.level}});
+  res.json({ok:true,...result});
+ }catch(e){console.error('[tutor-finish]',e.message);res.status(503).json({ok:false,error:'result_not_saved'});}
+});
+
 app.get('/api/lesson/:id', requireSession, async function (req, res) {
   const found = findUnit(req.params.id);
   if (!found) return res.status(404).json({ ok: false, error: 'lesson_not_found' });
@@ -1224,7 +1292,7 @@ app.post('/api/voice/stt',requireSession,aiLimit,sameOrigin,express.raw({type:'a
     const data=await upstream.json();res.json({ok:true,text:data.RecognitionStatus==='Success'?String(data.DisplayText||'').slice(0,1000):''});
   }catch(e){console.warn('[azure-stt]',e.name,e.cause?.code||'request_failed');res.status(502).json({error:'stt_unavailable'});}
 });
-app.get('/api/voice/config',requireSession,(req,res)=>{res.set('Cache-Control','no-store').json({azure:!!azureConfig(),kokoro:true,openai:openaiEnabled(),ai:openaiEnabled()||process.env.ENABLE_GROQ==='true'||process.env.ENABLE_GEMINI==='true'});});
+app.get('/api/voice/config',requireSession,(req,res)=>{res.set('Cache-Control','no-store').json({azure:!!azureConfig(),kokoro:true,openai:openaiEnabled(),ai:openaiEnabled()||process.env.ENABLE_GROQ==='true'||process.env.ENABLE_GEMINI==='true'||process.env.ENABLE_DEEPSEEK==='true'});});
 app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigin, async function (req, res) {
   try {
 
@@ -1237,7 +1305,8 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
     const viewNames = ['home', 'grammar', 'lesson', 'vocabulary', 'reading', 'assessment', 'results', 'business', 'settings'];
     const view = viewNames.includes(String(sourceContext.view || '')) ? String(sourceContext.view) : 'home';
     const levelValue = String(sourceContext.level || '').toUpperCase();
-    const level = LEVEL_ORDER.includes(levelValue) ? levelValue : 'не определён';
+    const adaptive=await tutorContext(req.userId).catch(e=>{console.warn('[tutor-context]',e.message);return null;});
+    const level = adaptive?.level || (LEVEL_ORDER.includes(levelValue) ? levelValue : 'не определён');
     const availableButtons = Array.isArray(sourceContext.availableButtons)
       ? sourceContext.availableButtons
           .filter(function (item) {
@@ -1263,6 +1332,7 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
       : [];
 
     const instructions = [
+      tutorPrompt({level,weakTopics:adaptive?.weakTopics||[],goal:adaptive?.goal||'general',topic:String(sourceContext.lessonTitle||'').slice(0,160)}),
       'Ты — ioma, персональный помощник и преподаватель английского языка на сайте English Study.',
       'Отвечай на русском языке, дружелюбно, спокойно и по существу. Не начинай с пустых фраз вроде «Конечно!» или «Отличный вопрос!».',
       'Объясняй английский с учётом уровня ученика. Примеры на английском сопровождай кратким переводом.',
@@ -1306,6 +1376,7 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
 
     const providers = [
       ['OpenAI', process.env.ENABLE_OPENAI === 'true' ? process.env.OPENAI_API_KEY : '', 'https://api.openai.com/v1/chat/completions', process.env.OPENAI_MODEL || 'gpt-4o-mini'],
+      ['DeepSeek', process.env.ENABLE_DEEPSEEK === 'true' ? process.env.DEEPSEEK_API_KEY : '', 'https://api.deepseek.com/chat/completions', process.env.DEEPSEEK_MODEL || 'deepseek-chat'],
       ['Groq', process.env.ENABLE_GROQ === 'true' ? process.env.GROQ_API_KEY : '', 'https://api.groq.com/openai/v1/chat/completions', process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'],
       ['Gemini', process.env.ENABLE_GEMINI === 'true' ? process.env.GEMINI_API_KEY : '', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite']
     ];
@@ -1328,7 +1399,10 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
         [/to be|ту би/i,'To be — быть. В настоящем времени: I am, he/she/it is, you/we/they are. I am a student — я студент. Попробуй: She ___ happy.']
       ];
       const rule=rules.find(([re])=>re.test(t));
-      answer={reply:rule?rule[1]:'Внешняя нейросеть сейчас не подключена или недоступна. Учебные материалы и упражнения продолжают работать. Могу объяснить Present Simple, Present Continuous или to be без подключения к нейросети.',action:{type:'none',targetId:'',caption:''}};
+      const lessonId=Object.keys(FEATURED).find(id=>FEATURED[id].title===String(sourceContext.lessonTitle||''));
+      const detail=FEATURED[lessonId];
+      if(detail&&/объясни|не понял|не понимаю|повтори|подсказ/i.test(t)){answer={reply:(detail.pedagogy?.idea||detail.explanation?.[0]||detail.goal)+' '+(detail.examples?.[0]?.en||'')+' Попробуй объяснить, почему выбрана эта форма.',action:{type:'none',targetId:'',caption:''}};}
+      if(!answer)answer={reply:rule?rule[1]:'Внешняя нейросеть сейчас не подключена или недоступна. Учебные материалы и упражнения продолжают работать. Могу объяснить Present Simple, Present Continuous или to be без подключения к нейросети.',action:{type:'none',targetId:'',caption:''}};
     }
     const reply = String(answer.reply || '').trim().slice(0, 1200);
     const action = answer.action && typeof answer.action === 'object' ? answer.action : {};
