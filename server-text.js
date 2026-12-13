@@ -730,6 +730,29 @@ app.post('/api/assessment/:id/save', requireSession, async function (req, res) {
   }
 });
 
+app.get('/api/assessment/history', requireSession, async function(req,res){
+  try {
+    if(!requireDatabase(res)) return;
+    const rows=await dbRequest('assessment_attempts?user_id=eq.'+encodeURIComponent(req.userId)+'&status=eq.completed&select=id,result,completed_at,target_level&order=completed_at.asc&limit=24');
+    res.json({ok:true,history:Array.isArray(rows)?rows:[]});
+  } catch(error){console.error('[assessment-history]',error.message);res.status(503).json({ok:false,error:'Не удалось загрузить историю диагностики.'});}
+});
+app.get('/api/recommendations', requireSession, async function(req,res){
+  try {
+    const profile=await getProfile(req.userId);
+    const weak=(profile&&Array.isArray(profile.weak_topics))?profile.weak_topics:[];
+    const goal=(profile&&profile.learning_goal)||'general';
+    const recs=[];
+    const all=await curriculumUnits();
+    const grammar=all.find(function(unit){return weak.some(function(topic){return String(unit.title+' '+unit.grammar).toLowerCase().includes(String(topic).toLowerCase());});});
+    if(grammar) recs.push({kind:'grammar',title:grammar.title,description:'Повторите тему, которая чаще встречалась среди ошибок диагностики.',lessonId:grammar.id,level:grammar.level});
+    else if(weak.length) recs.push({kind:'grammar',title:weak[0],description:'Закрепите тему из списка слабых мест в диагностике.',lessonId:null,level:profile.level||'A1'});
+    if(goal==='workplace'||goal==='interview'||goal==='relocation') recs.push({kind:'business',title:goal==='interview'?'Interview answers and professional experience':'Writing an email to a client',description:'Практика английского для вашей цели: рабочая коммуникация и реальные формулировки.',lessonId:'business-email-client',level:'B1'});
+    else if(goal==='exam') recs.push({kind:'reading',title:'Reading for detail',description:'Тренируйте понимание главной мысли и деталей текста.',lessonId:null,level:profile.level||'A1'});
+    else recs.push({kind:'vocabulary',title:'Vocabulary in context',description:'Повторите слова и устойчивые сочетания из недавних уроков.',lessonId:null,level:profile.level||'A1'});
+    res.json({ok:true,recommendations:recs.slice(0,2),goal:goal});
+  } catch(error){console.error('[recommendations]',error.message);res.status(503).json({ok:false,error:'Не удалось подготовить рекомендации.'});}
+});
 app.get('/api/assessment/latest', requireSession, async function (req, res) {
   try {
     if (!requireDatabase(res)) return;
@@ -808,6 +831,43 @@ app.post('/api/lesson/:id/complete', requireSession, async function (req, res) {
 });
 
 
+app.get('/api/business/lessons', requireSession, async function(req,res){
+  try {
+    if(!requireDatabase(res)) return;
+    const rows=await dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(req.userId)+'&select=lesson_id,status,best_score,attempts');
+    const progress=Array.isArray(rows)?rows:[];
+    const mastered=new Set(progress.filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
+    const lessons=Object.keys(BUSINESS).map(function(id,index){
+      const lesson=BUSINESS[id];
+      return {id:id,level:lesson.level,title:lesson.title,goal:lesson.goal,locked:index>0&&!Object.keys(BUSINESS).slice(0,index).every(function(previous){return mastered.has('business:'+previous);}),progress:progress.find(function(row){return row.lesson_id==='business:'+id;})||null};
+    });
+    res.json({ok:true,lessons:lessons});
+  } catch(error){console.error('[business-list]',error.message);res.status(503).json({ok:false,error:'Не удалось загрузить Business English.'});}
+});
+app.get('/api/business/lesson/:id', requireSession, async function(req,res){
+  try {
+    const lesson=BUSINESS[req.params.id];
+    if(!lesson) return res.status(404).json({ok:false,error:'lesson_not_found'});
+    if(!(await isBusinessLessonUnlocked(req.userId,req.params.id))) return res.status(423).json({ok:false,error:'lesson_locked'});
+    res.json({ok:true,level:lesson.level,unit:{id:lesson.id,title:lesson.title,grammar:lesson.goal,exercises:lesson.practice},detail:{title:lesson.title,goal:lesson.goal,explanation:lesson.theory,examples:lesson.examples,vocabulary:lesson.vocabulary,practice:lesson.practice},module:'business'});
+  } catch(error){console.error('[business-lesson]',error.message);res.status(503).json({ok:false,error:'Не удалось открыть урок.'});}
+});
+app.post('/api/business/lesson/:id/complete', requireSession, async function(req,res){
+  try {
+    if(!requireDatabase(res)) return;
+    const lesson=BUSINESS[req.params.id];
+    if(!lesson) return res.status(404).json({ok:false,error:'lesson_not_found'});
+    if(!(await isBusinessLessonUnlocked(req.userId,req.params.id))) return res.status(423).json({ok:false,error:'lesson_locked'});
+    const correct=Math.max(0,Number(req.body.correct)||0);
+    const total=Math.max(1,Number(req.body.total)||1);
+    const score=Math.min(100,Math.round(correct/total*100));
+    const lessonId='business:'+req.params.id;
+    const existing=await dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(req.userId)+'&lesson_id=eq.'+encodeURIComponent(lessonId)+'&select=attempts,best_score');
+    const previous=Array.isArray(existing)&&existing[0]?existing[0]:{attempts:0,best_score:0};
+    await dbRequest('lesson_progress?on_conflict=user_id,lesson_id',{method:'POST',body:{user_id:req.userId,lesson_id:lessonId,level:lesson.level,status:score>=80?'mastered':'practicing',last_score:score,best_score:Math.max(Number(previous.best_score)||0,score),attempts:(Number(previous.attempts)||0)+1,last_attempt_at:new Date().toISOString(),completed_at:score>=80?new Date().toISOString():null},prefer:'resolution=merge-duplicates,return=minimal'});
+    res.json({ok:true,score:score,status:score>=80?'mastered':'practicing'});
+  } catch(error){console.error('[business-complete]',error.message);res.status(503).json({ok:false,error:'Не удалось сохранить результат.'});}
+});
 app.get('/api/reading/:id', requireSession, function (req, res) {
   const passage = READING.passages.find(function (item) { return item.id === req.params.id; });
   if (!passage) return res.status(404).json({ ok: false, error: 'reading_not_found' });
