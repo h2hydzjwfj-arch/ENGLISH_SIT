@@ -8,7 +8,7 @@
     assessment: null, assessmentResult: null,
     reading: [], activeReading: null, readingAnswers: {}, readingFeedback: null, readingIndex: 0,
     resumeAssessment: null,
-    vocabulary: []
+    vocabulary: [], history: [], recommendations: [], businessLessons: [], assessmentPrompt: false
   };
 
   function esc(value) {
@@ -130,7 +130,7 @@
       '<nav class="nav" aria-label="Основная навигация">' +
         navButton('home','Обзор') + navButton('grammar','Грамматика') +
         navButton('vocabulary','Лексика') + navButton('reading','Чтение') +
-        navButton('assessment','Диагностика') + navButton('settings','Настройки') +
+        navButton('assessment','Диагностика') + navButton('business','Business') + navButton('settings','Настройки') +
       '</nav>' +
       '<div class="topbar-right"><span class="user-label">' + esc(name) + '</span>' +
       themeButton() + '<button class="quiet-button" data-action="logout" type="button">Выйти</button></div>' +
@@ -203,6 +203,8 @@
       : '<p class="small muted">Привязка Telegram временно недоступна.</p>';
     var linkedNotice = new URLSearchParams(window.location.search).get('telegram') === 'linked'
       ? message('Telegram успешно привязан.', 'good') : '';
+    var goals = [{value:'general',label:'Общий английский'},{value:'interview',label:'Подготовка к собеседованию'},{value:'relocation',label:'Релокация и повседневная жизнь'},{value:'workplace',label:'Переписка и общение с коллегами'},{value:'exam',label:'Сдача экзамена'}];
+    var goalOptions = goals.map(function(g){return '<option value="'+g.value+'" '+((p.learning_goal||'general')===g.value?'selected':'')+'>'+g.label+'</option>';}).join('');
     var content = '<section class="section-head"><div><p class="eyebrow">АККАУНТ</p><h1>Настройки</h1><p>Личные данные и безопасность.</p></div></section>' +
       linkedNotice +
       '<section class="panel"><h2>Личные данные</h2><form id="settings-profile-form">' +
@@ -212,6 +214,8 @@
         '</div>' +
         '<div class="field"><label for="settingsBirthDate">Дата рождения</label><input id="settingsBirthDate" name="birthDate" type="date" required value="' + esc(p.date_of_birth || '') + '"></div>' +
         '<div id="settings-profile-error"></div><button class="primary-button" type="submit">Сохранить изменения</button>' +
+      '<div class="field"><label for="learningGoal">Ваша цель обучения</label><select id="learningGoal" name="learningGoal">'+goalOptions+'</select><p class="small muted">Цель влияет на рекомендации и подбор практики.</p></div>' +
+        '<div id="settings-goal-error"></div><button class="primary-button" type="submit">Сохранить изменения</button>' +
       '</form></section>' +
       '<section class="panel"><h2>Пароль</h2><form id="settings-password-form">' +
         '<div class="field"><label for="currentPassword">Текущий пароль</label><div class="password-input-wrap"><input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-action="toggle-password" data-target="currentPassword" aria-label="Показать пароль" aria-pressed="false" title="Показать пароль"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>' +
@@ -492,11 +496,15 @@
     var level = (state.profile && state.profile.level) || 'A1';
     var results = await Promise.all([
       api('/api/curriculum?level=' + encodeURIComponent(level)),
-      api('/api/assessment/latest').catch(function () { return { latest:null }; })
+      api('/api/assessment/latest').catch(function () { return { latest:null }; }),
+      api('/api/assessment/history').catch(function(){return {history:[]};}),
+      api('/api/recommendations').catch(function(){return {recommendations:[]};})
     ]);
     state.units = results[0].units || [];
     state.progress = results[0].progress || [];
     state.assessmentResult = results[1].latest ? results[1].latest.result : null;
+    state.history = results[2].history || [];
+    state.recommendations = results[3].recommendations || [];
     var current = await api('/api/assessment/current').catch(function () { return { current:null }; });
     var pending = current.current || null;
     var completedAt = results[1].latest && results[1].latest.completed_at
@@ -529,13 +537,15 @@
   async function startAssessment() {
     try {
       var result = await post('/api/assessment/start', {});
-      state.assessment = { attemptId:result.attemptId, questions:result.questions || [], answers:{}, index:0, selected:null };
+      state.assessment = { attemptId:result.attemptId, targetLevel:result.targetLevel || null, questions:result.questions || [], answers:{}, index:0, selected:null };
       state.resumeAssessment = null;
       state.assessmentResult = null;
       state.view = 'assessment';
       render();
     } catch (error) {
-      alert(error.message === 'profile_incomplete' ? 'Сначала заполните личный профиль.' : 'Не удалось начать диагностику. Проверьте подключение базы данных.');
+      if(error.status===409&&error.message==='highest_level_reached') alert('Вы достигли верхнего уровня диагностики C1.');
+      else if(error.status===409&&error.message==='level_already_confirmed') alert('Этот уровень уже подтверждён. Следующий тест доступен на следующей ступени.');
+      else alert(error.message === 'profile_incomplete' ? 'Сначала заполните личный профиль.' : 'Не удалось начать диагностику. Проверьте подключение базы данных.');
     }
   }
   async function submitAssessment() {
@@ -590,6 +600,11 @@
     var button = event.target.closest('[data-action]');
     if (!button) return;
     var action = button.getAttribute('data-action');
+    if (action === 'play-audio') {
+      var audioQuestion=state.assessment&&state.assessment.questions[state.assessment.index];
+      if(audioQuestion&&audioQuestion.audioText&&window.speechSynthesis){window.speechSynthesis.cancel();var utterance=new SpeechSynthesisUtterance(audioQuestion.audioText);utterance.lang='en-US';utterance.rate=.88;window.speechSynthesis.speak(utterance);}
+      return;
+    }
     if (action === 'toggle-theme') {
       applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
       return;
@@ -612,7 +627,7 @@
       renderLogin();
     } else if (action === 'nav') {
       var view = button.getAttribute('data-view');
-      if (view === 'assessment') { await startAssessment(); return; }
+      if (view === 'assessment') { if(state.profile&&state.profile.level){state.assessmentPrompt=true;render();}else await startAssessment(); return; }
       state.view = view;
       if (view === 'vocabulary') {
         try { state.vocabulary = (await api('/api/vocabulary')).items || []; } catch (_) { state.vocabulary = []; }
@@ -620,12 +635,22 @@
       if (view === 'reading') {
         try { state.reading = (await api('/api/reading')).passages || []; } catch (_) { state.reading = []; }
       }
+      if (view === 'business') {
+        try { state.businessLessons = (await api('/api/business/lessons')).lessons || []; } catch (_) { state.businessLessons = []; }
+      }
       render();
     } else if (action === 'logout') {
       await post('/api/auth/logout', {}).catch(function(){});
       state.profile = null; state.assessment = null; render();
     } else if (action === 'start-assessment') {
-      await startAssessment();
+      if(state.profile&&state.profile.level){state.assessmentPrompt=true;render();}else await startAssessment();
+    } else if (action === 'confirm-next-assessment') {
+      state.assessmentPrompt=false;await startAssessment();
+    } else if (action === 'close-assessment-prompt') {
+      state.assessmentPrompt=false;render();
+    } else if (action === 'open-business-lesson') {
+      try { state.lesson=await api('/api/business/lesson/'+encodeURIComponent(button.getAttribute('data-id')));state.lesson.module='business';state.lessonIndex=0;state.lessonSelected=null;state.lessonFeedback=null;state.lessonCorrect=0;state.lessonAnswers={};state.view='lesson';render();window.scrollTo(0,0); }
+      catch(error){alert(error.message==='lesson_locked'?'Сначала завершите предыдущий Business-урок с результатом не ниже 80%.':'Не удалось открыть урок.');}
     } else if (action === 'open-lesson') {
       await openLesson(button.getAttribute('data-id'));
     } else if (action === 'lesson-option') {
@@ -842,6 +867,14 @@
       } catch (error) {
         if (errorBox) errorBox.innerHTML = message(error.message || 'Не удалось сохранить профиль.', 'bad');
       }
+    } else if (event.target.id === 'settings-profile-form') {
+      event.preventDefault();
+      var goalForm=event.target;
+      try {
+        var savedGoal=await post('/api/profile',{firstName:goalForm.firstName.value.trim(),lastName:goalForm.lastName.value.trim(),birthDate:goalForm.birthDate.value,learningGoal:goalForm.learningGoal.value});
+        state.profile=savedGoal.profile;await loadData();renderSettings();
+        var note=document.getElementById('settings-goal-error');if(note)note.innerHTML=message('Цель обучения сохранена. Рекомендации обновлены.','good');
+      } catch(error){var goalError=document.getElementById('settings-goal-error');if(goalError)goalError.innerHTML=message(error.message||'Не удалось сохранить настройки.','bad');}
     } else if (event.target.id === 'settings-password-form') {
       event.preventDefault();
       var passwordForm = event.target;
