@@ -75,6 +75,274 @@
         ],
         "correctIndex": 1,
         "explanation": "I look forward to hearing from you — стандартное вежливое завершение."
+      },
+      {
+        "kind": "listening",
+        "q": "When will Alex send the revised quotation?",
+        "options": [
+          "By noon today",
+          "By 3 p.m. tomorrow",
+          "On Friday morning"
+        ],
+        "correctIndex": 1,
+        "explanation": "Срок указан явно: by three p.m. tomorrow.",
+        "audioText": "Thanks for the updated packing list. I will check the chargeable weight this afternoon and send the revised quotation by three p.m. tomorrow."
+      },
+      {
+        "kind": "cloze",
+        "q": "Dear Ms Chen, I am writing to follow ___ on our quotation.",
+        "options": [
+          "up",
+          "out",
+          "off"
+        ],
+        "correctIndex": 0,
+        "explanation": "Follow up on — уточнять статус ранее обсуждавшегося вопроса."
+      },
+      {
+        "kind": "case",
+        "q": "The dimensions are missing. Which response avoids promising an inaccurate rate?",
+        "options": [
+          "I can guarantee the original price.",
+          "Could you confirm the packed dimensions so we can calculate an accurate rate?",
+          "We cannot help you."
+        ],
+        "correctIndex": 1,
+        "explanation": "Вежливая просьба объясняет, зачем требуются сведения."
+      },
+      {
+        "kind": "cloze",
+        "q": "I will get back to you ___ the end of the day.",
+        "options": [
+          "by",
+          "since",
+          "during"
+        ],
+        "correctIndex": 0,
+        "explanation": "By обозначает крайний срок: не позднее конца дня."
+      }
+    ],
+    "scenario": "You work for a freight forwarder. A client needs a quotation for a shipment from Shanghai to Moscow. The supplier has not confirmed the cargo dimensions.",
+    "writingTask": "Write a 70–100 word reply asking for the missing dimensions, explaining why they matter and promising a follow-up by a specific time.",
+    "modelAnswer": "Dear Ms Chen,\nThank you for your enquiry. To prepare an accurate quotation, could you please confirm the packed dimensions and gross weight of the shipment? This will allow us to calculate the chargeable weight and recommend a suitable transport option. I will send you our quotation by 3 p.m. tomorrow, provided we receive the details today.\nKind regards,\nAlex"
+  },
+  "business-cv": {
+    "id": "business-cv",
+    "level": "B1",
+    "title": "Writing a professional CV",
+    "goal": "Describe achievements with action verbs, evidence and relevant skills.",
+    "scenario": "You are applying for a logistics coordinator role. Your experience includes quoting shipments, dealing with suppliers and tracking deliveries.",
+    "theory": [
+      "Начинайте пункты резюме с глагола действия: coordinated, prepared, resolved, improved. Не придумывайте цифры: используйте только подтверждённые результаты.",
+      "Подбирайте опыт под вакансию. Указывайте действие, контекст и результат, если его можно подтвердить.",
+      "Сохраняйте единый формат: прошедшее время для завершённых ролей, настоящее — для текущих обязанностей."
+    ],
+    "examples": [
+      {
+        "en": "Coordinated shipments and maintained accurate delivery records.",
+        "ru": "Координировал отправки и вёл точные записи о доставках."
+      },
+      {
+        "en": "Prepared quotations based on customer requirements.",
+        "ru": "Готовил коммерческие предложения на основе требований клиентов."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "achievement",
+        "translation": "достижение",
+        "example": "Highlight relevant achievements."
+      },
+      {
+        "word": "coordinate",
+        "translation": "координировать",
+        "example": "Coordinate shipments with suppliers."
+      },
+      {
+        "word": "relevant experience",
+        "translation": "релевантный опыт",
+        "example": "Summarise your relevant experience."
+      }
+    ],
+    "writingTask": "Write three truthful CV bullet points for a logistics or customer service role. Include an action verb and a relevant outcome where possible.",
+    "modelAnswer": "Prepared customer quotations and clarified shipment requirements.\nCoordinated communication between suppliers and carriers.\nMaintained accurate records of delivery milestones and customer updates.",
+    "practice": [
+      {
+        "kind": "case",
+        "q": "Which bullet is most informative without inventing results?",
+        "options": [
+          "I worked in logistics.",
+          "Prepared quotations and clarified shipment requirements with customers.",
+          "I am the best employee."
+        ],
+        "correctIndex": 1,
+        "explanation": "Конкретное действие и контекст полезнее общего самоописания."
+      },
+      {
+        "kind": "cloze",
+        "q": "I was responsible ___ preparing quotations.",
+        "options": [
+          "for",
+          "of",
+          "to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Responsible for + -ing."
+      },
+      {
+        "kind": "listening",
+        "q": "Which skill is the recruiter prioritising?",
+        "options": [
+          "Graphic design",
+          "Clear communication with suppliers",
+          "Software development"
+        ],
+        "correctIndex": 1,
+        "explanation": "В записи подчёркивается communication with suppliers.",
+        "audioText": "For this position, we are looking for someone who can communicate clearly with suppliers and keep customers informed about delivery changes."
+      },
+      {
+        "kind": "case",
+        "q": "You do not know the exact savings from your work. What should you write?",
+        "options": [
+          "Reduced costs by 70%",
+          "Supported cost comparisons and prepared quotations",
+          "Saved millions"
+        ],
+        "correctIndex": 1,
+        "explanation": "Не приписывайте себе неподтверждённые показатели."
+      },
+      {
+        "kind": "cloze",
+        "q": "My experience is relevant ___ this position.",
+        "options": [
+          "to",
+          "with",
+          "from"
+        ],
+        "correctIndex": 0,
+        "explanation": "Relevant to — относящийся к чему-либо."
+      },
+      {
+        "kind": "case",
+        "q": "Which action verb fits an achievement about organising deliveries?",
+        "options": [
+          "Coordinated",
+          "Was",
+          "Had"
+        ],
+        "correctIndex": 0,
+        "explanation": "Coordinated описывает конкретное действие."
+      }
+    ]
+  },
+  "business-interview": {
+    "id": "business-interview",
+    "level": "B2",
+    "title": "Job interviews and STAR answers",
+    "goal": "Answer behavioural questions using situation, task, action and result.",
+    "scenario": "An interviewer asks how you handled a delivery delay and an unhappy customer.",
+    "theory": [
+      "STAR: Situation, Task, Action, Result. Коротко опишите ситуацию, затем свою роль и действия, завершите конкретным результатом.",
+      "Не обвиняйте коллег и не преувеличивайте результаты. Используйте past simple для событий и связки as a result, therefore, in response.",
+      "Если нужен момент для размышления, скажите: Let me think of a relevant example."
+    ],
+    "examples": [
+      {
+        "en": "I clarified the revised delivery schedule and informed the customer.",
+        "ru": "Я уточнил обновлённый график доставки и сообщил клиенту."
+      },
+      {
+        "en": "As a result, the customer was able to adjust their plans.",
+        "ru": "В результате клиент смог скорректировать планы."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "resolve",
+        "translation": "решать проблему",
+        "example": "I helped resolve a delivery issue."
+      },
+      {
+        "word": "accountability",
+        "translation": "ответственность",
+        "example": "I took accountability for the follow-up."
+      },
+      {
+        "word": "prioritise",
+        "translation": "расставлять приоритеты",
+        "example": "I prioritised urgent requests."
+      }
+    ],
+    "writingTask": "Prepare a 90-second STAR response about a difficult work situation, using a real example.",
+    "modelAnswer": "A supplier notified us of a delay shortly before dispatch. I needed to keep the customer informed and identify alternatives. I contacted the carrier, confirmed the revised schedule and explained the options to the customer. As a result, the customer was able to revise their plans with accurate information.",
+    "practice": [
+      {
+        "kind": "case",
+        "q": "Which opening gives a specific situation?",
+        "options": [
+          "I always work hard.",
+          "Last month, a supplier informed us of a delay shortly before dispatch.",
+          "I like challenges."
+        ],
+        "correctIndex": 1,
+        "explanation": "Situation задаёт конкретный контекст."
+      },
+      {
+        "kind": "cloze",
+        "q": "As a ___, the customer was able to adjust their plans.",
+        "options": [
+          "result",
+          "reason",
+          "task"
+        ],
+        "correctIndex": 0,
+        "explanation": "As a result вводит результат."
+      },
+      {
+        "kind": "listening",
+        "q": "What does the interviewer want to hear about?",
+        "options": [
+          "A difficult customer situation",
+          "Your favourite hobby",
+          "Your salary expectations"
+        ],
+        "correctIndex": 0,
+        "explanation": "Вопрос просит пример работы с недовольным клиентом.",
+        "audioText": "Tell me about a time when you had to deal with an unhappy customer. What did you do, and what was the outcome?"
+      },
+      {
+        "kind": "case",
+        "q": "Which part of STAR explains what you personally did?",
+        "options": [
+          "Situation",
+          "Action",
+          "Result"
+        ],
+        "correctIndex": 1,
+        "explanation": "Action — ваши конкретные действия."
+      },
+      {
+        "kind": "cloze",
+        "q": "I took responsibility ___ keeping the client informed.",
+        "options": [
+          "for",
+          "at",
+          "on"
+        ],
+        "correctIndex": 0,
+        "explanation": "Take responsibility for + noun/gerund."
+      },
+      {
+        "kind": "case",
+        "q": "What is a professional response if you need time to think?",
+        "options": [
+          "I don't know, next question.",
+          "Let me think of a relevant example.",
+          "Why are you asking?"
+        ],
+        "correctIndex": 1,
+        "explanation": "Вежливая пауза помогает сформулировать пример."
       }
     ]
   },
@@ -146,7 +414,7 @@
         "explanation": "Counteroffer — встречное предложение с изменёнными условиями."
       },
       {
-        "q": "Complete: We could offer a discount, ___ the order volume.",
+        "q": "Complete: We could offer a discount, ___ you increase the order volume.",
         "options": [
           "provided that",
           "despite",
@@ -154,8 +422,56 @@
         ],
         "correctIndex": 0,
         "explanation": "Provided that означает «при условии, что»."
+      },
+      {
+        "kind": "listening",
+        "q": "What condition does the supplier attach to the discount?",
+        "options": [
+          "Payment within ten days",
+          "An order of at least 500 units",
+          "Delivery next week"
+        ],
+        "correctIndex": 1,
+        "explanation": "At least 500 units — не менее 500 единиц.",
+        "audioText": "We can offer a five percent discount, provided that you order at least five hundred units. The standard payment terms would remain unchanged."
+      },
+      {
+        "kind": "cloze",
+        "q": "We could reduce the rate, ___ that you commit to a monthly volume of 500 units.",
+        "options": [
+          "provided",
+          "despite",
+          "unless"
+        ],
+        "correctIndex": 0,
+        "explanation": "Provided that + полноценное предложение выражает условие."
+      },
+      {
+        "kind": "case",
+        "q": "The other side refuses your price. What is the most constructive reply?",
+        "options": [
+          "That's our price. Take it or leave it.",
+          "Could we explore a longer contract in exchange for a lower unit price?",
+          "Your offer is unreasonable."
+        ],
+        "correctIndex": 1,
+        "explanation": "Предлагается обмен уступками, а не конфликт."
+      },
+      {
+        "kind": "cloze",
+        "q": "Let's confirm the agreed terms ___ writing.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "correctIndex": 0,
+        "explanation": "In writing — в письменном виде."
       }
-    ]
+    ],
+    "scenario": "A supplier offers a 30-day lead time and requests full payment in advance. Your company needs delivery within 21 days and can offer a larger order.",
+    "writingTask": "Draft a counteroffer that makes a concession conditional, proposes a payment schedule and records the next step.",
+    "modelAnswer": "We appreciate your proposal. Would you be able to reduce the lead time to 21 days if we increased the order by 15%? We could agree to a 30% deposit, with the balance payable upon inspection. If that works for you, we will confirm the revised terms in writing tomorrow."
   },
   "business-presentation": {
     "id": "business-presentation",
@@ -233,8 +549,56 @@
         ],
         "correctIndex": 0,
         "explanation": "To sum up вводит заключение."
+      },
+      {
+        "kind": "listening",
+        "q": "Which option does the speaker recommend for urgent orders?",
+        "options": [
+          "Rail",
+          "Road",
+          "Air"
+        ],
+        "correctIndex": 2,
+        "explanation": "For urgent orders, we recommend air freight.",
+        "audioText": "Rail is the most economical option for planned replenishment. For urgent orders, however, we recommend air freight, despite the higher cost."
+      },
+      {
+        "kind": "cloze",
+        "q": "This brings me ___ the second option.",
+        "options": [
+          "to",
+          "at",
+          "for"
+        ],
+        "correctIndex": 0,
+        "explanation": "This brings me to — естественный переход к следующему пункту."
+      },
+      {
+        "kind": "case",
+        "q": "A manager asks for numbers you have not verified. What should you say?",
+        "options": [
+          "The savings are definitely 40%.",
+          "I do not have the verified figures yet; I will confirm them after the meeting.",
+          "The figures are not important."
+        ],
+        "correctIndex": 1,
+        "explanation": "Не следует выдавать предположение за подтверждённый факт."
+      },
+      {
+        "kind": "cloze",
+        "q": "To sum ___, the recommendation depends on the deadline.",
+        "options": [
+          "up",
+          "in",
+          "out"
+        ],
+        "correctIndex": 0,
+        "explanation": "To sum up — подводя итог."
       }
-    ]
+    ],
+    "scenario": "You are presenting two shipping options to a purchasing team. Rail costs less but takes longer; air is faster and significantly more expensive.",
+    "writingTask": "Prepare a 60-second opening and recommendation with one comparison, a caveat and a next step.",
+    "modelAnswer": "Today I will compare two transport options. Rail offers lower costs, while air substantially reduces transit time. If the shipment is time-sensitive, air is the stronger option. However, the final decision depends on the delivery deadline and budget. I recommend confirming both before we book."
   },
   "business-executive-briefing": {
     "id": "business-executive-briefing",
@@ -312,7 +676,55 @@
         ],
         "correctIndex": 1,
         "explanation": "Subject to approval ясно обозначает условие для решения."
+      },
+      {
+        "kind": "listening",
+        "q": "What is the main limitation of the margin estimate?",
+        "options": [
+          "The figures are unaudited and regional reporting is incomplete",
+          "The margin was negative",
+          "The project has no budget"
+        ],
+        "correctIndex": 0,
+        "explanation": "Provisional figures and incomplete reporting ограничивают надёжность оценки.",
+        "audioText": "The preliminary figures indicate a four percent margin improvement. However, regional reporting is incomplete and the figures have not yet been audited."
+      },
+      {
+        "kind": "cloze",
+        "q": "We recommend proceeding subject ___ board approval.",
+        "options": [
+          "to",
+          "for",
+          "with"
+        ],
+        "correctIndex": 0,
+        "explanation": "Subject to — при условии получения одобрения."
+      },
+      {
+        "kind": "case",
+        "q": "A director asks whether the disruption will definitely delay delivery. Choose a precise response.",
+        "options": [
+          "It will definitely cause a delay.",
+          "We cannot rule out a delay; we are assessing alternative capacity.",
+          "There is no risk whatsoever."
+        ],
+        "correctIndex": 1,
+        "explanation": "Формулировка разделяет риск и подтверждённый факт."
+      },
+      {
+        "kind": "cloze",
+        "q": "The evidence is insufficient to draw a definitive ___.",
+        "options": [
+          "conclusion",
+          "concession",
+          "contingency"
+        ],
+        "correctIndex": 0,
+        "explanation": "Draw a conclusion — сделать вывод."
       }
-    ]
+    ],
+    "scenario": "A quarterly report shows a 4% margin improvement, but only half the regions submitted final data. A port disruption may affect delivery times.",
+    "writingTask": "Write a concise briefing with headline, evidence, uncertainty, risk mitigation and a decision request.",
+    "modelAnswer": "Margin is provisionally up 4%, although regional reporting remains incomplete. The port disruption poses a material risk to lead times. We recommend reserving alternative capacity pending confirmation of the outstanding figures. Approval is requested by Thursday to avoid additional costs."
   }
 }
