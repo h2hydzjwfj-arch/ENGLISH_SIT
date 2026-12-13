@@ -746,9 +746,12 @@ app.get('/api/recommendations', requireSession, async function(req,res){
     const goal=(profile&&profile.learning_goal)||'general';
     const recs=[];
     const all=await curriculumUnits();
-    const grammar=all.find(function(unit){return weak.some(function(topic){return String(unit.title+' '+unit.grammar).toLowerCase().includes(String(topic).toLowerCase());});});
-    if(grammar) recs.push({kind:'grammar',title:grammar.title,description:'Повторите тему, которая чаще встречалась среди ошибок диагностики.',lessonId:grammar.id,level:grammar.level});
-    else if(weak.length) recs.push({kind:'grammar',title:weak[0],description:'Закрепите тему из списка слабых мест в диагностике.',lessonId:null,level:profile.level||'A1'});
+    const progressRows=await dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(req.userId)+'&select=lesson_id,status');
+    const mastered=new Set((Array.isArray(progressRows)?progressRows:[]).filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
+    const nextUnit=all.find(function(unit,index){return !mastered.has(unit.id)&&all.slice(0,index).every(function(previous){return mastered.has(previous.id);});});
+    const weakMatch=nextUnit&&weak.some(function(topic){return String(nextUnit.title+' '+nextUnit.grammar).toLowerCase().includes(String(topic).toLowerCase());});
+    if(nextUnit) recs.push({kind:'grammar',title:nextUnit.title,description:weakMatch?'Это следующая доступная тема, связанная с вашими ошибками в диагностике.':'Следующий урок по последовательной программе. Закрепите его перед переходом дальше.',lessonId:nextUnit.id,level:nextUnit.level});
+    else if(weak.length) recs.push({kind:'grammar',title:weak[0],description:'Повторите тему из списка слабых мест диагностики.',lessonId:null,level:profile.level||'A1'});
     if(goal==='workplace'||goal==='interview'||goal==='relocation') recs.push({kind:'business',title:goal==='interview'?'Interview answers and professional experience':'Writing an email to a client',description:'Практика английского для вашей цели: рабочая коммуникация и реальные формулировки.',lessonId:'business-email-client',level:'B1'});
     else if(goal==='exam') recs.push({kind:'reading',title:'Reading for detail',description:'Тренируйте понимание главной мысли и деталей текста.',lessonId:null,level:profile.level||'A1'});
     else recs.push({kind:'vocabulary',title:'Vocabulary in context',description:'Повторите слова и устойчивые сочетания из недавних уроков.',lessonId:null,level:profile.level||'A1'});
