@@ -3157,3 +3157,72 @@ textarea,
   .paper-sentence { font-size: 22px !important; line-height: 30px !important; }
   .paper-correction { font-size: 22px !important; }
 }
+
+
+/* ioma — персональный персонаж */
+.ioma-robot-mini{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.12);
+  padding:0;
+}
+.ioma-avatar-mini{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:50% 5%;
+  border-radius:50%;
+  pointer-events:none;
+}
+.ioma-robot-root{
+  right:22px;
+  bottom:100px;
+}
+.ioma-robot-figure{
+  width:154px;
+  height:430px;
+  padding:0;
+  border:0;
+  border-radius:18px;
+  background:#fff;
+  overflow:hidden;
+  box-shadow:0 14px 38px rgba(0,0,0,.13);
+  align-items:flex-end;
+}
+.ioma-avatar-full{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  pointer-events:none;
+  user-select:none;
+}
+.ioma-robot-figure:hover{
+  border:0;
+  transform:translateY(-3px);
+}
+.ioma-robot-root[data-state="thinking"] .ioma-avatar-full{
+  animation:iomaListening 1.1s ease-in-out infinite;
+}
+.ioma-robot-root[data-state="happy"] .ioma-avatar-full{
+  animation:iomaHappy .65s ease-out;
+}
+@keyframes iomaListening{
+  0%,100%{transform:translateY(0) rotate(0)}
+  35%{transform:translateY(-3px) rotate(-1deg)}
+  70%{transform:translateY(0) rotate(1deg)}
+}
+@keyframes iomaHappy{
+  0%,100%{transform:translateY(0) rotate(0)}
+  35%{transform:translateY(-8px) rotate(-2deg)}
+  70%{transform:translateY(0) rotate(2deg)}
+}
+@media(max-width:600px){
+  .ioma-robot-root{right:12px;bottom:88px}
+  .ioma-robot-figure{width:112px;height:320px;border-radius:14px}
+  .ioma-robot-mini{width:50px;height:50px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ioma-avatar-full{animation:none!important}
+}
