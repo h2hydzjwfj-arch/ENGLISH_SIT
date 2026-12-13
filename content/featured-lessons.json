@@ -15393,5 +15393,2868 @@
     ],
     "writingTask": "Перескажите пять реплик из деловой встречи и отделите утверждения от подтверждённых фактов.",
     "modelAnswer": "She said the price was preliminary. He asked whether we had checked the invoice. They told us not to sign yet. The supplier claimed that the goods were ready, but we still need confirmation."
+  },
+  "lex-daily": {
+    "level": "A1",
+    "title": "Лексика: день, дом и привычки",
+    "goal": "Расскажите о своём обычном дне, используя Present Simple.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Расскажите о своём обычном дне, используя Present Simple."
+    ],
+    "examples": [
+      {
+        "en": "I wake up at seven.",
+        "ru": "Ключевое выражение: просыпаться",
+        "note": "wake up"
+      },
+      {
+        "en": "I get dressed before breakfast.",
+        "ru": "Ключевое выражение: одеваться",
+        "note": "get dressed"
+      },
+      {
+        "en": "I have breakfast at home.",
+        "ru": "Ключевое выражение: завтракать",
+        "note": "have breakfast"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "wake up",
+        "translation": "просыпаться",
+        "example": "I wake up at seven."
+      },
+      {
+        "word": "get dressed",
+        "translation": "одеваться",
+        "example": "I get dressed before breakfast."
+      },
+      {
+        "word": "have breakfast",
+        "translation": "завтракать",
+        "example": "I have breakfast at home."
+      },
+      {
+        "word": "leave home",
+        "translation": "выходить из дома",
+        "example": "I leave home at eight."
+      },
+      {
+        "word": "commute",
+        "translation": "ездить на работу",
+        "example": "I commute by train."
+      },
+      {
+        "word": "get home",
+        "translation": "добираться домой",
+        "example": "I get home at seven."
+      },
+      {
+        "word": "do the dishes",
+        "translation": "мыть посуду",
+        "example": "I do the dishes after dinner."
+      },
+      {
+        "word": "tidy up",
+        "translation": "прибраться",
+        "example": "I tidy up my room."
+      },
+      {
+        "word": "take a shower",
+        "translation": "принимать душ",
+        "example": "I take a shower in the evening."
+      },
+      {
+        "word": "go to bed",
+        "translation": "ложиться спать",
+        "example": "I go to bed at eleven."
+      },
+      {
+        "word": "on weekdays",
+        "translation": "по будням",
+        "example": "I work on weekdays."
+      },
+      {
+        "word": "free time",
+        "translation": "свободное время",
+        "example": "I read in my free time."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I ___ at seven. · просыпаться",
+        "options": [
+          "wake up"
+        ],
+        "correctIndex": 0,
+        "explanation": "wake up — просыпаться. Полный пример: I wake up at seven."
+      },
+      {
+        "q": "Как в данном контексте перевести «get dressed»? I get dressed before breakfast.",
+        "options": [
+          "одеваться",
+          "добираться домой",
+          "принимать душ"
+        ],
+        "correctIndex": 0,
+        "explanation": "get dressed — одеваться."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ at home. · завтракать",
+        "options": [
+          "have breakfast"
+        ],
+        "correctIndex": 0,
+        "explanation": "have breakfast — завтракать. Полный пример: I have breakfast at home."
+      },
+      {
+        "q": "Как в данном контексте перевести «leave home»? I leave home at eight.",
+        "options": [
+          "по будням",
+          "выходить из дома",
+          "прибраться"
+        ],
+        "correctIndex": 1,
+        "explanation": "leave home — выходить из дома."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ by train. · ездить на работу",
+        "options": [
+          "commute"
+        ],
+        "correctIndex": 0,
+        "explanation": "commute — ездить на работу. Полный пример: I commute by train."
+      },
+      {
+        "q": "Как в данном контексте перевести «get home»? I get home at seven.",
+        "options": [
+          "ложиться спать",
+          "просыпаться",
+          "добираться домой"
+        ],
+        "correctIndex": 2,
+        "explanation": "get home — добираться домой."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ after dinner. · мыть посуду",
+        "options": [
+          "do the dishes"
+        ],
+        "correctIndex": 0,
+        "explanation": "do the dishes — мыть посуду. Полный пример: I do the dishes after dinner."
+      },
+      {
+        "q": "Как в данном контексте перевести «tidy up»? I tidy up my room.",
+        "options": [
+          "прибраться",
+          "свободное время",
+          "завтракать"
+        ],
+        "correctIndex": 0,
+        "explanation": "tidy up — прибраться."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ in the evening. · принимать душ",
+        "options": [
+          "take a shower"
+        ],
+        "correctIndex": 0,
+        "explanation": "take a shower — принимать душ. Полный пример: I take a shower in the evening."
+      },
+      {
+        "q": "Как в данном контексте перевести «go to bed»? I go to bed at eleven.",
+        "options": [
+          "ездить на работу",
+          "ложиться спать",
+          "одеваться"
+        ],
+        "correctIndex": 1,
+        "explanation": "go to bed — ложиться спать."
+      },
+      {
+        "kind": "cloze",
+        "q": "I work ___. · по будням",
+        "options": [
+          "on weekdays"
+        ],
+        "correctIndex": 0,
+        "explanation": "on weekdays — по будням. Полный пример: I work on weekdays."
+      },
+      {
+        "q": "Как в данном контексте перевести «free time»? I read in my free time.",
+        "options": [
+          "выходить из дома",
+          "мыть посуду",
+          "свободное время"
+        ],
+        "correctIndex": 2,
+        "explanation": "free time — свободное время."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "просыпаться",
+          "ездить на работу",
+          "принимать душ"
+        ],
+        "correctIndex": 0,
+        "explanation": "wake up — просыпаться.",
+        "audioText": "I wake up at seven."
+      }
+    ],
+    "writingTask": "Расскажите о своём обычном дне, используя Present Simple. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "I wake up at seven. I have breakfast at home and leave home at eight. I commute by train. In my free time, I read. I go to bed at eleven."
+  },
+  "lex-people": {
+    "level": "A1",
+    "title": "Лексика: знакомство, люди и отношения",
+    "goal": "Представьтесь и расскажите о близких и знакомых.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Представьтесь и расскажите о близких и знакомых."
+    ],
+    "examples": [
+      {
+        "en": "Let me introduce myself.",
+        "ru": "Ключевое выражение: представиться",
+        "note": "introduce myself"
+      },
+      {
+        "en": "I get along with my colleagues.",
+        "ru": "Ключевое выражение: ладить с",
+        "note": "get along with"
+      },
+      {
+        "en": "My relatives live nearby.",
+        "ru": "Ключевое выражение: родственник",
+        "note": "relative"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "introduce myself",
+        "translation": "представиться",
+        "example": "Let me introduce myself."
+      },
+      {
+        "word": "get along with",
+        "translation": "ладить с",
+        "example": "I get along with my colleagues."
+      },
+      {
+        "word": "relative",
+        "translation": "родственник",
+        "example": "My relatives live nearby."
+      },
+      {
+        "word": "neighbour",
+        "translation": "сосед",
+        "example": "My neighbour is friendly."
+      },
+      {
+        "word": "colleague",
+        "translation": "коллега",
+        "example": "She's my colleague."
+      },
+      {
+        "word": "acquaintance",
+        "translation": "знакомый",
+        "example": "He's an acquaintance."
+      },
+      {
+        "word": "keep in touch",
+        "translation": "поддерживать связь",
+        "example": "Let's keep in touch."
+      },
+      {
+        "word": "spend time",
+        "translation": "проводить время",
+        "example": "We spend time together."
+      },
+      {
+        "word": "trust",
+        "translation": "доверять",
+        "example": "I trust my friends."
+      },
+      {
+        "word": "get to know",
+        "translation": "познакомиться поближе",
+        "example": "I'd like to get to know you."
+      },
+      {
+        "word": "friendly",
+        "translation": "дружелюбный",
+        "example": "She's friendly."
+      },
+      {
+        "word": "reliable",
+        "translation": "надёжный",
+        "example": "He's a reliable person."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Let me ___. · представиться",
+        "options": [
+          "introduce myself"
+        ],
+        "correctIndex": 0,
+        "explanation": "introduce myself — представиться. Полный пример: Let me introduce myself."
+      },
+      {
+        "q": "Как в данном контексте перевести «get along with»? I get along with my colleagues.",
+        "options": [
+          "знакомый",
+          "доверять",
+          "ладить с"
+        ],
+        "correctIndex": 2,
+        "explanation": "get along with — ладить с."
+      },
+      {
+        "kind": "cloze",
+        "q": "My ___s live nearby. · родственник",
+        "options": [
+          "relative"
+        ],
+        "correctIndex": 0,
+        "explanation": "relative — родственник. Полный пример: My relatives live nearby."
+      },
+      {
+        "q": "Как в данном контексте перевести «neighbour»? My neighbour is friendly.",
+        "options": [
+          "сосед",
+          "проводить время",
+          "дружелюбный"
+        ],
+        "correctIndex": 0,
+        "explanation": "neighbour — сосед."
+      },
+      {
+        "kind": "cloze",
+        "q": "She's my ___. · коллега",
+        "options": [
+          "colleague"
+        ],
+        "correctIndex": 0,
+        "explanation": "colleague — коллега. Полный пример: She's my colleague."
+      },
+      {
+        "q": "Как в данном контексте перевести «acquaintance»? He's an acquaintance.",
+        "options": [
+          "представиться",
+          "знакомый",
+          "познакомиться поближе"
+        ],
+        "correctIndex": 1,
+        "explanation": "acquaintance — знакомый."
+      },
+      {
+        "kind": "cloze",
+        "q": "Let's ___. · поддерживать связь",
+        "options": [
+          "keep in touch"
+        ],
+        "correctIndex": 0,
+        "explanation": "keep in touch — поддерживать связь. Полный пример: Let's keep in touch."
+      },
+      {
+        "q": "Как в данном контексте перевести «spend time»? We spend time together.",
+        "options": [
+          "надёжный",
+          "родственник",
+          "проводить время"
+        ],
+        "correctIndex": 2,
+        "explanation": "spend time — проводить время."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ my friends. · доверять",
+        "options": [
+          "trust"
+        ],
+        "correctIndex": 0,
+        "explanation": "trust — доверять. Полный пример: I trust my friends."
+      },
+      {
+        "q": "Как в данном контексте перевести «get to know»? I'd like to get to know you.",
+        "options": [
+          "познакомиться поближе",
+          "ладить с",
+          "коллега"
+        ],
+        "correctIndex": 0,
+        "explanation": "get to know — познакомиться поближе."
+      },
+      {
+        "kind": "cloze",
+        "q": "She's ___. · дружелюбный",
+        "options": [
+          "friendly"
+        ],
+        "correctIndex": 0,
+        "explanation": "friendly — дружелюбный. Полный пример: She's friendly."
+      },
+      {
+        "q": "Как в данном контексте перевести «reliable»? He's a reliable person.",
+        "options": [
+          "поддерживать связь",
+          "надёжный",
+          "сосед"
+        ],
+        "correctIndex": 1,
+        "explanation": "reliable — надёжный."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "представиться",
+          "коллега",
+          "доверять"
+        ],
+        "correctIndex": 0,
+        "explanation": "introduce myself — представиться.",
+        "audioText": "Let me introduce myself."
+      }
+    ],
+    "writingTask": "Представьтесь и расскажите о близких и знакомых. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "Let me introduce myself. I work with several colleagues. I get along with them. I keep in touch with my relatives. I like to get to know new people."
+  },
+  "lex-shopping": {
+    "level": "A2",
+    "title": "Лексика: покупки, деньги и бытовые услуги",
+    "goal": "Разыграйте диалог в магазине и при возврате товара.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Разыграйте диалог в магазине и при возврате товара."
+    ],
+    "examples": [
+      {
+        "en": "Could I have a receipt?",
+        "ru": "Ключевое выражение: чек",
+        "note": "receipt"
+      },
+      {
+        "en": "I'd like a refund.",
+        "ru": "Ключевое выражение: возврат денег",
+        "note": "refund"
+      },
+      {
+        "en": "Can I exchange this item?",
+        "ru": "Ключевое выражение: обменять",
+        "note": "exchange"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "receipt",
+        "translation": "чек",
+        "example": "Could I have a receipt?"
+      },
+      {
+        "word": "refund",
+        "translation": "возврат денег",
+        "example": "I'd like a refund."
+      },
+      {
+        "word": "exchange",
+        "translation": "обменять",
+        "example": "Can I exchange this item?"
+      },
+      {
+        "word": "discount",
+        "translation": "скидка",
+        "example": "Is there a discount?"
+      },
+      {
+        "word": "afford",
+        "translation": "позволить себе",
+        "example": "I can't afford it."
+      },
+      {
+        "word": "fit",
+        "translation": "подходить по размеру",
+        "example": "These shoes fit me."
+      },
+      {
+        "word": "try on",
+        "translation": "примерить",
+        "example": "Can I try this on?"
+      },
+      {
+        "word": "out of stock",
+        "translation": "нет в наличии",
+        "example": "It's out of stock."
+      },
+      {
+        "word": "in cash",
+        "translation": "наличными",
+        "example": "Can I pay in cash?"
+      },
+      {
+        "word": "by card",
+        "translation": "картой",
+        "example": "I'll pay by card."
+      },
+      {
+        "word": "reasonable price",
+        "translation": "разумная цена",
+        "example": "That's a reasonable price."
+      },
+      {
+        "word": "faulty",
+        "translation": "неисправный",
+        "example": "The item is faulty."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Could I have a ___? · чек",
+        "options": [
+          "receipt"
+        ],
+        "correctIndex": 0,
+        "explanation": "receipt — чек. Полный пример: Could I have a receipt?"
+      },
+      {
+        "q": "Как в данном контексте перевести «refund»? I'd like a refund.",
+        "options": [
+          "возврат денег",
+          "подходить по размеру",
+          "наличными"
+        ],
+        "correctIndex": 0,
+        "explanation": "refund — возврат денег."
+      },
+      {
+        "kind": "cloze",
+        "q": "Can I ___ this item? · обменять",
+        "options": [
+          "exchange"
+        ],
+        "correctIndex": 0,
+        "explanation": "exchange — обменять. Полный пример: Can I exchange this item?"
+      },
+      {
+        "q": "Как в данном контексте перевести «discount»? Is there a discount?",
+        "options": [
+          "разумная цена",
+          "скидка",
+          "нет в наличии"
+        ],
+        "correctIndex": 1,
+        "explanation": "discount — скидка."
+      },
+      {
+        "kind": "cloze",
+        "q": "I can't ___ it. · позволить себе",
+        "options": [
+          "afford"
+        ],
+        "correctIndex": 0,
+        "explanation": "afford — позволить себе. Полный пример: I can't afford it."
+      },
+      {
+        "q": "Как в данном контексте перевести «fit»? These shoes fit me.",
+        "options": [
+          "картой",
+          "чек",
+          "подходить по размеру"
+        ],
+        "correctIndex": 2,
+        "explanation": "fit — подходить по размеру."
+      },
+      {
+        "q": "Как в данном контексте перевести «try on»? Can I try this on?",
+        "options": [
+          "возврат денег",
+          "примерить",
+          "разумная цена"
+        ],
+        "correctIndex": 1,
+        "explanation": "try on — примерить."
+      },
+      {
+        "q": "Как в данном контексте перевести «out of stock»? It's out of stock.",
+        "options": [
+          "нет в наличии",
+          "неисправный",
+          "обменять"
+        ],
+        "correctIndex": 0,
+        "explanation": "out of stock — нет в наличии."
+      },
+      {
+        "kind": "cloze",
+        "q": "Can I pay ___? · наличными",
+        "options": [
+          "in cash"
+        ],
+        "correctIndex": 0,
+        "explanation": "in cash — наличными. Полный пример: Can I pay in cash?"
+      },
+      {
+        "q": "Как в данном контексте перевести «by card»? I'll pay by card.",
+        "options": [
+          "позволить себе",
+          "картой",
+          "возврат денег"
+        ],
+        "correctIndex": 1,
+        "explanation": "by card — картой."
+      },
+      {
+        "kind": "cloze",
+        "q": "That's a ___. · разумная цена",
+        "options": [
+          "reasonable price"
+        ],
+        "correctIndex": 0,
+        "explanation": "reasonable price — разумная цена. Полный пример: That's a reasonable price."
+      },
+      {
+        "q": "Как в данном контексте перевести «faulty»? The item is faulty.",
+        "options": [
+          "скидка",
+          "примерить",
+          "неисправный"
+        ],
+        "correctIndex": 2,
+        "explanation": "faulty — неисправный."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "чек",
+          "позволить себе",
+          "наличными"
+        ],
+        "correctIndex": 0,
+        "explanation": "receipt — чек.",
+        "audioText": "Could I have a receipt?"
+      }
+    ],
+    "writingTask": "Разыграйте диалог в магазине и при возврате товара. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "Could I try this on? It fits me, but I'd prefer a lower price. I'll pay by card. Could I have a receipt? If the item is faulty, can I get a refund?"
+  },
+  "lex-travel": {
+    "level": "A2",
+    "title": "Лексика: путешествия, аэропорт и город",
+    "goal": "Опишите маршрут и попросите помощь в незнакомом месте.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Опишите маршрут и попросите помощь в незнакомом месте."
+    ],
+    "examples": [
+      {
+        "en": "Here's my boarding pass.",
+        "ru": "Ключевое выражение: посадочный талон",
+        "note": "boarding pass"
+      },
+      {
+        "en": "Check the departure time.",
+        "ru": "Ключевое выражение: отправление",
+        "note": "departure"
+      },
+      {
+        "en": "The arrival time has changed.",
+        "ru": "Ключевое выражение: прибытие",
+        "note": "arrival"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "boarding pass",
+        "translation": "посадочный талон",
+        "example": "Here's my boarding pass."
+      },
+      {
+        "word": "departure",
+        "translation": "отправление",
+        "example": "Check the departure time."
+      },
+      {
+        "word": "arrival",
+        "translation": "прибытие",
+        "example": "The arrival time has changed."
+      },
+      {
+        "word": "delay",
+        "translation": "задержка",
+        "example": "There is a delay."
+      },
+      {
+        "word": "connection",
+        "translation": "стыковка",
+        "example": "I might miss my connection."
+      },
+      {
+        "word": "luggage",
+        "translation": "багаж",
+        "example": "Where is my luggage?"
+      },
+      {
+        "word": "reservation",
+        "translation": "бронирование",
+        "example": "I have a reservation."
+      },
+      {
+        "word": "check in",
+        "translation": "зарегистрироваться",
+        "example": "I'd like to check in."
+      },
+      {
+        "word": "platform",
+        "translation": "платформа",
+        "example": "Which platform is it?"
+      },
+      {
+        "word": "directions",
+        "translation": "указания маршрута",
+        "example": "Could you give me directions?"
+      },
+      {
+        "word": "get off",
+        "translation": "выходить из транспорта",
+        "example": "Get off at the next stop."
+      },
+      {
+        "word": "round trip",
+        "translation": "поездка туда и обратно",
+        "example": "I'd like a round-trip ticket."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Here's my ___. · посадочный талон",
+        "options": [
+          "boarding pass"
+        ],
+        "correctIndex": 0,
+        "explanation": "boarding pass — посадочный талон. Полный пример: Here's my boarding pass."
+      },
+      {
+        "q": "Как в данном контексте перевести «departure»? Check the departure time.",
+        "options": [
+          "багаж",
+          "платформа",
+          "отправление"
+        ],
+        "correctIndex": 2,
+        "explanation": "departure — отправление."
+      },
+      {
+        "kind": "cloze",
+        "q": "The ___ time has changed. · прибытие",
+        "options": [
+          "arrival"
+        ],
+        "correctIndex": 0,
+        "explanation": "arrival — прибытие. Полный пример: The arrival time has changed."
+      },
+      {
+        "q": "Как в данном контексте перевести «delay»? There is a delay.",
+        "options": [
+          "задержка",
+          "зарегистрироваться",
+          "выходить из транспорта"
+        ],
+        "correctIndex": 0,
+        "explanation": "delay — задержка."
+      },
+      {
+        "kind": "cloze",
+        "q": "I might miss my ___. · стыковка",
+        "options": [
+          "connection"
+        ],
+        "correctIndex": 0,
+        "explanation": "connection — стыковка. Полный пример: I might miss my connection."
+      },
+      {
+        "q": "Как в данном контексте перевести «luggage»? Where is my luggage?",
+        "options": [
+          "посадочный талон",
+          "багаж",
+          "указания маршрута"
+        ],
+        "correctIndex": 1,
+        "explanation": "luggage — багаж."
+      },
+      {
+        "kind": "cloze",
+        "q": "I have a ___. · бронирование",
+        "options": [
+          "reservation"
+        ],
+        "correctIndex": 0,
+        "explanation": "reservation — бронирование. Полный пример: I have a reservation."
+      },
+      {
+        "q": "Как в данном контексте перевести «check in»? I'd like to check in.",
+        "options": [
+          "поездка туда и обратно",
+          "прибытие",
+          "зарегистрироваться"
+        ],
+        "correctIndex": 2,
+        "explanation": "check in — зарегистрироваться."
+      },
+      {
+        "kind": "cloze",
+        "q": "Which ___ is it? · платформа",
+        "options": [
+          "platform"
+        ],
+        "correctIndex": 0,
+        "explanation": "platform — платформа. Полный пример: Which platform is it?"
+      },
+      {
+        "q": "Как в данном контексте перевести «directions»? Could you give me directions?",
+        "options": [
+          "указания маршрута",
+          "отправление",
+          "стыковка"
+        ],
+        "correctIndex": 0,
+        "explanation": "directions — указания маршрута."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ at the next stop. · выходить из транспорта",
+        "options": [
+          "get off"
+        ],
+        "correctIndex": 0,
+        "explanation": "get off — выходить из транспорта. Полный пример: Get off at the next stop."
+      },
+      {
+        "q": "Как в данном контексте перевести «round trip»? I'd like a round-trip ticket.",
+        "options": [
+          "бронирование",
+          "поездка туда и обратно",
+          "задержка"
+        ],
+        "correctIndex": 1,
+        "explanation": "round trip — поездка туда и обратно."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "посадочный талон",
+          "стыковка",
+          "платформа"
+        ],
+        "correctIndex": 0,
+        "explanation": "boarding pass — посадочный талон.",
+        "audioText": "Here's my boarding pass."
+      }
+    ],
+    "writingTask": "Опишите маршрут и попросите помощь в незнакомом месте. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "I have a reservation and a boarding pass. My flight is delayed, so I might miss my connection. Could you give me directions to the train platform?"
+  },
+  "lex-food": {
+    "level": "A2",
+    "title": "Лексика: еда, ресторан и предпочтения",
+    "goal": "Закажите еду, уточните состав и выразите предпочтения.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Закажите еду, уточните состав и выразите предпочтения."
+    ],
+    "examples": [
+      {
+        "en": "I'd like an appetizer.",
+        "ru": "Ключевое выражение: закуска",
+        "note": "appetizer"
+      },
+      {
+        "en": "What's the main course?",
+        "ru": "Ключевое выражение: основное блюдо",
+        "note": "main course"
+      },
+      {
+        "en": "What are the ingredients?",
+        "ru": "Ключевое выражение: ингредиент",
+        "note": "ingredient"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "appetizer",
+        "translation": "закуска",
+        "example": "I'd like an appetizer."
+      },
+      {
+        "word": "main course",
+        "translation": "основное блюдо",
+        "example": "What's the main course?"
+      },
+      {
+        "word": "ingredient",
+        "translation": "ингредиент",
+        "example": "What are the ingredients?"
+      },
+      {
+        "word": "allergic to",
+        "translation": "иметь аллергию на",
+        "example": "I'm allergic to nuts."
+      },
+      {
+        "word": "recommend",
+        "translation": "рекомендовать",
+        "example": "What would you recommend?"
+      },
+      {
+        "word": "portion",
+        "translation": "порция",
+        "example": "It's a large portion."
+      },
+      {
+        "word": "bill",
+        "translation": "счёт",
+        "example": "Could we have the bill?"
+      },
+      {
+        "word": "takeaway",
+        "translation": "еда навынос",
+        "example": "Can I get it as a takeaway?"
+      },
+      {
+        "word": "spicy",
+        "translation": "острый",
+        "example": "Is this dish spicy?"
+      },
+      {
+        "word": "rare",
+        "translation": "слабой прожарки",
+        "example": "I'd like my steak rare."
+      },
+      {
+        "word": "prefer",
+        "translation": "предпочитать",
+        "example": "I prefer tea to coffee."
+      },
+      {
+        "word": "split the bill",
+        "translation": "разделить счёт",
+        "example": "Can we split the bill?"
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I'd like an ___. · закуска",
+        "options": [
+          "appetizer"
+        ],
+        "correctIndex": 0,
+        "explanation": "appetizer — закуска. Полный пример: I'd like an appetizer."
+      },
+      {
+        "q": "Как в данном контексте перевести «main course»? What's the main course?",
+        "options": [
+          "острый",
+          "основное блюдо",
+          "порция"
+        ],
+        "correctIndex": 1,
+        "explanation": "main course — основное блюдо."
+      },
+      {
+        "kind": "cloze",
+        "q": "What are the ___s? · ингредиент",
+        "options": [
+          "ingredient"
+        ],
+        "correctIndex": 0,
+        "explanation": "ingredient — ингредиент. Полный пример: What are the ingredients?"
+      },
+      {
+        "q": "Как в данном контексте перевести «allergic to»? I'm allergic to nuts.",
+        "options": [
+          "еда навынос",
+          "предпочитать",
+          "иметь аллергию на"
+        ],
+        "correctIndex": 2,
+        "explanation": "allergic to — иметь аллергию на."
+      },
+      {
+        "kind": "cloze",
+        "q": "What would you ___? · рекомендовать",
+        "options": [
+          "recommend"
+        ],
+        "correctIndex": 0,
+        "explanation": "recommend — рекомендовать. Полный пример: What would you recommend?"
+      },
+      {
+        "q": "Как в данном контексте перевести «portion»? It's a large portion.",
+        "options": [
+          "порция",
+          "слабой прожарки",
+          "закуска"
+        ],
+        "correctIndex": 0,
+        "explanation": "portion — порция."
+      },
+      {
+        "kind": "cloze",
+        "q": "Could we have the ___? · счёт",
+        "options": [
+          "bill"
+        ],
+        "correctIndex": 0,
+        "explanation": "bill — счёт. Полный пример: Could we have the bill?"
+      },
+      {
+        "q": "Как в данном контексте перевести «takeaway»? Can I get it as a takeaway?",
+        "options": [
+          "ингредиент",
+          "еда навынос",
+          "разделить счёт"
+        ],
+        "correctIndex": 1,
+        "explanation": "takeaway — еда навынос."
+      },
+      {
+        "kind": "cloze",
+        "q": "Is this dish ___? · острый",
+        "options": [
+          "spicy"
+        ],
+        "correctIndex": 0,
+        "explanation": "spicy — острый. Полный пример: Is this dish spicy?"
+      },
+      {
+        "q": "Как в данном контексте перевести «rare»? I'd like my steak rare.",
+        "options": [
+          "основное блюдо",
+          "рекомендовать",
+          "слабой прожарки"
+        ],
+        "correctIndex": 2,
+        "explanation": "rare — слабой прожарки."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ tea to coffee. · предпочитать",
+        "options": [
+          "prefer"
+        ],
+        "correctIndex": 0,
+        "explanation": "prefer — предпочитать. Полный пример: I prefer tea to coffee."
+      },
+      {
+        "q": "Как в данном контексте перевести «split the bill»? Can we split the bill?",
+        "options": [
+          "разделить счёт",
+          "иметь аллергию на",
+          "счёт"
+        ],
+        "correctIndex": 0,
+        "explanation": "split the bill — разделить счёт."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "закуска",
+          "рекомендовать",
+          "острый"
+        ],
+        "correctIndex": 0,
+        "explanation": "appetizer — закуска.",
+        "audioText": "I'd like an appetizer."
+      }
+    ],
+    "writingTask": "Закажите еду, уточните состав и выразите предпочтения. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "What would you recommend? I'd like a main course and a small appetizer. Is this dish spicy? Could we have the bill and split it?"
+  },
+  "lex-feelings": {
+    "level": "B1",
+    "title": "Лексика: эмоции, мнение и личный опыт",
+    "goal": "Расскажите о чувствах, объясните причину и поддержите собеседника.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Расскажите о чувствах, объясните причину и поддержите собеседника."
+    ],
+    "examples": [
+      {
+        "en": "I feel relieved now.",
+        "ru": "Ключевое выражение: чувствовать облегчение",
+        "note": "feel relieved"
+      },
+      {
+        "en": "I'm concerned about the deadline.",
+        "ru": "Ключевое выражение: беспокоиться о",
+        "note": "be concerned about"
+      },
+      {
+        "en": "I feel overwhelmed.",
+        "ru": "Ключевое выражение: перегруженный",
+        "note": "overwhelmed"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "feel relieved",
+        "translation": "чувствовать облегчение",
+        "example": "I feel relieved now."
+      },
+      {
+        "word": "be concerned about",
+        "translation": "беспокоиться о",
+        "example": "I'm concerned about the deadline."
+      },
+      {
+        "word": "overwhelmed",
+        "translation": "перегруженный",
+        "example": "I feel overwhelmed."
+      },
+      {
+        "word": "disappointed",
+        "translation": "разочарованный",
+        "example": "I'm disappointed with the result."
+      },
+      {
+        "word": "look forward to",
+        "translation": "ждать с нетерпением",
+        "example": "I look forward to the weekend."
+      },
+      {
+        "word": "make up my mind",
+        "translation": "принять решение",
+        "example": "I need to make up my mind."
+      },
+      {
+        "word": "from my perspective",
+        "translation": "с моей точки зрения",
+        "example": "From my perspective, it's fair."
+      },
+      {
+        "word": "I can relate",
+        "translation": "мне это знакомо",
+        "example": "I can relate to that."
+      },
+      {
+        "word": "cope with",
+        "translation": "справляться с",
+        "example": "How do you cope with stress?"
+      },
+      {
+        "word": "take it personally",
+        "translation": "принимать близко к сердцу",
+        "example": "Don't take it personally."
+      },
+      {
+        "word": "reassure",
+        "translation": "успокаивать, заверять",
+        "example": "She reassured me."
+      },
+      {
+        "word": "frustrated",
+        "translation": "раздосадованный",
+        "example": "I'm frustrated by the delay."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I ___ now. · чувствовать облегчение",
+        "options": [
+          "feel relieved"
+        ],
+        "correctIndex": 0,
+        "explanation": "feel relieved — чувствовать облегчение. Полный пример: I feel relieved now."
+      },
+      {
+        "q": "Как в данном контексте перевести «be concerned about»? I'm concerned about the deadline.",
+        "options": [
+          "беспокоиться о",
+          "принять решение",
+          "справляться с"
+        ],
+        "correctIndex": 0,
+        "explanation": "be concerned about — беспокоиться о."
+      },
+      {
+        "kind": "cloze",
+        "q": "I feel ___. · перегруженный",
+        "options": [
+          "overwhelmed"
+        ],
+        "correctIndex": 0,
+        "explanation": "overwhelmed — перегруженный. Полный пример: I feel overwhelmed."
+      },
+      {
+        "q": "Как в данном контексте перевести «disappointed»? I'm disappointed with the result.",
+        "options": [
+          "успокаивать, заверять",
+          "разочарованный",
+          "мне это знакомо"
+        ],
+        "correctIndex": 1,
+        "explanation": "disappointed — разочарованный."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ the weekend. · ждать с нетерпением",
+        "options": [
+          "look forward to"
+        ],
+        "correctIndex": 0,
+        "explanation": "look forward to — ждать с нетерпением. Полный пример: I look forward to the weekend."
+      },
+      {
+        "q": "Как в данном контексте перевести «make up my mind»? I need to make up my mind.",
+        "options": [
+          "принимать близко к сердцу",
+          "чувствовать облегчение",
+          "принять решение"
+        ],
+        "correctIndex": 2,
+        "explanation": "make up my mind — принять решение."
+      },
+      {
+        "kind": "cloze",
+        "q": "___, it's fair. · с моей точки зрения",
+        "options": [
+          "from my perspective"
+        ],
+        "correctIndex": 0,
+        "explanation": "from my perspective — с моей точки зрения. Полный пример: From my perspective, it's fair."
+      },
+      {
+        "q": "Как в данном контексте перевести «I can relate»? I can relate to that.",
+        "options": [
+          "мне это знакомо",
+          "раздосадованный",
+          "перегруженный"
+        ],
+        "correctIndex": 0,
+        "explanation": "I can relate — мне это знакомо."
+      },
+      {
+        "kind": "cloze",
+        "q": "How do you ___ stress? · справляться с",
+        "options": [
+          "cope with"
+        ],
+        "correctIndex": 0,
+        "explanation": "cope with — справляться с. Полный пример: How do you cope with stress?"
+      },
+      {
+        "q": "Как в данном контексте перевести «take it personally»? Don't take it personally.",
+        "options": [
+          "ждать с нетерпением",
+          "принимать близко к сердцу",
+          "беспокоиться о"
+        ],
+        "correctIndex": 1,
+        "explanation": "take it personally — принимать близко к сердцу."
+      },
+      {
+        "kind": "cloze",
+        "q": "She ___d me. · успокаивать, заверять",
+        "options": [
+          "reassure"
+        ],
+        "correctIndex": 0,
+        "explanation": "reassure — успокаивать, заверять. Полный пример: She reassured me."
+      },
+      {
+        "q": "Как в данном контексте перевести «frustrated»? I'm frustrated by the delay.",
+        "options": [
+          "разочарованный",
+          "с моей точки зрения",
+          "раздосадованный"
+        ],
+        "correctIndex": 2,
+        "explanation": "frustrated — раздосадованный."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "чувствовать облегчение",
+          "ждать с нетерпением",
+          "справляться с"
+        ],
+        "correctIndex": 0,
+        "explanation": "feel relieved — чувствовать облегчение.",
+        "audioText": "I feel relieved now."
+      }
+    ],
+    "writingTask": "Расскажите о чувствах, объясните причину и поддержите собеседника. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "I felt overwhelmed yesterday, but I feel relieved now. I'm concerned about the deadline. From my perspective, we should discuss it. I can relate to your frustration."
+  },
+  "lex-work": {
+    "level": "B1",
+    "title": "Лексика: работа, карьера и рабочие задачи",
+    "goal": "Опишите обязанности, опыт, текущие задачи и планы.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Опишите обязанности, опыт, текущие задачи и планы."
+    ],
+    "examples": [
+      {
+        "en": "I'm responsible for deliveries.",
+        "ru": "Ключевое выражение: отвечать за",
+        "note": "responsible for"
+      },
+      {
+        "en": "I handle customer requests.",
+        "ru": "Ключевое выражение: заниматься, справляться",
+        "note": "handle"
+      },
+      {
+        "en": "I deal with suppliers.",
+        "ru": "Ключевое выражение: работать с, решать",
+        "note": "deal with"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "responsible for",
+        "translation": "отвечать за",
+        "example": "I'm responsible for deliveries."
+      },
+      {
+        "word": "handle",
+        "translation": "заниматься, справляться",
+        "example": "I handle customer requests."
+      },
+      {
+        "word": "deal with",
+        "translation": "работать с, решать",
+        "example": "I deal with suppliers."
+      },
+      {
+        "word": "request",
+        "translation": "запрос",
+        "example": "We received a request."
+      },
+      {
+        "word": "deadline",
+        "translation": "крайний срок",
+        "example": "The deadline is Friday."
+      },
+      {
+        "word": "meet a deadline",
+        "translation": "уложиться в срок",
+        "example": "We need to meet the deadline."
+      },
+      {
+        "word": "schedule",
+        "translation": "график",
+        "example": "Check the schedule."
+      },
+      {
+        "word": "follow up",
+        "translation": "уточнять дальнейший статус",
+        "example": "I'll follow up tomorrow."
+      },
+      {
+        "word": "workload",
+        "translation": "рабочая нагрузка",
+        "example": "My workload has increased."
+      },
+      {
+        "word": "requirement",
+        "translation": "требование",
+        "example": "What are the requirements?"
+      },
+      {
+        "word": "experience",
+        "translation": "опыт",
+        "example": "I have experience in logistics."
+      },
+      {
+        "word": "improve",
+        "translation": "улучшать",
+        "example": "I want to improve my English."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I'm ___ deliveries. · отвечать за",
+        "options": [
+          "responsible for"
+        ],
+        "correctIndex": 0,
+        "explanation": "responsible for — отвечать за. Полный пример: I'm responsible for deliveries."
+      },
+      {
+        "q": "Как в данном контексте перевести «handle»? I handle customer requests.",
+        "options": [
+          "рабочая нагрузка",
+          "заниматься, справляться",
+          "уложиться в срок"
+        ],
+        "correctIndex": 1,
+        "explanation": "handle — заниматься, справляться."
+      },
+      {
+        "kind": "cloze",
+        "q": "I ___ suppliers. · работать с, решать",
+        "options": [
+          "deal with"
+        ],
+        "correctIndex": 0,
+        "explanation": "deal with — работать с, решать. Полный пример: I deal with suppliers."
+      },
+      {
+        "q": "Как в данном контексте перевести «request»? We received a request.",
+        "options": [
+          "уточнять дальнейший статус",
+          "опыт",
+          "запрос"
+        ],
+        "correctIndex": 2,
+        "explanation": "request — запрос."
+      },
+      {
+        "kind": "cloze",
+        "q": "The ___ is Friday. · крайний срок",
+        "options": [
+          "deadline"
+        ],
+        "correctIndex": 0,
+        "explanation": "deadline — крайний срок. Полный пример: The deadline is Friday."
+      },
+      {
+        "q": "Как в данном контексте перевести «meet a deadline»? We need to meet the deadline.",
+        "options": [
+          "уложиться в срок",
+          "требование",
+          "отвечать за"
+        ],
+        "correctIndex": 0,
+        "explanation": "meet a deadline — уложиться в срок."
+      },
+      {
+        "kind": "cloze",
+        "q": "Check the ___. · график",
+        "options": [
+          "schedule"
+        ],
+        "correctIndex": 0,
+        "explanation": "schedule — график. Полный пример: Check the schedule."
+      },
+      {
+        "q": "Как в данном контексте перевести «follow up»? I'll follow up tomorrow.",
+        "options": [
+          "работать с, решать",
+          "уточнять дальнейший статус",
+          "улучшать"
+        ],
+        "correctIndex": 1,
+        "explanation": "follow up — уточнять дальнейший статус."
+      },
+      {
+        "kind": "cloze",
+        "q": "My ___ has increased. · рабочая нагрузка",
+        "options": [
+          "workload"
+        ],
+        "correctIndex": 0,
+        "explanation": "workload — рабочая нагрузка. Полный пример: My workload has increased."
+      },
+      {
+        "q": "Как в данном контексте перевести «requirement»? What are the requirements?",
+        "options": [
+          "заниматься, справляться",
+          "крайний срок",
+          "требование"
+        ],
+        "correctIndex": 2,
+        "explanation": "requirement — требование."
+      },
+      {
+        "kind": "cloze",
+        "q": "I have ___ in logistics. · опыт",
+        "options": [
+          "experience"
+        ],
+        "correctIndex": 0,
+        "explanation": "experience — опыт. Полный пример: I have experience in logistics."
+      },
+      {
+        "q": "Как в данном контексте перевести «improve»? I want to improve my English.",
+        "options": [
+          "улучшать",
+          "запрос",
+          "график"
+        ],
+        "correctIndex": 0,
+        "explanation": "improve — улучшать."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "отвечать за",
+          "крайний срок",
+          "рабочая нагрузка"
+        ],
+        "correctIndex": 0,
+        "explanation": "responsible for — отвечать за.",
+        "audioText": "I'm responsible for deliveries."
+      }
+    ],
+    "writingTask": "Опишите обязанности, опыт, текущие задачи и планы. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "I'm responsible for deliveries and handle customer requests. I deal with suppliers and follow up on orders. My workload has increased, so I need to manage my schedule and meet deadlines."
+  },
+  "lex-technology": {
+    "level": "B1",
+    "title": "Лексика: технологии, интернет и повседневные проблемы",
+    "goal": "Объясните техническую проблему и попросите помощь.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Объясните техническую проблему и попросите помощь."
+    ],
+    "examples": [
+      {
+        "en": "Restart the device.",
+        "ru": "Ключевое выражение: устройство",
+        "note": "device"
+      },
+      {
+        "en": "I can't sign in.",
+        "ru": "Ключевое выражение: войти в аккаунт",
+        "note": "sign in"
+      },
+      {
+        "en": "Reset your password.",
+        "ru": "Ключевое выражение: сбросить",
+        "note": "reset"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "device",
+        "translation": "устройство",
+        "example": "Restart the device."
+      },
+      {
+        "word": "sign in",
+        "translation": "войти в аккаунт",
+        "example": "I can't sign in."
+      },
+      {
+        "word": "reset",
+        "translation": "сбросить",
+        "example": "Reset your password."
+      },
+      {
+        "word": "update",
+        "translation": "обновить",
+        "example": "Update the app."
+      },
+      {
+        "word": "issue",
+        "translation": "проблема, вопрос",
+        "example": "There is an issue."
+      },
+      {
+        "word": "troubleshoot",
+        "translation": "диагностировать проблему",
+        "example": "Let's troubleshoot the issue."
+      },
+      {
+        "word": "connection",
+        "translation": "соединение",
+        "example": "The connection is unstable."
+      },
+      {
+        "word": "attachment",
+        "translation": "вложение",
+        "example": "Open the attachment."
+      },
+      {
+        "word": "back up",
+        "translation": "создать резервную копию",
+        "example": "Back up your files."
+      },
+      {
+        "word": "access",
+        "translation": "доступ",
+        "example": "I don't have access."
+      },
+      {
+        "word": "privacy",
+        "translation": "конфиденциальность",
+        "example": "Check the privacy settings."
+      },
+      {
+        "word": "recover",
+        "translation": "восстановить",
+        "example": "Can I recover the file?"
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Restart the ___. · устройство",
+        "options": [
+          "device"
+        ],
+        "correctIndex": 0,
+        "explanation": "device — устройство. Полный пример: Restart the device."
+      },
+      {
+        "q": "Как в данном контексте перевести «sign in»? I can't sign in.",
+        "options": [
+          "создать резервную копию",
+          "войти в аккаунт",
+          "диагностировать проблему"
+        ],
+        "correctIndex": 1,
+        "explanation": "sign in — войти в аккаунт."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ your password. · сбросить",
+        "options": [
+          "reset"
+        ],
+        "correctIndex": 0,
+        "explanation": "reset — сбросить. Полный пример: Reset your password."
+      },
+      {
+        "q": "Как в данном контексте перевести «update»? Update the app.",
+        "options": [
+          "вложение",
+          "конфиденциальность",
+          "обновить"
+        ],
+        "correctIndex": 2,
+        "explanation": "update — обновить."
+      },
+      {
+        "kind": "cloze",
+        "q": "There is an ___. · проблема, вопрос",
+        "options": [
+          "issue"
+        ],
+        "correctIndex": 0,
+        "explanation": "issue — проблема, вопрос. Полный пример: There is an issue."
+      },
+      {
+        "q": "Как в данном контексте перевести «troubleshoot»? Let's troubleshoot the issue.",
+        "options": [
+          "диагностировать проблему",
+          "доступ",
+          "устройство"
+        ],
+        "correctIndex": 0,
+        "explanation": "troubleshoot — диагностировать проблему."
+      },
+      {
+        "kind": "cloze",
+        "q": "The ___ is unstable. · соединение",
+        "options": [
+          "connection"
+        ],
+        "correctIndex": 0,
+        "explanation": "connection — соединение. Полный пример: The connection is unstable."
+      },
+      {
+        "q": "Как в данном контексте перевести «attachment»? Open the attachment.",
+        "options": [
+          "сбросить",
+          "вложение",
+          "восстановить"
+        ],
+        "correctIndex": 1,
+        "explanation": "attachment — вложение."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ your files. · создать резервную копию",
+        "options": [
+          "back up"
+        ],
+        "correctIndex": 0,
+        "explanation": "back up — создать резервную копию. Полный пример: Back up your files."
+      },
+      {
+        "q": "Как в данном контексте перевести «access»? I don't have access.",
+        "options": [
+          "войти в аккаунт",
+          "проблема, вопрос",
+          "доступ"
+        ],
+        "correctIndex": 2,
+        "explanation": "access — доступ."
+      },
+      {
+        "kind": "cloze",
+        "q": "Check the ___ settings. · конфиденциальность",
+        "options": [
+          "privacy"
+        ],
+        "correctIndex": 0,
+        "explanation": "privacy — конфиденциальность. Полный пример: Check the privacy settings."
+      },
+      {
+        "q": "Как в данном контексте перевести «recover»? Can I recover the file?",
+        "options": [
+          "восстановить",
+          "обновить",
+          "соединение"
+        ],
+        "correctIndex": 0,
+        "explanation": "recover — восстановить."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "устройство",
+          "проблема, вопрос",
+          "создать резервную копию"
+        ],
+        "correctIndex": 0,
+        "explanation": "device — устройство.",
+        "audioText": "Restart the device."
+      }
+    ],
+    "writingTask": "Объясните техническую проблему и попросите помощь. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "I can't sign in to the app. The connection is unstable. I tried to reset my password and update the device. Can you help me troubleshoot the issue and recover access?"
+  },
+  "lex-discussion": {
+    "level": "B2",
+    "title": "Лексика: аргументация и дискуссия",
+    "goal": "Обсудите спорную тему, изложив обе стороны и своё мнение.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Обсудите спорную тему, изложив обе стороны и своё мнение."
+    ],
+    "examples": [
+      {
+        "en": "I understand your point of view.",
+        "ru": "Ключевое выражение: точка зрения",
+        "note": "point of view"
+      },
+      {
+        "en": "That's an assumption.",
+        "ru": "Ключевое выражение: предположение",
+        "note": "assumption"
+      },
+      {
+        "en": "What is the evidence?",
+        "ru": "Ключевое выражение: доказательства",
+        "note": "evidence"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "point of view",
+        "translation": "точка зрения",
+        "example": "I understand your point of view."
+      },
+      {
+        "word": "assumption",
+        "translation": "предположение",
+        "example": "That's an assumption."
+      },
+      {
+        "word": "evidence",
+        "translation": "доказательства",
+        "example": "What is the evidence?"
+      },
+      {
+        "word": "drawback",
+        "translation": "недостаток",
+        "example": "The main drawback is cost."
+      },
+      {
+        "word": "benefit",
+        "translation": "преимущество",
+        "example": "There are several benefits."
+      },
+      {
+        "word": "trade-off",
+        "translation": "компромисс между факторами",
+        "example": "There's a trade-off between cost and speed."
+      },
+      {
+        "word": "to some extent",
+        "translation": "в некоторой степени",
+        "example": "I agree to some extent."
+      },
+      {
+        "word": "overlook",
+        "translation": "упускать из виду",
+        "example": "We shouldn't overlook this risk."
+      },
+      {
+        "word": "challenge an assumption",
+        "translation": "оспорить предположение",
+        "example": "Let's challenge that assumption."
+      },
+      {
+        "word": "reach a conclusion",
+        "translation": "прийти к выводу",
+        "example": "We reached a conclusion."
+      },
+      {
+        "word": "justify",
+        "translation": "обосновывать",
+        "example": "Can you justify the expense?"
+      },
+      {
+        "word": "acknowledge",
+        "translation": "признавать",
+        "example": "I acknowledge your concern."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "I understand your ___. · точка зрения",
+        "options": [
+          "point of view"
+        ],
+        "correctIndex": 0,
+        "explanation": "point of view — точка зрения. Полный пример: I understand your point of view."
+      },
+      {
+        "q": "Как в данном контексте перевести «assumption»? That's an assumption.",
+        "options": [
+          "оспорить предположение",
+          "предположение",
+          "компромисс между факторами"
+        ],
+        "correctIndex": 1,
+        "explanation": "assumption — предположение."
+      },
+      {
+        "kind": "cloze",
+        "q": "What is the ___? · доказательства",
+        "options": [
+          "evidence"
+        ],
+        "correctIndex": 0,
+        "explanation": "evidence — доказательства. Полный пример: What is the evidence?"
+      },
+      {
+        "q": "Как в данном контексте перевести «drawback»? The main drawback is cost.",
+        "options": [
+          "упускать из виду",
+          "обосновывать",
+          "недостаток"
+        ],
+        "correctIndex": 2,
+        "explanation": "drawback — недостаток."
+      },
+      {
+        "kind": "cloze",
+        "q": "There are several ___s. · преимущество",
+        "options": [
+          "benefit"
+        ],
+        "correctIndex": 0,
+        "explanation": "benefit — преимущество. Полный пример: There are several benefits."
+      },
+      {
+        "q": "Как в данном контексте перевести «trade-off»? There's a trade-off between cost and speed.",
+        "options": [
+          "компромисс между факторами",
+          "прийти к выводу",
+          "точка зрения"
+        ],
+        "correctIndex": 0,
+        "explanation": "trade-off — компромисс между факторами."
+      },
+      {
+        "kind": "cloze",
+        "q": "I agree ___. · в некоторой степени",
+        "options": [
+          "to some extent"
+        ],
+        "correctIndex": 0,
+        "explanation": "to some extent — в некоторой степени. Полный пример: I agree to some extent."
+      },
+      {
+        "q": "Как в данном контексте перевести «overlook»? We shouldn't overlook this risk.",
+        "options": [
+          "доказательства",
+          "упускать из виду",
+          "признавать"
+        ],
+        "correctIndex": 1,
+        "explanation": "overlook — упускать из виду."
+      },
+      {
+        "q": "Как в данном контексте перевести «challenge an assumption»? Let's challenge that assumption.",
+        "options": [
+          "оспорить предположение",
+          "точка зрения",
+          "недостаток"
+        ],
+        "correctIndex": 0,
+        "explanation": "challenge an assumption — оспорить предположение."
+      },
+      {
+        "q": "Как в данном контексте перевести «reach a conclusion»? We reached a conclusion.",
+        "options": [
+          "предположение",
+          "преимущество",
+          "прийти к выводу"
+        ],
+        "correctIndex": 2,
+        "explanation": "reach a conclusion — прийти к выводу."
+      },
+      {
+        "kind": "cloze",
+        "q": "Can you ___ the expense? · обосновывать",
+        "options": [
+          "justify"
+        ],
+        "correctIndex": 0,
+        "explanation": "justify — обосновывать. Полный пример: Can you justify the expense?"
+      },
+      {
+        "q": "Как в данном контексте перевести «acknowledge»? I acknowledge your concern.",
+        "options": [
+          "признавать",
+          "недостаток",
+          "в некоторой степени"
+        ],
+        "correctIndex": 0,
+        "explanation": "acknowledge — признавать."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "точка зрения",
+          "преимущество",
+          "оспорить предположение"
+        ],
+        "correctIndex": 0,
+        "explanation": "point of view — точка зрения.",
+        "audioText": "I understand your point of view."
+      }
+    ],
+    "writingTask": "Обсудите спорную тему, изложив обе стороны и своё мнение. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "I acknowledge your concern. From my point of view, the benefits outweigh the drawbacks, but there is a trade-off. We should examine the evidence before reaching a conclusion."
+  },
+  "lex-news": {
+    "level": "B2",
+    "title": "Лексика: новости, общество и экономика",
+    "goal": "Перескажите новость нейтрально, отделяя факт от предположения.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Перескажите новость нейтрально, отделяя факт от предположения."
+    ],
+    "examples": [
+      {
+        "en": "The road reportedly reopened.",
+        "ru": "Ключевое выражение: как сообщается",
+        "note": "reportedly"
+      },
+      {
+        "en": "The company claims that costs fell.",
+        "ru": "Ключевое выражение: утверждать",
+        "note": "claim"
+      },
+      {
+        "en": "According to the report, demand increased.",
+        "ru": "Ключевое выражение: согласно",
+        "note": "according to"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "reportedly",
+        "translation": "как сообщается",
+        "example": "The road reportedly reopened."
+      },
+      {
+        "word": "claim",
+        "translation": "утверждать",
+        "example": "The company claims that costs fell."
+      },
+      {
+        "word": "according to",
+        "translation": "согласно",
+        "example": "According to the report, demand increased."
+      },
+      {
+        "word": "trend",
+        "translation": "тенденция",
+        "example": "The trend is changing."
+      },
+      {
+        "word": "decline",
+        "translation": "снижение",
+        "example": "There was a decline in sales."
+      },
+      {
+        "word": "increase",
+        "translation": "рост",
+        "example": "Costs have increased."
+      },
+      {
+        "word": "impact",
+        "translation": "влияние",
+        "example": "The impact is uncertain."
+      },
+      {
+        "word": "policy",
+        "translation": "политика, правило",
+        "example": "The new policy takes effect tomorrow."
+      },
+      {
+        "word": "stakeholder",
+        "translation": "заинтересованная сторона",
+        "example": "Stakeholders were consulted."
+      },
+      {
+        "word": "public opinion",
+        "translation": "общественное мнение",
+        "example": "Public opinion has shifted."
+      },
+      {
+        "word": "reliable source",
+        "translation": "надёжный источник",
+        "example": "Check a reliable source."
+      },
+      {
+        "word": "uncertain",
+        "translation": "неопределённый",
+        "example": "The outcome is uncertain."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "The road ___ reopened. · как сообщается",
+        "options": [
+          "reportedly"
+        ],
+        "correctIndex": 0,
+        "explanation": "reportedly — как сообщается. Полный пример: The road reportedly reopened."
+      },
+      {
+        "q": "Как в данном контексте перевести «claim»? The company claims that costs fell.",
+        "options": [
+          "заинтересованная сторона",
+          "утверждать",
+          "рост"
+        ],
+        "correctIndex": 1,
+        "explanation": "claim — утверждать."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ the report, demand increased. · согласно",
+        "options": [
+          "according to"
+        ],
+        "correctIndex": 0,
+        "explanation": "according to — согласно. Полный пример: According to the report, demand increased."
+      },
+      {
+        "q": "Как в данном контексте перевести «trend»? The trend is changing.",
+        "options": [
+          "политика, правило",
+          "надёжный источник",
+          "тенденция"
+        ],
+        "correctIndex": 2,
+        "explanation": "trend — тенденция."
+      },
+      {
+        "kind": "cloze",
+        "q": "There was a ___ in sales. · снижение",
+        "options": [
+          "decline"
+        ],
+        "correctIndex": 0,
+        "explanation": "decline — снижение. Полный пример: There was a decline in sales."
+      },
+      {
+        "q": "Как в данном контексте перевести «increase»? Costs have increased.",
+        "options": [
+          "рост",
+          "общественное мнение",
+          "как сообщается"
+        ],
+        "correctIndex": 0,
+        "explanation": "increase — рост."
+      },
+      {
+        "kind": "cloze",
+        "q": "The ___ is uncertain. · влияние",
+        "options": [
+          "impact"
+        ],
+        "correctIndex": 0,
+        "explanation": "impact — влияние. Полный пример: The impact is uncertain."
+      },
+      {
+        "q": "Как в данном контексте перевести «policy»? The new policy takes effect tomorrow.",
+        "options": [
+          "согласно",
+          "политика, правило",
+          "неопределённый"
+        ],
+        "correctIndex": 1,
+        "explanation": "policy — политика, правило."
+      },
+      {
+        "kind": "cloze",
+        "q": "___s were consulted. · заинтересованная сторона",
+        "options": [
+          "stakeholder"
+        ],
+        "correctIndex": 0,
+        "explanation": "stakeholder — заинтересованная сторона. Полный пример: Stakeholders were consulted."
+      },
+      {
+        "q": "Как в данном контексте перевести «public opinion»? Public opinion has shifted.",
+        "options": [
+          "утверждать",
+          "снижение",
+          "общественное мнение"
+        ],
+        "correctIndex": 2,
+        "explanation": "public opinion — общественное мнение."
+      },
+      {
+        "kind": "cloze",
+        "q": "Check a ___. · надёжный источник",
+        "options": [
+          "reliable source"
+        ],
+        "correctIndex": 0,
+        "explanation": "reliable source — надёжный источник. Полный пример: Check a reliable source."
+      },
+      {
+        "q": "Как в данном контексте перевести «uncertain»? The outcome is uncertain.",
+        "options": [
+          "неопределённый",
+          "тенденция",
+          "влияние"
+        ],
+        "correctIndex": 0,
+        "explanation": "uncertain — неопределённый."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "как сообщается",
+          "снижение",
+          "заинтересованная сторона"
+        ],
+        "correctIndex": 0,
+        "explanation": "reportedly — как сообщается.",
+        "audioText": "The road reportedly reopened."
+      }
+    ],
+    "writingTask": "Перескажите новость нейтрально, отделяя факт от предположения. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "According to the report, demand has declined. The company claims that the impact is temporary. However, the outcome remains uncertain. We need evidence from a reliable source."
+  },
+  "lex-negotiation": {
+    "level": "C1",
+    "title": "Лексика: переговоры, дипломатичность и конфликт",
+    "goal": "Сформулируйте условия, несогласие и компромисс без резкости.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Сформулируйте условия, несогласие и компромисс без резкости."
+    ],
+    "examples": [
+      {
+        "en": "Could you clarify the terms?",
+        "ru": "Ключевое выражение: уточнять",
+        "note": "clarify"
+      },
+      {
+        "en": "The quote is subject to confirmation.",
+        "ru": "Ключевое выражение: при условии",
+        "note": "subject to"
+      },
+      {
+        "en": "We need a contingency plan.",
+        "ru": "Ключевое выражение: резервный вариант",
+        "note": "contingency"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "clarify",
+        "translation": "уточнять",
+        "example": "Could you clarify the terms?"
+      },
+      {
+        "word": "subject to",
+        "translation": "при условии",
+        "example": "The quote is subject to confirmation."
+      },
+      {
+        "word": "contingency",
+        "translation": "резервный вариант",
+        "example": "We need a contingency plan."
+      },
+      {
+        "word": "mutually beneficial",
+        "translation": "взаимовыгодный",
+        "example": "A mutually beneficial agreement."
+      },
+      {
+        "word": "concession",
+        "translation": "уступка",
+        "example": "We can make a concession."
+      },
+      {
+        "word": "address a concern",
+        "translation": "рассмотреть опасение",
+        "example": "Let's address your concern."
+      },
+      {
+        "word": "tentative",
+        "translation": "предварительный",
+        "example": "This is a tentative date."
+      },
+      {
+        "word": "commitment",
+        "translation": "обязательство",
+        "example": "We cannot make a commitment yet."
+      },
+      {
+        "word": "feasible",
+        "translation": "осуществимый",
+        "example": "Is this option feasible?"
+      },
+      {
+        "word": "reconsider",
+        "translation": "пересмотреть",
+        "example": "Could you reconsider the terms?"
+      },
+      {
+        "word": "on the understanding that",
+        "translation": "при том понимании, что",
+        "example": "We agree on the understanding that costs are confirmed."
+      },
+      {
+        "word": "common ground",
+        "translation": "точки соприкосновения",
+        "example": "Let's find common ground."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "Could you ___ the terms? · уточнять",
+        "options": [
+          "clarify"
+        ],
+        "correctIndex": 0,
+        "explanation": "clarify — уточнять. Полный пример: Could you clarify the terms?"
+      },
+      {
+        "q": "Как в данном контексте перевести «subject to»? The quote is subject to confirmation.",
+        "options": [
+          "при условии",
+          "рассмотреть опасение",
+          "осуществимый"
+        ],
+        "correctIndex": 0,
+        "explanation": "subject to — при условии."
+      },
+      {
+        "kind": "cloze",
+        "q": "We need a ___ plan. · резервный вариант",
+        "options": [
+          "contingency"
+        ],
+        "correctIndex": 0,
+        "explanation": "contingency — резервный вариант. Полный пример: We need a contingency plan."
+      },
+      {
+        "q": "Как в данном контексте перевести «mutually beneficial»? A mutually beneficial agreement.",
+        "options": [
+          "при том понимании, что",
+          "взаимовыгодный",
+          "обязательство"
+        ],
+        "correctIndex": 1,
+        "explanation": "mutually beneficial — взаимовыгодный."
+      },
+      {
+        "kind": "cloze",
+        "q": "We can make a ___. · уступка",
+        "options": [
+          "concession"
+        ],
+        "correctIndex": 0,
+        "explanation": "concession — уступка. Полный пример: We can make a concession."
+      },
+      {
+        "q": "Как в данном контексте перевести «address a concern»? Let's address your concern.",
+        "options": [
+          "пересмотреть",
+          "уточнять",
+          "рассмотреть опасение"
+        ],
+        "correctIndex": 2,
+        "explanation": "address a concern — рассмотреть опасение."
+      },
+      {
+        "kind": "cloze",
+        "q": "This is a ___ date. · предварительный",
+        "options": [
+          "tentative"
+        ],
+        "correctIndex": 0,
+        "explanation": "tentative — предварительный. Полный пример: This is a tentative date."
+      },
+      {
+        "q": "Как в данном контексте перевести «commitment»? We cannot make a commitment yet.",
+        "options": [
+          "обязательство",
+          "точки соприкосновения",
+          "резервный вариант"
+        ],
+        "correctIndex": 0,
+        "explanation": "commitment — обязательство."
+      },
+      {
+        "kind": "cloze",
+        "q": "Is this option ___? · осуществимый",
+        "options": [
+          "feasible"
+        ],
+        "correctIndex": 0,
+        "explanation": "feasible — осуществимый. Полный пример: Is this option feasible?"
+      },
+      {
+        "q": "Как в данном контексте перевести «reconsider»? Could you reconsider the terms?",
+        "options": [
+          "уступка",
+          "пересмотреть",
+          "при условии"
+        ],
+        "correctIndex": 1,
+        "explanation": "reconsider — пересмотреть."
+      },
+      {
+        "kind": "cloze",
+        "q": "We agree ___ costs are confirmed. · при том понимании, что",
+        "options": [
+          "on the understanding that"
+        ],
+        "correctIndex": 0,
+        "explanation": "on the understanding that — при том понимании, что. Полный пример: We agree on the understanding that costs are confirmed."
+      },
+      {
+        "q": "Как в данном контексте перевести «common ground»? Let's find common ground.",
+        "options": [
+          "взаимовыгодный",
+          "предварительный",
+          "точки соприкосновения"
+        ],
+        "correctIndex": 2,
+        "explanation": "common ground — точки соприкосновения."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "уточнять",
+          "уступка",
+          "осуществимый"
+        ],
+        "correctIndex": 0,
+        "explanation": "clarify — уточнять.",
+        "audioText": "Could you clarify the terms?"
+      }
+    ],
+    "writingTask": "Сформулируйте условия, несогласие и компромисс без резкости. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "We acknowledge your concern and would like to clarify the terms. The date is tentative and subject to confirmation. If you can reconsider the price, we may find a mutually beneficial compromise."
+  },
+  "lex-academic": {
+    "level": "C1",
+    "title": "Лексика: аналитика, исследования и профессиональное письмо",
+    "goal": "Сформулируйте вывод с доказательствами и ограничениями.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Сформулируйте вывод с доказательствами и ограничениями."
+    ],
+    "examples": [
+      {
+        "en": "The data indicate a change.",
+        "ru": "Ключевое выражение: указывать",
+        "note": "indicate"
+      },
+      {
+        "en": "The findings suggest a link.",
+        "ru": "Ключевое выражение: свидетельствовать, предполагать",
+        "note": "suggest"
+      },
+      {
+        "en": "Substantiate the claim.",
+        "ru": "Ключевое выражение: подтверждать доказательствами",
+        "note": "substantiate"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "indicate",
+        "translation": "указывать",
+        "example": "The data indicate a change."
+      },
+      {
+        "word": "suggest",
+        "translation": "свидетельствовать, предполагать",
+        "example": "The findings suggest a link."
+      },
+      {
+        "word": "substantiate",
+        "translation": "подтверждать доказательствами",
+        "example": "Substantiate the claim."
+      },
+      {
+        "word": "constraint",
+        "translation": "ограничение",
+        "example": "Time is a major constraint."
+      },
+      {
+        "word": "implication",
+        "translation": "следствие, значение",
+        "example": "Consider the implications."
+      },
+      {
+        "word": "correlation",
+        "translation": "корреляция",
+        "example": "Correlation does not prove causation."
+      },
+      {
+        "word": "preliminary",
+        "translation": "предварительный",
+        "example": "These findings are preliminary."
+      },
+      {
+        "word": "robust",
+        "translation": "устойчивый, обоснованный",
+        "example": "We need robust evidence."
+      },
+      {
+        "word": "assessment",
+        "translation": "оценка",
+        "example": "Our assessment is preliminary."
+      },
+      {
+        "word": "limitation",
+        "translation": "ограничение",
+        "example": "Note the limitations."
+      },
+      {
+        "word": "distinguish",
+        "translation": "различать",
+        "example": "Distinguish fact from opinion."
+      },
+      {
+        "word": "with respect to",
+        "translation": "относительно",
+        "example": "With respect to costs, more data are needed."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "The data ___ a change. · указывать",
+        "options": [
+          "indicate"
+        ],
+        "correctIndex": 0,
+        "explanation": "indicate — указывать. Полный пример: The data indicate a change."
+      },
+      {
+        "q": "Как в данном контексте перевести «suggest»? The findings suggest a link.",
+        "options": [
+          "свидетельствовать, предполагать",
+          "корреляция",
+          "оценка"
+        ],
+        "correctIndex": 0,
+        "explanation": "suggest — свидетельствовать, предполагать."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ the claim. · подтверждать доказательствами",
+        "options": [
+          "substantiate"
+        ],
+        "correctIndex": 0,
+        "explanation": "substantiate — подтверждать доказательствами. Полный пример: Substantiate the claim."
+      },
+      {
+        "q": "Как в данном контексте перевести «constraint»? Time is a major constraint.",
+        "options": [
+          "различать",
+          "ограничение",
+          "устойчивый, обоснованный"
+        ],
+        "correctIndex": 1,
+        "explanation": "constraint — ограничение."
+      },
+      {
+        "kind": "cloze",
+        "q": "Consider the ___s. · следствие, значение",
+        "options": [
+          "implication"
+        ],
+        "correctIndex": 0,
+        "explanation": "implication — следствие, значение. Полный пример: Consider the implications."
+      },
+      {
+        "q": "Как в данном контексте перевести «correlation»? Correlation does not prove causation.",
+        "options": [
+          "ограничение",
+          "указывать",
+          "корреляция"
+        ],
+        "correctIndex": 2,
+        "explanation": "correlation — корреляция."
+      },
+      {
+        "kind": "cloze",
+        "q": "These findings are ___. · предварительный",
+        "options": [
+          "preliminary"
+        ],
+        "correctIndex": 0,
+        "explanation": "preliminary — предварительный. Полный пример: These findings are preliminary."
+      },
+      {
+        "q": "Как в данном контексте перевести «robust»? We need robust evidence.",
+        "options": [
+          "устойчивый, обоснованный",
+          "относительно",
+          "подтверждать доказательствами"
+        ],
+        "correctIndex": 0,
+        "explanation": "robust — устойчивый, обоснованный."
+      },
+      {
+        "kind": "cloze",
+        "q": "Our ___ is preliminary. · оценка",
+        "options": [
+          "assessment"
+        ],
+        "correctIndex": 0,
+        "explanation": "assessment — оценка. Полный пример: Our assessment is preliminary."
+      },
+      {
+        "q": "Как в данном контексте перевести «limitation»? Note the limitations.",
+        "options": [
+          "следствие, значение",
+          "ограничение",
+          "свидетельствовать, предполагать"
+        ],
+        "correctIndex": 1,
+        "explanation": "limitation — ограничение."
+      },
+      {
+        "kind": "cloze",
+        "q": "___ fact from opinion. · различать",
+        "options": [
+          "distinguish"
+        ],
+        "correctIndex": 0,
+        "explanation": "distinguish — различать. Полный пример: Distinguish fact from opinion."
+      },
+      {
+        "q": "Как в данном контексте перевести «with respect to»? With respect to costs, more data are needed.",
+        "options": [
+          "ограничение",
+          "предварительный",
+          "относительно"
+        ],
+        "correctIndex": 2,
+        "explanation": "with respect to — относительно."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "указывать",
+          "следствие, значение",
+          "оценка"
+        ],
+        "correctIndex": 0,
+        "explanation": "indicate — указывать.",
+        "audioText": "The data indicate a change."
+      }
+    ],
+    "writingTask": "Сформулируйте вывод с доказательствами и ограничениями. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "The preliminary findings suggest a change in demand. However, the available evidence is limited. We should distinguish correlation from causation and substantiate our conclusions before making a recommendation."
+  },
+  "lex-precision": {
+    "level": "C2",
+    "title": "Лексика: точность, оттенки смысла и редактура",
+    "goal": "Различайте близкие по смыслу слова и редактируйте формулировки.",
+    "source": "Дополнительная авторская лексическая практика (не материал грамматических пособий)",
+    "explanation": [
+      "Учите выражения целиком: сначала прочитайте перевод и пример, затем произнесите пример вслух. Закройте перевод и попробуйте восстановить фразу по ситуации.",
+      "Используйте грамматику своего уровня, меняя лицо, время, отрицание и вопрос там, где это возможно. Не переводите отдельные слова без контекста.",
+      "Различайте близкие по смыслу слова и редактируйте формулировки."
+    ],
+    "examples": [
+      {
+        "en": "That's a plausible explanation.",
+        "ru": "Ключевое выражение: правдоподобный",
+        "note": "plausible"
+      },
+      {
+        "en": "The source seems credible.",
+        "ru": "Ключевое выражение: заслуживающий доверия",
+        "note": "credible"
+      },
+      {
+        "en": "The clause is ambiguous.",
+        "ru": "Ключевое выражение: двусмысленный",
+        "note": "ambiguous"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "plausible",
+        "translation": "правдоподобный",
+        "example": "That's a plausible explanation."
+      },
+      {
+        "word": "credible",
+        "translation": "заслуживающий доверия",
+        "example": "The source seems credible."
+      },
+      {
+        "word": "ambiguous",
+        "translation": "двусмысленный",
+        "example": "The clause is ambiguous."
+      },
+      {
+        "word": "explicit",
+        "translation": "явно выраженный",
+        "example": "The requirement is explicit."
+      },
+      {
+        "word": "implicit",
+        "translation": "подразумеваемый",
+        "example": "The assumption is implicit."
+      },
+      {
+        "word": "tentative",
+        "translation": "неокончательный",
+        "example": "A tentative conclusion."
+      },
+      {
+        "word": "assert",
+        "translation": "утверждать",
+        "example": "He asserted that it was true."
+      },
+      {
+        "word": "infer",
+        "translation": "делать вывод",
+        "example": "We can infer a pattern."
+      },
+      {
+        "word": "imply",
+        "translation": "подразумевать",
+        "example": "The wording implies a restriction."
+      },
+      {
+        "word": "mitigate",
+        "translation": "смягчать, уменьшать риск",
+        "example": "Mitigate the risk."
+      },
+      {
+        "word": "exacerbate",
+        "translation": "усугублять",
+        "example": "The delay may exacerbate the problem."
+      },
+      {
+        "word": "nuance",
+        "translation": "оттенок смысла",
+        "example": "The translation loses a nuance."
+      }
+    ],
+    "practice": [
+      {
+        "kind": "cloze",
+        "q": "That's a ___ explanation. · правдоподобный",
+        "options": [
+          "plausible"
+        ],
+        "correctIndex": 0,
+        "explanation": "plausible — правдоподобный. Полный пример: That's a plausible explanation."
+      },
+      {
+        "q": "Как в данном контексте перевести «credible»? The source seems credible.",
+        "options": [
+          "неокончательный",
+          "подразумевать",
+          "заслуживающий доверия"
+        ],
+        "correctIndex": 2,
+        "explanation": "credible — заслуживающий доверия."
+      },
+      {
+        "kind": "cloze",
+        "q": "The clause is ___. · двусмысленный",
+        "options": [
+          "ambiguous"
+        ],
+        "correctIndex": 0,
+        "explanation": "ambiguous — двусмысленный. Полный пример: The clause is ambiguous."
+      },
+      {
+        "q": "Как в данном контексте перевести «explicit»? The requirement is explicit.",
+        "options": [
+          "явно выраженный",
+          "делать вывод",
+          "усугублять"
+        ],
+        "correctIndex": 0,
+        "explanation": "explicit — явно выраженный."
+      },
+      {
+        "kind": "cloze",
+        "q": "The assumption is ___. · подразумеваемый",
+        "options": [
+          "implicit"
+        ],
+        "correctIndex": 0,
+        "explanation": "implicit — подразумеваемый. Полный пример: The assumption is implicit."
+      },
+      {
+        "q": "Как в данном контексте перевести «tentative»? A tentative conclusion.",
+        "options": [
+          "правдоподобный",
+          "неокончательный",
+          "смягчать, уменьшать риск"
+        ],
+        "correctIndex": 1,
+        "explanation": "tentative — неокончательный."
+      },
+      {
+        "kind": "cloze",
+        "q": "He ___ed that it was true. · утверждать",
+        "options": [
+          "assert"
+        ],
+        "correctIndex": 0,
+        "explanation": "assert — утверждать. Полный пример: He asserted that it was true."
+      },
+      {
+        "q": "Как в данном контексте перевести «infer»? We can infer a pattern.",
+        "options": [
+          "оттенок смысла",
+          "двусмысленный",
+          "делать вывод"
+        ],
+        "correctIndex": 2,
+        "explanation": "infer — делать вывод."
+      },
+      {
+        "q": "Как в данном контексте перевести «imply»? The wording implies a restriction.",
+        "options": [
+          "явно выраженный",
+          "подразумевать",
+          "правдоподобный"
+        ],
+        "correctIndex": 1,
+        "explanation": "imply — подразумевать."
+      },
+      {
+        "q": "Как в данном контексте перевести «mitigate»? Mitigate the risk.",
+        "options": [
+          "смягчать, уменьшать риск",
+          "заслуживающий доверия",
+          "подразумеваемый"
+        ],
+        "correctIndex": 0,
+        "explanation": "mitigate — смягчать, уменьшать риск."
+      },
+      {
+        "kind": "cloze",
+        "q": "The delay may ___ the problem. · усугублять",
+        "options": [
+          "exacerbate"
+        ],
+        "correctIndex": 0,
+        "explanation": "exacerbate — усугублять. Полный пример: The delay may exacerbate the problem."
+      },
+      {
+        "q": "Как в данном контексте перевести «nuance»? The translation loses a nuance.",
+        "options": [
+          "утверждать",
+          "оттенок смысла",
+          "явно выраженный"
+        ],
+        "correctIndex": 1,
+        "explanation": "nuance — оттенок смысла."
+      },
+      {
+        "kind": "listening",
+        "q": "Какое выражение прозвучало?",
+        "options": [
+          "правдоподобный",
+          "подразумеваемый",
+          "подразумевать"
+        ],
+        "correctIndex": 0,
+        "explanation": "plausible — правдоподобный.",
+        "audioText": "That's a plausible explanation."
+      }
+    ],
+    "writingTask": "Различайте близкие по смыслу слова и редактируйте формулировки. Затем расскажите то же вслух своими словами и примените минимум восемь выражений из списка.",
+    "modelAnswer": "The statement implies a restriction, but the requirement is not explicit. It would be premature to assert that the supplier has agreed. A plausible interpretation is available, but the wording remains ambiguous."
   }
 }
