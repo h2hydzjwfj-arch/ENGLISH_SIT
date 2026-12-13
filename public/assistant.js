@@ -33,6 +33,12 @@
     item.textContent = text;
     messages.appendChild(item);
     messages.scrollTop = messages.scrollHeight;
+    if (role === 'assistant') {
+      setAvatarState('speaking');
+      window.setTimeout(function () {
+        if (avatarStage && avatarStage.getAttribute('data-state') === 'speaking') setAvatarState('idle');
+      }, 1700);
+    }
     return item;
   }
 
@@ -43,6 +49,14 @@
   function setAvatarState(name) {
     if (!avatarStage) return;
     avatarStage.setAttribute('data-state', name || 'idle');
+    avatarStage.setAttribute('aria-label', {
+      idle: 'ioma отдыхает',
+      thinking: 'ioma думает',
+      attentive: 'ioma внимательно слушает',
+      speaking: 'ioma отвечает',
+      happy: 'ioma радуется',
+      pointing: 'ioma показывает нужный раздел'
+    }[name] || 'Персонаж ioma');
   }
 
   function openPanel() {
@@ -198,7 +212,7 @@
         pendingTargetId = null;
         setCaption(local.caption);
         setAvatarState('happy');
-        setTimeout(function () { setAvatarState('idle'); }, 1800);
+        setTimeout(function () { if (avatarStage.getAttribute('data-state') === 'happy') setAvatarState('idle'); }, 1800);
       }
       return;
     }
@@ -232,8 +246,8 @@
       } else {
         pendingTargetId = null;
         setCaption(reply);
-        setAvatarState('happy');
-        setTimeout(function () { setAvatarState('idle'); }, 2200);
+        setAvatarState('speaking');
+        setTimeout(function () { if (avatarStage.getAttribute('data-state') === 'speaking') setAvatarState('idle'); }, 2200);
       }
     } catch (_) {
       addMessage('assistant', 'Сейчас не удалось установить связь с сервером. Проверь интернет-соединение и попробуй ещё раз.');
@@ -307,6 +321,12 @@
     });
     widget.querySelector('.ioma-assistant-close').addEventListener('click', closePanel);
     widget.querySelector('.ioma-assistant-form').addEventListener('submit', submitMessage);
+    input.addEventListener('focus', function () {
+      if (!busy && !avatarStage.classList.contains('is-pointing')) setAvatarState('attentive');
+    });
+    input.addEventListener('blur', function () {
+      if (!busy && avatarStage.getAttribute('data-state') === 'attentive') setAvatarState('idle');
+    });
     addMessage('assistant', 'Привет! Я ioma. Могу подсказать, что делать на сайте, объяснить учебный материал и показать нужный раздел.');
   }
 
