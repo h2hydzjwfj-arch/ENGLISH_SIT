@@ -679,7 +679,7 @@ app.get('/api/assessment/current', requireSession, async function (req, res) {
     const userFilter = 'user_id=eq.' + encodeURIComponent(req.userId);
     const results = await Promise.all([
       dbRequest('assessment_attempts?' + userFilter +
-        '&status=eq.in_progress&select=id,question_set,answers,started_at&order=started_at.desc&limit=1'),
+        '&status=eq.in_progress&select=id,question_set,answers,started_at,target_level&order=started_at.desc&limit=1'),
       dbRequest('assessment_attempts?' + userFilter +
         '&status=eq.completed&select=completed_at&order=completed_at.desc&limit=1')
     ]);
@@ -697,7 +697,8 @@ app.get('/api/assessment/current', requireSession, async function (req, res) {
         attemptId: attempt.id,
         questions: (attempt.question_set || []).map(publicQuestion),
         answers: attempt.answers || {},
-        startedAt: attempt.started_at
+        startedAt: attempt.started_at,
+        targetLevel: attempt.target_level || null
       }
     });
   } catch (error) {
