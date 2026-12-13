@@ -6,8 +6,8 @@ root.id='ioma-guide';root.hidden=true;root.setAttribute('aria-label','Ioma — �
 root.innerHTML='<div class="ioma-guide-dialog" aria-live="polite"><div class="ioma-guide-name">Ioma <span>Твой преподаватель</span></div><div class="ioma-guide-message"></div><div class="ioma-guide-actions"></div></div><div class="ioma-guide-stage" tabindex="0" role="group" aria-label="Переместить Ioma: перетащите персонажа или используйте стрелки"><div class="ioma-guide-ground"></div><div class="ioma-guide-model"></div><div class="ioma-guide-loading" role="status">Загрузка Ioma…</div></div>';
 document.body.append(root);
 const stage=root.querySelector('.ioma-guide-stage'),host=root.querySelector('.ioma-guide-model'),message=root.querySelector('.ioma-guide-message'),actions=root.querySelector('.ioma-guide-actions'),loading=root.querySelector('.ioma-guide-loading');
-let pos={side:'right',y:0},key='',queued=false,started=false,drag=null,modelReady=false,viewer=null,animations=[],busy=false;
-try{const saved=JSON.parse(localStorage.getItem('ioma.guide.position.v1')||'null');if(saved)pos={side:saved.side==='left'?'left':'right',y:Math.max(0,Math.min(1,Number(saved.y)||0))};}catch{}
+let pos={side:'right',y:.5},key='',queued=false,started=false,drag=null,modelReady=false,viewer=null,animations=[],busy=false;
+try{const saved=JSON.parse(localStorage.getItem('ioma.guide.position.v1')||'null');if(saved)pos={side:saved.side==='left'?'left':'right',y:Math.max(0,Math.min(1,Number.isFinite(Number(saved.y))?Number(saved.y):.5))};}catch{}
 function save(){try{localStorage.setItem('ioma.guide.position.v1',JSON.stringify(pos));}catch{}}
 function layout(){
  if(root.hidden)return;
@@ -41,17 +41,18 @@ function sync(){
  if(!started)mount();
  if(data.key!==key||message.textContent!==data.text){
  key=data.key;message.textContent=data.text;actions.replaceChildren();
- for(const choice of data.choices||[]){const b=document.createElement('button');b.type='button';b.className=choice.id==='yes'?'primary-button':'secondary-button';b.dataset.action='guide-choice';b.dataset.choice=choice.id;b.textContent=choice.label;actions.append(b);}
+ for(const choice of data.choices||[]){const b=document.createElement('button');b.type='button';b.className=choice.id==='yes'||choice.id==='retry'?'primary-button':'secondary-button';b.dataset.choice=choice.id;b.textContent=choice.label;b.disabled=busy;actions.append(b);}
  moveMood(data.mood);
  }
  layout();
 }
+actions.addEventListener('click',async e=>{const b=e.target.closest('button[data-choice]');if(!b||busy||b.disabled)return;e.preventDefault();e.stopPropagation();busy=true;for(const el of actions.querySelectorAll('button'))el.disabled=true;try{await window.EnglishStudyAssistant.choose(b.dataset.choice);}catch(err){console.error('[Ioma choice]',err); }finally{busy=false;sync();for(const el of actions.querySelectorAll('button'))el.disabled=false;}});
 function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;sync();});}
 stage.addEventListener('pointerdown',e=>{if(innerWidth<=800||e.button!==0)return;drag={x:e.clientX,y:e.clientY,top:root.getBoundingClientRect().top,id:e.pointerId};stage.setPointerCapture(e.pointerId);stage.classList.add('dragging');});
 stage.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const space=Math.max(1,innerHeight-root.offsetHeight-24);pos.y=Math.max(0,Math.min(1,(drag.top+e.clientY-drag.y-12)/space));if(Math.abs(e.clientX-drag.x)>55){pos.side=e.clientX<innerWidth/2?'left':'right';}layout();});
 function endDrag(){if(!drag)return;drag=null;stage.classList.remove('dragging');save();}
 stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);stage.addEventListener('lostpointercapture',endDrag);
-stage.addEventListener('keydown',e=>{if(innerWidth<=800||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')pos.side='left';if(e.key==='ArrowRight')pos.side='right';if(e.key==='ArrowUp')pos.y=Math.max(0,pos.y-.1);if(e.key==='ArrowDown')pos.y=Math.min(1,pos.y+.1);if(e.key==='Home')pos={side:'right',y:0};layout();save();});
+stage.addEventListener('keydown',e=>{if(innerWidth<=800||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')pos.side='left';if(e.key==='ArrowRight')pos.side='right';if(e.key==='ArrowUp')pos.y=Math.max(0,pos.y-.1);if(e.key==='ArrowDown')pos.y=Math.min(1,pos.y+.1);if(e.key==='Home')pos={side:'right',y:.5};layout();save();});
 new MutationObserver(schedule).observe(app,{childList:true,subtree:true});
 if(window.ResizeObserver)new ResizeObserver(()=>{if(!root.hidden)layout();}).observe(root);
 window.addEventListener('resize',schedule);window.IomaGuide={sync};schedule();
