@@ -218,6 +218,21 @@ app.get('/auth/telegram/callback', async function (req, res) {
     const fullName = String(claims.name || '').trim();
     const firstName = String(claims.given_name || fullName.split(' ')[0] || '').trim();
     const lastName = String(claims.family_name || fullName.split(' ').slice(1).join(' ') || '').trim();
+    if (flow.mode === 'link') {
+      const session = verifyObject(req.cookies && req.cookies.session);
+      if (!session || String(session.sub) !== String(flow.userId)) {
+        return res.status(401).send('Сессия истекла. Войдите на сайт и повторите привязку.');
+      }
+      const linkedRows = await dbRequest('profiles?telegram_id=eq.' + encodeURIComponent(telegramId) + '&select=id');
+      if (Array.isArray(linkedRows) && linkedRows.some(function (row) { return String(row.id) !== String(flow.userId); })) {
+        return res.status(409).send('Этот Telegram уже привязан к другому аккаунту.');
+      }
+      await updateProfile(flow.userId, {
+        telegram_id:telegramId, telegram_username:claims.preferred_username || null,
+        telegram_name:fullName || null, updated_at:new Date().toISOString()
+      });
+      return res.redirect('/?telegram=linked');
+    }
     const profileRows = await dbRequest('profiles?on_conflict=telegram_id', {
       method: 'POST',
       body: {
@@ -1848,7 +1863,53 @@ app.post('/api/auth/login', authLimiter, async function (req, res) {
 });
 
 app.get('/api/config', function (req, res) {
-  res.json({ ok: true, databaseReady: DB_READY, telegramReady: TELEGRAM_READY, appName: 'English Study' });
+  res.json({ ok: true, databaseReady: DB_READY, authReady: DB_READY && Boolean(SESSION_SECRET), telegramReady: TELEGRAM_READY, appName: 'English Study' });
+});
+
+app.post('/api/profile/password', requireSession, authLimiter, async function (req, res) {
+  try {
+    if (!requireDatabase(res)) return;
+    const currentPassword = String(req.body.currentPassword || '');
+    const newPassword = String(req.body.newPassword || '');
+    if (newPassword.length < 10 || newPassword.length > 128) {
+      return res.status(400).json({ ok:false, error:'Новый пароль должен содержать от 10 до 128 символов.' });
+    }
+    const rows = await dbRequest('auth_credentials?user_id=eq.' + encodeURIComponent(req.userId) + '&select=password_hash');
+    const credential = Array.isArray(rows) ? rows[0] : null;
+    if (!credential || !verifyPassword(currentPassword, credential.password_hash)) {
+      return res.status(401).json({ ok:false, error:'Текущий пароль указан неверно.' });
+    }
+    await dbRequest('auth_credentials?user_id=eq.' + encodeURIComponent(req.userId), {
+      method:'PATCH',
+      body:{ password_hash:makePasswordHash(newPassword), updated_at:new Date().toISOString() },
+      prefer:'return=minimal'
+    });
+    res.json({ ok:true });
+  } catch (error) {
+    console.error('[password-change]', error.message);
+    res.status(503).json({ ok:false, error:'Не удалось изменить пароль. Попробуйте позже.' });
+  }
+});
+
+app.get('/auth/telegram/link', requireSession, function (req, res) {
+  if (!TELEGRAM_READY) return res.status(503).send('Привязка Telegram временно недоступна.');
+  const state = randomString(24);
+  const nonce = randomString(24);
+  const verifier = randomString(48);
+  res.cookie('telegram_flow', signObject({
+    mode:'link', userId:req.userId, state:state, nonce:nonce, verifier:verifier,
+    exp:Math.floor(Date.now() / 1000) + 600
+  }), cookieOptions(10 * 60 * 1000));
+  const url = new URL('https://oauth.telegram.org/auth');
+  url.searchParams.set('client_id', TELEGRAM_CLIENT_ID);
+  url.searchParams.set('redirect_uri', getBaseUrl(req) + '/auth/telegram/callback');
+  url.searchParams.set('response_type', 'code');
+  url.searchParams.set('scope', 'openid profile');
+  url.searchParams.set('state', state);
+  url.searchParams.set('nonce', nonce);
+  url.searchParams.set('code_challenge', sha256Base64Url(verifier));
+  url.searchParams.set('code_challenge_method', 'S256');
+  res.redirect(url.toString());
 });
 app.get('/auth/telegram/start', function (req, res) {
   if (!TELEGRAM_READY) return res.status(503).send('Telegram login is not configured. Add Telegram Client ID, Client Secret and SESSION_SECRET in the service environment.');
