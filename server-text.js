@@ -29,7 +29,10 @@ const STUDY_ROUTE={
     "ling-01",
     "ling-03",
     "ling-49",
-    "a1-10"
+    "a1-10",
+    "grammar-a1-possession",
+    "grammar-a1-reflexive",
+    "grammar-a1-quantifiers"
   ],
   "A2": [
     "ling-106",
@@ -52,7 +55,11 @@ const STUDY_ROUTE={
     "ling-37",
     "ling-98",
     "ling-118",
-    "ling-119"
+    "ling-119",
+    "grammar-a2-negatives",
+    "grammar-a2-past-be",
+    "grammar-a2-habit",
+    "grammar-a2-time-clauses"
   ],
   "B1": [
     "step-b1-perfect",
@@ -61,22 +68,42 @@ const STUDY_ROUTE={
     "step-b1-condition",
     "step-b1-relative",
     "step-b1-gerund",
-    "step-b1-reported"
+    "step-b1-reported",
+    "grammar-b1-perfect-detail",
+    "grammar-b1-question-tags",
+    "grammar-b1-indirect",
+    "grammar-b1-articles",
+    "grammar-b1-used-patterns",
+    "grammar-b1-phrasal"
   ],
   "B2": [
     "step-b2-counterfactual",
     "step-b2-aspect",
     "step-b2-register",
-    "step-b2-discussion"
+    "step-b2-discussion",
+    "grammar-b2-deduction",
+    "grammar-b2-causative",
+    "grammar-b2-wish",
+    "grammar-b2-linking",
+    "grammar-b2-reporting-verbs",
+    "grammar-b2-noun-phrases"
   ],
   "C1": [
     "step-c1-nuance",
     "step-c1-synthesis",
-    "step-c1-translation"
+    "step-c1-translation",
+    "grammar-c1-agreement",
+    "grammar-c1-participle",
+    "grammar-c1-subjunctive",
+    "grammar-c1-ellipsis",
+    "grammar-c1-adverbs",
+    "grammar-c1-future"
   ],
   "C2": [
     "step-c2-editorial",
-    "step-c2-mediation"
+    "step-c2-mediation",
+    "grammar-c2-inversion",
+    "grammar-c2-focus"
   ]
 };
 function curriculumUnits(){
@@ -873,6 +900,9 @@ app.get('/api/lesson/:id', requireSession, async function (req, res) {
     res.json({ ok: true, level: found.level, book: found.book, unit: found.unit, detail: FEATURED[req.params.id] || null });
   } catch(error) { res.status(503).json({ok:false,error:'Не удалось проверить доступ к уроку.'}); }
 });
+function normalizeGrammarAnswer(v){return String(v??'').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/[.!?]+$/,'');}
+function validGrammarAnswer(q,v){return q.kind==='cloze'?typeof v==='string'&&v.trim().length>0&&v.length<=120:Number.isInteger(v)&&v>=0&&v<(q.options||[]).length;}
+function correctGrammarAnswer(q,v){if(!validGrammarAnswer(q,v))return false;const expected=q.options[Number(q.correctIndex??q.correct)];return q.kind==='cloze'?[expected,...(q.acceptedAnswers||[])].some(a=>normalizeGrammarAnswer(a)===normalizeGrammarAnswer(v)):v===Number(q.correctIndex??q.correct);}
 app.post('/api/lesson/:id/complete', requireSession, async function (req, res) {
   try {
     if (!requireDatabase(res)) return;
@@ -881,9 +911,9 @@ app.post('/api/lesson/:id/complete', requireSession, async function (req, res) {
     if (!(await isCurriculumLessonUnlocked(req.userId, req.params.id))) return res.status(423).json({ok:false,error:'lesson_locked'});
     const practice = FEATURED[req.params.id]?.practice || found.unit.exercises || [];
     const answers = req.body.answers || {};
-    if (!practice.length || !practice.every((q,i)=>Number.isInteger(answers[i]) && answers[i]>=0 && answers[i]<(q.options||[]).length)) return res.status(400).json({ok:false,error:'incomplete_answers'});
+    if (!practice.length || !practice.every((q,i)=>validGrammarAnswer(q,answers[i]))) return res.status(400).json({ok:false,error:'incomplete_answers'});
     const total=practice.length;
-    const correct=practice.filter((q,i)=>answers[i]===Number(q.correctIndex ?? q.correct)).length;
+    const correct=practice.filter((q,i)=>correctGrammarAnswer(q,answers[i])).length;
     const score = Math.min(100, Math.round(correct / total * 100));
     const existing = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(req.userId) +
       '&lesson_id=eq.' + encodeURIComponent(req.params.id) + '&select=attempts,best_score,completed_at');
