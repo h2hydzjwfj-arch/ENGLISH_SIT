@@ -10,19 +10,92 @@ const READING = require('./content/reading-bank.json');
 const FEATURED = require('./content/featured-lessons.json');
 const BUSINESS = require('./content/business-lessons.json');
 function nextCefrLevel(level) { const order = ['A1','A2','B1','B2','C1']; const index = order.indexOf(String(level || '').toUpperCase()); return index >= 0 && index < order.length - 1 ? order[index + 1] : null; }
-async function curriculumUnits() {
-  const units = [];
-  ['A1','A2','B1','B2'].forEach(function(code){ if (!CURRICULUM[code]) return; (CURRICULUM[code].units || []).forEach(function(unit){ units.push(Object.assign({level:code,book:CURRICULUM[code].book},unit)); }); });
-  return units;
+// Published route contains only lessons with material and graded practice.
+const STUDY_ROUTE={
+  "A1": [
+    "step-a1-sounds",
+    "step-a1-reading",
+    "step-a1-introduction",
+    "a1-03",
+    "a1-01",
+    "a1-02",
+    "a1-04",
+    "a1-06",
+    "a1-05",
+    "a1-07",
+    "ling-02",
+    "ling-67",
+    "ling-82",
+    "ling-69",
+    "ling-01",
+    "ling-03",
+    "ling-49",
+    "a1-10"
+  ],
+  "A2": [
+    "ling-106",
+    "ling-50",
+    "ling-51",
+    "ling-04",
+    "ling-05",
+    "ling-06",
+    "step-a2-narrative",
+    "a1-08",
+    "ling-81",
+    "ling-102",
+    "ling-105",
+    "a1-09",
+    "step-a2-modals",
+    "ling-17",
+    "ling-20",
+    "ling-21",
+    "ling-22",
+    "ling-37",
+    "ling-98",
+    "ling-118",
+    "ling-119"
+  ],
+  "B1": [
+    "step-b1-perfect",
+    "step-b1-perfect-cont",
+    "step-b1-passive",
+    "step-b1-condition",
+    "step-b1-relative",
+    "step-b1-gerund",
+    "step-b1-reported"
+  ],
+  "B2": [
+    "step-b2-counterfactual",
+    "step-b2-aspect",
+    "step-b2-register",
+    "step-b2-discussion"
+  ],
+  "C1": [
+    "step-c1-nuance",
+    "step-c1-synthesis",
+    "step-c1-translation"
+  ],
+  "C2": [
+    "step-c2-editorial",
+    "step-c2-mediation"
+  ]
+};
+function curriculumUnits(){
+  return Object.entries(STUDY_ROUTE).flatMap(([level,ids])=>ids.map((id,index)=>{const detail=FEATURED[id];return {id,level,order:index+1,title:detail.title,grammar:detail.goal,exerciseCount:detail.practice.length,book:'English Study · авторская программа'};}));
 }
-async function isCurriculumLessonUnlocked(userId, lessonId) {
-  const units = await curriculumUnits();
-  const index = units.findIndex(function(unit){return unit.id === lessonId;});
-  if (index < 0) return false;
-  if (index === 0) return true;
-  const rows = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(userId) + '&select=lesson_id,status');
-  const mastered = new Set((Array.isArray(rows)?rows:[]).filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
-  return units.slice(0,index).every(function(unit){return mastered.has(unit.id);});
+function courseAccess(units,mastered,placement,lessonId){
+  const unit=units.find(u=>u.id===lessonId);if(!unit)return false;
+  if(mastered.has(unit.id))return true;
+  const levels=Object.keys(STUDY_ROUTE),placed=Math.max(0,levels.indexOf(placement||'A1')),stage=levels.indexOf(unit.level);
+  if(stage>placed){
+    for(let k=placed;k<stage;k++){if(!units.filter(u=>u.level===levels[k]).every(u=>mastered.has(u.id)))return false;}
+  }
+  return units.filter(u=>u.level===unit.level&&u.order<unit.order).every(u=>mastered.has(u.id));
+}
+async function isCurriculumLessonUnlocked(userId,lessonId){
+  const [profile,rows]=await Promise.all([getProfile(userId),dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(userId)+'&select=lesson_id,status')]);
+  const mastered=new Set((Array.isArray(rows)?rows:[]).filter(row=>row.status==='mastered').map(row=>row.lesson_id));
+  return courseAccess(curriculumUnits(),mastered,profile?.level,lessonId);
 }
 async function isBusinessLessonUnlocked(userId, lessonId) {
   const ids = Object.keys(BUSINESS);
@@ -772,25 +845,20 @@ app.get('/api/assessment/latest', requireSession, async function (req, res) {
 });
 
 
-function findUnit(unitId) {
-  for (const level of LEVEL_ORDER) {
-    const book = CURRICULUM[level];
-    if (!book || !Array.isArray(book.units)) continue;
-    const unit = book.units.find(function (item) { return item.id === unitId; });
-    if (unit) return { unit: unit, level: level, book: book.book };
-  }
-  return null;
+function findUnit(unitId){
+  const unit=curriculumUnits().find(u=>u.id===unitId);
+  return unit?{unit,level:unit.level,book:unit.book}:null;
 }
 app.get('/api/curriculum', requireSession, async function (req, res) {
   try {
     if (!requireDatabase(res)) return;
     const profile = await getProfile(req.userId);
     const level = String(req.query.level || (profile && profile.level) || 'A1').toUpperCase();
-    if (!CURRICULUM[level]) return res.status(404).json({ ok: false, error: 'level_not_found' });
+    if (!STUDY_ROUTE[level]) return res.status(404).json({ ok: false, error: 'level_not_found' });
     const units = await curriculumUnits();
     const progressRows = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(req.userId) + '&select=lesson_id,status,best_score,attempts');
     const mastered = new Set((Array.isArray(progressRows)?progressRows:[]).filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
-    units.forEach(function(unit,index){ unit.locked = index>0 && !units.slice(0,index).every(function(previous){return mastered.has(previous.id);}); });
+    units.forEach(unit=>{unit.locked=!courseAccess(units,mastered,profile?.level,unit.id);});
     res.json({ ok: true, level: level, units: units, progress: Array.isArray(progressRows) ? progressRows : [] });
   } catch (error) {
     console.error('[curriculum]', error.message);
@@ -818,21 +886,21 @@ app.post('/api/lesson/:id/complete', requireSession, async function (req, res) {
     const correct=practice.filter((q,i)=>answers[i]===Number(q.correctIndex ?? q.correct)).length;
     const score = Math.min(100, Math.round(correct / total * 100));
     const existing = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(req.userId) +
-      '&lesson_id=eq.' + encodeURIComponent(req.params.id) + '&select=attempts,best_score');
+      '&lesson_id=eq.' + encodeURIComponent(req.params.id) + '&select=attempts,best_score,completed_at');
     const previous = Array.isArray(existing) && existing[0] ? existing[0] : { attempts: 0, best_score: 0 };
     await dbRequest('lesson_progress?on_conflict=user_id,lesson_id', {
       method: 'POST',
       body: {
         user_id: req.userId, lesson_id: req.params.id, level: found.level,
-        status: score >= 80 ? 'mastered' : 'practicing',
+        status: Math.max(Number(previous.best_score)||0,score) >= 80 ? 'mastered' : 'practicing',
         last_score: score, best_score: Math.max(Number(previous.best_score) || 0, score),
         attempts: (Number(previous.attempts) || 0) + 1,
         last_attempt_at: new Date().toISOString(),
-        completed_at: score >= 80 ? new Date().toISOString() : null
+        completed_at: previous.completed_at || (score >= 80 ? new Date().toISOString() : null)
       },
       prefer: 'resolution=merge-duplicates,return=minimal'
     });
-    res.json({ ok: true, score: score, status: score >= 80 ? 'mastered' : 'practicing' });
+    res.json({ ok: true, score: score, status: Math.max(Number(previous.best_score)||0,score) >= 80 ? 'mastered' : 'practicing' });
   } catch (error) {
     console.error('[lesson-complete]', error.message);
     res.status(503).json({ ok: false, error: 'Не удалось сохранить прогресс.' });
