@@ -595,7 +595,7 @@ function scoreAssessment(questions, answers, targetLevel, currentLevel) {
   });
   const overall = Math.round(correctTotal / questions.length * 100);
   const ordered = ['A1', 'A2', 'B1', 'B2', 'C1'];
-  let level = targetLevel ? (overall >= 70 ? targetLevel : (currentLevel || 'A1')) : 'A1';
+  let level = targetLevel ? (overall >= 80 ? targetLevel : (currentLevel || 'A1')) : 'A1';
   for (let i = 0; !targetLevel && i < ordered.length; i++) {
     const current = byLevel[ordered[i]];
     const previous = i === 0 ? 100 : byLevel[ordered[i - 1]];
@@ -623,8 +623,9 @@ app.post('/api/assessment/start', requireSession, async function (req, res) {
     if (!profile || !profile.profile_completed) return res.status(409).json({ ok: false, error: 'profile_incomplete' });
     const targetLevel = profile.level ? nextCefrLevel(profile.level) : null;
     if (profile.level && !targetLevel) return res.status(409).json({ ok:false, error:'highest_level_reached' });
+    if(targetLevel){const units=(await curriculumUnits()).filter(u=>LEVEL_ORDER.indexOf(u.level)<=LEVEL_ORDER.indexOf(profile.level));const rows=await dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(req.userId)+'&select=lesson_id,status');const mastered=new Set((rows||[]).filter(r=>r.status==='mastered').map(r=>r.lesson_id));if(!units.length||!units.every(u=>mastered.has(u.id)))return res.status(423).json({ok:false,error:'Сначала освойте все уроки текущей программы.'});}
     const completedRows = targetLevel ? await dbRequest('assessment_attempts?user_id=eq.' + encodeURIComponent(req.userId) + '&status=eq.completed&target_level=eq.' + encodeURIComponent(targetLevel) + '&select=result') : [];
-    const alreadyPassed = Array.isArray(completedRows) && completedRows.some(function(row){return row.result && row.result.level === targetLevel && Number(row.result.overall) >= 70;});
+    const alreadyPassed = Array.isArray(completedRows) && completedRows.some(function(row){return row.result && row.result.level === targetLevel && Number(row.result.overall) >= 80;});
     if (alreadyPassed) return res.status(409).json({ ok:false, error:'level_already_confirmed', targetLevel:targetLevel });
     await dbRequest('assessment_attempts?user_id=eq.' + encodeURIComponent(req.userId) + '&status=eq.in_progress', {
       method: 'PATCH', body: { status: 'abandoned' }, prefer: 'return=minimal'
@@ -810,8 +811,11 @@ app.post('/api/lesson/:id/complete', requireSession, async function (req, res) {
     const found = findUnit(req.params.id);
     if (!found) return res.status(404).json({ ok: false, error: 'lesson_not_found' });
     if (!(await isCurriculumLessonUnlocked(req.userId, req.params.id))) return res.status(423).json({ok:false,error:'lesson_locked'});
-    const correct = Math.max(0, Number(req.body.correct) || 0);
-    const total = Math.max(1, Number(req.body.total) || 1);
+    const practice = FEATURED[req.params.id]?.practice || found.unit.exercises || [];
+    const answers = req.body.answers || {};
+    if (!practice.length || !practice.every((q,i)=>Number.isInteger(answers[i]) && answers[i]>=0 && answers[i]<(q.options||[]).length)) return res.status(400).json({ok:false,error:'incomplete_answers'});
+    const total=practice.length;
+    const correct=practice.filter((q,i)=>answers[i]===Number(q.correctIndex ?? q.correct)).length;
     const score = Math.min(100, Math.round(correct / total * 100));
     const existing = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(req.userId) +
       '&lesson_id=eq.' + encodeURIComponent(req.params.id) + '&select=attempts,best_score');
@@ -863,8 +867,9 @@ app.post('/api/business/lesson/:id/complete', requireSession, async function(req
     const lesson=BUSINESS[req.params.id];
     if(!lesson) return res.status(404).json({ok:false,error:'lesson_not_found'});
     if(!(await isBusinessLessonUnlocked(req.userId,req.params.id))) return res.status(423).json({ok:false,error:'lesson_locked'});
-    const correct=Math.max(0,Number(req.body.correct)||0);
-    const total=Math.max(1,Number(req.body.total)||1);
+    const practice=lesson.practice||[],answers=req.body.answers||{};
+    if(!practice.length||!practice.every((q,i)=>Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<(q.options||[]).length))return res.status(400).json({ok:false,error:'incomplete_answers'});
+    const total=practice.length,correct=practice.filter((q,i)=>answers[i]===Number(q.correctIndex??q.correct)).length;
     const score=Math.min(100,Math.round(correct/total*100));
     const lessonId='business:'+req.params.id;
     const existing=await dbRequest('lesson_progress?user_id=eq.'+encodeURIComponent(req.userId)+'&lesson_id=eq.'+encodeURIComponent(lessonId)+'&select=attempts,best_score');
