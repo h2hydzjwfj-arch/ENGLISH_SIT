@@ -8,6 +8,32 @@ const { CURRICULUM } = require('./lib/curriculum');
 const ASSESSMENT = require('./content/assessment-bank.json');
 const READING = require('./content/reading-bank.json');
 const FEATURED = require('./content/featured-lessons.json');
+const BUSINESS = require('./content/business-lessons.json');
+function nextCefrLevel(level) { const order = ['A1','A2','B1','B2','C1']; const index = order.indexOf(String(level || '').toUpperCase()); return index >= 0 && index < order.length - 1 ? order[index + 1] : null; }
+async function curriculumUnits() {
+  const units = [];
+  LEVEL_ORDER.forEach(function(code){ if (!CURRICULUM[code]) return; (CURRICULUM[code].units || []).forEach(function(unit){ units.push(Object.assign({level:code,book:CURRICULUM[code].book},unit)); }); });
+  return units;
+}
+async function isCurriculumLessonUnlocked(userId, lessonId) {
+  const units = await curriculumUnits();
+  const index = units.findIndex(function(unit){return unit.id === lessonId;});
+  if (index < 0) return false;
+  if (index === 0) return true;
+  const rows = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(userId) + '&select=lesson_id,status');
+  const mastered = new Set((Array.isArray(rows)?rows:[]).filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
+  return units.slice(0,index).every(function(unit){return mastered.has(unit.id);});
+}
+async function isBusinessLessonUnlocked(userId, lessonId) {
+  const ids = Object.keys(BUSINESS);
+  const index = ids.indexOf(lessonId);
+  if (index < 0) return false;
+  if (index === 0) return true;
+  const rows = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(userId) + '&select=lesson_id,status');
+  const mastered = new Set((Array.isArray(rows)?rows:[]).filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
+  return ids.slice(0,index).every(function(id){return mastered.has('business:'+id);});
+}
+const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 const app = express();
 const PORT = Number(process.env.PORT || 10000);
@@ -440,7 +466,8 @@ app.post('/api/profile', requireSession, async function (req, res) {
     }
     const updated = await updateProfile(req.userId, {
       first_name: firstName, last_name: lastName, date_of_birth: birthDate,
-      profile_completed: true, updated_at: new Date().toISOString()
+      profile_completed: true, updated_at: new Date().toISOString(),
+      learning_goal: ['general','interview','relocation','workplace','exam'].includes(String(req.body.learningGoal || '')) ? String(req.body.learningGoal) : undefined
     });
     res.json({ ok: true, profile: updated });
   } catch (error) {
@@ -500,10 +527,23 @@ function selectByLevel(pool, counts) {
   });
   return selected;
 }
-function makeAssessment() {
+function makeAssessment(targetLevel) {
   const questions = [];
+  if (targetLevel) {
+    questions.push.apply(questions, pick(ASSESSMENT.grammar.filter(function (q) { return q.level === targetLevel; }), 4));
+    questions.push.apply(questions, pick(ASSESSMENT.vocabulary.filter(function (q) { return q.level === targetLevel; }), 3));
+    questions.push.apply(questions, pick((ASSESSMENT.listening || []).filter(function (q) { return q.level === targetLevel; }), 2));
+    const passages = READING.passages.filter(function (p) { return p.level === targetLevel; });
+    passages.forEach(function (passage) {
+      pick(passage.questions, 2).forEach(function (question) {
+        questions.push(Object.assign({}, question, { level: passage.level, category: 'reading', passageTitle: passage.title, passage: passage.text }));
+      });
+    });
+    return shuffle(questions).map(randomizeQuestion);
+  }
   questions.push.apply(questions, selectByLevel(ASSESSMENT.grammar, { A1: 4, A2: 4, B1: 4, B2: 4, C1: 4 }));
   questions.push.apply(questions, selectByLevel(ASSESSMENT.vocabulary, { A1: 3, A2: 3, B1: 3, B2: 3, C1: 3 }));
+  questions.push.apply(questions, pick(ASSESSMENT.listening || [], 4));
   const lower = pick(READING.passages.filter(function (p) { return p.level === 'A1' || p.level === 'A2'; }), 1);
   const upper = pick(READING.passages.filter(function (p) { return p.level === 'B1' || p.level === 'B2' || p.level === 'C1'; }), 1);
   lower.concat(upper).forEach(function (passage) {
@@ -517,14 +557,16 @@ function publicQuestion(question) {
   return {
     id: question.id, category: question.category, level: question.level,
     topic: question.topic || '', prompt: question.prompt, options: question.options,
-    passageTitle: question.passageTitle || null, passage: question.passage || null
+    passageTitle: question.passageTitle || null, passage: question.passage || null,
+    audioText: question.audioText || null
   };
 }
-function scoreAssessment(questions, answers) {
+function scoreAssessment(questions, answers, targetLevel, currentLevel) {
   const categories = {
     grammar: { correct: 0, total: 0 },
     vocabulary: { correct: 0, total: 0 },
-    reading: { correct: 0, total: 0 }
+    reading: { correct: 0, total: 0 },
+    listening: { correct: 0, total: 0 }
   };
   const levels = {};
   const wrongTopics = {};
@@ -552,8 +594,8 @@ function scoreAssessment(questions, answers) {
     byLevel[name] = levels[name].total ? Math.round(levels[name].correct / levels[name].total * 100) : 0;
   });
   const ordered = ['A1', 'A2', 'B1', 'B2', 'C1'];
-  let level = 'A1';
-  for (let i = 0; i < ordered.length; i++) {
+  let level = targetLevel ? ((Object.values(skillScores).reduce(function(a,b){return a+b;},0) / Math.max(1,Object.keys(skillScores).length)) >= 70 ? targetLevel : (currentLevel || 'A1')) : 'A1';
+  for (let i = 0; !targetLevel && i < ordered.length; i++) {
     const current = byLevel[ordered[i]];
     const previous = i === 0 ? 100 : byLevel[ordered[i - 1]];
     const threshold = i < 2 ? 60 : 55;
@@ -566,6 +608,9 @@ function scoreAssessment(questions, answers) {
   return {
     level: level, overall: Math.round(correctTotal / questions.length * 100),
     skillScores: skillScores, levelScores: byLevel, weakTopics: weakTopics,
+    strongSkills: Object.keys(skillScores).sort(function(a,b){return skillScores[b]-skillScores[a];}).slice(0,2),
+    weakSkills: Object.keys(skillScores).sort(function(a,b){return skillScores[a]-skillScores[b];}).slice(0,2),
+    targetLevel: targetLevel || null,
     totalQuestions: questions.length, correctAnswers: correctTotal
   };
 }
@@ -575,18 +620,23 @@ app.post('/api/assessment/start', requireSession, async function (req, res) {
     if (!requireDatabase(res)) return;
     const profile = await getProfile(req.userId);
     if (!profile || !profile.profile_completed) return res.status(409).json({ ok: false, error: 'profile_incomplete' });
+    const targetLevel = profile.level ? nextCefrLevel(profile.level) : null;
+    if (profile.level && !targetLevel) return res.status(409).json({ ok:false, error:'highest_level_reached' });
+    const completedRows = targetLevel ? await dbRequest('assessment_attempts?user_id=eq.' + encodeURIComponent(req.userId) + '&status=eq.completed&target_level=eq.' + encodeURIComponent(targetLevel) + '&select=result') : [];
+    const alreadyPassed = Array.isArray(completedRows) && completedRows.some(function(row){return row.result && row.result.level === targetLevel && Number(row.result.overall) >= 70;});
+    if (alreadyPassed) return res.status(409).json({ ok:false, error:'level_already_confirmed', targetLevel:targetLevel });
     await dbRequest('assessment_attempts?user_id=eq.' + encodeURIComponent(req.userId) + '&status=eq.in_progress', {
       method: 'PATCH', body: { status: 'abandoned' }, prefer: 'return=minimal'
     });
-    const questions = makeAssessment();
-    if (questions.length < 20) return res.status(503).json({ ok: false, error: 'assessment_bank_incomplete' });
+    const questions = makeAssessment(targetLevel);
+    if (questions.length < (targetLevel ? 8 : 20)) return res.status(503).json({ ok: false, error: 'assessment_bank_incomplete' });
     const attemptId = crypto.randomUUID();
     await dbRequest('assessment_attempts', {
       method: 'POST',
-      body: { id: attemptId, user_id: req.userId, status: 'in_progress', question_set: questions, started_at: new Date().toISOString() },
+      body: { id: attemptId, user_id: req.userId, status: 'in_progress', target_level:targetLevel, question_set: questions, started_at: new Date().toISOString() },
       prefer: 'return=minimal'
     });
-    res.json({ ok: true, attemptId: attemptId, total: questions.length, questions: questions.map(publicQuestion) });
+    res.json({ ok: true, attemptId: attemptId, targetLevel:targetLevel, total: questions.length, questions: questions.map(publicQuestion) });
   } catch (error) {
     console.error('[assessment-start]', error.message);
     res.status(503).json({ ok: false, error: 'Не удалось начать диагностику.' });
@@ -602,14 +652,17 @@ app.post('/api/assessment/:id/submit', requireSession, async function (req, res)
     if (attempt.status === 'completed' && attempt.result) return res.json({ ok: true, result: attempt.result });
     const answers = req.body && req.body.answers && typeof req.body.answers === 'object' ? req.body.answers : {};
     const questions = Array.isArray(attempt.question_set) ? attempt.question_set : [];
-    const result = scoreAssessment(questions, answers);
+    const result = scoreAssessment(questions, answers, attempt.target_level || null, (await getProfile(req.userId) || {}).level || 'A1');
     const completedAt = new Date().toISOString();
     await dbRequest('assessment_attempts?id=eq.' + encodeURIComponent(attempt.id), {
       method: 'PATCH', body: { answers: answers, result: result, status: 'completed', completed_at: completedAt },
       prefer: 'return=minimal'
     });
+    const currentProfile = await getProfile(req.userId);
+    const promotedLevel = attempt.target_level && Number(result.overall) >= 70 ? attempt.target_level : (currentProfile && currentProfile.level) || result.level;
+    result.level = promotedLevel;
     await updateProfile(req.userId, {
-      level: result.level, skill_scores: result.skillScores, level_scores: result.levelScores,
+      level: promotedLevel, skill_scores: result.skillScores, level_scores: result.levelScores,
       weak_topics: result.weakTopics, last_assessment_at: completedAt, updated_at: completedAt
     });
     res.json({ ok: true, result: result });
@@ -705,30 +758,30 @@ app.get('/api/curriculum', requireSession, async function (req, res) {
     const profile = await getProfile(req.userId);
     const level = String(req.query.level || (profile && profile.level) || 'A1').toUpperCase();
     if (!CURRICULUM[level]) return res.status(404).json({ ok: false, error: 'level_not_found' });
-    const units = [];
-    LEVEL_ORDER.forEach(function (code) {
-      if (!CURRICULUM[code]) return;
-      (CURRICULUM[code].units || []).forEach(function (unit) {
-        units.push(Object.assign({ level: code, book: CURRICULUM[code].book }, unit));
-      });
-    });
+    const units = await curriculumUnits();
     const progressRows = await dbRequest('lesson_progress?user_id=eq.' + encodeURIComponent(req.userId) + '&select=lesson_id,status,best_score,attempts');
+    const mastered = new Set((Array.isArray(progressRows)?progressRows:[]).filter(function(row){return row.status==='mastered';}).map(function(row){return row.lesson_id;}));
+    units.forEach(function(unit,index){ unit.locked = index>0 && !units.slice(0,index).every(function(previous){return mastered.has(previous.id);}); });
     res.json({ ok: true, level: level, units: units, progress: Array.isArray(progressRows) ? progressRows : [] });
   } catch (error) {
     console.error('[curriculum]', error.message);
     res.status(503).json({ ok: false, error: 'Не удалось загрузить программу.' });
   }
 });
-app.get('/api/lesson/:id', requireSession, function (req, res) {
+app.get('/api/lesson/:id', requireSession, async function (req, res) {
   const found = findUnit(req.params.id);
   if (!found) return res.status(404).json({ ok: false, error: 'lesson_not_found' });
-  res.json({ ok: true, level: found.level, book: found.book, unit: found.unit, detail: FEATURED[req.params.id] || null });
+  try {
+    if (!(await isCurriculumLessonUnlocked(req.userId, req.params.id))) return res.status(423).json({ok:false,error:'lesson_locked'});
+    res.json({ ok: true, level: found.level, book: found.book, unit: found.unit, detail: FEATURED[req.params.id] || null });
+  } catch(error) { res.status(503).json({ok:false,error:'Не удалось проверить доступ к уроку.'}); }
 });
 app.post('/api/lesson/:id/complete', requireSession, async function (req, res) {
   try {
     if (!requireDatabase(res)) return;
     const found = findUnit(req.params.id);
     if (!found) return res.status(404).json({ ok: false, error: 'lesson_not_found' });
+    if (!(await isCurriculumLessonUnlocked(req.userId, req.params.id))) return res.status(423).json({ok:false,error:'lesson_locked'});
     const correct = Math.max(0, Number(req.body.correct) || 0);
     const total = Math.max(1, Number(req.body.total) || 1);
     const score = Math.min(100, Math.round(correct / total * 100));
