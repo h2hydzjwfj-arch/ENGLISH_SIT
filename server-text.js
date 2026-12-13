@@ -963,7 +963,8 @@ async function tutorContext(uid){
  ]);
  const title=id=>FEATURED[id]?.title||id;
  const valid=(srs||[]).filter(x=>FEATURED[x.lesson_id]);
- const weakTopics=[...new Set([...valid.filter(x=>x.last_quality<4).map(x=>title(x.lesson_id)),...(profile?.weak_topics||[])])].slice(0,12);
+ const unfinishedIds=new Set((drafts||[]).map(x=>x.lesson_id));
+ const weakTopics=[...new Set([...valid.filter(x=>x.last_quality<4).map(x=>title(x.lesson_id)),...(mistakes||[]).filter(m=>unfinishedIds.has(m.lesson_id)).map(m=>m.topic),...(profile?.weak_topics||[])])].slice(0,12);
  const due=valid.filter(x=>Date.parse(x.due_at)<=Date.now()).map(x=>({...x,title:title(x.lesson_id)}));
  const unfinished=(drafts||[]).filter(x=>FEATURED[x.lesson_id]).map(x=>({...x,title:title(x.lesson_id)}));
  return {level:profile?.level||'A1',goal:profile?.learning_goal||'general',target:'C1–C2',weakTopics,due,unfinished,mistakes:(mistakes||[]),srs:valid};
@@ -1376,7 +1377,7 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
 
     const providers = [
       ['OpenAI', process.env.ENABLE_OPENAI === 'true' ? process.env.OPENAI_API_KEY : '', 'https://api.openai.com/v1/chat/completions', process.env.OPENAI_MODEL || 'gpt-4o-mini'],
-      ['DeepSeek', process.env.ENABLE_DEEPSEEK === 'true' ? process.env.DEEPSEEK_API_KEY : '', 'https://api.deepseek.com/chat/completions', process.env.DEEPSEEK_MODEL || 'deepseek-chat'],
+      ['DeepSeek', process.env.ENABLE_DEEPSEEK === 'true' ? process.env.DEEPSEEK_API_KEY : '', 'https://api.deepseek.com/chat/completions', process.env.DEEPSEEK_MODEL || 'deepseek-flash'],
       ['Groq', process.env.ENABLE_GROQ === 'true' ? process.env.GROQ_API_KEY : '', 'https://api.groq.com/openai/v1/chat/completions', process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'],
       ['Gemini', process.env.ENABLE_GEMINI === 'true' ? process.env.GEMINI_API_KEY : '', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite']
     ];
@@ -1384,7 +1385,7 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
     for (const [name,key,url,model] of providers) {
       if (!key) continue;
       try {
-        const response = await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model,messages:[{role:'system',content:instructions+'\\nВерни только JSON: {"reply":"текст","action":{"type":"none","targetId":"","caption":""}}. Объясняй правило, приводи примеры и задавай один проверочный вопрос. Не раскрывай ответы текущей диагностики.'},{role:'user',content:prompt}],response_format:{type:'json_object'},max_tokens:700,temperature:0.4}),signal:AbortSignal.timeout(12000)});
+        const response = await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model,messages:[{role:'system',content:instructions+'\\nВерни только JSON: {"reply":"текст","action":{"type":"none","targetId":"","caption":""}}. Объясняй правило, приводи примеры и задавай один проверочный вопрос. Не раскрывай ответы текущей диагностики.'},{role:'user',content:prompt}],response_format:{type:'json_object'},max_tokens:700,temperature:0.4,...(name==='DeepSeek'?{thinking:{type:'disabled'}}:{})}),signal:AbortSignal.timeout(12000)});
         if (!response.ok) {console.warn('[ioma-ai]',name,response.status);continue;}
         const result=await response.json();
         const candidate=JSON.parse(result.choices?.[0]?.message?.content || '{}');
