@@ -1051,3 +1051,36 @@ hr { margin:22px 0;border:0;border-top:1px solid rgba(100,115,130,.15); }
 @media(prefers-reduced-motion:reduce) {
   .ioma-avatar-image,.ioma-assistant-toggle img { animation:none!important; }
 }
+
+/* Real rigged GLB character. The SVG remains as fallback when WebGL is unavailable. */
+.ioma-avatar-canvas {
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  bottom:44px;
+  z-index:1;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease;
+  overflow:hidden;
+}
+.ioma-avatar-canvas canvas {
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.ioma-avatar-stage.is-3d-ready .ioma-avatar-canvas { opacity:1; }
+.ioma-avatar-stage.is-3d-ready .ioma-avatar-image {
+  opacity:0;
+  animation:none !important;
+}
+.ioma-avatar-image { transition:opacity .25s ease; }
+.ioma-avatar-caption { position:relative;z-index:2; }
+@media (max-width:620px) {
+  .ioma-avatar-canvas { bottom:42px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ioma-avatar-canvas { transition:none; }
+}
