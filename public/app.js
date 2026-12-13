@@ -494,7 +494,7 @@
     document.addEventListener('pointerleave', function () { tooltip.classList.remove('visible'); }, true);
   }
   function navButton(view, label) {
-    return '<button type="button" data-action="nav" data-view="' + view + '" ' +
+    return '<button id="btn-' + view + '" type="button" data-action="nav" data-view="' + view + '" ' +
       (state.view === view ? 'aria-current="page"' : '') + '>' + label + '</button>';
   }
   function getTheme() {
@@ -1294,6 +1294,33 @@
       }
     }
   });
+
+  // Публичный контекст для виртуального помощника ioma.
+  // Передаём только текущий раздел, CEFR-уровень и видимые действия интерфейса.
+  window.EnglishStudyAssistant = {
+    getContext: function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('button[id^="btn-"][data-action], a[id^="btn-"][data-action]'))
+        .filter(function (el) {
+          var rect = el.getBoundingClientRect();
+          return !el.disabled && rect.width > 0 && rect.height > 0;
+        })
+        .map(function (el) {
+          return {
+            id: el.id,
+            label: (el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 80),
+            action: el.getAttribute('data-action') || '',
+            view: el.getAttribute('data-view') || ''
+          };
+        });
+      return {
+        view: state.view || 'home',
+        level: state.profile && state.profile.level ? state.profile.level : null,
+        learningGoal: state.profile && state.profile.learning_goal ? state.profile.learning_goal : null,
+        lessonTitle: state.lesson && state.lesson.unit ? state.lesson.unit.title : null,
+        availableButtons: buttons
+      };
+    }
+  };
 
   installWordTranslator();
   init();
