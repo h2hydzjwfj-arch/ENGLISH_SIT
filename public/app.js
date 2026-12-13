@@ -48,7 +48,7 @@
       '<nav class="nav" aria-label="Основная навигация">' +
         navButton('home','Обзор') + navButton('grammar','Грамматика') +
         navButton('vocabulary','Лексика') + navButton('reading','Чтение') +
-        navButton('assessment','Диагностика') +
+        navButton('assessment','Диагностика') + navButton('settings','Настройки') +
       '</nav>' +
       '<div class="topbar-right"><span class="user-label">' + esc(name) + '</span>' +
       '<button class="quiet-button" data-action="logout" type="button">Выйти</button></div>' +
@@ -90,6 +90,34 @@
         '<div class="field"><label for="birthDate">Дата рождения</label><input id="birthDate" name="birthDate" type="date" required value="' + esc(p.date_of_birth || '') + '"></div>' +
         '<div id="form-error"></div><button class="primary-button" type="submit">Сохранить профиль</button>' +
       '</form></section></main>';
+  }
+  function renderSettings() {
+    var p = state.profile || {};
+    var telegram = p.telegram_id
+      ? '<p class="small muted">Telegram привязан' + (p.telegram_username ? ' · @' + esc(p.telegram_username) : '') + '</p>'
+      : '<p class="small muted">Telegram не привязан. Его можно подключить для восстановления доступа.</p>';
+    var linkedNotice = new URLSearchParams(window.location.search).get('telegram') === 'linked'
+      ? message('Telegram успешно привязан.', 'good') : '';
+    var content = '<section class="section-head"><div><p class="eyebrow">АККАУНТ</p><h1>Настройки</h1><p>Личные данные и безопасность.</p></div></section>' +
+      linkedNotice +
+      '<section class="panel"><h2>Личные данные</h2><form id="settings-profile-form">' +
+        '<div class="field-grid">' +
+          '<div class="field"><label for="settingsFirstName">Имя</label><input id="settingsFirstName" name="firstName" autocomplete="given-name" required value="' + esc(p.first_name || '') + '"></div>' +
+          '<div class="field"><label for="settingsLastName">Фамилия</label><input id="settingsLastName" name="lastName" autocomplete="family-name" required value="' + esc(p.last_name || '') + '"></div>' +
+        '</div>' +
+        '<div class="field"><label for="settingsBirthDate">Дата рождения</label><input id="settingsBirthDate" name="birthDate" type="date" required value="' + esc(p.date_of_birth || '') + '"></div>' +
+        '<div id="settings-profile-error"></div><button class="primary-button" type="submit">Сохранить изменения</button>' +
+      '</form></section>' +
+      '<section class="panel"><h2>Пароль</h2><form id="settings-password-form">' +
+        '<div class="field"><label for="currentPassword">Текущий пароль</label><input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required></div>' +
+        '<div class="field"><label for="newPassword">Новый пароль</label><input id="newPassword" name="newPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
+        '<div class="field"><label for="confirmNewPassword">Повторите новый пароль</label><input id="confirmNewPassword" name="confirmNewPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>' +
+        '<div id="settings-password-error"></div><button class="primary-button" type="submit">Изменить пароль</button>' +
+      '</form></section>' +
+      '<section class="panel"><h2>Telegram</h2>' + telegram +
+        '<div class="button-row"><a class="text-link" href="/auth/telegram/link">Привязать Telegram</a></div>' +
+      '</section>';
+    root.innerHTML = shell(content);
   }
   function renderHome() {
     var p = state.profile || {};
@@ -338,6 +366,7 @@
     if (!state.profile.profile_completed) return renderProfileForm();
     if (state.view === 'assessment' && state.assessment) return renderAssessment();
     if (state.view === 'results' && state.assessmentResult) return renderResults(state.assessmentResult);
+    if (state.view === 'settings') return renderSettings();
     if (state.view === 'grammar') return renderGrammar();
     if (state.view === 'lesson') return renderLesson();
     if (state.view === 'vocabulary') return renderVocabulary();
@@ -585,7 +614,7 @@
       } catch (error) {
         if (box) box.innerHTML = message(error.message || 'Не удалось выполнить запрос.', 'bad');
       }
-    } else if (event.target.id === 'profile-form') {
+    } else if (event.target.id === 'profile-form' || event.target.id === 'settings-profile-form') {
       event.preventDefault();
       var form = event.target;
       var data = {
@@ -597,10 +626,33 @@
       try {
         var saved = await post('/api/profile', data);
         state.profile = saved.profile;
-        await loadData().catch(function(){});
-        state.view = 'home'; render();
+        if (event.target.id === 'profile-form') {
+          await loadData().catch(function(){});
+          state.view = 'home';
+        } else {
+          state.view = 'settings';
+        }
+        render();
       } catch (error) {
         if (errorBox) errorBox.innerHTML = message(error.message || 'Не удалось сохранить профиль.', 'bad');
+      }
+    } else if (event.target.id === 'settings-password-form') {
+      event.preventDefault();
+      var passwordForm = event.target;
+      var passwordBox = document.getElementById('settings-password-error');
+      if (passwordForm.newPassword.value !== passwordForm.confirmNewPassword.value) {
+        if (passwordBox) passwordBox.innerHTML = message('Новые пароли не совпадают.', 'bad');
+        return;
+      }
+      try {
+        await post('/api/profile/password', {
+          currentPassword:passwordForm.currentPassword.value,
+          newPassword:passwordForm.newPassword.value
+        });
+        passwordForm.reset();
+        if (passwordBox) passwordBox.innerHTML = message('Пароль изменён.', 'good');
+      } catch (error) {
+        if (passwordBox) passwordBox.innerHTML = message(error.message || 'Не удалось изменить пароль.', 'bad');
       }
     } else if (event.target.id === 'vocab-form') {
       event.preventDefault();
