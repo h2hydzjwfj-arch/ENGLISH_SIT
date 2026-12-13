@@ -101,6 +101,28 @@
     return '<button type="button" data-action="nav" data-view="' + view + '" ' +
       (state.view === view ? 'aria-current="page"' : '') + '>' + label + '</button>';
   }
+  function getTheme() {
+    try { return localStorage.getItem('english-study-theme') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { return 'light'; }
+  }
+  function applyTheme(theme) {
+    var selected = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', selected);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', selected === 'dark' ? '#111513' : '#eef2f1');
+    try { localStorage.setItem('english-study-theme', selected); } catch (_) {}
+    var toggle = document.querySelector('[data-action="toggle-theme"]');
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', selected === 'dark' ? 'true' : 'false');
+      toggle.setAttribute('aria-label', selected === 'dark' ? 'Включить дневную тему' : 'Включить ночную тему');
+      toggle.innerHTML = selected === 'dark' ? '☼ <span>Дневная</span>' : '☾ <span>Ночная</span>';
+    }
+  }
+  function themeButton() {
+    var dark = getTheme() === 'dark';
+    return '<button class="theme-toggle" type="button" data-action="toggle-theme" aria-pressed="' + (dark ? 'true' : 'false') + '" aria-label="' + (dark ? 'Включить дневную тему' : 'Включить ночную тему') + '">' +
+      (dark ? '☼ <span>Дневная</span>' : '☾ <span>Ночная</span>') + '</button>';
+  }
   function shell(content) {
     var name = state.profile ? (state.profile.first_name || state.profile.telegram_name || 'Профиль') : '';
     return '<header class="topbar">' +
@@ -111,7 +133,7 @@
         navButton('assessment','Диагностика') + navButton('settings','Настройки') +
       '</nav>' +
       '<div class="topbar-right"><span class="user-label">' + esc(name) + '</span>' +
-      '<button class="quiet-button" data-action="logout" type="button">Выйти</button></div>' +
+      themeButton() + '<button class="quiet-button" data-action="logout" type="button">Выйти</button></div>' +
     '</header><main class="page">' + content + '</main>';
   }
   function renderLogin() {
@@ -152,7 +174,7 @@
     var lede = registering ? 'Начните обучение и сохраняйте свой прогресс.' : forgot ? 'Получите одноразовую ссылку в привязанный Telegram.' : resetting ? 'Ссылка действует 15 минут и используется один раз.' : 'Продолжите обучение с того места, где остановились.';
     var notice = state.authNotice ? message(state.authNotice, 'good') : '';
     state.authNotice = '';
-    root.innerHTML = '<main class="auth-page page"><section class="auth-panel">' +
+    root.innerHTML = '<div class="auth-theme-control">' + themeButton() + '</div><main class="auth-page page"><section class="auth-panel">' +
       '<p class="eyebrow">ENGLISH STUDY</p><h1>' + heading + '</h1><p class="lede">' + lede + '</p>' + notice +
       (cfg.authReady ? form : message('Авторизация временно недоступна. Попробуйте позже.', '')) +
       '</section></main>';
@@ -465,6 +487,7 @@
     state.resumeAssessment = current.current || null;
   }
   async function init() {
+    applyTheme(getTheme());
     try {
       state.config = await api('/api/config');
     } catch (_) { state.config = {}; }
@@ -548,6 +571,10 @@
     var button = event.target.closest('[data-action]');
     if (!button) return;
     var action = button.getAttribute('data-action');
+    if (action === 'toggle-theme') {
+      applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+      return;
+    }
     if (action === 'toggle-password') {
       event.preventDefault();
       var target = document.getElementById(button.getAttribute('data-target'));
