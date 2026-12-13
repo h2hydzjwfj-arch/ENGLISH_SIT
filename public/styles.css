@@ -1558,3 +1558,8 @@ body.ioma-docked .study-topbar .nav {grid-row:auto;grid-column:auto;justify-cont
 }
 @media(min-width:801px) and (max-width:1040px){body.ioma-docked .study-topbar .nav button{font-size:13px;padding:8px}}
 @media(prefers-reduced-motion:reduce){#ioma-free{transition:none}}
+
+/* Keep controls usable without hover and preserve readable lesson text. */
+.study-topbar .account-menu:focus-within .account-popover{display:block}
+.account-sheet .birthday-calendar{z-index:1300}
+@media(max-width:800px){.account-popover{min-width:230px;max-width:calc(100vw - 24px)}.study-next-actions .primary-button{width:100%}.study-lesson h1{font-size:28px}}
