@@ -1028,29 +1028,30 @@ function azureConfig(){
   return process.env.ENABLE_AZURE_SPEECH==='true' && key && /^[a-z0-9]+$/.test(region)?{key,region}:null;
 }
 function xmlEscape(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));}
+app.use(['/api/voice','/api/chat','/api/assistant/chat'],(req,res,next)=>{const start=Date.now();res.on('finish',()=>console.info('[ioma-api]',req.method,req.originalUrl.split('?')[0],res.statusCode,Date.now()-start+'ms'));next();});
 app.post('/api/voice/tts',requireSession,aiLimit,sameOrigin,async(req,res)=>{
   const text=String(req.body?.text||'').trim();
   if(!text||text.length>1200)return res.status(400).json({error:'invalid_text'});
   const cfg=azureConfig();
-  if(!cfg)return res.status(503).json({error:'azure_disabled'});
+  if(!cfg){console.warn('[azure-tts] disabled or missing key/region');return res.status(503).json({error:'azure_disabled'});}
   const lang=req.body.lang==='en-US'?'en-US':'ru-RU';
   const voice=lang==='en-US'?'en-US-GuyNeural':'ru-RU-DmitryNeural';
   try{
     const upstream=await fetch('https://'+cfg.region+'.tts.speech.microsoft.com/cognitiveservices/v1',{method:'POST',headers:{'Ocp-Apim-Subscription-Key':cfg.key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3'},body:'<speak version="1.0" xml:lang="'+lang+'"><voice name="'+voice+'">'+xmlEscape(text)+'</voice></speak>',signal:AbortSignal.timeout(15000)});
-    if(!upstream.ok){console.warn('[azure-tts]',upstream.status);return res.status(502).json({error:'tts_unavailable'});}
+    if(!upstream.ok){console.warn('[azure-tts]',upstream.status);return res.status(502).json({error:'tts_unavailable',upstreamStatus:upstream.status});}
     res.type('audio/mpeg').send(Buffer.from(await upstream.arrayBuffer()));
-  }catch{res.status(502).json({error:'tts_unavailable'});}
+  }catch(e){console.warn('[azure-tts]',e.name,e.cause?.code||'request_failed');res.status(502).json({error:'tts_unavailable'});}
 });
 app.post('/api/voice/stt',requireSession,aiLimit,sameOrigin,express.raw({type:'audio/wav',limit:'2mb'}),async(req,res)=>{
-  const cfg=azureConfig();if(!cfg)return res.status(503).json({error:'azure_disabled'});
+  const cfg=azureConfig();if(!cfg){console.warn('[azure-stt] disabled or missing key/region');return res.status(503).json({error:'azure_disabled'});}
   const audio=req.body;
   if(!Buffer.isBuffer(audio)||audio.length<44||audio.toString('ascii',0,4)!=='RIFF'||audio.toString('ascii',8,12)!=='WAVE')return res.status(400).json({error:'invalid_audio'});
   const lang=req.query.lang==='en-US'?'en-US':'ru-RU';
   try{
     const upstream=await fetch('https://'+cfg.region+'.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language='+lang,{method:'POST',headers:{'Ocp-Apim-Subscription-Key':cfg.key,'Content-Type':'audio/wav; codecs=audio/pcm; samplerate=16000'},body:audio,signal:AbortSignal.timeout(20000)});
-    if(!upstream.ok){console.warn('[azure-stt]',upstream.status);return res.status(502).json({error:'stt_unavailable'});}
+    if(!upstream.ok){console.warn('[azure-stt]',upstream.status);return res.status(502).json({error:'stt_unavailable',upstreamStatus:upstream.status});}
     const data=await upstream.json();res.json({ok:true,text:data.RecognitionStatus==='Success'?String(data.DisplayText||'').slice(0,1000):''});
-  }catch{res.status(502).json({error:'stt_unavailable'});}
+  }catch(e){console.warn('[azure-stt]',e.name,e.cause?.code||'request_failed');res.status(502).json({error:'stt_unavailable'});}
 });
 app.get('/api/voice/config',requireSession,(req,res)=>{res.set('Cache-Control','no-store').json({azure:!!azureConfig()});});
 app.post('/api/assistant/speech', requireSession, aiLimit, sameOrigin, async function(req,res) {
@@ -1155,7 +1156,7 @@ app.post(['/api/chat','/api/assistant/chat'], requireSession, aiLimit, sameOrigi
         const result=await response.json();
         const candidate=JSON.parse(result.choices?.[0]?.message?.content || '{}');
         if(typeof candidate.reply==='string' && candidate.reply.trim()){answer=candidate;console.info('[ioma-ai]',name,'success');break;}
-      } catch(e){console.warn('[ioma-ai]',name,'unavailable');}
+      } catch(e){console.warn('[ioma-ai]',name,e.name,e.cause?.code||'request_failed');}
     }
     if(!answer){
       const t=message.toLowerCase();
