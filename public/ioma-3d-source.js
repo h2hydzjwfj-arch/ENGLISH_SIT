@@ -22,6 +22,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   var frame = 0;
   var lastFrame = 0;
   var observer = null;
+  var modelRoot = null, fullBounds = null, folded = false, firstFrame = null, lastWidth=0, lastHeight=0;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STATES = {
     idle: 'Idle',
@@ -34,14 +35,32 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     pointing: 'Point'
   };
 
-  function resize() {
-    if (!renderer || !camera || !host) return;
-    var w = Math.max(1, host.clientWidth);
-    var h = Math.max(1, host.clientHeight);
-    if (w < 2 || h < 2) return;
-    camera.aspect = w / h;
+  // Fit the actual geometry to BOTH viewport axes, including front-to-back depth.
+  // Never compute a camera from the 1x1 hidden login container.
+  function fitCamera(bounds, aspect, upperBody) {
+    var center=bounds.getCenter(new THREE.Vector3()), size=bounds.getSize(new THREE.Vector3());
+    if(upperBody){center.y=bounds.max.y-size.y*.27;size.y*=.58;}
+    var halfV=THREE.MathUtils.degToRad(camera.fov/2), tanV=Math.tan(halfV);
+    var tanH=tanV*Math.max(.01,aspect);
+    var padding=1.20;
+    var distance=Math.max(size.y*.5*padding/tanV,size.x*.5*padding/tanH)+size.z*.5;
+    distance=Math.max(distance,.1);
+    camera.position.set(center.x,center.y,center.z+distance);
+    camera.lookAt(center);
+    camera.near=Math.max(.001,(distance-size.z*.5)*.05);
+    camera.far=Math.max(camera.near+1,distance+size.z*2+size.y*2+1);
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
+  }
+  function resize() {
+    if (!renderer || !camera || !host) return false;
+    var w=host.clientWidth,h=host.clientHeight;
+    if(w<2||h<2||!host.getClientRects().length)return false;
+    if(w!==lastWidth||h!==lastHeight){camera.aspect=w/h;renderer.setSize(w,h,false);lastWidth=w;lastHeight=h;}
+    if(!fullBounds)return false;
+    fitCamera(fullBounds,camera.aspect,folded);
+    renderer.render(scene,camera);
+    if(firstFrame){var resolve=firstFrame;firstFrame=null;resolve({animations:Object.keys(actions),model:'/ioma_v2.glb'});}
+    return true;
   }
 
   function animate(now) {
@@ -54,7 +73,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   }
 
   function syncLoop() {
-    var shouldRun = !!(isVisible && renderer && document.visibilityState !== 'hidden');
+    var shouldRun = !!(isVisible && renderer && fullBounds && document.visibilityState !== 'hidden');
     if (shouldRun && !running) {
       running = true;
       lastFrame = 0;
@@ -111,6 +130,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.25;
         renderer.domElement.setAttribute('aria-hidden', 'true');
+        renderer.domElement.addEventListener('webglcontextlost',function(event){event.preventDefault();isVisible=false;syncLoop();host.parentElement.classList.remove('ready');host.parentElement.classList.add('fallback');});
+        renderer.domElement.addEventListener('webglcontextrestored',function(){isVisible=!!host.getClientRects().length;if(resize()){host.parentElement.classList.remove('fallback');host.parentElement.classList.add('ready');}syncLoop();});
         host.appendChild(renderer.domElement);
         scene.add(new THREE.HemisphereLight(0xffffff, 0xb5c0b7, 2.1));
         var light = new THREE.DirectionalLight(0xffffff, 2.4);
@@ -123,24 +144,15 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         var loader = new GLTFLoader();
         loader.load('/ioma_v2.glb', function (gltf) {
           var model = gltf.scene;
+          modelRoot=model;
           scene.add(model);
           model.traverse(function (object) {
             if (object.isMesh || object.isSkinnedMesh) object.frustumCulled = false;
           });
-          var box = new THREE.Box3().setFromObject(model);
-          if (box.isEmpty()) throw new Error('The 3D model has no visible geometry');
-          var center = box.getCenter(new THREE.Vector3());
-          var size = box.getSize(new THREE.Vector3());
-          resize();
-          var fov = THREE.MathUtils.degToRad(camera.fov);
-          var aspect = Math.max(camera.aspect, 0.1);
-          var distance = Math.max(
-            size.y / (2 * Math.tan(fov / 2)),
-            size.x / (2 * Math.tan(fov / 2) * aspect)
-          ) * 1.28;
-          camera.position.set(center.x, center.y + size.y * 0.03, center.z + Math.max(0.5, distance));
-          camera.lookAt(center);
-          camera.updateProjectionMatrix();
+          model.updateMatrixWorld(true);
+          var box = new THREE.Box3().setFromObject(model,true);
+          if(box.isEmpty()||!Number.isFinite(box.min.x)||!Number.isFinite(box.max.y)){reject(new Error('The 3D model has no visible geometry'));return;}
+          fullBounds=box.clone();
           mixer = new THREE.AnimationMixer(model);
           (gltf.animations || []).forEach(function (clip) {
             // Preserve bind-pose scale: malformed scale animation can stretch skinned limbs.
@@ -154,9 +166,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
               play(STATES[currentState] || 'Idle', false);
             }
           });
+          // Capture the posed geometry as well as bind pose, with a stable camera envelope.
           setState(currentState);
-          syncLoop();
-          resolve({ animations: Object.keys(actions), model: '/ioma_v2.glb' });
+          mixer.update(0);model.updateMatrixWorld(true);
+          var posed=new THREE.Box3().setFromObject(model,true);
+          if(!posed.isEmpty()&&Number.isFinite(posed.min.x)&&Number.isFinite(posed.max.y))fullBounds.union(posed);
+          firstFrame=resolve;
+          resize();syncLoop();
         }, undefined, function (error) {
           reject(error || new Error('Could not load model'));
         });
@@ -177,6 +193,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
   function setVisible(visible) {
     isVisible = !!visible;
+    if(isVisible)resize();
     syncLoop();
   }
 
@@ -184,6 +201,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     mount: mount,
     setState: setState,
     setVisible: setVisible,
+    setFolded: function(value){folded=!!value;resize();},
     gesture: gesture
   };
 })();
